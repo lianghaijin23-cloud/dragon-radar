@@ -1,0 +1,283 @@
+"""Unit tests for Dragon Radar data & strategy engine."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from fetch_and_analyze import run_pipeline
+from seat_matcher import (
+    DEFAULT_SEATS_PATH,
+    SeatMatcher,
+    classify_board,
+    evaluate_abnormal_risk,
+    evaluate_sentiment,
+)
+
+
+class TestSeatMatcher(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.matcher = SeatMatcher(config_path=DEFAULT_SEATS_PATH)
+
+    def test_gtht_renaming_and_classic_seats(self) -> None:
+        self.assertEqual(
+            self.matcher.match_seat("国泰海通证券股份有限公司上海江苏路证券营业部")["alias"],
+            "章盟主",
+        )
+        self.assertEqual(
+            self.matcher.match_seat("国泰海通证券股份有限公司南京太平南路证券营业部")["alias"],
+            "作手新一",
+        )
+        self.assertEqual(
+            self.matcher.match_seat("国泰海通证券股份有限公司宜昌珍珠路证券营业部")["alias"],
+            "消闲派",
+        )
+        self.assertEqual(
+            self.matcher.match_seat("国泰海通证券股份有限公司总部")["alias"],
+            "国泰海通总部",
+        )
+        self.assertEqual(
+            self.matcher.match_seat("国泰君安证券股份有限公司上海江苏路证券营业部")["alias"],
+            "章盟主",
+        )
+
+    def test_chaogu_yangjia_takes_precedence_over_huaxin_quant(self) -> None:
+        yangjia = self.matcher.match_seat("华鑫证券有限责任公司上海宛平南路证券营业部")
+        self.assertEqual(yangjia["alias"], "炒股养家")
+        self.assertEqual(yangjia["camp"], "emotion")
+
+        huaxin = self.matcher.match_seat("华鑫证券有限责任公司上海分公司")
+        self.assertEqual(huaxin["alias"], "华鑫量化")
+        self.assertEqual(huaxin["camp"], "quant")
+
+    def test_institution_northbound_lhasa_internet_matching(self) -> None:
+        self.assertEqual(self.matcher.match_seat("机构专用")["camp"], "institution")
+        self.assertEqual(self.matcher.match_seat("深股通专用")["camp"], "institution")
+        self.assertEqual(self.matcher.match_seat("深股通专用")["alias"], "北向资金")
+        self.assertEqual(self.matcher.match_seat("沪股通专用")["alias"], "北向资金")
+        self.assertEqual(
+            self.matcher.match_seat("东方财富证券股份有限公司拉萨团结路第二证券营业部")["camp"],
+            "retail",
+        )
+        self.assertEqual(
+            self.matcher.match_seat("国信证券股份有限公司浙江互联网分公司")["camp"],
+            "retail",
+        )
+
+    def test_688_tradable_false(self) -> None:
+        self.assertEqual(classify_board("688256"), ("科创板", False))
+        self.assertEqual(classify_board("688313"), ("科创板", False))
+        self.assertEqual(classify_board("002261"), ("主板", True))
+        self.assertEqual(classify_board("300308"), ("创业板", True))
+        self.assertEqual(classify_board("835185"), ("北交所", True))
+
+    def test_s_grade_institution_north_youzi_resonance(self) -> None:
+        item = self.matcher.grade_lhb_item(
+            code="002281",
+            name="光迅科技",
+            pct_chg=10.0,
+            close=54.12,
+            turnover_yi=46.82,
+            raw_buy_seats=[
+                {"name": "机构专用", "buy_wan": 16800, "sell_wan": 1000},
+                {"name": "机构专用", "buy_wan": 12400, "sell_wan": 500},
+                {"name": "深股通专用", "buy_wan": 11200, "sell_wan": 4800},
+                {"name": "国泰海通证券股份有限公司南京太平南路证券营业部", "buy_wan": 9300, "sell_wan": 0},
+                {"name": "招商证券股份有限公司福州六一中路证券营业部", "buy_wan": 8100, "sell_wan": 0},
+            ],
+            raw_sell_seats=[
+                {"name": "开源证券股份有限公司西安西大街证券营业部", "buy_wan": 500, "sell_wan": 7400},
+                {"name": "深股通专用", "buy_wan": 0, "sell_wan": 4800},
+                {"name": "机构专用", "buy_wan": 0, "sell_wan": 2600},
+                {"name": "华泰证券股份有限公司总部", "buy_wan": 0, "sell_wan": 4100},
+                {"name": "国盛证券有限责任公司宁波桑田路证券营业部", "buy_wan": 0, "sell_wan": 3200},
+            ],
+        )
+        self.assertEqual(item["grade"], "S")
+        self.assertFalse(item["quant_warning"])
+        self.assertTrue(item["tradable"])
+
+    def test_c_grade_institution_dump_and_lhasa_buy(self) -> None:
+        item = self.matcher.grade_lhb_item(
+            code="002242",
+            name="九阳股份",
+            pct_chg=-10.01,
+            close=11.42,
+            turnover_yi=14.28,
+            raw_buy_seats=[
+                {"name": "国信证券股份有限公司浙江互联网分公司", "buy_wan": 2840, "sell_wan": 410},
+                {"name": "东方财富证券股份有限公司拉萨团结路第二证券营业部", "buy_wan": 2310, "sell_wan": 680},
+                {"name": "东方财富证券股份有限公司拉萨东环路第一证券营业部", "buy_wan": 1950, "sell_wan": 520},
+                {"name": "华鑫证券有限责任公司上海分公司", "buy_wan": 1420, "sell_wan": 890},
+                {"name": "平安证券股份有限公司深圳分公司", "buy_wan": 1180, "sell_wan": 210},
+            ],
+            raw_sell_seats=[
+                {"name": "机构专用", "buy_wan": 0, "sell_wan": 6820},
+                {"name": "机构专用", "buy_wan": 0, "sell_wan": 4950},
+                {"name": "机构专用", "buy_wan": 0, "sell_wan": 3130},
+                {"name": "深股通专用", "buy_wan": 420, "sell_wan": 2640},
+                {"name": "国泰海通证券股份有限公司总部", "buy_wan": 310, "sell_wan": 1820},
+            ],
+        )
+        self.assertEqual(item["grade"], "C")
+        self.assertIn("机构砸盘", item["tags"])
+        self.assertIn("拉萨接盘", item["tags"])
+
+    def test_c_grade_fast_youzi_solo_dominance(self) -> None:
+        item = self.matcher.grade_lhb_item(
+            code="000999",
+            name="测试一日游",
+            pct_chg=10.0,
+            close=12.0,
+            turnover_yi=8.0,
+            raw_buy_seats=[
+                {"name": "光大证券股份有限公司佛山绿景路证券营业部", "buy_wan": 9000, "sell_wan": 0},
+                {"name": "招商证券股份有限公司深圳营业部", "buy_wan": 1800, "sell_wan": 0},
+                {"name": "广发证券股份有限公司广州营业部", "buy_wan": 1500, "sell_wan": 0},
+                {"name": "平安证券股份有限公司北京营业部", "buy_wan": 1200, "sell_wan": 0},
+                {"name": "中信建投证券股份有限公司上海营业部", "buy_wan": 1000, "sell_wan": 0},
+            ],
+            raw_sell_seats=[
+                {"name": "东方财富证券股份有限公司拉萨东环路营业部", "buy_wan": 0, "sell_wan": 2000},
+            ],
+        )
+        self.assertEqual(item["grade"], "C")
+        self.assertIn("一日游独食", item["tags"])
+
+    def test_quant_warning_when_3_or_more_quant_in_buy5(self) -> None:
+        item = self.matcher.grade_lhb_item(
+            code="002413",
+            name="雷科防务",
+            pct_chg=10.04,
+            close=7.89,
+            turnover_yi=14.62,
+            raw_buy_seats=[
+                {"name": "华鑫证券有限责任公司上海分公司", "buy_wan": 4280, "sell_wan": 620},
+                {"name": "开源证券股份有限公司西安西大街证券营业部", "buy_wan": 3650, "sell_wan": 480},
+                {"name": "中国国际金融股份有限公司上海分公司", "buy_wan": 3120, "sell_wan": 540},
+                {"name": "华泰证券股份有限公司总部", "buy_wan": 2840, "sell_wan": 310},
+                {"name": "国泰海通证券股份有限公司宜昌珍珠路证券营业部", "buy_wan": 2410, "sell_wan": 0},
+            ],
+            raw_sell_seats=[
+                {"name": "招商证券股份有限公司深圳深南东路证券营业部", "buy_wan": 180, "sell_wan": 2140},
+            ],
+        )
+        self.assertTrue(item["quant_warning"])
+        self.assertEqual(item["grade"], "A")
+        self.assertIn("量化扎堆", item["tags"])
+
+    def test_abnormal_risk_and_sentiment(self) -> None:
+        self.assertEqual(evaluate_abnormal_risk(25.0, 2), "safe")
+        self.assertEqual(evaluate_abnormal_risk(61.2, 5), "warning")
+        self.assertEqual(evaluate_abnormal_risk(92.0, 6), "danger")
+
+        phase, level, _ = evaluate_sentiment(
+            breadth={
+                "up": 1842,
+                "down": 3295,
+                "limit_up": 72,
+                "limit_down": 18,
+                "broken_boards": 38,
+                "seal_rate": 65.5,
+            },
+            turnover_yi=18995.65,
+            turnover_delta_yi=-4241.8,
+            sh_pct_chg=-0.58,
+        )
+        self.assertEqual(phase, "冰点强分歧")
+        self.assertEqual(level, "cold")
+
+
+class TestDemoAndSchema(unittest.TestCase):
+    def test_demo_pipeline_and_json_schemas(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            rc = run_pipeline(mode="demo", out_dir=out_dir, seats_path=DEFAULT_SEATS_PATH)
+            self.assertEqual(rc, 0)
+
+            for fname in ("meta.json", "market.json", "ladders.json", "lhb.json", "seats.json"):
+                self.assertTrue((out_dir / fname).exists(), f"Missing {fname}")
+
+            meta = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
+            market = json.loads((out_dir / "market.json").read_text(encoding="utf-8"))
+            ladders = json.loads((out_dir / "ladders.json").read_text(encoding="utf-8"))
+            lhb = json.loads((out_dir / "lhb.json").read_text(encoding="utf-8"))
+            seats = json.loads((out_dir / "seats.json").read_text(encoding="utf-8"))
+
+            # meta.json
+            for key in ("updated_at", "trade_date", "mode", "source", "warnings"):
+                self.assertIn(key, meta)
+            self.assertEqual(meta["mode"], "demo")
+
+            # market.json
+            self.assertEqual(market["trade_date"], "2026-12-01")
+            self.assertEqual(market["phase"], "冰点强分歧")
+            self.assertEqual(market["phase_level"], "cold")
+            self.assertEqual(len(market["indices"]), 5)
+            self.assertAlmostEqual(market["indices"][0]["close"], 3653.22)
+            self.assertAlmostEqual(market["turnover"]["total_yi"], 18995.65)
+            self.assertAlmostEqual(market["turnover"]["delta_yi"], -4241.8)
+            self.assertEqual(market["breadth"]["limit_up"], 72)
+            self.assertEqual(market["breadth"]["limit_down"], 18)
+            self.assertEqual(market["breadth"]["broken_boards"], 38)
+            self.assertEqual(len(market["etf_radar"]), 2)
+            self.assertIn("price", market["etf_radar"][0])
+            self.assertIn("role", market["etf_radar"][0])
+            self.assertIn("tag", market["hot_sectors"][0])
+            self.assertIn("tag", market["cold_sectors"][0])
+
+            # ladders.json
+            self.assertEqual(ladders["trade_date"], "2026-12-01")
+            self.assertEqual(ladders["max_boards"], 5)
+            self.assertEqual(ladders["ladders"][0]["boards"], 5)
+            self.assertEqual(ladders["ladders"][0]["stocks"][0]["name"], "证通电子")
+            for grp in ladders["ladders"]:
+                for st in grp["stocks"]:
+                    self.assertTrue(st["tradable"])
+                    self.assertNotEqual(st["board_type"], "科创板")
+            self.assertGreaterEqual(len(ladders["radar_688"]), 1)
+            for st in ladders["radar_688"]:
+                self.assertFalse(st["tradable"])
+                self.assertIn("note", st)
+            self.assertGreaterEqual(len(ladders["limit_down_list"]), 1)
+            self.assertIn("reason", ladders["limit_down_list"][0])
+
+            # lhb.json
+            self.assertEqual(lhb["trade_date"], "2026-12-01")
+            by_name = {item["name"]: item for item in lhb["items"]}
+            self.assertEqual(by_name["光迅科技"]["grade"], "S")
+            self.assertEqual(by_name["福晶科技"]["grade"], "S")
+            self.assertEqual(by_name["超声电子"]["grade"], "S")
+            self.assertEqual(by_name["拓维信息"]["grade"], "S")
+            self.assertEqual(by_name["中国稀土"]["grade"], "C")
+            self.assertEqual(by_name["九阳股份"]["grade"], "C")
+            self.assertTrue(by_name["雷科防务"]["quant_warning"])
+            self.assertFalse(by_name["仕佳光子"]["tradable"])
+            self.assertEqual(lhb["summary"]["total"], len(lhb["items"]))
+            self.assertEqual(
+                lhb["summary"]["s_count"]
+                + lhb["summary"]["a_count"]
+                + lhb["summary"]["c_count"],
+                lhb["summary"]["total"],
+            )
+
+            # seats.json
+            self.assertIsInstance(seats["camps"], list)
+            self.assertEqual(len(seats["camps"]), 6)
+            self.assertEqual(len(seats["rules"]), 4)
+            self.assertGreaterEqual(len(seats["seats"]), 20)
+            for s in seats["seats"]:
+                for k in ("alias", "camp", "keywords", "scale", "habit", "advice"):
+                    self.assertIn(k, s)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+web/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & Editor
+.DS_Store
+
+# Environment variables
+.env
+.env.local

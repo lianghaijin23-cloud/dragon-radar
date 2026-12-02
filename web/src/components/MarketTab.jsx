@@ -1,0 +1,409 @@
+import React from 'react';
+import {
+  Flame,
+  TrendingUp,
+  TrendingDown,
+  BarChart3,
+  Radio,
+  Compass,
+} from 'lucide-react';
+import {
+  toNumber,
+  formatPct,
+  formatNum,
+  formatYi,
+  getChgTextClass,
+  getChgBadgeClass,
+  getPhaseStyle,
+} from '../utils/format';
+import { EmptyState } from './EmptyState';
+
+function normalizeRate(val) {
+  const n = toNumber(val);
+  if (n === null) return null;
+  if (n > 0 && n <= 1) return n * 100;
+  return n;
+}
+
+export function MarketTab({ market, onRetry }) {
+  if (!market) {
+    return (
+      <EmptyState
+        title="情绪数据暂未就绪"
+        subtitle="未能读取到 market.json，请点击刷新或稍后再试。"
+        onRetry={onRetry}
+      />
+    );
+  }
+
+  const phaseName = market.phase || market.sentiment_phase || '未知周期';
+  const phaseStyle = getPhaseStyle(market.phase_level, phaseName);
+  const indices = Array.isArray(market.indices) ? market.indices : [];
+  const turnoverObj = market.turnover || {};
+  const totalYi = turnoverObj.total_yi ?? market.turnover_yi;
+  const deltaYiRaw = turnoverObj.delta_yi ?? market.turnover_delta_yi;
+  const prevYi = turnoverObj.prev_yi ?? market.prev_turnover_yi;
+  const breadth = market.breadth || {};
+  const etfRadar = Array.isArray(market.etf_radar) ? market.etf_radar : [];
+  const hotSectors = Array.isArray(market.hot_sectors) ? market.hot_sectors : [];
+  const coldSectors = Array.isArray(market.cold_sectors) ? market.cold_sectors : [];
+
+  const up = toNumber(breadth.up) ?? 0;
+  const flat = toNumber(breadth.flat) ?? 0;
+  const down = toNumber(breadth.down) ?? 0;
+  const totalBreadth = up + flat + down;
+  const upPct = totalBreadth > 0 ? (up / totalBreadth) * 100 : 0;
+  const flatPct = totalBreadth > 0 ? (flat / totalBreadth) * 100 : 0;
+  const downPct = totalBreadth > 0 ? (down / totalBreadth) * 100 : 0;
+
+  const limitUp = toNumber(breadth.limit_up);
+  const limitDown = toNumber(breadth.limit_down);
+  const brokenBoards = toNumber(breadth.broken_boards);
+  const sealRatePct = normalizeRate(breadth.seal_rate);
+  const promotionRatePct = normalizeRate(breadth.promotion_rate);
+
+  let brokenRatePct = null;
+  if (sealRatePct !== null) {
+    brokenRatePct = Math.max(0, 100 - sealRatePct);
+  } else if (
+    brokenBoards !== null &&
+    limitUp !== null &&
+    brokenBoards + limitUp > 0
+  ) {
+    brokenRatePct = (brokenBoards / (brokenBoards + limitUp)) * 100;
+  }
+
+  const deltaYi = toNumber(deltaYiRaw);
+
+  return (
+    <div className="space-y-3">
+      {/* 1. Sentiment Phase Hero Card */}
+      <section
+        className={`rounded-2xl bg-gradient-to-br ${phaseStyle.card} border p-4 shadow-lg`}
+      >
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
+              <Flame className={`w-3.5 h-3.5 ${phaseStyle.accent}`} />
+              <span>短线情绪周期</span>
+            </div>
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-50 mt-1">
+              {phaseName}
+            </h2>
+          </div>
+          {market.phase_level && (
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border shrink-0 ${phaseStyle.badge}`}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${phaseStyle.dot}`} />
+              {market.phase_level}
+            </span>
+          )}
+        </div>
+
+        {market.position_advice && (
+          <div className="mt-3 rounded-xl bg-[#0b0f19]/65 border border-white/[0.07] px-3 py-2.5 flex items-start gap-2">
+            <Compass className={`w-4 h-4 shrink-0 mt-0.5 ${phaseStyle.accent}`} />
+            <div className="text-xs leading-relaxed text-slate-200">
+              <span className="text-slate-400 font-medium mr-1">仓位建议：</span>
+              {market.position_advice}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* 2. 5-Index Cards */}
+      {indices.length > 0 && (
+        <section>
+          <div className="grid grid-cols-3 gap-2">
+            {indices.map((idx, i) => {
+              const pct = toNumber(idx.pct_chg);
+              const isLastRowSpan =
+                indices.length === 5 && i >= 3 ? '' : '';
+              return (
+                <div
+                  key={idx.code || idx.name || i}
+                  className={`rounded-xl bg-[#111827] border border-white/[0.06] px-2.5 py-2.5 ${isLastRowSpan}`}
+                >
+                  <div className="text-[11px] text-slate-400 font-medium truncate">
+                    {idx.name || idx.code}
+                  </div>
+                  <div
+                    className={`text-sm font-bold tabular-nums mt-1 ${getChgTextClass(
+                      pct
+                    )}`}
+                  >
+                    {formatNum(idx.close, 2)}
+                  </div>
+                  <div
+                    className={`text-xs font-semibold tabular-nums mt-0.5 ${getChgTextClass(
+                      pct
+                    )}`}
+                  >
+                    {formatPct(pct)}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 3. Turnover Card */}
+      <section className="rounded-2xl bg-[#111827] border border-white/[0.06] p-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
+              <BarChart3 className="w-3.5 h-3.5 text-slate-400" />
+              <span>两市成交额</span>
+            </div>
+            <div className="flex items-baseline gap-2 mt-1">
+              <span className="text-xl font-bold text-slate-100 tabular-nums">
+                {formatYi(totalYi, false, 0)}
+              </span>
+              {prevYi != null && (
+                <span className="text-[11px] text-slate-500 tabular-nums">
+                  昨日 {formatYi(prevYi, false, 0)}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {deltaYi !== null && (
+            <div
+              className={`px-2.5 py-1.5 rounded-xl border text-right ${getChgBadgeClass(
+                deltaYi
+              )}`}
+            >
+              <div className="text-[10px] opacity-80 leading-none">
+                {deltaYi >= 0 ? '较昨日放量' : '较昨日缩量'}
+              </div>
+              <div className="text-xs font-bold tabular-nums mt-1">
+                {formatYi(deltaYi, true, 0)}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 4. Breadth Progress Bar + 4 KPI Pills */}
+      <section className="rounded-2xl bg-[#111827] border border-white/[0.06] p-3.5 space-y-3">
+        <div>
+          <div className="flex items-center justify-between text-xs mb-2">
+            <span className="text-red-400 font-semibold tabular-nums">
+              涨 {up}
+            </span>
+            <span className="text-slate-400 text-[11px] tabular-nums">
+              平 {flat}
+            </span>
+            <span className="text-emerald-400 font-semibold tabular-nums">
+              跌 {down}
+            </span>
+          </div>
+          <div className="h-2.5 rounded-full overflow-hidden flex bg-slate-800 gap-[2px]">
+            <div
+              style={{ width: `${upPct}%` }}
+              className="bg-red-500 transition-all duration-500"
+            />
+            {flatPct > 0 && (
+              <div
+                style={{ width: `${flatPct}%` }}
+                className="bg-slate-500 transition-all duration-500"
+              />
+            )}
+            <div
+              style={{ width: `${downPct}%` }}
+              className="bg-emerald-500 transition-all duration-500"
+            />
+          </div>
+        </div>
+
+        {/* 4 KPI Pills */}
+        <div className="grid grid-cols-4 gap-2">
+          <div className="rounded-xl bg-[#0b0f19] border border-red-500/20 px-2 py-2 text-center">
+            <div className="text-[10px] text-slate-400">涨停</div>
+            <div className="text-base font-bold text-red-500 tabular-nums mt-0.5">
+              {limitUp ?? '--'}
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-[#0b0f19] border border-emerald-500/20 px-2 py-2 text-center">
+            <div className="text-[10px] text-slate-400">跌停</div>
+            <div className="text-base font-bold text-emerald-500 tabular-nums mt-0.5">
+              {limitDown ?? '--'}
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-[#0b0f19] border border-white/[0.06] px-2 py-2 text-center">
+            <div className="text-[10px] text-slate-400">炸板率</div>
+            <div
+              className={`text-base font-bold tabular-nums mt-0.5 ${
+                brokenRatePct !== null && brokenRatePct >= 35
+                  ? 'text-emerald-400'
+                  : 'text-amber-400'
+              }`}
+            >
+              {brokenRatePct !== null ? `${brokenRatePct.toFixed(0)}%` : '--'}
+            </div>
+            {brokenBoards !== null && (
+              <div className="text-[9px] text-slate-500 tabular-nums leading-none mt-0.5">
+                {brokenBoards}家炸板
+              </div>
+            )}
+          </div>
+
+          <div className="rounded-xl bg-[#0b0f19] border border-white/[0.06] px-2 py-2 text-center">
+            <div className="text-[10px] text-slate-400">晋级率</div>
+            <div
+              className={`text-base font-bold tabular-nums mt-0.5 ${
+                promotionRatePct !== null && promotionRatePct >= 30
+                  ? 'text-red-400'
+                  : 'text-slate-200'
+              }`}
+            >
+              {promotionRatePct !== null
+                ? `${promotionRatePct.toFixed(0)}%`
+                : '--'}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. ETF Radar */}
+      {etfRadar.length > 0 && (
+        <section className="rounded-2xl bg-[#111827] border border-white/[0.06] p-3.5">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200 mb-2.5">
+            <Radio className="w-3.5 h-3.5 text-red-400" />
+            <span>ETF 风向标</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {etfRadar.map((etf, idx) => {
+              const pct = toNumber(etf.pct_chg);
+              return (
+                <div
+                  key={etf.code || etf.name || idx}
+                  className="rounded-xl bg-[#0b0f19] border border-white/[0.06] p-2.5"
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-xs font-semibold text-slate-100 truncate">
+                      {etf.name}
+                    </span>
+                    <span className="text-[10px] text-slate-500 tabular-nums shrink-0">
+                      {etf.code}
+                    </span>
+                  </div>
+                  <div className="flex items-baseline justify-between mt-1.5">
+                    <span className="text-sm font-bold text-slate-200 tabular-nums">
+                      {formatNum(etf.price ?? etf.close, 3)}
+                    </span>
+                    <span
+                      className={`text-xs font-bold tabular-nums ${getChgTextClass(
+                        pct
+                      )}`}
+                    >
+                      {formatPct(pct)}
+                    </span>
+                  </div>
+                  {(etf.role || etf.signal) && (
+                    <div className="mt-1.5 text-[10px] text-slate-400 bg-slate-800/70 rounded px-1.5 py-0.5 leading-snug line-clamp-2">
+                      {etf.role || etf.signal}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 6. Hot vs Cold Sectors */}
+      {(hotSectors.length > 0 || coldSectors.length > 0) && (
+        <section className="grid grid-cols-2 gap-2.5">
+          {/* Hot Sectors */}
+          <div className="rounded-2xl bg-[#111827] border border-red-500/20 p-3">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-red-400 mb-2">
+              <TrendingUp className="w-3.5 h-3.5" />
+              <span>领涨主线</span>
+            </div>
+            <div className="space-y-2">
+              {hotSectors.length === 0 ? (
+                <div className="text-xs text-slate-500">暂无数据</div>
+              ) : (
+                hotSectors.map((sec, idx) => (
+                  <div
+                    key={sec.name || idx}
+                    className="flex items-center justify-between gap-1.5 py-1 border-b border-white/[0.04] last:border-0"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-slate-100 truncate">
+                        {sec.name}
+                      </div>
+                      {(sec.tag || sec.leader || sec.limit_up_count != null) && (
+                        <div className="text-[10px] text-red-400/80 truncate">
+                          {sec.tag ||
+                            [
+                              sec.leader ? `领涨 ${sec.leader}` : null,
+                              sec.limit_up_count != null
+                                ? `${sec.limit_up_count}涨停`
+                                : null,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
+                        </div>
+                      )}
+                    </div>
+                    <span className="text-xs font-bold text-red-500 tabular-nums shrink-0">
+                      {formatPct(sec.pct_chg)}
+                    </span>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* Cold Sectors */}
+          <div className="rounded-2xl bg-[#111827] border border-emerald-500/20 p-3">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 mb-2">
+              <TrendingDown className="w-3.5 h-3.5" />
+              <span>退潮领跌</span>
+            </div>
+            <div className="space-y-2">
+              {coldSectors.length === 0 ? (
+                <div className="text-xs text-slate-500">暂无数据</div>
+              ) : (
+                coldSectors.map((sec, idx) => (
+                  <div
+                    key={sec.name || idx}
+                    className="flex items-center justify-between gap-1.5 py-1 border-b border-white/[0.04] last:border-0"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-slate-100 truncate">
+                        {sec.name}
+                      </div>
+                      {(sec.tag || sec.laggard || sec.limit_down_count != null) && (
+                        <div className="text-[10px] text-emerald-400/80 truncate">
+                          {sec.tag ||
+                            [
+                              sec.laggard ? `领跌 ${sec.laggard}` : null,
+                              sec.limit_down_count != null
+                                ? `${sec.limit_down_count}跌停`
+                                : null,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
+                        </div>
+                      )}
+                    </div>
+                    <span className="text-xs font-bold text-emerald-500 tabular-nums shrink-0">
+                      {formatPct(sec.pct_chg)}
+                    </span>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

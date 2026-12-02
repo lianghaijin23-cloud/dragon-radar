@@ -1,0 +1,19 @@
+{
+  "name": "龙头雷达 · 战法3.0",
+  "short_name": "龙头雷达",
+  "description": "A股短线情绪周期、连板梯队、龙虎榜评级与游资席位终端",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

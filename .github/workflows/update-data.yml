@@ -1,0 +1,93 @@
+name: Update Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '数据抓取模式 (auto: 实时抓取失败自动兜底 / live: 强制实时 / demo: 演示数据)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - live
+          - demo
+  schedule:
+    # 北京时间 (UTC+8) 周一至周五盘中定时快照
+    - cron: '35 1 * * 1-5'   # 09:35 CST 开盘首波快照
+    - cron: '30 2 * * 1-5'   # 10:30 CST 上午中段
+    - cron: '35 3 * * 1-5'   # 11:35 CST 午盘休市
+    - cron: '30 5 * * 1-5'   # 13:30 CST 午后开盘
+    - cron: '45 6 * * 1-5'   # 14:45 CST 尾盘博弈
+    - cron: '5 7 * * 1-5'    # 15:05 CST 收盘总览
+    # 北京时间 (UTC+8) 周一至周五盘后龙虎榜更新
+    - cron: '10 10 * * 1-5'  # 18:10 CST 盘后龙虎榜与席位评级
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    name: Fetch & Analyze A-Share Data
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      commit_sha: ${{ steps.commit.outputs.commit_sha }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'requirements.txt'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run data fetch and strategy analysis
+        run: |
+          python scripts/fetch_and_analyze.py \
+            --mode "${{ inputs.mode || 'auto' }}" \
+            --out web/public/data
+
+      - name: Commit and push updated data
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -n "$(git status --porcelain web/public/data)" ]; then
+            git add web/public/data
+            TIMESTAMP=$(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M CST')
+            git commit -m "chore(data): update radar data (${TIMESTAMP}) [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes in web/public/data, skipping commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Rebuild & Deploy GitHub Pages
+    needs: update-data
+    # 通过 workflow_call 直接调用 deploy-pages.yml，彻底规避 GITHUB_TOKEN push 不触发 push 工作流的限制
+    if: needs.update-data.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
+    with:
+      ref: ${{ needs.update-data.outputs.commit_sha }}

@@ -35,6 +35,8 @@ function getModeBadge(mode) {
 export function Header({
   meta,
   tradeDateFallback,
+  isLiveOverlay,
+  liveUpdatedAt,
   refreshing,
   onRefresh,
   onOpenSettings,
@@ -60,7 +62,7 @@ export function Header({
               战法3.0
             </span>
           </div>
-          <div className="flex items-center gap-2 mt-1">
+          <div className="flex items-center gap-1.5 flex-wrap mt-1">
             <span className="text-[11px] text-slate-400 tabular-nums font-medium">
               {tradeDate}
             </span>
@@ -72,6 +74,12 @@ export function Header({
               )}
               {modeInfo.text}
             </span>
+            {isLiveOverlay && liveUpdatedAt && (
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded border leading-none bg-emerald-500/15 text-emerald-300 border-emerald-500/35 tabular-nums">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                实时直连 {liveUpdatedAt}
+              </span>
+            )}
           </div>
         </div>
 

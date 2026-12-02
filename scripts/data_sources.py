@@ -380,7 +380,7 @@ def fetch_quotes_fallback(
     codes: List[str],
     is_index: bool = True,
 ) -> Tuple[Dict[str, Dict[str, Any]], str]:
-    """Fetch quotes via Tencent qt.gtimg.cn -> fallback Sina hq.sinajs.cn."""
+    """Fetch quotes via Tencent qt.gtimg.cn (primary) -> Sina hq.sinajs.cn (fallback)."""
     full_syms = [to_full_symbol(c, is_index=is_index) for c in codes]
     sym_list = ",".join(full_syms)
 
@@ -410,6 +410,17 @@ def fetch_quotes_fallback(
         pass
 
     return {}, "none"
+
+
+def fetch_index_spot_akshare(ak: Any) -> Any:
+    """Safely call akshare's index spot function across versions (1.20+ renamed it)."""
+    if ak is None:
+        return None
+    if hasattr(ak, "index_zh_spot_em"):
+        return ak.index_zh_spot_em()
+    if hasattr(ak, "stock_zh_index_spot_em"):
+        return ak.stock_zh_index_spot_em()
+    return None
 
 
 def fetch_daily_kline_multi(

@@ -12,7 +12,10 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from unittest import mock
+
 from data_sources import (
+    fetch_index_spot_akshare,
     parse_cls_telegraph,
     parse_sina_kline,
     parse_sina_quotes,
@@ -22,7 +25,7 @@ from data_sources import (
     parse_tencent_quotes,
     to_full_symbol,
 )
-from fetch_and_analyze import collect_target_symbols, run_pipeline
+from fetch_and_analyze import collect_target_symbols, fetch_live_market, run_pipeline
 from news_classifier import classify_news_item
 from seat_matcher import (
     DEFAULT_SEATS_PATH,
@@ -352,6 +355,38 @@ class TestMultiSourceParsers(unittest.TestCase):
         self.assertEqual(len(sina_items), 1)
         self.assertEqual(sina_items[0]["title"], "美联储官员发声")
         self.assertEqual(sina_items[0]["source"], "新浪财经")
+
+    def test_fetch_index_spot_akshare_renaming(self) -> None:
+        class AkNew:
+            def index_zh_spot_em(self):
+                return "new_em"
+
+        class AkOld:
+            def stock_zh_index_spot_em(self):
+                return "old_em"
+
+        self.assertEqual(fetch_index_spot_akshare(AkNew()), "new_em")
+        self.assertEqual(fetch_index_spot_akshare(AkOld()), "old_em")
+        self.assertIsNone(fetch_index_spot_akshare(None))
+
+    def test_tencent_first_market_turnover_without_akshare(self) -> None:
+        mock_quotes = {
+            "000001": {"code": "000001", "name": "上证指数", "close": 3653.22, "pre_close": 3674.53, "chg": -21.31, "pct_chg": -0.58, "turnover_yi": 7684.20},
+            "399001": {"code": "399001", "name": "深证成指", "close": 11842.65, "pre_close": 11942.97, "chg": -100.32, "pct_chg": -0.84, "turnover_yi": 11311.45},
+            "399006": {"code": "399006", "name": "创业板指", "close": 2546.18, "pre_close": 2575.02, "chg": -28.84, "pct_chg": -1.12, "turnover_yi": 5218.90},
+            "000688": {"code": "000688", "name": "科创50", "close": 1088.45, "pre_close": 1083.47, "chg": 4.98, "pct_chg": 0.46, "turnover_yi": 1492.30},
+            "899050": {"code": "899050", "name": "北证50", "close": 1312.74, "pre_close": 1334.76, "chg": -22.02, "pct_chg": -1.65, "turnover_yi": 286.50},
+            "588000": {"code": "588000", "name": "科创50ETF", "close": 1.124, "pre_close": 1.118, "chg": 0.006, "pct_chg": 0.54, "turnover_yi": 58.62},
+            "510300": {"code": "510300", "name": "沪深300ETF", "close": 4.182, "pre_close": 4.200, "chg": -0.018, "pct_chg": -0.43, "turnover_yi": 64.15},
+        }
+        warnings = []
+        with mock.patch("fetch_and_analyze.fetch_quotes_fallback", return_value=(mock_quotes, "tencent")):
+            market, src = fetch_live_market(None, "20261201", "2026-12-01", warnings)
+        self.assertEqual(src, "tencent")
+        self.assertIsNotNone(market)
+        self.assertEqual(len(market["indices"]), 5)
+        self.assertEqual(len(market["etf_radar"]), 2)
+        self.assertAlmostEqual(market["turnover"]["total_yi"], 18995.65)
 
 
 class TestDemoAndSchema(unittest.TestCase):

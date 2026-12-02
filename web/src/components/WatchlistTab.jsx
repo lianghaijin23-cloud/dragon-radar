@@ -18,6 +18,7 @@ import { EmptyState } from './EmptyState';
 export function WatchlistTab({
   watchlist,
   data,
+  liveQuotes = {},
   onAdd,
   onAddMany,
   onRemove,
@@ -104,8 +105,21 @@ export function WatchlistTab({
       };
     });
 
+    // Overlay real-time Tencent quotes (including manually added custom stocks!)
+    Object.entries(liveQuotes || {}).forEach(([code, q]) => {
+      if (!code || !q) return;
+      map[code] = {
+        ...(map[code] || {}),
+        code,
+        name: map[code]?.name || q.name || code,
+        board_type: map[code]?.board_type || inferBoardType(code),
+        close: q.price,
+        pct_chg: q.pctChg ?? map[code]?.pct_chg,
+      };
+    });
+
     return map;
-  }, [data]);
+  }, [data, liveQuotes]);
 
   const sGradeItems = useMemo(() => {
     const items = Array.isArray(data?.lhb?.items) ? data.lhb.items : [];

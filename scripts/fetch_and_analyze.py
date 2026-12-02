@@ -26,6 +26,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from data_sources import (
     fetch_daily_kline_multi,
+    fetch_index_spot_akshare,
     fetch_intraday_multi,
     fetch_news_multi,
     fetch_quotes_fallback,
@@ -163,81 +164,82 @@ def fetch_live_market(
     total_turnover_yi = 0.0
     indices_source = "none"
 
-    # 1. Indices: Primary akshare -> Fallback Tencent -> Sina
-    if ak is not None:
+    # 1. Indices & ETFs: Tencent FIRST (fast & reliable on overseas GitHub Actions IPs)
+    #    -> Fallback 1: Sina hq.sinajs.cn -> Fallback 2: ak.index_zh_spot_em
+    all_quote_codes = [c for c, _ in TARGET_INDICES] + [c for c, _, _ in TARGET_ETFS]
+    quotes, q_src = fetch_quotes_fallback(all_quote_codes, is_index=True)
+    if quotes:
+        indices_source = q_src
+        for code, default_name in TARGET_INDICES:
+            q = quotes.get(code)
+            if q:
+                indices.append(
+                    {
+                        "code": code,
+                        "name": q.get("name") or default_name,
+                        "close": q["close"],
+                        "pct_chg": q["pct_chg"],
+                        "chg": q["chg"],
+                        "turnover_yi": q["turnover_yi"],
+                    }
+                )
+                if code == "000001":
+                    sh_pct = q["pct_chg"]
+                if code in ("000001", "399001"):
+                    total_turnover_yi += q["turnover_yi"]
+        for code, default_name, role_prefix in TARGET_ETFS:
+            q = quotes.get(code)
+            if q:
+                pct = q["pct_chg"]
+                hint = (
+                    "放量走强，风险偏好回升"
+                    if pct >= 1.0
+                    else ("逆势微红，承接尚可" if pct >= 0 else "缩量回踩，观察均线支撑")
+                )
+                etf_radar.append(
+                    {
+                        "code": code,
+                        "name": q.get("name") or default_name,
+                        "price": q["close"],
+                        "pct_chg": pct,
+                        "turnover_yi": q["turnover_yi"],
+                        "role": f"{role_prefix} · {hint}",
+                    }
+                )
+
+    if not indices and ak is not None:
         try:
-            idx_df = retry_call(lambda: ak.stock_zh_index_spot_em(), retries=1, label="indices_em")
-            code_col = "代码"
-            for code, default_name in TARGET_INDICES:
-                row_df = idx_df[idx_df[code_col].astype(str).str.endswith(code)]
-                if not row_df.empty:
-                    row = row_df.iloc[0]
-                    pct = round(safe_float(row.get("涨跌幅")), 2)
-                    close = round(safe_float(row.get("最新价")), 2)
-                    chg = round(safe_float(row.get("涨跌额")), 2)
-                    amt_yi = round(safe_float(row.get("成交额")) / 1e8, 2)
-                    indices.append(
-                        {
-                            "code": code,
-                            "name": str(row.get("名称") or default_name),
-                            "close": close,
-                            "pct_chg": pct,
-                            "chg": chg,
-                            "turnover_yi": amt_yi,
-                        }
-                    )
-                    if code == "000001":
-                        sh_pct = pct
-                    if code in ("000001", "399001"):
-                        total_turnover_yi += amt_yi
-            if indices:
-                indices_source = "akshare_em"
+            idx_df = retry_call(lambda: fetch_index_spot_akshare(ak), retries=1, label="indices_em")
+            if idx_df is not None and not idx_df.empty:
+                code_col = "代码"
+                for code, default_name in TARGET_INDICES:
+                    row_df = idx_df[idx_df[code_col].astype(str).str.endswith(code)]
+                    if not row_df.empty:
+                        row = row_df.iloc[0]
+                        pct = round(safe_float(row.get("涨跌幅")), 2)
+                        close = round(safe_float(row.get("最新价")), 2)
+                        chg = round(safe_float(row.get("涨跌额")), 2)
+                        amt_yi = round(safe_float(row.get("成交额")) / 1e8, 2)
+                        indices.append(
+                            {
+                                "code": code,
+                                "name": str(row.get("名称") or default_name),
+                                "close": close,
+                                "pct_chg": pct,
+                                "chg": chg,
+                                "turnover_yi": amt_yi,
+                            }
+                        )
+                        if code == "000001":
+                            sh_pct = pct
+                        if code in ("000001", "399001"):
+                            total_turnover_yi += amt_yi
+                if indices:
+                    indices_source = "akshare_em"
         except Exception as exc:  # noqa: BLE001
-            warnings.append(f"指数主源(akshare)失败，切换腾讯/新浪备用源: {exc}")
+            warnings.append(f"指数行情(akshare备用源)获取失败: {exc}")
 
-    if not indices:
-        all_codes = [c for c, _ in TARGET_INDICES] + [c for c, _, _ in TARGET_ETFS]
-        quotes, fb_src = fetch_quotes_fallback(all_codes, is_index=True)
-        if quotes:
-            indices_source = fb_src
-            for code, default_name in TARGET_INDICES:
-                q = quotes.get(code)
-                if q:
-                    indices.append(
-                        {
-                            "code": code,
-                            "name": q.get("name") or default_name,
-                            "close": q["close"],
-                            "pct_chg": q["pct_chg"],
-                            "chg": q["chg"],
-                            "turnover_yi": q["turnover_yi"],
-                        }
-                    )
-                    if code == "000001":
-                        sh_pct = q["pct_chg"]
-                    if code in ("000001", "399001"):
-                        total_turnover_yi += q["turnover_yi"]
-            for code, default_name, role_prefix in TARGET_ETFS:
-                q = quotes.get(code)
-                if q:
-                    pct = q["pct_chg"]
-                    hint = (
-                        "放量走强，风险偏好回升"
-                        if pct >= 1.0
-                        else ("逆势微红，承接尚可" if pct >= 0 else "缩量回踩，观察均线支撑")
-                    )
-                    etf_radar.append(
-                        {
-                            "code": code,
-                            "name": q.get("name") or default_name,
-                            "price": q["close"],
-                            "pct_chg": pct,
-                            "turnover_yi": q["turnover_yi"],
-                            "role": f"{role_prefix} · {hint}",
-                        }
-                    )
-
-    # 2. A-share breadth & total turnover
+    # 2. A-share breadth & total turnover (if a_spot_em is rate-limited, keep SH+SZ turnover from Tencent)
     up = down = flat = 0
     spot_turnover_yi = 0.0
     if ak is not None:
@@ -251,7 +253,7 @@ def fetch_live_market(
             if spot_turnover_yi > 0:
                 total_turnover_yi = spot_turnover_yi
         except Exception as exc:  # noqa: BLE001
-            warnings.append(f"全市场涨跌家数获取失败: {exc}")
+            warnings.append(f"全市场涨跌家数(东财)限流，成交额改用沪深指数汇总: {exc}")
 
     if not indices and up == 0 and down == 0:
         return None, "none"
@@ -552,6 +554,7 @@ def fetch_live_lhb(
     """Fetch LHB list and per-stock buy5/sell5 seat details, then grade each item."""
     if ak is None:
         return None, "none"
+    is_before_lhb_release = now_bj().weekday() < 5 and now_bj().hour < 17 and trade_date_iso == now_bj().strftime("%Y-%m-%d")
     try:
         lhb_df = retry_call(
             lambda: ak.stock_lhb_detail_em(start_date=trade_date_ymd, end_date=trade_date_ymd),
@@ -559,11 +562,17 @@ def fetch_live_lhb(
             label="lhb_detail",
         )
     except Exception as exc:  # noqa: BLE001
-        warnings.append(f"龙虎榜列表获取失败: {exc}")
+        if is_before_lhb_release:
+            warnings.append("盘中时段（17:00前）当日龙虎榜尚未公布，保留最近交易日榜单")
+        else:
+            warnings.append(f"龙虎榜列表获取失败: {exc}")
         return None, "none"
 
     if lhb_df is None or lhb_df.empty:
-        warnings.append(f"{trade_date_ymd} 暂未公布龙虎榜数据")
+        if is_before_lhb_release:
+            warnings.append("盘中时段（17:00前）当日龙虎榜尚未公布，保留最近交易日榜单")
+        else:
+            warnings.append(f"{trade_date_ymd} 暂未公布龙虎榜数据")
         return None, "none"
 
     lhb_df = lhb_df.copy()
@@ -854,6 +863,7 @@ def run_pipeline(
         write_json(out_dir / "lhb.json", dataset["lhb"])
         write_json(out_dir / "klines.json", dataset["klines"])
         write_json(out_dir / "news.json", dataset["news"])
+        _log_summary(dataset["meta"])
         return 0
 
     warnings: List[str] = []
@@ -942,7 +952,18 @@ def run_pipeline(
         "warnings": warnings,
     }
     write_json(out_dir / "meta.json", meta)
+    _log_summary(meta)
     return 0
+
+
+def _log_summary(meta: Dict[str, Any]) -> None:
+    """Print a crisp single-line summary to stdout for GitHub Actions logs."""
+    sources_str = json.dumps(meta.get("sources_used", {}), ensure_ascii=False, separators=(",", ":"))
+    warnings_list = meta.get("warnings") or []
+    print(
+        f"[dragon-radar] mode={meta.get('mode')} trade_date={meta.get('trade_date')} "
+        f"sources_used={sources_str} warnings={len(warnings_list)}"
+    )
 
 
 def _fallback_auto(out_dir: Path, matcher: SeatMatcher, warnings: List[str]) -> int:
@@ -972,6 +993,7 @@ def _fallback_auto(out_dir: Path, matcher: SeatMatcher, warnings: List[str]) -> 
         "warnings": warnings,
     }
     write_json(out_dir / "meta.json", meta)
+    _log_summary(meta)
     return 0
 
 

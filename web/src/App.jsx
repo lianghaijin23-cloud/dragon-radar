@@ -107,7 +107,15 @@ export default function App() {
     }
   };
 
-  const { data, loading, refreshing, refresh } = useRadarData();
+  const {
+    data,
+    liveQuotes,
+    isLiveOverlay,
+    liveUpdatedAt,
+    loading,
+    refreshing,
+    refresh,
+  } = useRadarData();
   const {
     watchlist,
     isWatchlisted,
@@ -142,6 +150,8 @@ export default function App() {
         <Header
           meta={data.meta}
           tradeDateFallback={tradeDateFallback}
+          isLiveOverlay={isLiveOverlay}
+          liveUpdatedAt={liveUpdatedAt}
           refreshing={refreshing}
           onRefresh={refresh}
           onOpenSettings={openSettings}
@@ -188,6 +198,7 @@ export default function App() {
                 <WatchlistTab
                   watchlist={watchlist}
                   data={data}
+                  liveQuotes={liveQuotes}
                   onAdd={addWatchlist}
                   onAddMany={addManyWatchlist}
                   onRemove={removeWatchlist}

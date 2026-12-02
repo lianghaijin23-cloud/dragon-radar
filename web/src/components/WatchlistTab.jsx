@@ -333,7 +333,7 @@ export function WatchlistTab({
                     </div>
                     {attrs.concepts.length > 0 && (
                       <div className="flex items-center gap-1 flex-wrap mt-1">
-                        <ConceptPills concepts={attrs.concepts} max={3} />
+                        <ConceptPills concepts={attrs.concepts} max={2} />
                       </div>
                     )}
                     <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-400">

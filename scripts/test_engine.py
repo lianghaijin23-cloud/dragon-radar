@@ -422,14 +422,17 @@ class TestRoleTagger(unittest.TestCase):
         cls.tagger = RoleTagger(config_path=DEFAULT_PROFILES_PATH)
 
     def test_stock_profiles_coverage_and_multi_attributes(self) -> None:
-        self.assertGreaterEqual(len(self.tagger.stocks), 80)
+        self.assertGreaterEqual(len(self.tagger.stocks), 150)
+        self.assertGreaterEqual(len(self.tagger.config.get("theme_taxonomy", [])), 8)
         sanhua = self.tagger.get_profile("002050")
         self.assertGreaterEqual(len(sanhua["concepts"]), 3)
-        self.assertIn("机器人与智驾低空", sanhua["themes"])
-        self.assertIn("新能源与战略资源", sanhua["themes"])
+        self.assertIn("机器人与智能驾驶", sanhua["themes"])
         runhe = self.tagger.get_profile("300339")
         self.assertIn("AI应用与鸿蒙信创", runhe["themes"])
-        self.assertIn("大金融与地产化债", runhe["themes"])
+        # Unknown cold stock resolves via keyword match without crashing
+        unknown = self.tagger.resolver.resolve("009999", name="测试冷门股", sector="固态电池/锂矿")
+        self.assertEqual(unknown["l1_theme"], "新能源与储能光伏")
+        self.assertEqual(unknown["chain_position"], "上游")
 
     def test_assign_all_five_roles(self) -> None:
         # 情绪龙头 (highest board >= 3)
@@ -510,6 +513,9 @@ class TestDemoAndSchema(unittest.TestCase):
                     self.assertGreaterEqual(len(st["concepts"]), 1)
                     self.assertGreaterEqual(len(st["themes"]), 1)
                     self.assertGreaterEqual(len(st["roles"]), 1)
+                    for k in ("l1_theme", "l2_theme", "chain_position", "board_text", "days_boards"):
+                        self.assertIn(k, st)
+                        self.assertTrue(st[k])
             for st in ladders["radar_688"]:
                 self.assertFalse(st["tradable"])
             self.assertIn("broken_watch", ladders)

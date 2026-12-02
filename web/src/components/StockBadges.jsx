@@ -5,30 +5,30 @@ const ROLE_STYLES = {
   情绪龙头: {
     cls: 'bg-gradient-to-r from-red-500/30 to-amber-500/25 text-red-200 border-red-400/55 font-bold',
     icon: 'crown',
+    priority: 1,
   },
   板块龙头: {
-    cls: 'bg-rose-500/20 text-rose-300 border-rose-500/45 font-semibold',
+    cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40 font-semibold',
     icon: 'flame',
+    priority: 2,
   },
   行业龙头: {
-    cls: 'bg-amber-500/20 text-amber-300 border-amber-500/45 font-semibold',
+    cls: 'bg-amber-500/18 text-amber-300 border-amber-500/40 font-semibold',
     icon: null,
+    priority: 3,
   },
   容量中军: {
-    cls: 'bg-sky-500/20 text-sky-300 border-sky-500/45 font-semibold',
+    cls: 'bg-sky-500/18 text-sky-300 border-sky-500/40 font-semibold',
     icon: null,
-  },
-  跟风: {
-    cls: 'bg-slate-700/60 text-slate-400 border-slate-600/40 font-medium',
-    icon: null,
+    priority: 4,
   },
 };
 
 const WATCH_TYPE_STYLES = {
-  主动绕异动: 'bg-purple-500/20 text-purple-300 border-purple-500/45',
-  断板反包观察: 'bg-amber-500/20 text-amber-300 border-amber-500/45',
-  炸板强承接: 'bg-sky-500/20 text-sky-300 border-sky-500/45',
-  趋势断板承接: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/45',
+  主动绕异动: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+  断板反包观察: 'bg-amber-500/18 text-amber-300 border-amber-500/40',
+  炸板强承接: 'bg-sky-500/18 text-sky-300 border-sky-500/40',
+  趋势断板承接: 'bg-emerald-500/18 text-emerald-300 border-emerald-500/40',
 };
 
 export function getStockProfile(stockProfiles, code) {
@@ -46,8 +46,10 @@ export function resolveStockAttributes(stock, stockProfiles) {
   const roles =
     Array.isArray(stock?.roles) && stock.roles.length > 0
       ? stock.roles
-      : Array.isArray(profile?.roles)
+      : Array.isArray(profile?.roles) && profile.roles.length > 0
       ? profile.roles
+      : Array.isArray(profile?.base_roles)
+      ? profile.base_roles
       : [];
 
   let concepts =
@@ -65,13 +67,41 @@ export function resolveStockAttributes(stock, stockProfiles) {
   }
 
   const themes =
-    Array.isArray(stock?.themes) && stock.themes.length > 0
+    Array.isArray(stock?.theme_l1) && stock.theme_l1.length > 0
+      ? stock.theme_l1
+      : stock?.l1_theme
+      ? [stock.l1_theme]
+      : Array.isArray(stock?.themes) && stock.themes.length > 0
       ? stock.themes
+      : Array.isArray(profile?.theme_l1) && profile.theme_l1.length > 0
+      ? profile.theme_l1
       : Array.isArray(profile?.themes)
       ? profile.themes
       : [];
 
-  return { roles, concepts, themes };
+  const rawL2 =
+    stock?.l2_theme ||
+    stock?.sub_chain ||
+    stock?.chain_tier ||
+    (Array.isArray(profile?.theme_l2) ? profile.theme_l2[0] : '') ||
+    profile?.sub_chain ||
+    profile?.chain_tier ||
+    '';
+
+  const chainPos = stock?.chain_position || '';
+  const subChain =
+    rawL2 && chainPos && !String(rawL2).includes(chainPos)
+      ? `${chainPos}·${rawL2}`
+      : rawL2;
+
+  const multiBoardTag =
+    stock?.multi_board_tag ||
+    stock?.recent_boards_label ||
+    (stock?.board_text && stock.board_text !== '首板' ? stock.board_text : '') ||
+    stock?.days_boards ||
+    '';
+
+  return { roles, concepts, themes, subChain, multiBoardTag };
 }
 
 export function getRolePriority(roles, boards = 0) {
@@ -85,15 +115,23 @@ export function getRolePriority(roles, boards = 0) {
   return 15 + boards;
 }
 
-export function RoleBadges({ roles }) {
+/**
+ * Decluttered RoleBadges: renders at most `max` (default 1) primary role badge,
+ * omitting noisy "跟风" / "情绪人气" labels to keep mobile rows clean.
+ */
+export function RoleBadges({ roles, max = 1 }) {
   if (!Array.isArray(roles) || roles.length === 0) return null;
+  const primary = roles
+    .filter((r) => Boolean(ROLE_STYLES[r]))
+    .sort((a, b) => ROLE_STYLES[a].priority - ROLE_STYLES[b].priority)
+    .slice(0, max);
+
+  if (primary.length === 0) return null;
+
   return (
     <>
-      {roles.map((role, idx) => {
-        const style = ROLE_STYLES[role] || {
-          cls: 'bg-slate-800 text-slate-300 border-slate-700/70 font-medium',
-          icon: null,
-        };
+      {primary.map((role, idx) => {
+        const style = ROLE_STYLES[role];
         return (
           <span
             key={`${role}-${idx}`}
@@ -109,7 +147,10 @@ export function RoleBadges({ roles }) {
   );
 }
 
-export function ConceptPills({ concepts, max = 4 }) {
+/**
+ * Decluttered ConceptPills: calm slate tint, max 2-3 per row.
+ */
+export function ConceptPills({ concepts, max = 2 }) {
   if (!Array.isArray(concepts) || concepts.length === 0) return null;
   const shown = concepts.slice(0, max);
   return (
@@ -117,12 +158,21 @@ export function ConceptPills({ concepts, max = 4 }) {
       {shown.map((concept, idx) => (
         <span
           key={`${concept}-${idx}`}
-          className="px-1.5 py-0.5 rounded bg-red-500/10 text-red-300/90 border border-red-500/20 text-[10px] font-medium leading-none"
+          className="px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-300 border border-white/[0.06] text-[10px] leading-none"
         >
           {concept}
         </span>
       ))}
     </>
+  );
+}
+
+export function MultiBoardBadge({ label }) {
+  if (!label) return null;
+  return (
+    <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35 text-[10px] font-bold tabular-nums leading-none shrink-0">
+      {label}
+    </span>
   );
 }
 

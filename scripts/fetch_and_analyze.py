@@ -664,7 +664,14 @@ def fetch_live_ladders(
     broken_watch = broken_watch[:15]
 
     if tagger is not None:
-        tagger.enrich_ladders(ladders_groups, radar_688, limit_down_list=dt_list, broken_watch=broken_watch)
+        tagger.enrich_ladders(
+            ladders_groups,
+            radar_688,
+            limit_down_list=dt_list,
+            broken_watch=broken_watch,
+            ak=ak,
+            enable_live_lookup=True,
+        )
 
     return (
         {

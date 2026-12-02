@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-DEFAULT_PROFILES_PATH = Path(__file__).resolve().parent.parent / "config" / "stock_profiles.json"
+from theme_resolver import DEFAULT_PROFILES_PATH, ThemeResolver, format_board_text
 
 SECTOR_TO_THEME_RULES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     (
@@ -127,12 +127,13 @@ class RoleTagger:
         profiles_config: Optional[Dict[str, Any]] = None,
         config_path: Optional[Path] = None,
     ):
+        self.resolver = ThemeResolver(
+            profiles_path=Path(config_path) if config_path else DEFAULT_PROFILES_PATH
+        )
         if profiles_config is not None:
             self.config = profiles_config
         else:
-            path = Path(config_path) if config_path else DEFAULT_PROFILES_PATH
-            with path.open("r", encoding="utf-8") as f:
-                self.config = json.load(f)
+            self.config = self.resolver.config
         self.stocks: Dict[str, Dict[str, Any]] = self.config.get("stocks", {})
 
     def get_profile(self, code: str, sector: str = "") -> Dict[str, Any]:
@@ -202,9 +203,10 @@ class RoleTagger:
         radar_688: List[Dict[str, Any]],
         limit_down_list: List[Dict[str, Any]],
         broken_watch: List[Dict[str, Any]],
+        ak: Any = None,
+        enable_live_lookup: bool = False,
     ) -> None:
-        """Mutate ladder groups, 688 radar, limit-down, and broken_watch in place with concepts, themes, roles."""
-        # First pass: compute global max_boards and per-theme max_boards + earliest seal at top height
+        """Mutate ladder groups, 688 radar, limit-down, and broken_watch with L1/L2 themes, board_text, and roles."""
         max_boards = 1
         theme_max: Dict[str, int] = {}
         theme_earliest_seal: Dict[str, Tuple[int, str]] = {}
@@ -213,11 +215,24 @@ class RoleTagger:
             b = int(grp.get("boards", 1))
             max_boards = max(max_boards, b)
             for st in grp.get("stocks", []):
-                prof = self.get_profile(st["code"], sector=st.get("sector", ""))
-                st["concepts"] = prof["concepts"]
-                st["themes"] = prof["themes"]
+                res = self.resolver.resolve(
+                    code=st["code"],
+                    name=st.get("name", ""),
+                    sector=st.get("sector", ""),
+                    zt_reason=st.get("risk_note", ""),
+                    ak=ak,
+                    enable_live_lookup=enable_live_lookup,
+                )
+                st["concepts"] = res["concepts"]
+                st["themes"] = res["themes"]
+                st["l1_theme"] = res["l1_theme"]
+                st["l2_theme"] = res["l2_theme"]
+                st["chain_position"] = res["chain_position"]
+                b_text = st.get("board_text") or format_board_text(b, st.get("days"))
+                st["board_text"] = b_text
+                st["days_boards"] = b_text
                 seal = str(st.get("first_seal_time") or "15:00:00")
-                for th in prof["themes"]:
+                for th in res["themes"]:
                     prev_b = theme_max.get(th, 0)
                     if b > prev_b:
                         theme_max[th] = b
@@ -227,11 +242,10 @@ class RoleTagger:
                         if seal < cur_seal:
                             theme_earliest_seal[th] = (cur_b, seal)
 
-        # Second pass: assign roles to ladder stocks
         for grp in ladders_groups:
             b = int(grp.get("boards", 1))
             for st in grp.get("stocks", []):
-                themes = st.get("themes") or ["其他热点"]
+                themes = st.get("themes") or ["其他独立题材"]
                 th_max = max((theme_max.get(th, b) for th in themes), default=b)
                 seal = str(st.get("first_seal_time") or "15:00:00")
                 is_earliest = any(
@@ -249,11 +263,14 @@ class RoleTagger:
                     sector=st.get("sector", ""),
                 )
 
-        # Enrich 688 radar
         for st in radar_688:
-            prof = self.get_profile(st["code"], sector=st.get("sector", ""))
-            st["concepts"] = prof["concepts"]
-            st["themes"] = prof["themes"]
+            res = self.resolver.resolve(code=st["code"], name=st.get("name", ""), sector=st.get("sector", ""))
+            st["concepts"] = res["concepts"]
+            st["themes"] = res["themes"]
+            st["l1_theme"] = res["l1_theme"]
+            st["l2_theme"] = res["l2_theme"]
+            st["chain_position"] = res["chain_position"]
+            st["board_text"] = "20cm首板" if float(st.get("pct_chg", 0.0)) >= 19.5 else "趋势"
             st["roles"] = self.assign_roles(
                 code=st["code"],
                 boards=1 if float(st.get("pct_chg", 0.0)) >= 19.5 else 0,
@@ -264,11 +281,13 @@ class RoleTagger:
                 sector=st.get("sector", ""),
             )
 
-        # Enrich limit-down list
         for st in limit_down_list:
-            prof = self.get_profile(st["code"], sector=st.get("sector", ""))
-            st["concepts"] = prof["concepts"]
-            st["themes"] = prof["themes"]
+            res = self.resolver.resolve(code=st["code"], name=st.get("name", ""), sector=st.get("sector", ""))
+            st["concepts"] = res["concepts"]
+            st["themes"] = res["themes"]
+            st["l1_theme"] = res["l1_theme"]
+            st["l2_theme"] = res["l2_theme"]
+            st["chain_position"] = res["chain_position"]
             st["roles"] = self.assign_roles(
                 code=st["code"],
                 boards=0,
@@ -279,13 +298,17 @@ class RoleTagger:
                 sector=st.get("sector", ""),
             )
 
-        # Enrich broken_watch
         for st in broken_watch:
-            prof = self.get_profile(st["code"], sector=st.get("sector", ""))
+            res = self.resolver.resolve(code=st["code"], name=st.get("name", ""), sector=st.get("sector", ""))
             if not st.get("concepts"):
-                st["concepts"] = prof["concepts"]
+                st["concepts"] = res["concepts"]
             if not st.get("themes"):
-                st["themes"] = prof["themes"]
+                st["themes"] = res["themes"]
+            st["l1_theme"] = res["l1_theme"]
+            st["l2_theme"] = res["l2_theme"]
+            st["chain_position"] = res["chain_position"]
+            prev_b = int(st.get("prev_boards", 1))
+            st["board_text"] = f"昨{prev_b}板断板"
             if not st.get("roles"):
                 st["roles"] = self.assign_roles(
                     code=st["code"],
@@ -297,17 +320,23 @@ class RoleTagger:
                     sector=st.get("sector", ""),
                 )
 
+        if enable_live_lookup:
+            self.resolver.save_auto_cache()
+
     def enrich_lhb_items(
         self,
         lhb_items: List[Dict[str, Any]],
         ladder_roles_map: Optional[Dict[str, List[str]]] = None,
     ) -> None:
-        """Attach multi-attribute concepts, themes, and roles to every LHB item."""
+        """Attach multi-attribute concepts, L1/L2 themes, and roles to every LHB item."""
         for item in lhb_items:
             code = str(item["code"]).strip().zfill(6)
-            prof = self.get_profile(code)
-            item["concepts"] = prof["concepts"]
-            item["themes"] = prof["themes"]
+            res = self.resolver.resolve(code=code, name=item.get("name", ""))
+            item["concepts"] = res["concepts"]
+            item["themes"] = res["themes"]
+            item["l1_theme"] = res["l1_theme"]
+            item["l2_theme"] = res["l2_theme"]
+            item["chain_position"] = res["chain_position"]
             if ladder_roles_map and code in ladder_roles_map:
                 item["roles"] = list(ladder_roles_map[code])
             else:

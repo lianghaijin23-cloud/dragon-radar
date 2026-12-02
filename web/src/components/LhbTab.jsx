@@ -355,7 +355,7 @@ export function LhbTab({
                         </div>
                         {attrs.concepts.length > 0 && (
                           <div className="flex items-center gap-1 flex-wrap mt-1">
-                            <ConceptPills concepts={attrs.concepts} max={4} />
+                            <ConceptPills concepts={attrs.concepts} max={2} />
                           </div>
                         )}
                         {/* Key Metrics Row */}

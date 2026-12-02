@@ -1,125 +1,83 @@
 {
-  "trade_date": "2026-12-01",
-  "phase": "冰点强分歧",
-  "phase_level": "cold",
-  "position_advice": "2～4成仓位防守反击，只低吸S级机构/北向/格局游资共振主线核心，严禁追高跟风与缩量一致板。",
+  "trade_date": "2026-12-02",
+  "phase": "强分歧",
+  "phase_level": "neutral",
+  "position_advice": "3～5成仓位聚焦前排换手承接，剔除量化扎堆与高标异动雷区，分歧水下低吸为主。",
   "indices": [
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3653.22,
-      "pct_chg": -0.58,
-      "chg": -21.31,
-      "turnover_yi": 7684.2
+      "close": 3662.45,
+      "pct_chg": 0.25,
+      "chg": 9.23,
+      "turnover_yi": 4921.76
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 11842.65,
-      "pct_chg": -0.84,
-      "chg": -100.32,
-      "turnover_yi": 11311.45
+      "close": 11046.94,
+      "pct_chg": 0.41,
+      "chg": 45.48,
+      "turnover_yi": 6069.56
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2546.18,
-      "pct_chg": -1.12,
-      "chg": -28.84,
-      "turnover_yi": 5218.9
+      "close": 2483.49,
+      "pct_chg": 0.58,
+      "chg": 14.4,
+      "turnover_yi": 2937.37
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1088.45,
-      "pct_chg": 0.46,
-      "chg": 4.98,
-      "turnover_yi": 1492.3
+      "close": 1389.5,
+      "pct_chg": 1.3,
+      "chg": 17.82,
+      "turnover_yi": 629.22
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 1312.74,
-      "pct_chg": -1.65,
-      "chg": -22.02,
-      "turnover_yi": 286.5
+      "close": 879.44,
+      "pct_chg": 2.46,
+      "chg": 21.13,
+      "turnover_yi": 106.93
     }
   ],
   "turnover": {
-    "total_yi": 18995.65,
-    "delta_yi": -4241.8,
-    "prev_yi": 23237.45
+    "total_yi": 10991.32,
+    "delta_yi": 0.0,
+    "prev_yi": 10991.32
   },
   "breadth": {
-    "up": 1842,
-    "down": 3295,
-    "flat": 218,
-    "limit_up": 72,
-    "limit_down": 18,
-    "broken_boards": 38,
-    "seal_rate": 65.5,
-    "promotion_rate": 28.6
+    "up": 0,
+    "down": 0,
+    "flat": 0,
+    "limit_up": 53,
+    "limit_down": 0,
+    "broken_boards": 28,
+    "seal_rate": 65.4,
+    "promotion_rate": 13.8
   },
   "etf_radar": [
     {
       "code": "588000",
-      "name": "科创50ETF",
-      "price": 1.124,
-      "pct_chg": 0.54,
-      "turnover_yi": 58.62,
-      "role": "硬科技风向标 · 逆势微红，算力/光学方向承接较强"
+      "name": "科创50ETF华夏",
+      "price": 1.469,
+      "pct_chg": 1.24,
+      "turnover_yi": 59.22,
+      "role": "硬科技风向标 · 放量走强，风险偏好回升"
     },
     {
       "code": "510300",
-      "name": "沪深300ETF",
-      "price": 4.182,
-      "pct_chg": -0.43,
-      "turnover_yi": 64.15,
-      "role": "权重大盘锚 · 缩量回踩均线，无恐慌性抛压"
+      "name": "沪深300ETF华泰柏瑞",
+      "price": 4.146,
+      "pct_chg": -0.31,
+      "turnover_yi": 17.91,
+      "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     }
   ],
-  "hot_sectors": [
-    {
-      "name": "CPO/光模块",
-      "pct_chg": 3.82,
-      "tag": "9涨停 · 领涨 光迅科技"
-    },
-    {
-      "name": "华为算力/信创",
-      "pct_chg": 2.94,
-      "tag": "11涨停 · 领涨 拓维信息"
-    },
-    {
-      "name": "光学光电子/PCB",
-      "pct_chg": 2.41,
-      "tag": "7涨停 · 领涨 福晶科技"
-    },
-    {
-      "name": "机器人/汽车零部件",
-      "pct_chg": 1.76,
-      "tag": "8涨停 · 领涨 光洋股份"
-    }
-  ],
-  "cold_sectors": [
-    {
-      "name": "小家电/消费",
-      "pct_chg": -2.85,
-      "tag": "4跌停 · 领跌 九阳股份"
-    },
-    {
-      "name": "稀土永磁",
-      "pct_chg": -2.14,
-      "tag": "机构派发 · 中国稀土"
-    },
-    {
-      "name": "光伏设备",
-      "pct_chg": -1.96,
-      "tag": "3跌停 · 领跌 双良节能"
-    },
-    {
-      "name": "白酒/食品饮料",
-      "pct_chg": -1.68,
-      "tag": "资金流出 · 弱势补跌"
-    }
-  ]
+  "hot_sectors": [],
+  "cold_sectors": []
 }

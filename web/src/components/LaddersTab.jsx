@@ -21,6 +21,7 @@ import {
   getChgTextClass,
   isStock688,
 } from '../utils/format';
+import { mapSectorToTheme } from '../utils/sectorThemes';
 import { EmptyState } from './EmptyState';
 
 function getAbnormalBadge(risk, pct10d) {
@@ -223,6 +224,7 @@ export function LaddersTab({
   // Default: 按主线板块 + 隐藏688仅看可买
   const [groupMode, setGroupMode] = useState('sector');
   const [hide688, setHide688] = useState(true);
+  const [themeExpanded, setThemeExpanded] = useState({});
   const [showRadar688, setShowRadar688] = useState(false);
   const [showLimitDown, setShowLimitDown] = useState(false);
 
@@ -253,31 +255,35 @@ export function LaddersTab({
       })
       .filter((grp) => grp.stocks.length > 0);
 
-    // Group by sector for 按主线板块
-    const bySector = new Map();
+    // Group by broad main theme for 按主线板块
+    const byTheme = new Map();
     flatStocks.forEach((st) => {
-      const sec = String(st.sector || '').trim() || '其他题材';
-      if (!bySector.has(sec)) {
-        bySector.set(sec, []);
+      const theme = mapSectorToTheme(st.sector);
+      if (!byTheme.has(theme.id)) {
+        byTheme.set(theme.id, { id: theme.id, themeName: theme.name, stocks: [] });
       }
-      bySector.get(sec).push(st);
+      byTheme.get(theme.id).stocks.push(st);
     });
 
-    const sectors = Array.from(bySector.entries())
-      .map(([sector, stocks]) => {
+    const sectors = Array.from(byTheme.values())
+      .map(({ id, themeName, stocks }) => {
         const sorted = [...stocks].sort((a, b) => {
           if (b._boards !== a._boards) return b._boards - a._boards;
           return (toNumber(b.turnover_yi) ?? 0) - (toNumber(a.turnover_yi) ?? 0);
         });
         const maxBoards = sorted.length > 0 ? sorted[0]._boards : 0;
         return {
-          sector,
+          id,
+          sector: themeName,
           maxBoards,
           count: sorted.length,
           stocks: sorted,
         };
       })
       .sort((a, b) => {
+        // Keep 其他独立题材 at the bottom unless it's the only group
+        if (a.id === 'other' && b.id !== 'other') return 1;
+        if (b.id === 'other' && a.id !== 'other') return -1;
         if (b.count !== a.count) return b.count - a.count;
         if (b.maxBoards !== a.maxBoards) return b.maxBoards - a.maxBoards;
         return a.sector.localeCompare(b.sector, 'zh-CN');
@@ -289,6 +295,29 @@ export function LaddersTab({
       hiddenCount: hidden,
     };
   }, [rawGroups, hide688]);
+
+  const isThemeOpen = (themeId, idx) => {
+    if (themeId in themeExpanded) return themeExpanded[themeId];
+    return idx < 2; // Top 2 strongest themes expanded by default
+  };
+
+  const allThemesExpanded =
+    sectorGroups.length > 0 &&
+    sectorGroups.every((g, idx) => isThemeOpen(g.id, idx));
+
+  const toggleAllThemes = () => {
+    const nextVal = !allThemesExpanded;
+    const nextMap = {};
+    sectorGroups.forEach((g) => {
+      nextMap[g.id] = nextVal;
+    });
+    setThemeExpanded(nextMap);
+  };
+
+  const toggleSingleTheme = (themeId, idx) => {
+    const current = isThemeOpen(themeId, idx);
+    setThemeExpanded((prev) => ({ ...prev, [themeId]: !current }));
+  };
 
   if (!ladders) {
     return (
@@ -347,32 +376,44 @@ export function LaddersTab({
           </button>
         </div>
 
-        {/* 2-Way Segmented Toggle: 按主线板块 (default) | 按连板高度 */}
-        <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-[#0b0f19] border border-white/[0.06]">
-          <button
-            type="button"
-            onClick={() => setGroupMode('sector')}
-            className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
-              groupMode === 'sector'
-                ? 'bg-red-500/20 text-red-300 border border-red-500/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-          >
-            <LayoutGrid className="w-3.5 h-3.5" />
-            <span>按主线板块</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setGroupMode('height')}
-            className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
-              groupMode === 'height'
-                ? 'bg-red-500/20 text-red-300 border border-red-500/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>按连板高度</span>
-          </button>
+        {/* 2-Way Segmented Toggle + Expand/Collapse All */}
+        <div className="flex items-center gap-2">
+          <div className="flex-1 grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-[#0b0f19] border border-white/[0.06]">
+            <button
+              type="button"
+              onClick={() => setGroupMode('sector')}
+              className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                groupMode === 'sector'
+                  ? 'bg-red-500/20 text-red-300 border border-red-500/40'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>按主线板块</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setGroupMode('height')}
+              className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                groupMode === 'height'
+                  ? 'bg-red-500/20 text-red-300 border border-red-500/40'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>按连板高度</span>
+            </button>
+          </div>
+
+          {groupMode === 'sector' && sectorGroups.length > 0 && (
+            <button
+              type="button"
+              onClick={toggleAllThemes}
+              className="px-2.5 py-2 rounded-xl bg-[#0b0f19] hover:bg-slate-800 border border-white/[0.08] text-[11px] font-medium text-slate-300 shrink-0 transition-colors"
+            >
+              {allThemesExpanded ? '全部折叠' : '全部展开'}
+            </button>
+          )}
         </div>
       </div>
 
@@ -393,20 +434,25 @@ export function LaddersTab({
           }
         />
       ) : groupMode === 'sector' ? (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {sectorGroups.map((secGrp, sIdx) => {
-            const isLead = sIdx === 0;
+            const isLead = sIdx === 0 && secGrp.id !== 'other';
+            const expanded = isThemeOpen(secGrp.id, sIdx);
             return (
               <section
-                key={secGrp.sector}
+                key={secGrp.id}
                 className="rounded-2xl bg-[#111827] border border-white/[0.06] overflow-hidden"
               >
-                {/* Sector Header */}
-                <div
-                  className={`px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-white/[0.06] ${
+                {/* Collapsible Theme Accordion Header */}
+                <button
+                  type="button"
+                  onClick={() => toggleSingleTheme(secGrp.id, sIdx)}
+                  className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors ${
+                    expanded ? 'border-b border-white/[0.06]' : ''
+                  } ${
                     isLead
                       ? 'bg-gradient-to-r from-red-500/20 via-red-950/20 to-transparent'
-                      : 'bg-[#151d2f]/70'
+                      : 'bg-[#151d2f]/70 hover:bg-[#1a243a]/70'
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
@@ -423,26 +469,35 @@ export function LaddersTab({
                       最高{secGrp.maxBoards}板
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-300 tabular-nums shrink-0">
-                    {secGrp.count}只
-                  </span>
-                </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="text-[11px] font-semibold text-slate-300 tabular-nums">
+                      {secGrp.count}只
+                    </span>
+                    {expanded ? (
+                      <ChevronUp className="w-4 h-4 text-slate-400" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-slate-400" />
+                    )}
+                  </div>
+                </button>
 
-                {/* Stocks in Sector (sorted highest board -> lowest) */}
-                <div className="divide-y divide-white/[0.05]">
-                  {secGrp.stocks.map((st, stIdx) => (
-                    <LadderStockRow
-                      key={st.code || st.name || stIdx}
-                      st={st}
-                      boards={st._boards}
-                      showBoardBadge
-                      showSectorPill={false}
-                      isWatchlisted={isWatchlisted}
-                      onToggleWatchlist={onToggleWatchlist}
-                      onOpenKline={onOpenKline}
-                    />
-                  ))}
-                </div>
+                {/* Stocks in Theme (sorted highest board -> lowest, keeping fine-grained sector pill) */}
+                {expanded && (
+                  <div className="divide-y divide-white/[0.05]">
+                    {secGrp.stocks.map((st, stIdx) => (
+                      <LadderStockRow
+                        key={st.code || st.name || stIdx}
+                        st={st}
+                        boards={st._boards}
+                        showBoardBadge
+                        showSectorPill
+                        isWatchlisted={isWatchlisted}
+                        onToggleWatchlist={onToggleWatchlist}
+                        onOpenKline={onOpenKline}
+                      />
+                    ))}
+                  </div>
+                )}
               </section>
             );
           })}

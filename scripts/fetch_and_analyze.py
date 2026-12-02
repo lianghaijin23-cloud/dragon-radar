@@ -564,9 +564,6 @@ def fetch_live_ladders(
             grouped[b],
             key=lambda x: (-x["turnover_yi"], x.get("first_seal_time") or "15:00:00"),
         )
-        # Cap 首板 (boards == 1) at top 35 so JSON stays crisp on mobile
-        if b == 1:
-            stocks = stocks[:35]
         ladders_groups.append({"boards": b, "count": len(stocks), "stocks": stocks})
 
     # Build broken_watch from previous limit-up pool + today's broken-board pool

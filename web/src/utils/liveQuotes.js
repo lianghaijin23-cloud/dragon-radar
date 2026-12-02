@@ -394,17 +394,17 @@ export async function fetchLiveEmPools(tradeDateYYYYMMDD, timeoutMs = 5000) {
 
   const [ztRes, zbRes, dtRes] = await Promise.all([
     loadJsonp(
-      `${base}/getTopicZTPool?ut=${ut}&dpt=wz.ztzt&Pageindex=0&pagesize=120&sort=lbc:desc&date=${tradeDateYYYYMMDD}`,
+      `${base}/getTopicZTPool?ut=${ut}&dpt=wz.ztzt&Pageindex=0&pagesize=300&sort=lbc:desc&date=${tradeDateYYYYMMDD}`,
       'cb',
       timeoutMs
     ),
     loadJsonp(
-      `${base}/getTopicZBPool?ut=${ut}&dpt=wz.ztzt&Pageindex=0&pagesize=100&sort=fbt:asc&date=${tradeDateYYYYMMDD}`,
+      `${base}/getTopicZBPool?ut=${ut}&dpt=wz.ztzt&Pageindex=0&pagesize=300&sort=fbt:asc&date=${tradeDateYYYYMMDD}`,
       'cb',
       timeoutMs
     ),
     loadJsonp(
-      `${base}/getTopicDTPool?ut=${ut}&dpt=wz.ztzt&Pageindex=0&pagesize=100&sort=fund:asc&date=${tradeDateYYYYMMDD}`,
+      `${base}/getTopicDTPool?ut=${ut}&dpt=wz.ztzt&Pageindex=0&pagesize=300&sort=fund:asc&date=${tradeDateYYYYMMDD}`,
       'cb',
       timeoutMs
     ),
@@ -427,7 +427,6 @@ export async function fetchLiveEmPools(tradeDateYYYYMMDD, timeoutMs = 5000) {
   const byBoards = new Map();
   const radar688 = [];
   let maxBoards = 0;
-  let firstBoardCount = 0;
 
   ztList.forEach((item) => {
     const code = String(item?.c || '').trim();
@@ -449,21 +448,31 @@ export async function fetchLiveEmPools(tradeDateYYYYMMDD, timeoutMs = 5000) {
     const ct = Number(zttj.ct) || 0;
     const multiBoardTag =
       days > boards && ct >= 2 ? `${days}天${ct}板` : '';
+    const isTradable =
+      !code.startsWith('688') &&
+      !code.startsWith('300') &&
+      !code.startsWith('301') &&
+      !code.startsWith('8') &&
+      !code.startsWith('4') &&
+      !code.startsWith('92');
 
     if (code.startsWith('688')) {
       radar688.push({
         code,
         name,
+        board_type: '科创板',
+        tradable: false,
+        close,
         pct_chg: pctChg,
+        turnover_yi: turnoverYi,
+        boards,
+        first_seal_time: firstSealTime,
+        open_count: openCount,
         sector,
+        multi_board_tag: multiBoardTag,
         note: `${boards}板 · 额${turnoverYi ?? '--'}亿`,
       });
       return;
-    }
-
-    if (boards === 1) {
-      if (firstBoardCount >= 35) return;
-      firstBoardCount += 1;
     }
 
     if (boards > maxBoards) maxBoards = boards;
@@ -472,7 +481,7 @@ export async function fetchLiveEmPools(tradeDateYYYYMMDD, timeoutMs = 5000) {
       code,
       name,
       board_type: inferBoardTypeFromCode(code),
-      tradable: !code.startsWith('688'),
+      tradable: isTradable,
       close,
       pct_chg: pctChg,
       turnover_yi: turnoverYi,
@@ -489,7 +498,9 @@ export async function fetchLiveEmPools(tradeDateYYYYMMDD, timeoutMs = 5000) {
     .map(([boards, stocks]) => ({
       boards,
       count: stocks.length,
-      stocks,
+      stocks: [...stocks].sort(
+        (a, b) => (b.turnover_yi ?? 0) - (a.turnover_yi ?? 0)
+      ),
     }));
 
   const limitDownList = dtList.slice(0, 30).map((item) => {

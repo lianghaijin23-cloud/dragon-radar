@@ -47,8 +47,21 @@ function parseTencentRaw(sym, raw) {
 
   const price = parseFloat(f[3]);
   const preClose = parseFloat(f[4]);
+  const open = parseFloat(f[5]);
+  const chg = parseFloat(f[31]);
   const pctChg = parseFloat(f[32]);
+  const high = parseFloat(f[33]);
+  const low = parseFloat(f[34]);
+  const volumeShou = parseFloat(f[36]);
   const turnoverWan = parseFloat(f[37]);
+  const turnoverRate = parseFloat(f[38]);
+  const pe = parseFloat(f[39]);
+  const amplitude = parseFloat(f[43]);
+  const floatMvYi = parseFloat(f[44]);
+  const totalMvYi = parseFloat(f[45]);
+  const limitUp = parseFloat(f[47]);
+  const limitDown = parseFloat(f[48]);
+  const volRatio = parseFloat(f[49]);
 
   if (!Number.isFinite(price) || price <= 0) return null;
 
@@ -58,9 +71,22 @@ function parseTencentRaw(sym, raw) {
     name: f[1] || '',
     price,
     preClose: Number.isFinite(preClose) ? preClose : null,
+    open: Number.isFinite(open) && open > 0 ? open : null,
+    chg: Number.isFinite(chg) ? chg : null,
     pctChg: Number.isFinite(pctChg) ? pctChg : null,
+    high: Number.isFinite(high) && high > 0 ? high : null,
+    low: Number.isFinite(low) && low > 0 ? low : null,
+    volumeShou: Number.isFinite(volumeShou) ? volumeShou : null,
     turnoverWan: Number.isFinite(turnoverWan) ? turnoverWan : null,
     turnoverYi: Number.isFinite(turnoverWan) ? turnoverWan / 10000 : null,
+    turnoverRate: Number.isFinite(turnoverRate) ? turnoverRate : null,
+    pe: Number.isFinite(pe) && pe > 0 ? pe : null,
+    amplitude: Number.isFinite(amplitude) ? amplitude : null,
+    floatMvYi: Number.isFinite(floatMvYi) && floatMvYi > 0 ? floatMvYi : null,
+    totalMvYi: Number.isFinite(totalMvYi) && totalMvYi > 0 ? totalMvYi : null,
+    limitUp: Number.isFinite(limitUp) && limitUp > 0 ? limitUp : null,
+    limitDown: Number.isFinite(limitDown) && limitDown > 0 ? limitDown : null,
+    volRatio: Number.isFinite(volRatio) && volRatio > 0 ? volRatio : null,
     time: f[30] || '',
   };
 }
@@ -569,4 +595,165 @@ export async function fetchLiveSinaNews(timeoutMs = 4500) {
   ).padStart(2, '0')}`;
 
   return { updated_at: updatedAt, items };
+}
+
+export function buildEastmoneySecid(code) {
+  const c = String(code || '').trim();
+  if (c.startsWith('6') || c.startsWith('5')) return `1.${c}`;
+  return `0.${c}`;
+}
+
+function numOrNull(v) {
+  if (v === null || v === undefined || v === '' || v === '-') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Zero-CORS rich Eastmoney + Tencent stock quote detail for KlineModal.
+ */
+export async function fetchLiveStockDetail(code, timeoutMs = 4500) {
+  const clean = String(code || '').trim();
+  if (!clean) return null;
+
+  const secid = buildEastmoneySecid(clean);
+  const sym = toTencentSymbol(clean, false);
+
+  const [emPayload, txMap] = await Promise.all([
+    loadJsonp(
+      `https://push2.eastmoney.com/api/qt/stock/get?fltt=2&fields=f43,f44,f45,f46,f47,f48,f50,f51,f52,f57,f58,f60,f116,f117,f162,f168,f169,f170,f171&secid=${encodeURIComponent(
+        secid
+      )}`,
+      'cb',
+      timeoutMs
+    ),
+    fetchLiveTencentQuotes([sym], timeoutMs),
+  ]);
+
+  const em = emPayload?.data || null;
+  const tx = txMap?.[sym] || null;
+  if (!em && !tx) return null;
+
+  const emTurnover = numOrNull(em?.f48);
+  const emFloatMv = numOrNull(em?.f117);
+  const emTotalMv = numOrNull(em?.f116);
+
+  return {
+    code: clean,
+    name: em?.f58 || tx?.name || clean,
+    price: numOrNull(em?.f43) ?? tx?.price ?? null,
+    chg: numOrNull(em?.f169) ?? tx?.chg ?? null,
+    pctChg: numOrNull(em?.f170) ?? tx?.pctChg ?? null,
+    open: numOrNull(em?.f46) ?? tx?.open ?? null,
+    high: numOrNull(em?.f44) ?? tx?.high ?? null,
+    low: numOrNull(em?.f45) ?? tx?.low ?? null,
+    preClose: numOrNull(em?.f60) ?? tx?.preClose ?? null,
+    volumeShou: numOrNull(em?.f47) ?? tx?.volumeShou ?? null,
+    turnoverYi:
+      emTurnover !== null ? emTurnover / 1e8 : tx?.turnoverYi ?? null,
+    turnoverRate: numOrNull(em?.f168) ?? tx?.turnoverRate ?? null,
+    volRatio: numOrNull(em?.f50) ?? tx?.volRatio ?? null,
+    amplitude: numOrNull(em?.f171) ?? tx?.amplitude ?? null,
+    floatMvYi:
+      emFloatMv !== null && emFloatMv > 0
+        ? emFloatMv / 1e8
+        : tx?.floatMvYi ?? null,
+    totalMvYi:
+      emTotalMv !== null && emTotalMv > 0
+        ? emTotalMv / 1e8
+        : tx?.totalMvYi ?? null,
+    limitUp: numOrNull(em?.f51) ?? tx?.limitUp ?? null,
+    limitDown: numOrNull(em?.f52) ?? tx?.limitDown ?? null,
+    pe: numOrNull(em?.f162) ?? tx?.pe ?? null,
+  };
+}
+
+/**
+ * Zero-CORS live full-day intraday minute curve (09:30–15:00) via Eastmoney JSONP.
+ */
+export async function fetchLiveIntraday(code, timeoutMs = 5000) {
+  const clean = String(code || '').trim();
+  if (!clean) return null;
+  const secid = buildEastmoneySecid(clean);
+  const url =
+    `https://push2his.eastmoney.com/api/qt/stock/trends2/get` +
+    `?fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13` +
+    `&fields2=f51,f52,f53,f54,f55,f56,f57,f58` +
+    `&ndays=1&iscr=0&secid=${encodeURIComponent(secid)}`;
+
+  const payload = await loadJsonp(url, 'cb', timeoutMs);
+  const trends = payload?.data?.trends;
+  if (!Array.isArray(trends) || trends.length === 0) return null;
+
+  const intraday = trends
+    .map((line) => {
+      const parts = String(line).split(',');
+      if (parts.length < 8) return null;
+      const tStr = parts[0].includes(' ') ? parts[0].split(' ')[1] : parts[0];
+      const price = Number(parts[2]);
+      const volume = Number(parts[5]);
+      const avg = Number(parts[7]);
+      if (!Number.isFinite(price)) return null;
+      return {
+        time: tStr.slice(0, 5),
+        price,
+        avg: Number.isFinite(avg) && avg > 0 ? avg : price,
+        volume: Number.isFinite(volume) ? volume : 0,
+      };
+    })
+    .filter(Boolean);
+
+  if (intraday.length === 0) return null;
+  return {
+    code: clean,
+    name: payload?.data?.name || clean,
+    pre_close: numOrNull(payload?.data?.preClose),
+    intraday,
+  };
+}
+
+/**
+ * Zero-CORS live daily / weekly / monthly K-line bars via Eastmoney JSONP.
+ */
+export async function fetchLiveKlineBars(
+  code,
+  period = 'day',
+  timeoutMs = 5000
+) {
+  const clean = String(code || '').trim();
+  if (!clean) return null;
+  const secid = buildEastmoneySecid(clean);
+  const klt = period === 'week' ? 102 : period === 'month' ? 103 : 101;
+  const url =
+    `https://push2his.eastmoney.com/api/qt/stock/kline/get` +
+    `?fields1=f1,f2,f3,f4,f5,f6` +
+    `&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61` +
+    `&klt=${klt}&fqt=1&end=20500101&lmt=120&secid=${encodeURIComponent(secid)}`;
+
+  const payload = await loadJsonp(url, 'cb', timeoutMs);
+  const rawLines = payload?.data?.klines;
+  if (!Array.isArray(rawLines) || rawLines.length === 0) return null;
+
+  const bars = rawLines
+    .map((line) => {
+      const parts = String(line).split(',');
+      if (parts.length < 9) return null;
+      return {
+        date: parts[0],
+        open: Number(parts[1]),
+        close: Number(parts[2]),
+        high: Number(parts[3]),
+        low: Number(parts[4]),
+        volume: Number(parts[5]),
+        pct_chg: Number(parts[8]),
+      };
+    })
+    .filter((b) => b && Number.isFinite(b.close));
+
+  if (bars.length === 0) return null;
+  return {
+    code: clean,
+    name: payload?.data?.name || clean,
+    bars,
+  };
 }

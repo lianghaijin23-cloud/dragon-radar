@@ -20,11 +20,18 @@ import {
 import {
   computeChartIndicators,
   aggregateBars,
+  calcMACD,
 } from '../utils/indicators';
+import {
+  fetchLiveStockDetail,
+  fetchLiveIntraday,
+  fetchLiveKlineBars,
+} from '../utils/liveQuotes';
 import {
   toNumber,
   formatNum,
   formatPct,
+  formatYi,
   getChgTextClass,
 } from '../utils/format';
 
@@ -50,19 +57,25 @@ const PERIODS = [
   { id: 'month', label: '月K' },
 ];
 
-function buildEastmoneySecid(code) {
-  const c = String(code || '').trim();
-  if (c.startsWith('6') || c.startsWith('5')) {
-    return `1.${c}`;
+/**
+ * Full 241-slot A-share trading session timeline: 09:30–11:30 & 13:00–15:00.
+ */
+function buildTradingTimeline() {
+  const slots = [];
+  for (let m = 9 * 60 + 30; m <= 11 * 60 + 30; m += 1) {
+    const hh = String(Math.floor(m / 60)).padStart(2, '0');
+    const mm = String(m % 60).padStart(2, '0');
+    slots.push(`${hh}:${mm}`);
   }
-  return `0.${c}`;
+  for (let m = 13 * 60 + 1; m <= 15 * 60; m += 1) {
+    const hh = String(Math.floor(m / 60)).padStart(2, '0');
+    const mm = String(m % 60).padStart(2, '0');
+    slots.push(`${hh}:${mm}`);
+  }
+  return slots;
 }
 
-function buildTencentSymbol(code) {
-  const c = String(code || '').trim();
-  if (c.startsWith('6') || c.startsWith('5')) return `sh${c}`;
-  return `sz${c}`;
-}
+const FULL_TIMELINE = buildTradingTimeline();
 
 function normalizeIntradayPoints(raw) {
   if (!Array.isArray(raw)) return [];
@@ -84,130 +97,6 @@ function normalizeIntradayPoints(raw) {
     .filter(Boolean);
 }
 
-async function fetchEastmoneyIntraday(code, signal) {
-  const secid = buildEastmoneySecid(code);
-  const url =
-    `https://push2his.eastmoney.com/api/qt/stock/trends2/get` +
-    `?secid=${encodeURIComponent(secid)}` +
-    `&fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13` +
-    `&fields2=f51,f52,f53,f54,f55,f56,f57,f58`;
-
-  const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
-  const trends = json?.data?.trends;
-  if (!Array.isArray(trends) || trends.length === 0) return null;
-
-  const points = trends
-    .map((line) => {
-      const parts = String(line).split(',');
-      if (parts.length < 8) return null;
-      const tStr = parts[0].includes(' ') ? parts[0].split(' ')[1] : parts[0];
-      const price = Number(parts[2]);
-      const volume = Number(parts[5]);
-      const avg = Number(parts[7]);
-      if (!Number.isFinite(price)) return null;
-      return {
-        time: tStr.slice(0, 5),
-        price,
-        avg: Number.isFinite(avg) && avg > 0 ? avg : price,
-        volume: Number.isFinite(volume) ? volume : 0,
-      };
-    })
-    .filter(Boolean);
-
-  return {
-    name: json?.data?.name || code,
-    pre_close: Number(json?.data?.preClose) || null,
-    intraday: points,
-  };
-}
-
-async function fetchTencentIntraday(code, signal) {
-  const sym = buildTencentSymbol(code);
-  const url = `https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=${encodeURIComponent(
-    sym
-  )}`;
-  const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
-  const node = json?.data?.[sym];
-  const rawLines = node?.data?.data;
-  if (!Array.isArray(rawLines) || rawLines.length === 0) return null;
-
-  const qt = node?.qt?.[sym];
-  const preClose = Array.isArray(qt) ? Number(qt[4]) : null;
-  const name = Array.isArray(qt) ? qt[1] : code;
-
-  let prevCumVol = 0;
-  let cumTurnover = 0;
-  const points = rawLines
-    .map((line) => {
-      const parts = String(line).trim().split(/\s+/);
-      if (parts.length < 3) return null;
-      const rawTime = parts[0];
-      const time =
-        rawTime.length === 4
-          ? `${rawTime.slice(0, 2)}:${rawTime.slice(2, 4)}`
-          : rawTime;
-      const price = Number(parts[1]);
-      const cumVol = Number(parts[2]);
-      const vol = Math.max(0, cumVol - prevCumVol);
-      prevCumVol = cumVol;
-      cumTurnover += price * vol;
-      const avg = cumVol > 0 ? cumTurnover / cumVol : price;
-      if (!Number.isFinite(price)) return null;
-      return { time, price, avg, volume: vol };
-    })
-    .filter(Boolean);
-
-  return {
-    name: name || code,
-    pre_close: Number.isFinite(preClose) && preClose > 0 ? preClose : null,
-    intraday: points,
-  };
-}
-
-async function fetchEastmoneyKline(code, signal) {
-  const secid = buildEastmoneySecid(code);
-  const url =
-    `https://push2his.eastmoney.com/api/qt/stock/kline/get` +
-    `?secid=${encodeURIComponent(secid)}` +
-    `&fields1=f1,f2,f3,f4,f5,f6` +
-    `&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61` +
-    `&klt=101&fqt=1&lmt=120&end=20500101`;
-
-  const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
-  const rawLines = json?.data?.klines;
-  if (!Array.isArray(rawLines) || rawLines.length === 0) {
-    return null;
-  }
-
-  const bars = rawLines
-    .map((line) => {
-      const parts = String(line).split(',');
-      if (parts.length < 9) return null;
-      return {
-        date: parts[0],
-        open: Number(parts[1]),
-        close: Number(parts[2]),
-        high: Number(parts[3]),
-        low: Number(parts[4]),
-        volume: Number(parts[5]),
-        pct_chg: Number(parts[8]),
-      };
-    })
-    .filter((b) => b && Number.isFinite(b.close));
-
-  return {
-    code,
-    name: json?.data?.name || code,
-    bars,
-  };
-}
-
 function formatVolShort(v) {
   const n = Number(v);
   if (!Number.isFinite(n)) return '--';
@@ -227,23 +116,90 @@ export function KlineModal({
   const chartInstanceRef = useRef(null);
 
   const [period, setPeriod] = useState('intraday');
-  const [remoteKline, setRemoteKline] = useState(null);
-  const [remoteIntraday, setRemoteIntraday] = useState(null);
+  const [liveDetail, setLiveDetail] = useState(null);
+  const [liveIntraday, setLiveIntraday] = useState(null);
+  const [liveKlinesByPeriod, setLiveKlinesByPeriod] = useState({});
   const [fetchingRemote, setFetchingRemote] = useState(false);
   const [remoteFailed, setRemoteFailed] = useState(false);
 
   const code = String(stock?.code || '').trim();
   const localEntry = code ? klinesData?.stocks?.[code] || null : null;
 
-  // Reset to 分时 whenever a different stock is opened
+  // Reset state & ALWAYS live-fetch intraday + Eastmoney quote detail on modal open
   useEffect(() => {
-    if (stock && code) {
-      setPeriod('intraday');
-      setRemoteKline(null);
-      setRemoteIntraday(null);
-      setRemoteFailed(false);
+    if (!stock || !code) return undefined;
+    let cancelled = false;
+    setPeriod('intraday');
+    setLiveDetail(null);
+    setLiveIntraday(null);
+    setLiveKlinesByPeriod({});
+    setRemoteFailed(false);
+
+    const hasLocalIntraday =
+      Array.isArray(localEntry?.intraday) && localEntry.intraday.length > 0;
+    if (!hasLocalIntraday) {
+      setFetchingRemote(true);
     }
-  }, [stock, code]);
+
+    Promise.all([
+      fetchLiveStockDetail(code, 4500),
+      fetchLiveIntraday(code, 5000),
+    ])
+      .then(([detail, intra]) => {
+        if (cancelled) return;
+        if (detail) setLiveDetail(detail);
+        if (intra && intra.intraday.length > 0) {
+          setLiveIntraday(intra);
+        } else if (!hasLocalIntraday) {
+          setRemoteFailed(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled && !hasLocalIntraday) setRemoteFailed(true);
+      })
+      .finally(() => {
+        if (!cancelled) setFetchingRemote(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [stock, code, localEntry]);
+
+  // Live JSONP fetch for K-line periods when local bars are missing
+  useEffect(() => {
+    if (!stock || !code || period === 'intraday') return undefined;
+    const hasLocalBars =
+      Array.isArray(localEntry?.bars) && localEntry.bars.length > 0;
+    if (hasLocalBars || liveKlinesByPeriod[period]?.length > 0) {
+      setFetchingRemote(false);
+      return undefined;
+    }
+
+    let cancelled = false;
+    setFetchingRemote(true);
+    setRemoteFailed(false);
+
+    fetchLiveKlineBars(code, period, 5000)
+      .then((res) => {
+        if (cancelled) return;
+        if (res && res.bars.length > 0) {
+          setLiveKlinesByPeriod((prev) => ({ ...prev, [period]: res.bars }));
+        } else {
+          setRemoteFailed(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setRemoteFailed(true);
+      })
+      .finally(() => {
+        if (!cancelled) setFetchingRemote(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [stock, code, period, localEntry, liveKlinesByPeriod]);
 
   const localBars = useMemo(
     () => (Array.isArray(localEntry?.bars) ? localEntry.bars : []),
@@ -255,127 +211,86 @@ export function KlineModal({
     [localEntry]
   );
 
-  // Remote fallback fetch when local data for active period is missing
-  useEffect(() => {
-    if (!stock || !code) return undefined;
-
-    if (period === 'intraday') {
-      if (localIntraday.length > 0 || (remoteIntraday?.intraday?.length ?? 0) > 0) {
-        setFetchingRemote(false);
-        return undefined;
-      }
-      const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 5000);
-      setFetchingRemote(true);
-      setRemoteFailed(false);
-
-      fetchEastmoneyIntraday(code, controller.signal)
-        .catch(() => fetchTencentIntraday(code, controller.signal))
-        .then((res) => {
-          if (res && res.intraday.length > 0) {
-            setRemoteIntraday(res);
-          } else {
-            setRemoteFailed(true);
-          }
-        })
-        .catch(() => setRemoteFailed(true))
-        .finally(() => {
-          window.clearTimeout(timer);
-          setFetchingRemote(false);
-        });
-
-      return () => {
-        window.clearTimeout(timer);
-        controller.abort();
-      };
-    }
-
-    // K-line periods (day/week/month)
-    if (localBars.length > 0 || (remoteKline?.bars?.length ?? 0) > 0) {
-      setFetchingRemote(false);
-      return undefined;
-    }
-
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 5000);
-    setFetchingRemote(true);
-    setRemoteFailed(false);
-
-    fetchEastmoneyKline(code, controller.signal)
-      .then((res) => {
-        if (res && res.bars.length > 0) {
-          setRemoteKline(res);
-        } else {
-          setRemoteFailed(true);
-        }
-      })
-      .catch(() => setRemoteFailed(true))
-      .finally(() => {
-        window.clearTimeout(timer);
-        setFetchingRemote(false);
-      });
-
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, [stock, code, period, localIntraday, remoteIntraday, localBars, remoteKline]);
-
-  const dailyBars = useMemo(
-    () => (localBars.length > 0 ? localBars : remoteKline?.bars || []),
-    [localBars, remoteKline]
-  );
+  // Prefer live full-day intraday when available; fallback to local snapshot immediately
+  const intradayPoints = useMemo(() => {
+    if (liveIntraday?.intraday?.length > 0) return liveIntraday.intraday;
+    return localIntraday;
+  }, [liveIntraday, localIntraday]);
 
   const activeBars = useMemo(() => {
-    if (period === 'week') return aggregateBars(dailyBars, 'week');
-    if (period === 'month') return aggregateBars(dailyBars, 'month');
-    return dailyBars;
-  }, [dailyBars, period]);
-
-  const intradayPoints = useMemo(
-    () =>
-      localIntraday.length > 0
-        ? localIntraday
-        : remoteIntraday?.intraday || [],
-    [localIntraday, remoteIntraday]
-  );
+    if (period === 'intraday') return [];
+    if (liveKlinesByPeriod[period]?.length > 0) {
+      return liveKlinesByPeriod[period];
+    }
+    if (localBars.length > 0) {
+      if (period === 'week') return aggregateBars(localBars, 'week');
+      if (period === 'month') return aggregateBars(localBars, 'month');
+      return localBars;
+    }
+    return [];
+  }, [period, localBars, liveKlinesByPeriod]);
 
   const preClose = useMemo(() => {
-    const direct = toNumber(localEntry?.pre_close ?? remoteIntraday?.pre_close);
+    const direct = toNumber(
+      liveDetail?.preClose ?? liveIntraday?.pre_close ?? localEntry?.pre_close
+    );
     if (direct !== null && direct > 0) return direct;
-    if (dailyBars.length >= 2) {
-      const prev = toNumber(dailyBars[dailyBars.length - 2]?.close);
+    if (localBars.length >= 2) {
+      const prev = toNumber(localBars[localBars.length - 2]?.close);
       if (prev !== null && prev > 0) return prev;
     }
     if (intradayPoints.length > 0) return intradayPoints[0].price;
     return null;
-  }, [localEntry, remoteIntraday, dailyBars, intradayPoints]);
+  }, [liveDetail, liveIntraday, localEntry, localBars, intradayPoints]);
 
   const indicators = useMemo(
     () => computeChartIndicators(activeBars),
     [activeBars]
   );
 
-  const latestBar = dailyBars.length > 0 ? dailyBars[dailyBars.length - 1] : null;
+  const latestBar =
+    localBars.length > 0 ? localBars[localBars.length - 1] : null;
   const latestIntraday =
     intradayPoints.length > 0
       ? intradayPoints[intradayPoints.length - 1]
       : null;
 
   const displayName =
-    stock?.name || localEntry?.name || remoteIntraday?.name || remoteKline?.name || code;
+    liveDetail?.name ||
+    stock?.name ||
+    localEntry?.name ||
+    liveIntraday?.name ||
+    code;
   const displayBoard = stock?.board_type || localEntry?.board_type || '';
   const displayClose =
-    stock?.close ?? stock?.price ?? latestIntraday?.price ?? latestBar?.close;
+    liveDetail?.price ??
+    latestIntraday?.price ??
+    stock?.close ??
+    stock?.price ??
+    latestBar?.close;
   const displayPct =
-    stock?.pct_chg ??
+    liveDetail?.pctChg ??
     (latestIntraday && preClose
       ? ((latestIntraday.price - preClose) / preClose) * 100
-      : latestBar?.pct_chg);
+      : stock?.pct_chg ?? latestBar?.pct_chg);
+  const displayChg =
+    liveDetail?.chg ??
+    (displayClose != null && preClose != null
+      ? Number(displayClose) - Number(preClose)
+      : null);
+
   const priceDecimals =
     displayClose != null && Number(displayClose) > 0 && Number(displayClose) < 10
       ? 3
       : indicators.priceDecimals;
+  const macdDecimals = priceDecimals === 3 ? 4 : 3;
+
+  // Intraday MACD(12, 26, 9) computed from minute prices
+  const intradayMacd = useMemo(() => {
+    if (intradayPoints.length === 0) return { dif: [], dea: [], macd: [] };
+    const prices = intradayPoints.map((p) => p.price);
+    return calcMACD(prices, 12, 26, 9, macdDecimals);
+  }, [intradayPoints, macdDecimals]);
 
   const starred = code ? isWatchlisted?.(code) : false;
 
@@ -383,14 +298,29 @@ export function KlineModal({
   const lastMa5 = lastIdx >= 0 ? indicators.ma5[lastIdx] : null;
   const lastMa10 = lastIdx >= 0 ? indicators.ma10[lastIdx] : null;
   const lastMa20 = lastIdx >= 0 ? indicators.ma20[lastIdx] : null;
-  const lastDif = lastIdx >= 0 ? indicators.dif[lastIdx] : null;
-  const lastDea = lastIdx >= 0 ? indicators.dea[lastIdx] : null;
-  const lastMacd = lastIdx >= 0 ? indicators.macd[lastIdx] : null;
+  const lastDif =
+    period === 'intraday'
+      ? intradayMacd.dif[intradayPoints.length - 1] ?? null
+      : lastIdx >= 0
+      ? indicators.dif[lastIdx]
+      : null;
+  const lastDea =
+    period === 'intraday'
+      ? intradayMacd.dea[intradayPoints.length - 1] ?? null
+      : lastIdx >= 0
+      ? indicators.dea[lastIdx]
+      : null;
+  const lastMacd =
+    period === 'intraday'
+      ? intradayMacd.macd[intradayPoints.length - 1] ?? null
+      : lastIdx >= 0
+      ? indicators.macd[lastIdx]
+      : null;
 
   const hasChartData =
     period === 'intraday' ? intradayPoints.length > 0 : activeBars.length > 0;
 
-  // Render ECharts for either 分时 or 日K/周K/月K
+  // Render ECharts
   useEffect(() => {
     if (!stock || !chartContainerRef.current || !hasChartData) return undefined;
 
@@ -399,10 +329,18 @@ export function KlineModal({
     chartInstanceRef.current = chart;
 
     if (period === 'intraday') {
-      const times = intradayPoints.map((p) => p.time);
-      const prices = intradayPoints.map((p) => p.price);
-      const avgs = intradayPoints.map((p) => p.avg);
-      const baseClose = preClose || prices[0] || 1;
+      // Map intraday points onto the full 241-slot trading timeline (09:30–15:00)
+      const ptByTime = new Map();
+      const idxByTime = new Map();
+      intradayPoints.forEach((pt, idx) => {
+        ptByTime.set(pt.time, pt);
+        idxByTime.set(pt.time, idx);
+      });
+
+      const timeline = FULL_TIMELINE;
+      const prices = timeline.map((t) => ptByTime.get(t)?.price ?? null);
+      const avgs = timeline.map((t) => ptByTime.get(t)?.avg ?? null);
+      const baseClose = preClose || intradayPoints[0]?.price || 1;
 
       let maxDiff = 0;
       intradayPoints.forEach((p) => {
@@ -420,15 +358,41 @@ export function KlineModal({
       const yMin = baseClose - maxDiff;
       const yMax = baseClose + maxDiff;
 
-      const volBars = intradayPoints.map((p, i) => {
+      const volBars = timeline.map((t) => {
+        const pt = ptByTime.get(t);
+        if (!pt) return null;
+        const i = idxByTime.get(t) ?? 0;
         const prevP = i > 0 ? intradayPoints[i - 1].price : baseClose;
         return {
-          value: p.volume,
+          value: pt.volume,
           itemStyle: {
             color:
-              p.price >= prevP
+              pt.price >= prevP
                 ? 'rgba(239, 68, 68, 0.72)'
                 : 'rgba(16, 185, 129, 0.72)',
+          },
+        };
+      });
+
+      const difSeries = timeline.map((t) => {
+        const i = idxByTime.get(t);
+        return i !== undefined ? intradayMacd.dif[i] : null;
+      });
+      const deaSeries = timeline.map((t) => {
+        const i = idxByTime.get(t);
+        return i !== undefined ? intradayMacd.dea[i] : null;
+      });
+      const macdBars = timeline.map((t) => {
+        const i = idxByTime.get(t);
+        if (i === undefined) return null;
+        const v = intradayMacd.macd[i];
+        return {
+          value: v,
+          itemStyle: {
+            color:
+              (v ?? 0) >= 0
+                ? 'rgba(239, 68, 68, 0.85)'
+                : 'rgba(16, 185, 129, 0.85)',
           },
         };
       });
@@ -455,30 +419,41 @@ export function KlineModal({
           confine: true,
           formatter: (params) => {
             if (!Array.isArray(params) || params.length === 0) return '';
-            const idx = params[0].dataIndex;
-            const pt = intradayPoints[idx];
+            const slotIdx = params[0].dataIndex;
+            const t = timeline[slotIdx];
+            const pt = ptByTime.get(t);
             if (!pt) return '';
+            const i = idxByTime.get(t) ?? 0;
             const pct = ((pt.price - baseClose) / baseClose) * 100;
             const pctColor =
               pct > 0 ? UP_COLOR : pct < 0 ? DOWN_COLOR : '#94a3b8';
+            const dVal = intradayMacd.dif[i];
+            const eVal = intradayMacd.dea[i];
+            const mVal = intradayMacd.macd[i];
             return [
               `<div style="font-weight:700;margin-bottom:4px;color:#f8fafc">${pt.time}</div>`,
               `<div style="display:flex;justify-content:space-between;gap:14px"><span>现价</span><b style="color:${pctColor};font-variant-numeric:tabular-nums">${formatNum(pt.price, priceDecimals)}</b></div>`,
               `<div style="display:flex;justify-content:space-between;gap:14px"><span>涨跌幅</span><span style="color:${pctColor};font-weight:700;font-variant-numeric:tabular-nums">${formatPct(pct)}</span></div>`,
               `<div style="display:flex;justify-content:space-between;gap:14px"><span>均价</span><span style="color:#f59e0b;font-variant-numeric:tabular-nums">${formatNum(pt.avg, priceDecimals)}</span></div>`,
               `<div style="display:flex;justify-content:space-between;gap:14px"><span>成交量</span><span style="font-variant-numeric:tabular-nums">${formatVolShort(pt.volume)}</span></div>`,
+              `<div style="margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.08);font-variant-numeric:tabular-nums;font-size:10px">` +
+                `<span style="color:#f59e0b">DIF ${dVal != null ? dVal.toFixed(macdDecimals) : '--'}</span> ` +
+                `<span style="color:#38bdf8;margin-left:6px">DEA ${eVal != null ? eVal.toFixed(macdDecimals) : '--'}</span> ` +
+                `<span style="color:${(mVal ?? 0) >= 0 ? UP_COLOR : DOWN_COLOR};margin-left:6px">M ${mVal != null ? mVal.toFixed(macdDecimals) : '--'}</span>` +
+                `</div>`,
             ].join('');
           },
         },
         grid: [
-          { left: 48, right: 48, top: '5%', height: '62%' },
-          { left: 48, right: 48, top: '72%', height: '21%' },
+          { left: 46, right: 44, top: '4%', height: '44%' },
+          { left: 46, right: 44, top: '53%', height: '17%' },
+          { left: 46, right: 44, top: '74%', height: '19%' },
         ],
         xAxis: [
           {
             type: 'category',
             gridIndex: 0,
-            data: times,
+            data: timeline,
             boundaryGap: false,
             axisLine: { lineStyle: { color: '#1f2937' } },
             axisTick: { show: false },
@@ -488,14 +463,30 @@ export function KlineModal({
           {
             type: 'category',
             gridIndex: 1,
-            data: times,
-            boundaryGap: true,
+            data: timeline,
+            boundaryGap: false,
+            axisLine: { lineStyle: { color: '#1f2937' } },
+            axisTick: { show: false },
+            axisLabel: { show: false },
+            splitLine: { show: false },
+          },
+          {
+            type: 'category',
+            gridIndex: 2,
+            data: timeline,
+            boundaryGap: false,
             axisLine: { lineStyle: { color: '#1f2937' } },
             axisTick: { show: false },
             axisLabel: {
               color: '#64748b',
               fontSize: 10,
-              interval: Math.max(1, Math.floor(times.length / 4) - 1),
+              interval: 0,
+              formatter: (val, idx) => {
+                if (idx === 0) return '09:30';
+                if (idx === 120) return '11:30/13:00';
+                if (idx === timeline.length - 1) return '15:00';
+                return '';
+              },
             },
             splitLine: { show: false },
           },
@@ -511,7 +502,7 @@ export function KlineModal({
             axisTick: { show: false },
             splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
             axisLabel: {
-              fontSize: 10,
+              fontSize: 9,
               color: (val) => {
                 const n = Number(val);
                 if (Math.abs(n - baseClose) < 1e-6) return '#94a3b8';
@@ -531,7 +522,7 @@ export function KlineModal({
             axisTick: { show: false },
             splitLine: { show: false },
             axisLabel: {
-              fontSize: 10,
+              fontSize: 9,
               color: (val) => {
                 const n = Number(val);
                 if (Math.abs(n - baseClose) < 1e-6) return '#94a3b8';
@@ -557,6 +548,19 @@ export function KlineModal({
               formatter: (v) => (v === 0 ? '' : formatVolShort(v)),
             },
           },
+          {
+            type: 'value',
+            gridIndex: 2,
+            splitNumber: 2,
+            axisLine: { show: false },
+            axisTick: { show: false },
+            splitLine: { lineStyle: { color: 'rgba(255,255,255,0.04)' } },
+            axisLabel: {
+              color: '#64748b',
+              fontSize: 9,
+              formatter: (v) => Number(v).toFixed(2),
+            },
+          },
         ],
         series: [
           {
@@ -566,10 +570,11 @@ export function KlineModal({
             yAxisIndex: 0,
             data: prices,
             showSymbol: false,
-            lineStyle: { width: 1.6, color: '#f8fafc' },
+            connectNulls: false,
+            lineStyle: { width: 1.5, color: '#f8fafc' },
             areaStyle: {
               color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                { offset: 0, color: 'rgba(248, 250, 252, 0.16)' },
+                { offset: 0, color: 'rgba(248, 250, 252, 0.14)' },
                 { offset: 1, color: 'rgba(11, 15, 25, 0.0)' },
               ]),
             },
@@ -592,7 +597,8 @@ export function KlineModal({
             yAxisIndex: 0,
             data: avgs,
             showSymbol: false,
-            lineStyle: { width: 1.25, color: '#f59e0b' },
+            connectNulls: false,
+            lineStyle: { width: 1.2, color: '#f59e0b' },
           },
           {
             name: '成交量',
@@ -600,7 +606,35 @@ export function KlineModal({
             xAxisIndex: 1,
             yAxisIndex: 2,
             data: volBars,
-            barMaxWidth: 4,
+            barMaxWidth: 3,
+          },
+          {
+            name: 'MACD',
+            type: 'bar',
+            xAxisIndex: 2,
+            yAxisIndex: 3,
+            data: macdBars,
+            barMaxWidth: 3,
+          },
+          {
+            name: 'DIF',
+            type: 'line',
+            xAxisIndex: 2,
+            yAxisIndex: 3,
+            data: difSeries,
+            showSymbol: false,
+            connectNulls: false,
+            lineStyle: { width: 1.1, color: '#f59e0b' },
+          },
+          {
+            name: 'DEA',
+            type: 'line',
+            xAxisIndex: 2,
+            yAxisIndex: 3,
+            data: deaSeries,
+            showSymbol: false,
+            connectNulls: false,
+            lineStyle: { width: 1.1, color: '#38bdf8' },
           },
         ],
       };
@@ -881,9 +915,28 @@ export function KlineModal({
       chart.dispose();
       chartInstanceRef.current = null;
     };
-  }, [stock, period, hasChartData, intradayPoints, preClose, activeBars, indicators, priceDecimals]);
+  }, [
+    stock,
+    period,
+    hasChartData,
+    intradayPoints,
+    intradayMacd,
+    preClose,
+    activeBars,
+    indicators,
+    priceDecimals,
+    macdDecimals,
+  ]);
 
   if (!stock) return null;
+
+  const chgColor = getChgTextClass(displayPct);
+  const openVal = liveDetail?.open ?? latestBar?.open ?? null;
+  const highVal = liveDetail?.high ?? latestBar?.high ?? null;
+  const lowVal = liveDetail?.low ?? latestBar?.low ?? null;
+  const turnoverRateVal = liveDetail?.turnoverRate ?? null;
+  const turnoverYiVal = liveDetail?.turnoverYi ?? stock?.turnover_yi ?? null;
+  const floatMvYiVal = liveDetail?.floatMvYi ?? null;
 
   return (
     <div
@@ -891,11 +944,11 @@ export function KlineModal({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-lg h-[90vh] sm:h-[660px] rounded-t-2xl sm:rounded-2xl bg-[#0b0f19] border-t sm:border border-white/10 flex flex-col overflow-hidden shadow-2xl"
+        className="w-full sm:max-w-lg h-[92vh] sm:h-[700px] rounded-t-2xl sm:rounded-2xl bg-[#0b0f19] border-t sm:border border-white/10 flex flex-col overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Modal Header */}
-        <div className="px-3 py-3 bg-[#111827] border-b border-white/[0.07] flex items-center justify-between gap-2 shrink-0">
+        {/* Top Bar: ← 返回 + Name/Code + Star + Close */}
+        <div className="px-3 py-2.5 bg-[#111827] border-b border-white/[0.07] flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -908,37 +961,16 @@ export function KlineModal({
             </button>
 
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
+              <div className="flex items-center gap-1.5">
                 <h2 className="text-[15px] font-bold text-slate-100 truncate">
                   {displayName}
                 </h2>
-                <span className="text-[11px] text-slate-400 tabular-nums">
+                <span className="text-[11px] text-slate-400 tabular-nums shrink-0">
                   {code}
                 </span>
                 {displayBoard && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/70">
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/70 shrink-0">
                     {displayBoard}
-                  </span>
-                )}
-              </div>
-              <div className="flex items-baseline gap-2 mt-0.5 tabular-nums">
-                <span
-                  className={`text-sm font-bold ${getChgTextClass(displayPct)}`}
-                >
-                  {displayClose != null
-                    ? formatNum(displayClose, priceDecimals)
-                    : '--'}
-                </span>
-                <span
-                  className={`text-xs font-semibold ${getChgTextClass(
-                    displayPct
-                  )}`}
-                >
-                  {formatPct(displayPct)}
-                </span>
-                {preClose != null && period === 'intraday' && (
-                  <span className="text-[10px] text-slate-500">
-                    昨收 {formatNum(preClose, priceDecimals)}
                   </span>
                 )}
               </div>
@@ -980,8 +1012,108 @@ export function KlineModal({
           </div>
         </div>
 
+        {/* Eastmoney-Style Compact Stock Quote Panel */}
+        <div className="px-3.5 py-2.5 bg-[#0e1422] border-b border-white/[0.06] shrink-0">
+          <div className="flex items-center justify-between gap-3">
+            {/* Left: Big Price + Chg + PctChg */}
+            <div className="shrink-0 tabular-nums">
+              <div className={`text-2xl font-extrabold leading-none ${chgColor}`}>
+                {displayClose != null
+                  ? formatNum(displayClose, priceDecimals)
+                  : '--'}
+              </div>
+              <div className={`flex items-center gap-1.5 mt-1 text-xs font-semibold ${chgColor}`}>
+                <span>
+                  {displayChg != null
+                    ? `${displayChg > 0 ? '+' : ''}${displayChg.toFixed(
+                        priceDecimals
+                      )}`
+                    : '--'}
+                </span>
+                <span>{formatPct(displayPct)}</span>
+              </div>
+            </div>
+
+            {/* Right: 2x3 Crisp Grid */}
+            <div className="flex-1 grid grid-cols-3 gap-x-2 gap-y-1 text-[10px] tabular-nums">
+              <div className="flex justify-between gap-1">
+                <span className="text-slate-500">今开</span>
+                <span className="text-slate-200 font-medium">
+                  {openVal != null ? formatNum(openVal, priceDecimals) : '--'}
+                </span>
+              </div>
+              <div className="flex justify-between gap-1">
+                <span className="text-slate-500">最高</span>
+                <span className="text-red-400 font-medium">
+                  {highVal != null ? formatNum(highVal, priceDecimals) : '--'}
+                </span>
+              </div>
+              <div className="flex justify-between gap-1">
+                <span className="text-slate-500">最低</span>
+                <span className="text-emerald-400 font-medium">
+                  {lowVal != null ? formatNum(lowVal, priceDecimals) : '--'}
+                </span>
+              </div>
+              <div className="flex justify-between gap-1">
+                <span className="text-slate-500">换手</span>
+                <span className="text-slate-200 font-medium">
+                  {turnoverRateVal != null
+                    ? `${turnoverRateVal.toFixed(2)}%`
+                    : '--'}
+                </span>
+              </div>
+              <div className="flex justify-between gap-1">
+                <span className="text-slate-500">额</span>
+                <span className="text-slate-200 font-medium">
+                  {turnoverYiVal != null ? formatYi(turnoverYiVal, false, 1) : '--'}
+                </span>
+              </div>
+              <div className="flex justify-between gap-1">
+                <span className="text-slate-500">流值</span>
+                <span className="text-slate-200 font-medium">
+                  {floatMvYiVal != null ? formatYi(floatMvYiVal, false, 0) : '--'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Compact Secondary Strip */}
+          <div className="mt-2 pt-1.5 border-t border-white/[0.05] flex items-center justify-between gap-2 text-[10px] text-slate-400 tabular-nums overflow-x-auto no-scrollbar">
+            <span>
+              昨收 {preClose != null ? formatNum(preClose, priceDecimals) : '--'}
+            </span>
+            <span>
+              量比{' '}
+              {liveDetail?.volRatio != null
+                ? liveDetail.volRatio.toFixed(2)
+                : '--'}
+            </span>
+            <span>
+              振幅{' '}
+              {liveDetail?.amplitude != null
+                ? `${liveDetail.amplitude.toFixed(2)}%`
+                : '--'}
+            </span>
+            <span className="text-red-400/90">
+              涨停{' '}
+              {liveDetail?.limitUp != null
+                ? formatNum(liveDetail.limitUp, priceDecimals)
+                : '--'}
+            </span>
+            <span className="text-emerald-400/90">
+              跌停{' '}
+              {liveDetail?.limitDown != null
+                ? formatNum(liveDetail.limitDown, priceDecimals)
+                : '--'}
+            </span>
+            <span>
+              PE {liveDetail?.pe != null ? liveDetail.pe.toFixed(1) : '--'}
+            </span>
+          </div>
+        </div>
+
         {/* 4-Segment Period Bar: 分时 (default) | 日K | 周K | 月K */}
-        <div className="px-3.5 py-2 bg-[#111827]/80 border-b border-white/[0.06] shrink-0">
+        <div className="px-3.5 py-1.5 bg-[#111827]/80 border-b border-white/[0.06] shrink-0">
           <div className="grid grid-cols-4 gap-1 p-0.5 rounded-xl bg-[#0b0f19] border border-white/[0.06]">
             {PERIODS.map((p) => {
               const active = period === p.id;
@@ -990,7 +1122,7 @@ export function KlineModal({
                   key={p.id}
                   type="button"
                   onClick={() => setPeriod(p.id)}
-                  className={`py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  className={`py-1 rounded-lg text-xs font-semibold transition-all ${
                     active
                       ? 'bg-red-500/20 text-red-300 border border-red-500/40'
                       : 'text-slate-400 hover:text-slate-200 border border-transparent'
@@ -1005,10 +1137,10 @@ export function KlineModal({
 
         {/* Indicator Legend Strip */}
         {hasChartData && (
-          <div className="px-3.5 py-1.5 bg-[#0e1422] border-b border-white/[0.05] flex items-center justify-between gap-2 text-[10px] tabular-nums overflow-x-auto no-scrollbar shrink-0">
+          <div className="px-3.5 py-1 bg-[#0e1422] border-b border-white/[0.05] flex items-center justify-between gap-2 text-[10px] tabular-nums overflow-x-auto no-scrollbar shrink-0">
             {period === 'intraday' ? (
               <>
-                <div className="flex items-center gap-3 shrink-0">
+                <div className="flex items-center gap-2.5 shrink-0">
                   <span className="text-slate-100">
                     现价{' '}
                     {latestIntraday
@@ -1022,8 +1154,25 @@ export function KlineModal({
                       : '--'}
                   </span>
                 </div>
-                <div className="text-slate-400 shrink-0">
-                  昨收 {preClose != null ? formatNum(preClose, priceDecimals) : '--'}
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-amber-400">
+                    DIF{' '}
+                    {lastDif != null ? formatNum(lastDif, macdDecimals) : '--'}
+                  </span>
+                  <span className="text-sky-400">
+                    DEA{' '}
+                    {lastDea != null ? formatNum(lastDea, macdDecimals) : '--'}
+                  </span>
+                  <span
+                    className={
+                      (lastMacd ?? 0) >= 0 ? 'text-red-400' : 'text-emerald-400'
+                    }
+                  >
+                    M{' '}
+                    {lastMacd != null
+                      ? formatNum(lastMacd, macdDecimals)
+                      : '--'}
+                  </span>
                 </div>
               </>
             ) : (
@@ -1106,23 +1255,23 @@ export function KlineModal({
                 {period === 'intraday' ? '分时' : 'K线'}数据
               </div>
               <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                本地 klines.json 未收录该标的，且浏览器直连行情接口不可达。可切换周期或稍后重试。
+                本地 klines.json 未收录该标的，且直连行情接口暂不可达。可切换周期或稍后重试。
               </p>
             </div>
           )}
         </div>
 
         {/* Footer Hint */}
-        <div className="px-4 py-2 bg-[#111827] border-t border-white/[0.06] flex items-center justify-between text-[10px] text-slate-500 safe-bottom shrink-0">
+        <div className="px-4 py-1.5 bg-[#111827] border-t border-white/[0.06] flex items-center justify-between text-[10px] text-slate-500 safe-bottom shrink-0">
           <span>
             {period === 'intraday'
-              ? '白线现价 · 黄线均价(VWAP) · 虚线昨收 · 长按查看分时明细'
-              : '双指缩放 / 左右拖拽查看历史K线 · 长按显示十字光标'}
+              ? '分时 · 均价(VWAP) · 成交量 · MACD(12,26,9)'
+              : '双指缩放 / 左右拖拽 · 长按显示十字光标'}
           </span>
           <span className="tabular-nums">
             {period === 'intraday'
               ? intradayPoints.length > 0
-                ? `${intradayPoints.length}点`
+                ? `${intradayPoints.length}/241分`
                 : ''
               : activeBars.length > 0
               ? `${activeBars.length}根`

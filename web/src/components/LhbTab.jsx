@@ -17,7 +17,8 @@ import {
   formatWan,
   getChgTextClass,
   getCampStyle,
-  isStock688,
+  getAnchorType,
+  isStockNonTradable,
 } from '../utils/format';
 import { EmptyState } from './EmptyState';
 import {
@@ -175,7 +176,7 @@ export function LhbTab({
           return false;
         }
       }
-      if (tradableOnly && isStock688(item)) {
+      if (tradableOnly && isStockNonTradable(item)) {
         return false;
       }
       return true;
@@ -279,7 +280,8 @@ export function LhbTab({
             const gradeStyle = getGradeStyle(item.grade);
             const netBuyVal = toNumber(item.net_buy_wan);
             const netRatio = toNumber(item.net_buy_ratio);
-            const unTradable = isStock688(item);
+            const anchorInfo = getAnchorType(item.code);
+            const unTradable = isStockNonTradable(item);
             const tags = Array.isArray(item.tags) ? item.tags : [];
             const reasons = Array.isArray(item.grade_reasons)
               ? item.grade_reasons
@@ -347,11 +349,17 @@ export function LhbTab({
                               {item.board_type}
                             </span>
                           )}
-                          {unTradable && (
+                          {anchorInfo.isAnchor ? (
+                            <span
+                              className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold leading-none ${anchorInfo.badgeCls}`}
+                            >
+                              {anchorInfo.label}
+                            </span>
+                          ) : unTradable ? (
                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
                               不可买
                             </span>
-                          )}
+                          ) : null}
                         </div>
                         {attrs.concepts.length > 0 && (
                           <div className="flex items-center gap-1 flex-wrap mt-1">

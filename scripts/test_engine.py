@@ -93,9 +93,15 @@ class TestSeatMatcher(unittest.TestCase):
     def test_688_tradable_false(self) -> None:
         self.assertEqual(classify_board("688256"), ("科创板", False))
         self.assertEqual(classify_board("688313"), ("科创板", False))
+        self.assertEqual(classify_board("300308"), ("创业板", False))
+        self.assertEqual(classify_board("301007"), ("创业板", False))
+        self.assertEqual(classify_board("835185"), ("北交所", False))
+        self.assertEqual(classify_board("920001"), ("北交所", False))
         self.assertEqual(classify_board("002261"), ("主板", True))
-        self.assertEqual(classify_board("300308"), ("创业板", True))
-        self.assertEqual(classify_board("835185"), ("北交所", True))
+        self.assertEqual(classify_board("600111"), ("主板", True))
+        self.assertEqual(classify_board("588000"), ("ETF", True))
+        self.assertEqual(classify_board("510300"), ("ETF", True))
+        self.assertEqual(classify_board("159915"), ("ETF", True))
 
     def test_s_grade_institution_north_youzi_resonance(self) -> None:
         item = self.matcher.grade_lhb_item(

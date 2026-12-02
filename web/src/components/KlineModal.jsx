@@ -16,6 +16,7 @@ import {
   Loader2,
   TrendingUp,
   AlertCircle,
+  RefreshCw,
 } from 'lucide-react';
 import {
   computeChartIndicators,
@@ -26,6 +27,9 @@ import {
   fetchLiveStockDetail,
   fetchLiveIntraday,
   fetchLiveKlineBars,
+  getCachedStockDetail,
+  getCachedIntraday,
+  getCachedKlineBars,
 } from '../utils/liveQuotes';
 import {
   toNumber,
@@ -120,42 +124,56 @@ export function KlineModal({
   const [liveIntraday, setLiveIntraday] = useState(null);
   const [liveKlinesByPeriod, setLiveKlinesByPeriod] = useState({});
   const [fetchingRemote, setFetchingRemote] = useState(false);
+  const [manualRefreshing, setManualRefreshing] = useState(false);
   const [remoteFailed, setRemoteFailed] = useState(false);
 
   const code = String(stock?.code || '').trim();
   const localEntry = code ? klinesData?.stocks?.[code] || null : null;
 
-  // Reset state & ALWAYS live-fetch intraday + Eastmoney quote detail on modal open
+  // Synchronous cache hydration on open + skip network when fresh!
   useEffect(() => {
     if (!stock || !code) return undefined;
     let cancelled = false;
     setPeriod('intraday');
-    setLiveDetail(null);
-    setLiveIntraday(null);
     setLiveKlinesByPeriod({});
     setRemoteFailed(false);
 
-    const hasLocalIntraday =
-      Array.isArray(localEntry?.intraday) && localEntry.intraday.length > 0;
-    if (!hasLocalIntraday) {
+    const cachedDetail = getCachedStockDetail(code);
+    const cachedIntraday = getCachedIntraday(code);
+
+    setLiveDetail(cachedDetail?.data || null);
+    setLiveIntraday(cachedIntraday?.data || null);
+
+    const needDetail = !cachedDetail?.isFresh;
+    const needIntraday = !cachedIntraday?.isFresh;
+
+    if (!needDetail && !needIntraday) {
+      setFetchingRemote(false);
+      return undefined;
+    }
+
+    const hasAnyIntraday =
+      Boolean(cachedIntraday?.data?.intraday?.length) ||
+      Boolean(localEntry?.intraday?.length);
+    if (!hasAnyIntraday) {
       setFetchingRemote(true);
     }
 
     Promise.all([
-      fetchLiveStockDetail(code, 4500),
-      fetchLiveIntraday(code, 5000),
+      needDetail ? fetchLiveStockDetail(code, { force: false }) : Promise.resolve(cachedDetail?.data),
+      needIntraday ? fetchLiveIntraday(code, { force: false }) : Promise.resolve(cachedIntraday?.data),
     ])
       .then(([detail, intra]) => {
         if (cancelled) return;
         if (detail) setLiveDetail(detail);
-        if (intra && intra.intraday.length > 0) {
+        if (intra && intra.intraday?.length > 0) {
           setLiveIntraday(intra);
-        } else if (!hasLocalIntraday) {
+        } else if (!hasAnyIntraday) {
           setRemoteFailed(true);
         }
       })
       .catch(() => {
-        if (!cancelled && !hasLocalIntraday) setRemoteFailed(true);
+        if (!cancelled && !hasAnyIntraday) setRemoteFailed(true);
       })
       .finally(() => {
         if (!cancelled) setFetchingRemote(false);
@@ -166,31 +184,45 @@ export function KlineModal({
     };
   }, [stock, code, localEntry]);
 
-  // Live JSONP fetch for K-line periods when local bars are missing
+  // Synchronous cache check + live JSONP fetch for K-line periods
   useEffect(() => {
     if (!stock || !code || period === 'intraday') return undefined;
+
+    const cached = getCachedKlineBars(code, period);
+    if (cached?.data?.bars?.length > 0) {
+      setLiveKlinesByPeriod((prev) => ({ ...prev, [period]: cached.data.bars }));
+      if (cached.isFresh) {
+        setFetchingRemote(false);
+        return undefined;
+      }
+    }
+
     const hasLocalBars =
       Array.isArray(localEntry?.bars) && localEntry.bars.length > 0;
-    if (hasLocalBars || liveKlinesByPeriod[period]?.length > 0) {
+    if (hasLocalBars && !cached) {
       setFetchingRemote(false);
       return undefined;
     }
 
     let cancelled = false;
-    setFetchingRemote(true);
+    if (!hasLocalBars && !cached?.data?.bars?.length) {
+      setFetchingRemote(true);
+    }
     setRemoteFailed(false);
 
-    fetchLiveKlineBars(code, period, 5000)
+    fetchLiveKlineBars(code, period, { force: false })
       .then((res) => {
         if (cancelled) return;
         if (res && res.bars.length > 0) {
           setLiveKlinesByPeriod((prev) => ({ ...prev, [period]: res.bars }));
-        } else {
+        } else if (!hasLocalBars && !cached?.data?.bars?.length) {
           setRemoteFailed(true);
         }
       })
       .catch(() => {
-        if (!cancelled) setRemoteFailed(true);
+        if (!cancelled && !hasLocalBars && !cached?.data?.bars?.length) {
+          setRemoteFailed(true);
+        }
       })
       .finally(() => {
         if (!cancelled) setFetchingRemote(false);
@@ -199,7 +231,29 @@ export function KlineModal({
     return () => {
       cancelled = true;
     };
-  }, [stock, code, period, localEntry, liveKlinesByPeriod]);
+  }, [stock, code, period, localEntry]);
+
+  const handleManualRefresh = async () => {
+    if (!code || manualRefreshing) return;
+    setManualRefreshing(true);
+    try {
+      const tasks = [fetchLiveStockDetail(code, { force: true })];
+      if (period === 'intraday') {
+        tasks.push(fetchLiveIntraday(code, { force: true }));
+      } else {
+        tasks.push(fetchLiveKlineBars(code, period, { force: true }));
+      }
+      const [detail, chartRes] = await Promise.all(tasks);
+      if (detail) setLiveDetail(detail);
+      if (period === 'intraday' && chartRes?.intraday?.length > 0) {
+        setLiveIntraday(chartRes);
+      } else if (period !== 'intraday' && chartRes?.bars?.length > 0) {
+        setLiveKlinesByPeriod((prev) => ({ ...prev, [period]: chartRes.bars }));
+      }
+    } finally {
+      setManualRefreshing(false);
+    }
+  };
 
   const localBars = useMemo(
     () => (Array.isArray(localEntry?.bars) ? localEntry.bars : []),
@@ -978,6 +1032,19 @@ export function KlineModal({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleManualRefresh}
+              disabled={manualRefreshing}
+              className="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-300 flex items-center justify-center transition-all disabled:opacity-60"
+              aria-label="刷新行情"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 text-red-400 ${
+                  manualRefreshing ? 'animate-spin' : ''
+                }`}
+              />
+            </button>
             <button
               type="button"
               onClick={() =>

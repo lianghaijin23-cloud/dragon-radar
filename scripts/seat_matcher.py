@@ -11,17 +11,21 @@ DEFAULT_SEATS_PATH = Path(__file__).resolve().parent.parent / "config" / "seats.
 
 
 def classify_board(code: str) -> Tuple[str, bool]:
-    """Classify A-share stock code into (board_type, tradable).
+    """Classify A-share stock/ETF code into (board_type, tradable).
 
-    STAR Market (688xxx) returns tradable=False because the user has no STAR Market permission.
+    User only has 沪深主板 (60/00) + ETF (51/58/15) trading permissions;
+    科创板 (688/689), 创业板 (300/301), and 北交所 (8/4/92) return tradable=False
+    and serve as 20cm/30cm sentiment anchors.
     """
     code_str = str(code).strip().zfill(6)
-    if code_str.startswith("688") or code_str.startswith("689"):
+    if code_str.startswith(("688", "689")):
         return "科创板", False
     if code_str.startswith(("300", "301")):
-        return "创业板", True
-    if code_str.startswith(("8", "4", "920")):
-        return "北交所", True
+        return "创业板", False
+    if code_str.startswith(("8", "4", "92")):
+        return "北交所", False
+    if code_str.startswith(("51", "58", "15")):
+        return "ETF", True
     return "主板", True
 
 

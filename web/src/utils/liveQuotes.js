@@ -609,12 +609,128 @@ function numOrNull(v) {
   return Number.isFinite(n) ? n : null;
 }
 
-/**
- * Zero-CORS rich Eastmoney + Tencent stock quote detail for KlineModal.
- */
-export async function fetchLiveStockDetail(code, timeoutMs = 4500) {
+const KLINE_CACHE_KEY = 'dragon_radar_kline_cache_v1';
+const memCache = new Map();
+let sessionLoaded = false;
+
+function ensureSessionLoaded() {
+  if (sessionLoaded || typeof window === 'undefined') return;
+  sessionLoaded = true;
+  try {
+    const raw = window.sessionStorage.getItem(KLINE_CACHE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      Object.entries(parsed).forEach(([k, v]) => {
+        if (v && typeof v === 'object' && v.data && v.ts) {
+          memCache.set(k, v);
+        }
+      });
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function persistSessionCache() {
+  if (typeof window === 'undefined') return;
+  try {
+    // Keep at most 40 most recent entries to stay well within sessionStorage quota
+    const entries = Array.from(memCache.entries())
+      .sort((a, b) => (b[1]?.ts || 0) - (a[1]?.ts || 0))
+      .slice(0, 40);
+    const obj = {};
+    entries.forEach(([k, v]) => {
+      obj[k] = v;
+    });
+    window.sessionStorage.setItem(KLINE_CACHE_KEY, JSON.stringify(obj));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function isMarketTradingNow() {
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    hour: '2-digit',
+    minute: '2-digit',
+    weekday: 'short',
+    hour12: false,
+  });
+  const parts = {};
+  fmt.formatToParts(now).forEach((p) => {
+    parts[p.type] = p.value;
+  });
+  const isWeekend = parts.weekday === 'Sat' || parts.weekday === 'Sun';
+  if (isWeekend) return false;
+  const hhmm = Number(parts.hour) * 100 + Number(parts.minute);
+  return hhmm >= 915 && hhmm <= 1505;
+}
+
+function getSmartTtlMs(kind) {
+  if (!isMarketTradingNow()) {
+    return 30 * 60 * 1000; // 30 minutes outside trading hours
+  }
+  return kind === 'kline' ? 60 * 1000 : 30 * 1000;
+}
+
+function readCache(key, kind) {
+  ensureSessionLoaded();
+  const entry = memCache.get(key);
+  if (!entry || !entry.data) return null;
+  const ttl = getSmartTtlMs(kind);
+  const isFresh = Date.now() - entry.ts < ttl;
+  return { data: entry.data, isFresh };
+}
+
+function writeCache(key, data) {
+  if (!data) return;
+  ensureSessionLoaded();
+  memCache.set(key, { data, ts: Date.now() });
+  persistSessionCache();
+}
+
+export function getCachedStockDetail(code) {
   const clean = String(code || '').trim();
   if (!clean) return null;
+  return readCache(`detail:${clean}`, 'detail');
+}
+
+export function getCachedIntraday(code) {
+  const clean = String(code || '').trim();
+  if (!clean) return null;
+  return readCache(`intraday:${clean}`, 'intraday');
+}
+
+export function getCachedKlineBars(code, period = 'day') {
+  const clean = String(code || '').trim();
+  if (!clean) return null;
+  return readCache(`kline:${clean}:${period}`, 'kline');
+}
+
+function parseFetchOpts(optsOrTimeout, defaultTimeout) {
+  if (typeof optsOrTimeout === 'number') {
+    return { force: false, timeoutMs: optsOrTimeout };
+  }
+  return {
+    force: Boolean(optsOrTimeout?.force),
+    timeoutMs: optsOrTimeout?.timeoutMs ?? defaultTimeout,
+  };
+}
+
+/**
+ * Zero-CORS rich Eastmoney + Tencent stock quote detail for KlineModal (with smart TTL cache).
+ */
+export async function fetchLiveStockDetail(code, opts = {}) {
+  const clean = String(code || '').trim();
+  if (!clean) return null;
+  const { force, timeoutMs } = parseFetchOpts(opts, 4500);
+
+  if (!force) {
+    const cached = getCachedStockDetail(clean);
+    if (cached?.isFresh) return cached.data;
+  }
 
   const secid = buildEastmoneySecid(clean);
   const sym = toTencentSymbol(clean, false);
@@ -638,7 +754,7 @@ export async function fetchLiveStockDetail(code, timeoutMs = 4500) {
   const emFloatMv = numOrNull(em?.f117);
   const emTotalMv = numOrNull(em?.f116);
 
-  return {
+  const result = {
     code: clean,
     name: em?.f58 || tx?.name || clean,
     price: numOrNull(em?.f43) ?? tx?.price ?? null,
@@ -666,14 +782,24 @@ export async function fetchLiveStockDetail(code, timeoutMs = 4500) {
     limitDown: numOrNull(em?.f52) ?? tx?.limitDown ?? null,
     pe: numOrNull(em?.f162) ?? tx?.pe ?? null,
   };
+
+  writeCache(`detail:${clean}`, result);
+  return result;
 }
 
 /**
- * Zero-CORS live full-day intraday minute curve (09:30–15:00) via Eastmoney JSONP.
+ * Zero-CORS live full-day intraday minute curve (09:30–15:00) via Eastmoney JSONP (with smart TTL cache).
  */
-export async function fetchLiveIntraday(code, timeoutMs = 5000) {
+export async function fetchLiveIntraday(code, opts = {}) {
   const clean = String(code || '').trim();
   if (!clean) return null;
+  const { force, timeoutMs } = parseFetchOpts(opts, 5000);
+
+  if (!force) {
+    const cached = getCachedIntraday(clean);
+    if (cached?.isFresh) return cached.data;
+  }
+
   const secid = buildEastmoneySecid(clean);
   const url =
     `https://push2his.eastmoney.com/api/qt/stock/trends2/get` +
@@ -704,24 +830,29 @@ export async function fetchLiveIntraday(code, timeoutMs = 5000) {
     .filter(Boolean);
 
   if (intraday.length === 0) return null;
-  return {
+  const result = {
     code: clean,
     name: payload?.data?.name || clean,
     pre_close: numOrNull(payload?.data?.preClose),
     intraday,
   };
+  writeCache(`intraday:${clean}`, result);
+  return result;
 }
 
 /**
- * Zero-CORS live daily / weekly / monthly K-line bars via Eastmoney JSONP.
+ * Zero-CORS live daily / weekly / monthly K-line bars via Eastmoney JSONP (with smart TTL cache).
  */
-export async function fetchLiveKlineBars(
-  code,
-  period = 'day',
-  timeoutMs = 5000
-) {
+export async function fetchLiveKlineBars(code, period = 'day', opts = {}) {
   const clean = String(code || '').trim();
   if (!clean) return null;
+  const { force, timeoutMs } = parseFetchOpts(opts, 5000);
+
+  if (!force) {
+    const cached = getCachedKlineBars(clean, period);
+    if (cached?.isFresh) return cached.data;
+  }
+
   const secid = buildEastmoneySecid(clean);
   const klt = period === 'week' ? 102 : period === 'month' ? 103 : 101;
   const url =
@@ -751,9 +882,11 @@ export async function fetchLiveKlineBars(
     .filter((b) => b && Number.isFinite(b.close));
 
   if (bars.length === 0) return null;
-  return {
+  const result = {
     code: clean,
     name: payload?.data?.name || clean,
     bars,
   };
+  writeCache(`kline:${clean}:${period}`, result);
+  return result;
 }

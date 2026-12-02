@@ -288,9 +288,47 @@ export function getPhaseStyle(phaseLevel, phaseText = '') {
   };
 }
 
-export function isStock688(stock) {
+export function getAnchorType(code) {
+  const c = String(code || '').trim();
+  if (c.startsWith('688')) {
+    return {
+      isAnchor: true,
+      label: '科创锚点',
+      tradable: false,
+      badgeCls: 'bg-violet-500/20 text-violet-300 border-violet-400/40',
+    };
+  }
+  if (c.startsWith('300') || c.startsWith('301')) {
+    return {
+      isAnchor: true,
+      label: '创业锚点',
+      tradable: false,
+      badgeCls: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40',
+    };
+  }
+  if (c.startsWith('8') || c.startsWith('4') || c.startsWith('92')) {
+    return {
+      isAnchor: true,
+      label: '北交锚点',
+      tradable: false,
+      badgeCls: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/40',
+    };
+  }
+  return {
+    isAnchor: false,
+    label: '',
+    tradable: true,
+    badgeCls: '',
+  };
+}
+
+export function isStockNonTradable(stock) {
   if (!stock) return false;
-  if (stock.tradable === false) return true;
-  const code = String(stock.code || '');
-  return code.startsWith('688');
+  const anchor = getAnchorType(stock.code);
+  if (anchor.isAnchor) return true;
+  return stock.tradable === false;
+}
+
+export function isStock688(stock) {
+  return isStockNonTradable(stock);
 }

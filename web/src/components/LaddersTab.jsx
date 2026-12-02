@@ -18,7 +18,8 @@ import {
   formatPct,
   formatYi,
   getChgTextClass,
-  isStock688,
+  getAnchorType,
+  isStockNonTradable,
 } from '../utils/format';
 import {
   normalizeThemeName,
@@ -83,6 +84,7 @@ function LadderStockRow({
 }) {
   const abnormalLevel = isAbnormalRisk(st.abnormal_risk, st.abnormal_10d_pct);
   const starred = st.code ? isWatchlisted?.(st.code) : false;
+  const anchorInfo = getAnchorType(st.code);
 
   const openStock = () =>
     onOpenKline?.({
@@ -152,6 +154,13 @@ function LadderStockRow({
                 {primaryBoardLabel}
               </span>
             ))}
+          {anchorInfo.isAnchor && (
+            <span
+              className={`px-1.5 py-0.5 rounded border text-[10px] font-semibold leading-none shrink-0 ${anchorInfo.badgeCls}`}
+            >
+              {anchorInfo.label}
+            </span>
+          )}
           <RoleBadges roles={roles} max={1} />
         </div>
 
@@ -223,9 +232,9 @@ export function LaddersTab({
   onToggleWatchlist,
   onOpenKline,
 }) {
-  // Default: 按主线板块 + ALL Level-1 themes COLLAPSED + 隐藏688 + 含首板 ON
+  // Default: 按主线板块 + ALL Level-1 themes COLLAPSED + 含688锚点 ON + 含首板 ON
   const [groupMode, setGroupMode] = useState('sector');
-  const [hide688, setHide688] = useState(true);
+  const [include688Anchors, setInclude688Anchors] = useState(true);
   const [includeFirstBoard, setIncludeFirstBoard] = useState(true);
   const [themeExpanded, setThemeExpanded] = useState({});
   const [firstBoardHeightExpanded, setFirstBoardHeightExpanded] = useState(false);
@@ -246,16 +255,17 @@ export function LaddersTab({
       ? ladders.broken_watch
       : [];
     return raw
-      .filter((st) => !(hide688 && isStock688(st)))
+      .filter((st) => include688Anchors || !isStockNonTradable(st))
       .map((st) => ({
         ...st,
         _attrs: resolveStockAttributes(st, stockProfiles),
       }));
-  }, [ladders, hide688, stockProfiles]);
+  }, [ladders, include688Anchors, stockProfiles]);
 
   const { filteredGroups, themeGroups, hiddenCount } = useMemo(() => {
     let hidden = 0;
     const flatStocks = [];
+    const seenInFlat = new Set();
 
     const heightGroups = rawGroups
       .filter((grp) => {
@@ -268,7 +278,7 @@ export function LaddersTab({
         const stocks = Array.isArray(grp.stocks) ? grp.stocks : [];
         const kept = stocks
           .filter((st) => {
-            if (hide688 && isStock688(st)) {
+            if (!include688Anchors && isStockNonTradable(st)) {
               hidden += 1;
               return false;
             }
@@ -282,6 +292,7 @@ export function LaddersTab({
               _attrs: attrs,
               _isBrokenActive: false,
             };
+            if (st.code) seenInFlat.add(st.code);
             flatStocks.push(enriched);
             return enriched;
           })
@@ -294,6 +305,24 @@ export function LaddersTab({
         return { ...grp, boards, stocks: kept };
       })
       .filter((grp) => grp.stocks.length > 0);
+
+    // When 含688锚点 is ON, merge ladders.radar_688 (deduplicated by code) into the mainline pool!
+    if (include688Anchors && Array.isArray(ladders?.radar_688)) {
+      ladders.radar_688.forEach((r688) => {
+        const code = String(r688?.code || '').trim();
+        if (!code || seenInFlat.has(code)) return;
+        seenInFlat.add(code);
+        const attrs = resolveStockAttributes(r688, stockProfiles);
+        flatStocks.push({
+          ...r688,
+          tradable: false,
+          board_type: r688.board_type || '科创板',
+          _boards: toNumber(r688.boards) ?? 1,
+          _attrs: attrs,
+          _isBrokenActive: false,
+        });
+      });
+    }
 
     // Also include active multi-board broken_watch stocks (prev_boards >= 2 or multi_board_tag) inside mainlines
     brokenWatchList.forEach((bw) => {
@@ -401,7 +430,14 @@ export function LaddersTab({
       themeGroups: themes,
       hiddenCount: hidden,
     };
-  }, [rawGroups, brokenWatchList, hide688, includeFirstBoard, stockProfiles]);
+  }, [
+    rawGroups,
+    brokenWatchList,
+    ladders,
+    include688Anchors,
+    includeFirstBoard,
+    stockProfiles,
+  ]);
 
   // ALL Level-1 themes collapsed by default!
   const isThemeOpen = (themeId) => Boolean(themeExpanded[themeId]);
@@ -465,19 +501,19 @@ export function LaddersTab({
 
             <button
               type="button"
-              onClick={() => setHide688((v) => !v)}
+              onClick={() => setInclude688Anchors((v) => !v)}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all active:scale-95 ${
-                hide688
-                  ? 'bg-red-500/15 text-red-300 border-red-500/35'
-                  : 'bg-slate-800/80 text-slate-300 border-slate-700/70'
+                include688Anchors
+                  ? 'bg-violet-500/20 text-violet-300 border-violet-400/40'
+                  : 'bg-slate-800/80 text-slate-400 border-slate-700/70'
               }`}
             >
-              {hide688 ? (
-                <EyeOff className="w-3 h-3 text-red-400" />
+              {include688Anchors ? (
+                <Eye className="w-3 h-3 text-violet-300" />
               ) : (
-                <Eye className="w-3 h-3 text-slate-400" />
+                <EyeOff className="w-3 h-3 text-slate-400" />
               )}
-              <span>隐藏688</span>
+              <span>{include688Anchors ? '含20cm锚点' : '仅可买主板'}</span>
             </button>
           </div>
         </div>
@@ -523,9 +559,9 @@ export function LaddersTab({
         </div>
       </div>
 
-      {hide688 && hiddenCount > 0 && (
+      {!include688Anchors && hiddenCount > 0 && (
         <div className="text-[10px] text-slate-500 px-1">
-          已隐藏 {hiddenCount} 只 688 标的
+          已隐藏 {hiddenCount} 只 20cm/30cm 非主板标的
         </div>
       )}
 
@@ -748,73 +784,75 @@ export function LaddersTab({
         </section>
       )}
 
-      {/* Secondary Collapsible Section: 688科创雷达区 */}
-      <section className="rounded-2xl bg-[#111827] border border-white/[0.06] overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setShowRadar688((v) => !v)}
-          className="w-full px-3.5 py-3 flex items-center justify-between text-left hover:bg-white/[0.02] transition-colors"
-        >
-          <div className="flex items-center gap-2">
-            <Radar className="w-4 h-4 text-purple-400" />
-            <span className="text-xs font-bold text-slate-200">
-              688科创雷达区
-            </span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 tabular-nums">
-              {radar688.length}
-            </span>
-          </div>
-          {showRadar688 ? (
-            <ChevronUp className="w-4 h-4 text-slate-400" />
-          ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400" />
-          )}
-        </button>
-
-        {showRadar688 && (
-          <div className="border-t border-white/[0.06] divide-y divide-white/[0.04]">
-            {radar688.length === 0 ? (
-              <div className="p-4 text-xs text-slate-500 text-center">
-                今日暂无科创板高标观察
-              </div>
+      {/* Secondary Collapsible Section: 688科创雷达区 (only shown when 含688锚点 is OFF) */}
+      {!include688Anchors && (
+        <section className="rounded-2xl bg-[#111827] border border-white/[0.06] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowRadar688((v) => !v)}
+            className="w-full px-3.5 py-3 flex items-center justify-between text-left hover:bg-white/[0.02] transition-colors"
+          >
+            <div className="flex items-center gap-2">
+              <Radar className="w-4 h-4 text-purple-400" />
+              <span className="text-xs font-bold text-slate-200">
+                688科创雷达区
+              </span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 tabular-nums">
+                {radar688.length}
+              </span>
+            </div>
+            {showRadar688 ? (
+              <ChevronUp className="w-4 h-4 text-slate-400" />
             ) : (
-              radar688.map((item, idx) => (
-                <div
-                  key={item.code || idx}
-                  onClick={() =>
-                    onOpenKline?.({
-                      code: item.code,
-                      name: item.name,
-                      board_type: '科创雷达',
-                      pct_chg: item.pct_chg,
-                      source: '688雷达',
-                    })
-                  }
-                  role="button"
-                  tabIndex={0}
-                  className="px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-white/[0.02] cursor-pointer"
-                >
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="text-xs font-bold text-slate-100 truncate">
-                      {item.name}
-                    </span>
-                    <span className="text-[11px] text-slate-500 tabular-nums">
-                      {item.code}
+              <ChevronDown className="w-4 h-4 text-slate-400" />
+            )}
+          </button>
+
+          {showRadar688 && (
+            <div className="border-t border-white/[0.06] divide-y divide-white/[0.04]">
+              {radar688.length === 0 ? (
+                <div className="p-4 text-xs text-slate-500 text-center">
+                  今日暂无科创板高标观察
+                </div>
+              ) : (
+                radar688.map((item, idx) => (
+                  <div
+                    key={item.code || idx}
+                    onClick={() =>
+                      onOpenKline?.({
+                        code: item.code,
+                        name: item.name,
+                        board_type: '科创雷达',
+                        pct_chg: item.pct_chg,
+                        source: '688雷达',
+                      })
+                    }
+                    role="button"
+                    tabIndex={0}
+                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-white/[0.02] cursor-pointer"
+                  >
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-xs font-bold text-slate-100 truncate">
+                        {item.name}
+                      </span>
+                      <span className="text-[11px] text-slate-500 tabular-nums">
+                        {item.code}
+                      </span>
+                    </div>
+                    <span
+                      className={`text-xs font-bold tabular-nums shrink-0 ${getChgTextClass(
+                        item.pct_chg
+                      )}`}
+                    >
+                      {formatPct(item.pct_chg)}
                     </span>
                   </div>
-                  <span
-                    className={`text-xs font-bold tabular-nums shrink-0 ${getChgTextClass(
-                      item.pct_chg
-                    )}`}
-                  >
-                    {formatPct(item.pct_chg)}
-                  </span>
-                </div>
-              ))
-            )}
-          </div>
-        )}
-      </section>
+                ))
+              )}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Secondary Collapsible Section: 跌停 / 退潮雷区 */}
       <section className="rounded-2xl bg-[#111827] border border-white/[0.06] overflow-hidden">

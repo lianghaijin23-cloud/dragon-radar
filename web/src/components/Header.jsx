@@ -37,14 +37,27 @@ export function Header({
   tradeDateFallback,
   isLiveOverlay,
   liveUpdatedAt,
+  liveTradeDate,
+  refreshNotice,
   refreshing,
   onRefresh,
   onOpenSettings,
 }) {
   const modeInfo = getModeBadge(meta?.mode);
-  const tradeDate = meta?.trade_date || tradeDateFallback || '--';
-  const updatedTime = formatUpdatedTime(meta?.updated_at);
-  const warnings = Array.isArray(meta?.warnings) ? meta.warnings : [];
+  const tradeDate =
+    (isLiveOverlay && liveTradeDate) ||
+    meta?.trade_date ||
+    tradeDateFallback ||
+    '--';
+  const updatedTime =
+    (isLiveOverlay && liveUpdatedAt) || formatUpdatedTime(meta?.updated_at);
+  const rawWarnings = Array.isArray(meta?.warnings) ? meta.warnings : [];
+  // Hide stale GitHub Actions Eastmoney rate-limit warnings when live browser data succeeded
+  const warnings = isLiveOverlay
+    ? rawWarnings.filter(
+        (w) => !String(w).includes('东方财富') && !String(w).includes('限流')
+      )
+    : rawWarnings;
 
   return (
     <header className="sticky top-0 z-30 bg-[#0b0f19]/92 backdrop-blur-md border-b border-white/[0.07] safe-top">
@@ -115,6 +128,16 @@ export function Header({
           </button>
         </div>
       </div>
+
+      {/* Brief refresh confirmation toast */}
+      {refreshNotice && (
+        <div className="max-w-lg mx-auto px-3.5 pb-2">
+          <div className="flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-medium text-emerald-300 tabular-nums">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span>{refreshNotice}</span>
+          </div>
+        </div>
+      )}
 
       {/* Optional compact warning strip */}
       {warnings.length > 0 && (

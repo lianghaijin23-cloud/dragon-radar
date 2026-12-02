@@ -26,6 +26,8 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from data_sources import (
     fetch_daily_kline_multi,
+    fetch_em_breadth,
+    fetch_index_hist_akshare,
     fetch_index_spot_akshare,
     fetch_intraday_multi,
     fetch_news_multi,
@@ -200,6 +202,7 @@ def fetch_live_market(
     dt_count: Optional[int] = None,
     zb_count: Optional[int] = None,
     promotion_rate: Optional[float] = None,
+    prev_market: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Optional[Dict[str, Any]], str, str]:
     """Fetch indices, breadth, turnover, ETF radar, and hot/cold sectors with multi-source failover."""
     indices: List[Dict[str, Any]] = []
@@ -283,10 +286,10 @@ def fetch_live_market(
         except Exception as exc:  # noqa: BLE001
             warnings.append(f"指数行情(akshare备用源)获取失败: {exc}")
 
-    # 2. A-share breadth & total turnover (if a_spot_em is rate-limited, keep SH+SZ turnover from Tencent)
-    up = down = flat = 0
+    # 2. A-share breadth: lightweight 2-index EM endpoint FIRST, fallback to heavy a_spot_em
+    up, down, flat, _ = fetch_em_breadth()
     spot_turnover_yi = 0.0
-    if ak is not None:
+    if up + down + flat == 0 and ak is not None:
         try:
             spot_df = retry_call(lambda: ak.stock_zh_a_spot_em(), retries=1, label="a_spot_em")
             pct_series = spot_df["涨跌幅"].apply(safe_float)
@@ -304,28 +307,40 @@ def fetch_live_market(
 
     prev_turnover_yi = total_turnover_yi
     turnover_delta_yi = 0.0
+    prev_resolved = False
     if ak is not None:
         try:
             end_d = trade_date_ymd
             start_d = (dt.datetime.strptime(trade_date_ymd, "%Y%m%d") - dt.timedelta(days=15)).strftime("%Y%m%d")
             sh_hist = retry_call(
-                lambda: ak.index_zh_a_hist(symbol="000001", period="daily", start_date=start_d, end_date=end_d),
+                lambda: fetch_index_hist_akshare(ak, "000001", start_d, end_d),
                 retries=1,
                 label="sh_hist",
             )
             sz_hist = retry_call(
-                lambda: ak.index_zh_a_hist(symbol="399001", period="daily", start_date=start_d, end_date=end_d),
+                lambda: fetch_index_hist_akshare(ak, "399001", start_d, end_d),
                 retries=1,
                 label="sz_hist",
             )
-            if len(sh_hist) >= 2 and len(sz_hist) >= 2:
+            if sh_hist is not None and sz_hist is not None and len(sh_hist) >= 2 and len(sz_hist) >= 2:
                 prev_sh = safe_float(sh_hist.iloc[-2].get("成交额")) / 1e8
                 prev_sz = safe_float(sz_hist.iloc[-2].get("成交额")) / 1e8
                 if prev_sh + prev_sz > 0:
                     prev_turnover_yi = round(prev_sh + prev_sz, 2)
                     turnover_delta_yi = round(total_turnover_yi - prev_turnover_yi, 2)
+                    prev_resolved = True
         except Exception as exc:  # noqa: BLE001
             warnings.append(f"昨日成交额对比获取失败: {exc}")
+
+    if not prev_resolved and prev_market:
+        prev_td = str(prev_market.get("trade_date") or "")
+        prev_to = prev_market.get("turnover") or {}
+        if prev_td and prev_td != trade_date_iso and safe_float(prev_to.get("total_yi")) > 0:
+            prev_turnover_yi = round(safe_float(prev_to.get("total_yi")), 2)
+            turnover_delta_yi = round(total_turnover_yi - prev_turnover_yi, 2)
+        elif prev_td == trade_date_iso and safe_float(prev_to.get("prev_yi")) > 0:
+            prev_turnover_yi = round(safe_float(prev_to.get("prev_yi")), 2)
+            turnover_delta_yi = round(total_turnover_yi - prev_turnover_yi, 2)
 
     limit_up = zt_count if zt_count is not None else 0
     limit_down = dt_count if dt_count is not None else 0
@@ -1031,6 +1046,7 @@ def run_pipeline(
     ladders_data, ladder_stats = fetch_live_ladders(
         ak, trade_date_ymd, trade_date_iso, warnings, tagger=tagger
     )
+    existing_market = load_existing_json(out_dir / "market.json")
     market_data, indices_src, sectors_src = fetch_live_market(
         ak,
         trade_date_ymd,
@@ -1040,6 +1056,7 @@ def run_pipeline(
         dt_count=ladder_stats["dt_count"],
         zb_count=ladder_stats["zb_count"],
         promotion_rate=ladder_stats["promotion_rate"],
+        prev_market=existing_market,
     )
     lhb_data, lhb_src = fetch_live_lhb(ak, trade_date_ymd, trade_date_iso, matcher, warnings)
     if lhb_data is not None:

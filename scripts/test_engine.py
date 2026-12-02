@@ -15,8 +15,10 @@ if str(SCRIPT_DIR) not in sys.path:
 from unittest import mock
 
 from data_sources import (
+    fetch_index_hist_akshare,
     fetch_index_spot_akshare,
     parse_cls_telegraph,
+    parse_em_breadth,
     parse_sina_kline,
     parse_sina_quotes,
     parse_sina_sectors,
@@ -414,6 +416,46 @@ class TestMultiSourceParsers(unittest.TestCase):
         self.assertEqual(cold[0]["name"], "家用电器")
         self.assertAlmostEqual(cold[0]["pct_chg"], -2.85)
         self.assertEqual(cold[0]["tag"], "领跌")
+
+    def test_fetch_index_hist_akshare_renaming_and_em_breadth(self) -> None:
+        class AkNew:
+            def index_zh_hist_em(self, **kwargs):
+                return f"new_hist:{kwargs['symbol']}"
+
+        class AkOld:
+            def index_zh_a_hist(self, **kwargs):
+                return f"old_hist:{kwargs['symbol']}"
+
+        self.assertEqual(fetch_index_hist_akshare(AkNew(), "000001", "20261101", "20261201"), "new_hist:000001")
+        self.assertEqual(fetch_index_hist_akshare(AkOld(), "399001", "20261101", "20261201"), "old_hist:399001")
+        self.assertIsNone(fetch_index_hist_akshare(None, "000001", "20261101", "20261201"))
+
+        up, down, flat = parse_em_breadth(
+            {
+                "data": {
+                    "diff": [
+                        {"f12": "000001", "f104": 910, "f105": 1240, "f106": 95},
+                        {"f12": "399001", "f104": 932, "f105": 2055, "f106": 123},
+                    ]
+                }
+            }
+        )
+        self.assertEqual((up, down, flat), (1842, 3295, 218))
+
+    def test_prev_yi_fallback_from_cached_market(self) -> None:
+        mock_quotes = {
+            "000001": {"code": "000001", "name": "上证指数", "close": 3680.0, "pre_close": 3653.22, "chg": 26.78, "pct_chg": 0.73, "turnover_yi": 8500.0},
+            "399001": {"code": "399001", "name": "深证成指", "close": 11950.0, "pre_close": 11842.65, "chg": 107.35, "pct_chg": 0.91, "turnover_yi": 12500.0},
+        }
+        prev_market = {"trade_date": "2026-12-01", "turnover": {"total_yi": 18995.65}}
+        with mock.patch("fetch_and_analyze.fetch_quotes_fallback", return_value=(mock_quotes, "tencent")), \
+             mock.patch("fetch_and_analyze.fetch_em_breadth", return_value=(3200, 1800, 120, "em_light")), \
+             mock.patch("fetch_and_analyze.fetch_sectors_sina", return_value=([], [], "none")):
+            market, _, _ = fetch_live_market(None, "20261202", "2026-12-02", [], prev_market=prev_market)
+        self.assertAlmostEqual(market["turnover"]["total_yi"], 21000.0)
+        self.assertAlmostEqual(market["turnover"]["prev_yi"], 18995.65)
+        self.assertAlmostEqual(market["turnover"]["delta_yi"], 2004.35)
+        self.assertEqual(market["breadth"]["up"], 3200)
 
 
 class TestRoleTagger(unittest.TestCase):

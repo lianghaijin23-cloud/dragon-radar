@@ -112,6 +112,8 @@ export default function App() {
     liveQuotes,
     isLiveOverlay,
     liveUpdatedAt,
+    liveTradeDate,
+    refreshNotice,
     loading,
     refreshing,
     refresh,
@@ -152,6 +154,8 @@ export default function App() {
           tradeDateFallback={tradeDateFallback}
           isLiveOverlay={isLiveOverlay}
           liveUpdatedAt={liveUpdatedAt}
+          liveTradeDate={liveTradeDate}
+          refreshNotice={refreshNotice}
           refreshing={refreshing}
           onRefresh={refresh}
           onOpenSettings={openSettings}

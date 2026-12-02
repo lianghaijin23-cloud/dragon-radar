@@ -493,6 +493,63 @@ def fetch_index_spot_akshare(ak: Any) -> Any:
     return None
 
 
+def fetch_index_hist_akshare(
+    ak: Any,
+    symbol: str,
+    start_date: str,
+    end_date: str,
+) -> Any:
+    """Safely call akshare's index history function (1.20.44 renamed index_zh_a_hist -> index_zh_hist_em)."""
+    if ak is None:
+        return None
+    if hasattr(ak, "index_zh_hist_em"):
+        return ak.index_zh_hist_em(
+            symbol=symbol,
+            period="daily",
+            start_date=start_date,
+            end_date=end_date,
+        )
+    if hasattr(ak, "index_zh_a_hist"):
+        return ak.index_zh_a_hist(
+            symbol=symbol,
+            period="daily",
+            start_date=start_date,
+            end_date=end_date,
+        )
+    return None
+
+
+def parse_em_breadth(payload: Dict[str, Any]) -> Tuple[int, int, int]:
+    """Parse Eastmoney lightweight breadth payload (f104=up, f105=down, f106=flat across SH+SZ)."""
+    diff = ((payload or {}).get("data") or {}).get("diff") or []
+    if isinstance(diff, dict):
+        rows = list(diff.values())
+    elif isinstance(diff, list):
+        rows = diff
+    else:
+        return 0, 0, 0
+    up = sum(_si(r.get("f104"), 0) for r in rows if isinstance(r, dict))
+    down = sum(_si(r.get("f105"), 0) for r in rows if isinstance(r, dict))
+    flat = sum(_si(r.get("f106"), 0) for r in rows if isinstance(r, dict))
+    return up, down, flat
+
+
+def fetch_em_breadth() -> Tuple[int, int, int, str]:
+    """Fetch A-share up/down/flat counts via Eastmoney's lightweight 2-index endpoint."""
+    try:
+        url = (
+            "https://push2.eastmoney.com/api/qt/ulist.np/get"
+            "?fltt=2&fields=f12,f104,f105,f106&secids=1.000001,0.399001"
+        )
+        payload = _http_get_json(url, timeout=6.0)
+        up, down, flat = parse_em_breadth(payload)
+        if up + down + flat > 0:
+            return up, down, flat, "em_light"
+    except Exception:  # noqa: BLE001
+        pass
+    return 0, 0, 0, "none"
+
+
 def fetch_daily_kline_multi(
     ak: Any,
     code: str,

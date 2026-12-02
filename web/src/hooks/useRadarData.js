@@ -1,8 +1,12 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   toTencentSymbol,
   fetchLiveTencentQuotes,
   fetchLiveSinaSectors,
+  fetchLiveEmBreadth,
+  fetchLiveEmPools,
+  fetchLiveSinaNews,
+  getShanghaiDateInfo,
 } from '../utils/liveQuotes';
 
 const ENDPOINTS = {
@@ -242,10 +246,23 @@ export function useRadarData() {
   const [liveQuotes, setLiveQuotes] = useState({});
   const [isLiveOverlay, setIsLiveOverlay] = useState(false);
   const [liveUpdatedAt, setLiveUpdatedAt] = useState(null);
+  const [liveTradeDate, setLiveTradeDate] = useState(null);
+  const [refreshNotice, setRefreshNotice] = useState('');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [errors, setErrors] = useState({});
   const [lastFetchedAt, setLastFetchedAt] = useState(null);
+  const noticeTimerRef = useRef(null);
+
+  const showNotice = useCallback((msg) => {
+    if (noticeTimerRef.current) {
+      window.clearTimeout(noticeTimerRef.current);
+    }
+    setRefreshNotice(msg);
+    noticeTimerRef.current = window.setTimeout(() => {
+      setRefreshNotice('');
+    }, 2500);
+  }, []);
 
   const loadAll = useCallback(async (isManual = false) => {
     if (isManual) {
@@ -271,6 +288,23 @@ export function useRadarData() {
         nextErrors[key] = result.reason?.message || '加载失败';
       }
     });
+
+    // Commit static JSON immediately so first paint is instant (never blocked by JSONP timeouts!)
+    setData((prev) => ({
+      meta: nextData.meta ?? prev.meta,
+      market: nextData.market ?? prev.market,
+      ladders: nextData.ladders ?? prev.ladders,
+      lhb: nextData.lhb ?? prev.lhb,
+      seats: nextData.seats ?? prev.seats,
+      klines: nextData.klines ?? prev.klines,
+      news: nextData.news ?? prev.news,
+      stockProfiles: nextData.stockProfiles ?? prev.stockProfiles,
+    }));
+    setErrors(nextErrors);
+    setLastFetchedAt(new Date());
+    if (!isManual) {
+      setLoading(false);
+    }
 
     // Collect all symbols for live Tencent quotes
     const symbols = [
@@ -324,17 +358,37 @@ export function useRadarData() {
       symbols.push(toTencentSymbol(code, false));
     });
 
-    const [quotesBySym, liveSectors] = await Promise.all([
-      fetchLiveTencentQuotes(symbols, 4500),
-      fetchLiveSinaSectors(4500),
-    ]);
+    const shDate = getShanghaiDateInfo();
+    const [quotesBySym, liveSectors, liveBreadth, livePools, liveNews] =
+      await Promise.all([
+        fetchLiveTencentQuotes(symbols, 4500),
+        fetchLiveSinaSectors(4500),
+        fetchLiveEmBreadth(4500),
+        shDate.isAfterOpen
+          ? fetchLiveEmPools(shDate.yyyymmdd, 5000)
+          : Promise.resolve(null),
+        fetchLiveSinaNews(4500),
+      ]);
+
     const hasLiveQuotes = Object.keys(quotesBySym).length > 0;
     const hasLiveSectors = Boolean(
       liveSectors &&
         Array.isArray(liveSectors.hot_sectors) &&
         liveSectors.hot_sectors.length > 0
     );
-    const hasLive = hasLiveQuotes || hasLiveSectors;
+    const hasLiveBreadth = Boolean(liveBreadth);
+    const hasLivePools = Boolean(
+      livePools && Array.isArray(livePools.ladders) && livePools.ladders.length > 0
+    );
+    const hasLiveNews = Boolean(
+      liveNews && Array.isArray(liveNews.items) && liveNews.items.length > 0
+    );
+    const hasLive =
+      hasLiveQuotes ||
+      hasLiveSectors ||
+      hasLiveBreadth ||
+      hasLivePools ||
+      hasLiveNews;
 
     if (hasLiveQuotes) {
       const stockQuotesByCode = {};
@@ -345,11 +399,21 @@ export function useRadarData() {
       setLiveQuotes(stockQuotesByCode);
     }
 
+    const nowHMS = formatNowHMS();
     if (hasLive) {
       setIsLiveOverlay(true);
-      setLiveUpdatedAt(formatNowHMS());
+      setLiveUpdatedAt(nowHMS);
+      if (hasLiveQuotes || hasLivePools) {
+        setLiveTradeDate(shDate.dateStr);
+      }
+      if (isManual) {
+        showNotice(`已直连最新行情 ${nowHMS}`);
+      }
     } else {
       setIsLiveOverlay(false);
+      if (isManual) {
+        showNotice('已刷新云端数据');
+      }
     }
 
     setData((prev) => {
@@ -367,16 +431,77 @@ export function useRadarData() {
         ? applyLiveOverlay(combined, quotesBySym).merged
         : combined;
 
-      if (hasLiveSectors && next.market) {
+      if (next.market) {
+        let nextMarket = { ...next.market };
+        if (hasLiveSectors) {
+          nextMarket.hot_sectors = liveSectors.hot_sectors;
+          nextMarket.cold_sectors = liveSectors.cold_sectors;
+        }
+        if (hasLiveBreadth || hasLivePools) {
+          nextMarket.breadth = {
+            ...(nextMarket.breadth || {}),
+            ...(hasLiveBreadth ? liveBreadth : {}),
+            ...(hasLivePools
+              ? {
+                  limit_up: livePools.limit_up,
+                  limit_down: livePools.limit_down,
+                  broken_boards: livePools.broken_boards,
+                  ...(livePools.seal_rate != null
+                    ? { seal_rate: livePools.seal_rate }
+                    : {}),
+                }
+              : {}),
+          };
+        }
+        next = { ...next, market: nextMarket };
+      }
+
+      if (hasLivePools) {
+        const profilesMap =
+          next.stockProfiles?.stocks || next.stockProfiles || {};
+        const maxB = livePools.max_boards;
+        const enrichedLadders = livePools.ladders.map((grp) => ({
+          ...grp,
+          stocks: grp.stocks.map((st) => {
+            const prof = profilesMap[st.code] || null;
+            const roles = [];
+            if (grp.boards === maxB && maxB >= 3) roles.push('情绪龙头');
+            else if (grp.boards >= 3) roles.push('板块龙头');
+            if (Array.isArray(prof?.base_roles)) {
+              prof.base_roles.forEach((r) => {
+                if (!roles.includes(r)) roles.push(r);
+              });
+            }
+            if ((st.turnover_yi ?? 0) >= 30 && !roles.includes('容量中军')) {
+              roles.push('容量中军');
+            }
+            return {
+              ...st,
+              roles,
+              concepts: prof?.concepts || (st.sector ? [st.sector] : []),
+              themes: prof?.theme_l1 || prof?.themes || [],
+              l2_theme: Array.isArray(prof?.theme_l2) ? prof.theme_l2[0] : '',
+            };
+          }),
+        }));
+
         next = {
           ...next,
-          market: {
-            ...next.market,
-            hot_sectors: liveSectors.hot_sectors,
-            cold_sectors: liveSectors.cold_sectors,
+          ladders: {
+            ...(next.ladders || {}),
+            trade_date: shDate.dateStr,
+            max_boards: livePools.max_boards,
+            ladders: enrichedLadders,
+            radar_688: livePools.radar_688,
+            limit_down_list: livePools.limit_down_list,
           },
         };
       }
+
+      if (hasLiveNews) {
+        next = { ...next, news: liveNews };
+      }
+
       return next;
     });
 
@@ -395,6 +520,8 @@ export function useRadarData() {
     liveQuotes,
     isLiveOverlay,
     liveUpdatedAt,
+    liveTradeDate,
+    refreshNotice,
     loading,
     refreshing,
     errors,

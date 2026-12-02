@@ -142,3 +142,94 @@ export async function fetchLiveTencentQuotes(symbols, timeoutMs = 4500) {
     return {};
   }
 }
+
+/**
+ * Zero-CORS live A-share industry sector rankings via Sina Finance <script charset="gbk">.
+ * Sets window.S_Finance_bankuai_sinaindustry.
+ */
+export function fetchLiveSinaSectors(timeoutMs = 4500) {
+  return new Promise((resolve) => {
+    if (typeof document === 'undefined' || !document.head) {
+      resolve(null);
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.charset = 'gbk';
+    script.async = true;
+    script.src = `https://vip.stock.finance.sina.com.cn/q/view/newSinaHy.php?_t=${Date.now()}`;
+
+    let settled = false;
+    const cleanup = () => {
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+    };
+
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      let result = null;
+      try {
+        const rawMap = window.S_Finance_bankuai_sinaindustry;
+        if (rawMap && typeof rawMap === 'object') {
+          const parsed = [];
+          Object.values(rawMap).forEach((val) => {
+            if (typeof val !== 'string') return;
+            const parts = val.split(',');
+            if (parts.length < 6) return;
+            const name = String(parts[1] || '').trim();
+            const pctChg = parseFloat(parts[5]);
+            const leadName = String(parts[12] || '').trim();
+            if (!name || !Number.isFinite(pctChg)) return;
+            parsed.push({
+              name,
+              pct_chg: Number(pctChg.toFixed(2)),
+              leadName,
+            });
+          });
+
+          if (parsed.length >= 5) {
+            const byDesc = [...parsed].sort((a, b) => b.pct_chg - a.pct_chg);
+            const byAsc = [...parsed].sort((a, b) => a.pct_chg - b.pct_chg);
+            result = {
+              hot_sectors: byDesc.slice(0, 5).map((s) => ({
+                name: s.name,
+                pct_chg: s.pct_chg,
+                tag: s.leadName ? `领涨 ${s.leadName}` : '',
+              })),
+              cold_sectors: byAsc.slice(0, 5).map((s) => ({
+                name: s.name,
+                pct_chg: s.pct_chg,
+                tag: s.leadName ? `领跌 ${s.leadName}` : '',
+              })),
+            };
+          }
+        }
+      } catch {
+        result = null;
+      }
+      cleanup();
+      resolve(result);
+    };
+
+    const timer = window.setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve(null);
+    }, timeoutMs);
+
+    script.onload = finish;
+    script.onerror = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      cleanup();
+      resolve(null);
+    };
+
+    document.head.appendChild(script);
+  });
+}

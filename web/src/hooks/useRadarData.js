@@ -1,5 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
-import { toTencentSymbol, fetchLiveTencentQuotes } from '../utils/liveQuotes';
+import {
+  toTencentSymbol,
+  fetchLiveTencentQuotes,
+  fetchLiveSinaSectors,
+} from '../utils/liveQuotes';
 
 const ENDPOINTS = {
   meta: './data/meta.json',
@@ -320,16 +324,28 @@ export function useRadarData() {
       symbols.push(toTencentSymbol(code, false));
     });
 
-    const quotesBySym = await fetchLiveTencentQuotes(symbols, 4500);
-    const hasLive = Object.keys(quotesBySym).length > 0;
+    const [quotesBySym, liveSectors] = await Promise.all([
+      fetchLiveTencentQuotes(symbols, 4500),
+      fetchLiveSinaSectors(4500),
+    ]);
+    const hasLiveQuotes = Object.keys(quotesBySym).length > 0;
+    const hasLiveSectors = Boolean(
+      liveSectors &&
+        Array.isArray(liveSectors.hot_sectors) &&
+        liveSectors.hot_sectors.length > 0
+    );
+    const hasLive = hasLiveQuotes || hasLiveSectors;
 
-    if (hasLive) {
+    if (hasLiveQuotes) {
       const stockQuotesByCode = {};
       Object.entries(quotesBySym).forEach(([sym, q]) => {
         if (!q || sym === 'sh000001') return;
         stockQuotesByCode[sym.slice(2)] = q;
       });
       setLiveQuotes(stockQuotesByCode);
+    }
+
+    if (hasLive) {
       setIsLiveOverlay(true);
       setLiveUpdatedAt(formatNowHMS());
     } else {
@@ -347,9 +363,21 @@ export function useRadarData() {
         news: nextData.news ?? prev.news,
         stockProfiles: nextData.stockProfiles ?? prev.stockProfiles,
       };
-      if (!hasLive) return combined;
-      const { merged } = applyLiveOverlay(combined, quotesBySym);
-      return merged;
+      let next = hasLiveQuotes
+        ? applyLiveOverlay(combined, quotesBySym).merged
+        : combined;
+
+      if (hasLiveSectors && next.market) {
+        next = {
+          ...next,
+          market: {
+            ...next.market,
+            hot_sectors: liveSectors.hot_sectors,
+            cold_sectors: liveSectors.cold_sectors,
+          },
+        };
+      }
+      return next;
     });
 
     setErrors(nextErrors);

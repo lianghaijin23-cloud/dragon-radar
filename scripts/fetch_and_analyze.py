@@ -30,6 +30,7 @@ from data_sources import (
     fetch_intraday_multi,
     fetch_news_multi,
     fetch_quotes_fallback,
+    fetch_sectors_sina,
 )
 from demo_data import build_demo_dataset
 from news_classifier import classify_news_item
@@ -148,6 +149,48 @@ def get_latest_trade_date(ak: Any, date_override: Optional[str] = None) -> str:
     return d.strftime("%Y%m%d")
 
 
+def fetch_live_sectors(
+    ak: Any,
+    warnings: List[str],
+    top_n: int = 5,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], str]:
+    """Fetch hot & cold sectors: Sina newSinaHy.php FIRST -> fallback akshare EM."""
+    hot_sectors, cold_sectors, src = fetch_sectors_sina(top_n=top_n)
+    if hot_sectors or cold_sectors:
+        return hot_sectors, cold_sectors, src
+
+    if ak is not None:
+        try:
+            sec_df = retry_call(lambda: ak.stock_board_industry_name_em(), retries=1, label="industry_em")
+            sec_df = sec_df.copy()
+            sec_df["_pct"] = sec_df["涨跌幅"].apply(safe_float)
+            top_df = sec_df.sort_values("_pct", ascending=False).head(top_n)
+            bot_df = sec_df.sort_values("_pct", ascending=True).head(top_n)
+            for _, r in top_df.iterrows():
+                leader = str(r.get("领涨股票", "")).strip()
+                hot_sectors.append(
+                    {
+                        "name": str(r.get("板块名称", "")),
+                        "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
+                        "tag": f"领涨·{leader}" if leader else "领涨",
+                    }
+                )
+            for _, r in bot_df.iterrows():
+                cold_sectors.append(
+                    {
+                        "name": str(r.get("板块名称", "")),
+                        "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
+                        "tag": "领跌",
+                    }
+                )
+            if hot_sectors or cold_sectors:
+                return hot_sectors, cold_sectors, "akshare_em"
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"行业板块热度获取失败: {exc}")
+
+    return [], [], "none"
+
+
 def fetch_live_market(
     ak: Any,
     trade_date_ymd: str,
@@ -157,7 +200,7 @@ def fetch_live_market(
     dt_count: Optional[int] = None,
     zb_count: Optional[int] = None,
     promotion_rate: Optional[float] = None,
-) -> Tuple[Optional[Dict[str, Any]], str]:
+) -> Tuple[Optional[Dict[str, Any]], str, str]:
     """Fetch indices, breadth, turnover, ETF radar, and hot/cold sectors with multi-source failover."""
     indices: List[Dict[str, Any]] = []
     etf_radar: List[Dict[str, Any]] = []
@@ -257,7 +300,7 @@ def fetch_live_market(
             warnings.append(f"全市场涨跌家数(东财)限流，成交额改用沪深指数汇总: {exc}")
 
     if not indices and up == 0 and down == 0:
-        return None, "none"
+        return None, "none", "none"
 
     prev_turnover_yi = total_turnover_yi
     turnover_delta_yi = 0.0
@@ -352,36 +395,7 @@ def fetch_live_market(
                         }
                     )
 
-    hot_sectors: List[Dict[str, Any]] = []
-    cold_sectors: List[Dict[str, Any]] = []
-    if ak is not None:
-        try:
-            sec_df = retry_call(lambda: ak.stock_board_industry_name_em(), retries=1, label="industry_em")
-            sec_df = sec_df.copy()
-            sec_df["_pct"] = sec_df["涨跌幅"].apply(safe_float)
-            top_df = sec_df.sort_values("_pct", ascending=False).head(4)
-            bot_df = sec_df.sort_values("_pct", ascending=True).head(4)
-            for _, r in top_df.iterrows():
-                leader = str(r.get("领涨股票", ""))
-                up_cnt = safe_int(r.get("上涨家数"), 0)
-                hot_sectors.append(
-                    {
-                        "name": str(r.get("板块名称", "")),
-                        "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
-                        "tag": f"{up_cnt}家上涨 · 领涨 {leader}" if leader else f"{up_cnt}家上涨",
-                    }
-                )
-            for _, r in bot_df.iterrows():
-                down_cnt = safe_int(r.get("下跌家数"), 0)
-                cold_sectors.append(
-                    {
-                        "name": str(r.get("板块名称", "")),
-                        "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
-                        "tag": f"{down_cnt}家下跌 · 资金流出",
-                    }
-                )
-        except Exception as exc:  # noqa: BLE001
-            warnings.append(f"行业板块热度获取失败: {exc}")
+    hot_sectors, cold_sectors, sectors_source = fetch_live_sectors(ak, warnings, top_n=5)
 
     return (
         {
@@ -401,6 +415,7 @@ def fetch_live_market(
             "cold_sectors": cold_sectors,
         },
         indices_source,
+        sectors_source,
     )
 
 
@@ -1009,7 +1024,7 @@ def run_pipeline(
     ladders_data, ladder_stats = fetch_live_ladders(
         ak, trade_date_ymd, trade_date_iso, warnings, tagger=tagger
     )
-    market_data, indices_src = fetch_live_market(
+    market_data, indices_src, sectors_src = fetch_live_market(
         ak,
         trade_date_ymd,
         trade_date_iso,
@@ -1074,6 +1089,7 @@ def run_pipeline(
 
     sources_used = {
         "indices": indices_src if m_state == "live" else m_state,
+        "sectors": sectors_src if m_state == "live" else m_state,
         "klines": klines_src if kl_state == "live" else kl_state,
         "intraday": intraday_src if kl_state == "live" else kl_state,
         "news": news_src if nw_state == "live" else nw_state,
@@ -1122,6 +1138,7 @@ def _fallback_auto(out_dir: Path, matcher: SeatMatcher, warnings: List[str]) -> 
         "source": "cached_fallback" if kept_existing else "demo_2026_12_01",
         "sources_used": {
             "indices": fb_label,
+            "sectors": fb_label,
             "klines": fb_label,
             "intraday": fb_label,
             "news": fb_label,

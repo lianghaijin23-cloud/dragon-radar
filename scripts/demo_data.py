@@ -1106,6 +1106,7 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "source": "demo_2026_12_01",
         "sources_used": {
             "indices": "demo",
+            "sectors": "demo",
             "klines": "demo",
             "intraday": "demo",
             "news": "demo",

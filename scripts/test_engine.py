@@ -19,6 +19,7 @@ from data_sources import (
     parse_cls_telegraph,
     parse_sina_kline,
     parse_sina_quotes,
+    parse_sina_sectors,
     parse_sina_zhibo,
     parse_tencent_kline,
     parse_tencent_minute,
@@ -381,13 +382,38 @@ class TestMultiSourceParsers(unittest.TestCase):
             "510300": {"code": "510300", "name": "沪深300ETF", "close": 4.182, "pre_close": 4.200, "chg": -0.018, "pct_chg": -0.43, "turnover_yi": 64.15},
         }
         warnings = []
-        with mock.patch("fetch_and_analyze.fetch_quotes_fallback", return_value=(mock_quotes, "tencent")):
-            market, src = fetch_live_market(None, "20261201", "2026-12-01", warnings)
+        mock_hot = [{"name": "电子器件", "pct_chg": 3.82, "tag": "领涨·光迅科技"}]
+        mock_cold = [{"name": "家用电器", "pct_chg": -2.85, "tag": "领跌"}]
+        with mock.patch("fetch_and_analyze.fetch_quotes_fallback", return_value=(mock_quotes, "tencent")), \
+             mock.patch("fetch_and_analyze.fetch_sectors_sina", return_value=(mock_hot, mock_cold, "sina")):
+            market, src, sec_src = fetch_live_market(None, "20261201", "2026-12-01", warnings)
         self.assertEqual(src, "tencent")
+        self.assertEqual(sec_src, "sina")
         self.assertIsNotNone(market)
         self.assertEqual(len(market["indices"]), 5)
         self.assertEqual(len(market["etf_radar"]), 2)
+        self.assertEqual(market["hot_sectors"][0]["name"], "电子器件")
+        self.assertEqual(market["cold_sectors"][0]["name"], "家用电器")
         self.assertAlmostEqual(market["turnover"]["total_yi"], 18995.65)
+
+    def test_parse_sina_sectors(self) -> None:
+        raw = (
+            'var S_Finance_bankuai_sinaindustry = {'
+            '"new_dzqj":"new_dzqj,电子器件,120,25.4,0.95,3.82,100000,500000000,sz002281,10.00,54.12,4.92,光迅科技",'
+            '"new_jsj":"new_jsj,计算机,180,20.1,0.58,2.94,90000,420000000,sz002261,10.01,28.68,2.61,拓维信息",'
+            '"new_jydq":"new_jydq,家用电器,60,18.2,-0.52,-2.85,50000,210000000,sz002242,-10.01,11.42,-1.27,九阳股份",'
+            '"new_gf":"new_gf,光伏设备,45,14.5,-0.28,-1.96,40000,180000000,sh600481,-9.98,6.22,-0.69,双良节能"'
+            '};'
+        )
+        hot, cold = parse_sina_sectors(raw, top_n=2)
+        self.assertEqual(len(hot), 2)
+        self.assertEqual(len(cold), 2)
+        self.assertEqual(hot[0]["name"], "电子器件")
+        self.assertAlmostEqual(hot[0]["pct_chg"], 3.82)
+        self.assertEqual(hot[0]["tag"], "领涨·光迅科技")
+        self.assertEqual(cold[0]["name"], "家用电器")
+        self.assertAlmostEqual(cold[0]["pct_chg"], -2.85)
+        self.assertEqual(cold[0]["tag"], "领跌")
 
 
 class TestRoleTagger(unittest.TestCase):

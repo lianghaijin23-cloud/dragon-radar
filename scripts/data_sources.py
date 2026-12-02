@@ -371,6 +371,76 @@ def parse_sina_zhibo(payload: Dict[str, Any]) -> List[Dict[str, str]]:
     return items
 
 
+def parse_sina_sectors(
+    text: str,
+    top_n: int = 5,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Parse response from https://vip.stock.finance.sina.com.cn/q/view/newSinaHy.php."""
+    m = re.search(r"S_Finance_bankuai_sinaindustry\s*=\s*(\{.*\})", text, re.S)
+    if not m:
+        return [], []
+    raw_json = m.group(1).rstrip().rstrip(";")
+    try:
+        mapping = json.loads(raw_json)
+    except json.JSONDecodeError:
+        return [], []
+
+    parsed: List[Dict[str, Any]] = []
+    for val in mapping.values():
+        parts = str(val).split(",")
+        if len(parts) < 6:
+            continue
+        name = parts[1].strip()
+        if not name:
+            continue
+        pct = round(_sf(parts[5]), 2)
+        lead_name = parts[12].strip() if len(parts) > 12 else ""
+        parsed.append({"name": name, "pct_chg": pct, "lead_name": lead_name})
+
+    if not parsed:
+        return [], []
+
+    desc = sorted(parsed, key=lambda x: -x["pct_chg"])
+    asc = sorted(parsed, key=lambda x: x["pct_chg"])
+
+    hot_sectors = [
+        {
+            "name": x["name"],
+            "pct_chg": x["pct_chg"],
+            "tag": f"领涨·{x['lead_name']}" if x["lead_name"] else "领涨",
+        }
+        for x in desc[:top_n]
+    ]
+    cold_sectors = [
+        {
+            "name": x["name"],
+            "pct_chg": x["pct_chg"],
+            "tag": "领跌",
+        }
+        for x in asc[:top_n]
+    ]
+    return hot_sectors, cold_sectors
+
+
+def fetch_sectors_sina(
+    top_n: int = 5,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], str]:
+    """Fetch hot & cold industry sectors from Sina newSinaHy.php."""
+    try:
+        text = _http_get_text(
+            "https://vip.stock.finance.sina.com.cn/q/view/newSinaHy.php",
+            headers={"Referer": "https://finance.sina.com.cn"},
+            timeout=8.0,
+            encoding="gbk",
+        )
+        hot, cold = parse_sina_sectors(text, top_n=top_n)
+        if hot or cold:
+            return hot, cold, "sina"
+    except Exception:  # noqa: BLE001
+        pass
+    return [], [], "none"
+
+
 # ---------------------------------------------------------------------------
 # Live Multi-Source Failover Fetchers
 # ---------------------------------------------------------------------------

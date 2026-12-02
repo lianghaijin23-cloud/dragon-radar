@@ -27,6 +27,7 @@ from data_sources import (
 )
 from fetch_and_analyze import collect_target_symbols, fetch_live_market, run_pipeline
 from news_classifier import classify_news_item
+from role_tagger import DEFAULT_PROFILES_PATH, RoleTagger
 from seat_matcher import (
     DEFAULT_SEATS_PATH,
     SeatMatcher,
@@ -389,6 +390,43 @@ class TestMultiSourceParsers(unittest.TestCase):
         self.assertAlmostEqual(market["turnover"]["total_yi"], 18995.65)
 
 
+class TestRoleTagger(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.tagger = RoleTagger(config_path=DEFAULT_PROFILES_PATH)
+
+    def test_stock_profiles_coverage_and_multi_attributes(self) -> None:
+        self.assertGreaterEqual(len(self.tagger.stocks), 80)
+        sanhua = self.tagger.get_profile("002050")
+        self.assertGreaterEqual(len(sanhua["concepts"]), 3)
+        self.assertIn("机器人与智驾低空", sanhua["themes"])
+        self.assertIn("新能源与战略资源", sanhua["themes"])
+        runhe = self.tagger.get_profile("300339")
+        self.assertIn("AI应用与鸿蒙信创", runhe["themes"])
+        self.assertIn("大金融与地产化债", runhe["themes"])
+
+    def test_assign_all_five_roles(self) -> None:
+        # 情绪龙头 (highest board >= 3)
+        self.assertIn(
+            "情绪龙头",
+            self.tagger.assign_roles("002197", boards=5, max_boards=5, theme_max_boards=5, turnover_yi=18.4),
+        )
+        # 板块龙头 (highest board in theme >= 2, not global max)
+        self.assertIn(
+            "板块龙头",
+            self.tagger.assign_roles("002708", boards=3, max_boards=5, theme_max_boards=3, turnover_yi=19.8),
+        )
+        # 行业龙头 + 容量中军
+        hc_roles = self.tagger.assign_roles("002371", boards=0, max_boards=5, theme_max_boards=5, turnover_yi=68.2, is_broken=True)
+        self.assertIn("行业龙头", hc_roles)
+        self.assertIn("容量中军", hc_roles)
+        # 跟风 (1板 small-turnover non-leader)
+        self.assertEqual(
+            self.tagger.assign_roles("002585", boards=1, max_boards=5, theme_max_boards=5, turnover_yi=9.85),
+            ["跟风"],
+        )
+
+
 class TestDemoAndSchema(unittest.TestCase):
     def test_demo_pipeline_and_json_schemas(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -402,6 +440,7 @@ class TestDemoAndSchema(unittest.TestCase):
                 "ladders.json",
                 "lhb.json",
                 "seats.json",
+                "stock_profiles.json",
                 "klines.json",
                 "news.json",
             ):
@@ -412,8 +451,10 @@ class TestDemoAndSchema(unittest.TestCase):
             ladders = json.loads((out_dir / "ladders.json").read_text(encoding="utf-8"))
             lhb = json.loads((out_dir / "lhb.json").read_text(encoding="utf-8"))
             seats = json.loads((out_dir / "seats.json").read_text(encoding="utf-8"))
+            profiles = json.loads((out_dir / "stock_profiles.json").read_text(encoding="utf-8"))
             klines = json.loads((out_dir / "klines.json").read_text(encoding="utf-8"))
             news = json.loads((out_dir / "news.json").read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(profiles["stocks"]), 80)
 
             # meta.json (including v3 sources_used)
             for key in ("updated_at", "trade_date", "mode", "source", "sources_used", "warnings"):
@@ -430,15 +471,32 @@ class TestDemoAndSchema(unittest.TestCase):
             self.assertAlmostEqual(market["turnover"]["total_yi"], 18995.65)
             self.assertEqual(market["breadth"]["limit_up"], 72)
 
-            # ladders.json
+            # ladders.json (v5: includes 首板 boards==1, concepts/themes/roles, broken_watch)
             self.assertEqual(ladders["max_boards"], 5)
             self.assertEqual(ladders["ladders"][0]["stocks"][0]["name"], "证通电子")
+            self.assertIn("情绪龙头", ladders["ladders"][0]["stocks"][0]["roles"])
+            boards_present = [g["boards"] for g in ladders["ladders"]]
+            self.assertIn(1, boards_present, "首板 (boards==1) must be in ladders.json")
+            first_board_grp = [g for g in ladders["ladders"] if g["boards"] == 1][0]
+            self.assertGreaterEqual(len(first_board_grp["stocks"]), 8)
+            for grp in ladders["ladders"]:
+                for st in grp["stocks"]:
+                    self.assertGreaterEqual(len(st["concepts"]), 1)
+                    self.assertGreaterEqual(len(st["themes"]), 1)
+                    self.assertGreaterEqual(len(st["roles"]), 1)
             for st in ladders["radar_688"]:
                 self.assertFalse(st["tradable"])
+            self.assertIn("broken_watch", ladders)
+            self.assertGreaterEqual(len(ladders["broken_watch"]), 5)
+            for bw in ladders["broken_watch"]:
+                for k in ("code", "name", "prev_boards", "pct_chg", "close", "turnover_yi", "concepts", "themes", "roles", "watch_type", "note"):
+                    self.assertIn(k, bw)
 
             # lhb.json
             by_name = {item["name"]: item for item in lhb["items"]}
             self.assertEqual(by_name["光迅科技"]["grade"], "S")
+            self.assertGreaterEqual(len(by_name["光迅科技"]["concepts"]), 2)
+            self.assertGreaterEqual(len(by_name["光迅科技"]["roles"]), 1)
             self.assertEqual(by_name["福晶科技"]["grade"], "S")
             self.assertEqual(by_name["超声电子"]["grade"], "S")
             self.assertEqual(by_name["拓维信息"]["grade"], "S")

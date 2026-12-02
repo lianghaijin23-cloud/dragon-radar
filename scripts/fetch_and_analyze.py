@@ -33,6 +33,7 @@ from data_sources import (
 )
 from demo_data import build_demo_dataset
 from news_classifier import classify_news_item
+from role_tagger import DEFAULT_PROFILES_PATH, RoleTagger
 from seat_matcher import (
     DEFAULT_SEATS_PATH,
     SeatMatcher,
@@ -408,8 +409,9 @@ def fetch_live_ladders(
     trade_date_ymd: str,
     trade_date_iso: str,
     warnings: List[str],
+    tagger: Optional[RoleTagger] = None,
 ) -> Tuple[Optional[Dict[str, Any]], Dict[str, Any]]:
-    """Fetch limit-up ladders, 688 radar, broken boards count, and limit-down list."""
+    """Fetch limit-up ladders (incl. 首板), 688 radar, broken_watch, and limit-down list."""
     stats: Dict[str, Any] = {
         "zt_count": None,
         "dt_count": None,
@@ -426,6 +428,7 @@ def fetch_live_ladders(
     except Exception as exc:  # noqa: BLE001
         warnings.append(f"涨停池获取失败: {exc}")
 
+    zb_df = None
     try:
         zb_df = retry_call(lambda: ak.stock_zt_pool_zbgc_em(date=trade_date_ymd), retries=1, label="zb_pool")
         stats["zb_count"] = int(len(zb_df))
@@ -458,6 +461,8 @@ def fetch_live_ladders(
     if zt_df is None:
         return None, stats
 
+    zt_codes = set(zt_df["代码"].astype(str).str.zfill(6).tolist())
+    prev_df = None
     try:
         prev_df = retry_call(
             lambda: ak.stock_zt_pool_previous_em(date=trade_date_ymd),
@@ -465,7 +470,6 @@ def fetch_live_ladders(
             label="prev_zt_pool",
         )
         if len(prev_df) > 0:
-            zt_codes = set(zt_df["代码"].astype(str).str.zfill(6).tolist())
             prev_codes = set(prev_df["代码"].astype(str).str.zfill(6).tolist())
             promoted = len(zt_codes & prev_codes)
             stats["promotion_rate"] = round((promoted / len(prev_codes)) * 100.0, 1)
@@ -505,30 +509,147 @@ def fetch_live_ladders(
                 }
             )
         else:
-            if boards >= 2:
-                risk_note = "高位临近异动红线，注意公告排雷" if abnormal_risk != "safe" else ""
-                grouped.setdefault(boards, []).append(
-                    {
-                        "code": code,
-                        "name": name,
-                        "board_type": board_type,
-                        "tradable": True,
-                        "pct_chg": pct_chg,
-                        "turnover_yi": turnover_yi,
-                        "sector": sector,
-                        "first_seal_time": first_seal,
-                        "open_count": open_count,
-                        "abnormal_10d_pct": approx_10d,
-                        "abnormal_risk": abnormal_risk,
-                        "risk_note": risk_note,
-                    }
-                )
-                max_boards = max(max_boards, boards)
+            risk_note = "高位临近异动红线，注意公告排雷" if abnormal_risk != "safe" else ""
+            grouped.setdefault(boards, []).append(
+                {
+                    "code": code,
+                    "name": name,
+                    "board_type": board_type,
+                    "tradable": True,
+                    "pct_chg": pct_chg,
+                    "turnover_yi": turnover_yi,
+                    "sector": sector,
+                    "first_seal_time": first_seal,
+                    "open_count": open_count,
+                    "abnormal_10d_pct": approx_10d,
+                    "abnormal_risk": abnormal_risk,
+                    "risk_note": risk_note,
+                }
+            )
+            max_boards = max(max_boards, boards)
 
     ladders_groups = []
     for b in sorted(grouped.keys(), reverse=True):
-        stocks = sorted(grouped[b], key=lambda x: -x["turnover_yi"])
+        stocks = sorted(
+            grouped[b],
+            key=lambda x: (-x["turnover_yi"], x.get("first_seal_time") or "15:00:00"),
+        )
+        # Cap 首板 (boards == 1) at top 35 so JSON stays crisp on mobile
+        if b == 1:
+            stocks = stocks[:35]
         ladders_groups.append({"boards": b, "count": len(stocks), "stocks": stocks})
+
+    # Build broken_watch from previous limit-up pool + today's broken-board pool
+    broken_candidates: Dict[str, Dict[str, Any]] = {}
+    if prev_df is not None and not prev_df.empty:
+        for _, r in prev_df.iterrows():
+            code = str(r.get("代码", "")).zfill(6)
+            if code in zt_codes:
+                continue
+            board_type, tradable = classify_board(code)
+            prev_b = max(safe_int(r.get("昨日连板数"), 1), 1)
+            pct = round(safe_float(r.get("涨跌幅")), 2)
+            close_p = round(safe_float(r.get("最新价")), 2)
+            amt_yi = round(safe_float(r.get("成交额")) / 1e8, 2)
+            sector = str(r.get("所属行业", ""))
+            broken_candidates[code] = {
+                "code": code,
+                "name": str(r.get("名称", "")),
+                "board_type": board_type,
+                "tradable": tradable,
+                "prev_boards": prev_b,
+                "pct_chg": pct,
+                "close": close_p,
+                "turnover_yi": amt_yi,
+                "sector": sector,
+                "from_zb": False,
+            }
+
+    if zb_df is not None and not zb_df.empty:
+        for _, r in zb_df.iterrows():
+            code = str(r.get("代码", "")).zfill(6)
+            if code in zt_codes:
+                continue
+            board_type, tradable = classify_board(code)
+            pct = round(safe_float(r.get("涨跌幅")), 2)
+            close_p = round(safe_float(r.get("最新价")), 2)
+            amt_yi = round(safe_float(r.get("成交额")) / 1e8, 2)
+            sector = str(r.get("所属行业", ""))
+            if code in broken_candidates:
+                broken_candidates[code]["from_zb"] = True
+            else:
+                broken_candidates[code] = {
+                    "code": code,
+                    "name": str(r.get("名称", "")),
+                    "board_type": board_type,
+                    "tradable": tradable,
+                    "prev_boards": 1,
+                    "pct_chg": pct,
+                    "close": close_p,
+                    "turnover_yi": amt_yi,
+                    "sector": sector,
+                    "from_zb": True,
+                }
+
+    # Cross-check with Tencent live quotes so close/pct_chg/turnover are fresh
+    if broken_candidates:
+        try:
+            q_map, _ = fetch_quotes_fallback(list(broken_candidates.keys())[:45], is_index=False)
+            for c, item in broken_candidates.items():
+                q = q_map.get(c)
+                if q and q.get("close", 0) > 0:
+                    item["close"] = q["close"]
+                    item["pct_chg"] = q["pct_chg"]
+                    if q.get("turnover_yi", 0) > 0:
+                        item["turnover_yi"] = q["turnover_yi"]
+        except Exception:  # noqa: BLE001
+            pass
+
+    known_profiles = tagger.stocks if tagger else {}
+    broken_watch: List[Dict[str, Any]] = []
+    for c, item in broken_candidates.items():
+        if not item["tradable"] or item["pct_chg"] <= -6.5:
+            continue
+        is_interesting = (
+            item["prev_boards"] >= 2
+            or item["turnover_yi"] >= 15.0
+            or c in known_profiles
+        )
+        if not is_interesting:
+            continue
+        if item["prev_boards"] >= 3 and item["pct_chg"] > -2.0:
+            wtype = "主动绕异动"
+            note = f"昨{item['prev_boards']}板高位控幅换手，观察绕异动弱转强"
+        elif item["from_zb"] and item["pct_chg"] >= 2.0:
+            wtype = "炸板强承接"
+            note = f"盘中炸板仍稳于+{item['pct_chg']:.1f}%，资金承接扎实"
+        elif item["turnover_yi"] >= 25.0 and item["pct_chg"] >= 0:
+            wtype = "趋势断板承接"
+            note = "大容量中军断板放量收红，关注回踩5日线低吸"
+        else:
+            wtype = "断板反包观察"
+            note = f"昨{item['prev_boards']}板断板换手未核按钮，观察次日主线反包"
+        broken_watch.append(
+            {
+                "code": item["code"],
+                "name": item["name"],
+                "board_type": item["board_type"],
+                "tradable": item["tradable"],
+                "prev_boards": item["prev_boards"],
+                "pct_chg": item["pct_chg"],
+                "close": item["close"],
+                "turnover_yi": item["turnover_yi"],
+                "sector": item["sector"],
+                "watch_type": wtype,
+                "note": note,
+            }
+        )
+
+    broken_watch.sort(key=lambda x: (-x["prev_boards"], -x["turnover_yi"]))
+    broken_watch = broken_watch[:15]
+
+    if tagger is not None:
+        tagger.enrich_ladders(ladders_groups, radar_688, limit_down_list=dt_list, broken_watch=broken_watch)
 
     return (
         {
@@ -538,6 +659,7 @@ def fetch_live_ladders(
             "ladders": ladders_groups,
             "radar_688": radar_688,
             "limit_down_list": dt_list,
+            "broken_watch": broken_watch,
         },
         stats,
     )
@@ -696,6 +818,8 @@ def collect_target_symbols(
         for grp in ladders_data.get("ladders", []):
             for st in grp.get("stocks", []):
                 add(st["code"], st["name"], st.get("board_type", "主板"))
+        for st in ladders_data.get("broken_watch", []):
+            add(st["code"], st["name"], st.get("board_type", "主板"))
         for st in ladders_data.get("radar_688", []):
             add(st["code"], st["name"], st.get("board_type", "科创板"))
         for st in ladders_data.get("limit_down_list", []):
@@ -849,11 +973,15 @@ def run_pipeline(
     out_dir: Path,
     seats_path: Path,
     date_override: Optional[str] = None,
+    profiles_path: Path = DEFAULT_PROFILES_PATH,
 ) -> int:
     """Execute the full fetch/analyze pipeline and write JSON outputs."""
     out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(seats_path, out_dir / "seats.json")
+    if profiles_path.exists():
+        shutil.copy2(profiles_path, out_dir / "stock_profiles.json")
     matcher = SeatMatcher(config_path=seats_path)
+    tagger = RoleTagger(config_path=profiles_path)
 
     if mode == "demo":
         dataset = build_demo_dataset(matcher)
@@ -878,7 +1006,9 @@ def run_pipeline(
     trade_date_ymd = get_latest_trade_date(ak, date_override=date_override)
     trade_date_iso = f"{trade_date_ymd[0:4]}-{trade_date_ymd[4:6]}-{trade_date_ymd[6:8]}"
 
-    ladders_data, ladder_stats = fetch_live_ladders(ak, trade_date_ymd, trade_date_iso, warnings)
+    ladders_data, ladder_stats = fetch_live_ladders(
+        ak, trade_date_ymd, trade_date_iso, warnings, tagger=tagger
+    )
     market_data, indices_src = fetch_live_market(
         ak,
         trade_date_ymd,
@@ -890,6 +1020,13 @@ def run_pipeline(
         promotion_rate=ladder_stats["promotion_rate"],
     )
     lhb_data, lhb_src = fetch_live_lhb(ak, trade_date_ymd, trade_date_iso, matcher, warnings)
+    if lhb_data is not None:
+        ladder_roles_map: Dict[str, List[str]] = {}
+        if ladders_data:
+            for grp in ladders_data.get("ladders", []):
+                for st in grp.get("stocks", []):
+                    ladder_roles_map[st["code"]] = st.get("roles", [])
+        tagger.enrich_lhb_items(lhb_data.get("items", []), ladder_roles_map=ladder_roles_map)
     news_data, news_src = fetch_live_news(ak, warnings)
 
     # Use live or existing ladders/lhb/market to determine symbols for K-line & intraday fetch

@@ -176,6 +176,7 @@ export default function App() {
               {activeTab === 'ladders' && (
                 <LaddersTab
                   ladders={data.ladders}
+                  stockProfiles={data.stockProfiles}
                   onRetry={refresh}
                   isWatchlisted={isWatchlisted}
                   onToggleWatchlist={toggleWatchlist}
@@ -185,6 +186,7 @@ export default function App() {
               {activeTab === 'lhb' && (
                 <LhbTab
                   lhb={data.lhb}
+                  stockProfiles={data.stockProfiles}
                   onRetry={refresh}
                   isWatchlisted={isWatchlisted}
                   onToggleWatchlist={toggleWatchlist}

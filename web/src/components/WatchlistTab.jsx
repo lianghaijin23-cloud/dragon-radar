@@ -14,6 +14,11 @@ import {
 } from '../utils/format';
 import { inferBoardType } from '../hooks/useWatchlist';
 import { EmptyState } from './EmptyState';
+import {
+  resolveStockAttributes,
+  RoleBadges,
+  ConceptPills,
+} from './StockBadges';
 
 export function WatchlistTab({
   watchlist,
@@ -273,6 +278,10 @@ export function WatchlistTab({
               const closeVal = live.close;
               const pctVal = live.pct_chg;
               const isEtf = boardType === 'ETF';
+              const attrs = resolveStockAttributes(
+                { code: item.code, ...live },
+                data?.stockProfiles
+              );
 
               return (
                 <div
@@ -309,6 +318,7 @@ export function WatchlistTab({
                       <span className="text-sm font-bold text-slate-100 truncate">
                         {name}
                       </span>
+                      <RoleBadges roles={attrs.roles} />
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded border ${
                           boardType === '科创雷达'
@@ -321,6 +331,11 @@ export function WatchlistTab({
                         {boardType}
                       </span>
                     </div>
+                    {attrs.concepts.length > 0 && (
+                      <div className="flex items-center gap-1 flex-wrap mt-1">
+                        <ConceptPills concepts={attrs.concepts} max={3} />
+                      </div>
+                    )}
                     <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
                       <span className="tabular-nums">{item.code}</span>
                       {item.source && (

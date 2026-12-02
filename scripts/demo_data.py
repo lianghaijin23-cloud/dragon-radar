@@ -7,6 +7,7 @@ import hashlib
 import random
 from typing import Any, Dict, List
 
+from role_tagger import DEFAULT_PROFILES_PATH, RoleTagger
 from seat_matcher import (
     SeatMatcher,
     classify_board,
@@ -575,10 +576,119 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
                 ),
             ],
         },
+        {
+            "boards": 1,
+            "stocks": [
+                make_ladder_stock(
+                    "002050", "三花智控", 1, 10.00, 58.40, "人形机器人/汽配",
+                    "09:52:10", 0, 14.2, "机器人+特斯拉链双属性中军放量首板突破",
+                ),
+                make_ladder_stock(
+                    "600111", "北方稀土", 1, 10.02, 49.30, "稀土永磁",
+                    "10:14:05", 0, 13.8, "轻稀土行业龙头放量启动首板",
+                ),
+                make_ladder_stock(
+                    "000002", "万科A", 1, 10.04, 44.15, "房地产/化债",
+                    "10:28:40", 1, 12.6, "地产核心中军政策预期驱动涨停",
+                ),
+                make_ladder_stock(
+                    "300058", "蓝色光标", 1, 20.00, 52.80, "AI应用/传媒",
+                    "11:02:18", 1, 24.5, "20cm AI营销应用容量中军首板",
+                ),
+                make_ladder_stock(
+                    "000733", "振华科技", 1, 10.00, 21.60, "军工电子/商业航天",
+                    "10:36:22", 0, 11.4, "军工电子+商业航天行业龙头首板",
+                ),
+                make_ladder_stock(
+                    "600392", "盛和资源", 1, 10.01, 26.40, "稀土永磁",
+                    "10:48:15", 1, 13.1, "稀土板块中军协同涨停",
+                ),
+                make_ladder_stock(
+                    "001696", "宗申动力", 1, 10.03, 28.90, "低空经济",
+                    "13:18:04", 1, 15.2, "低空航发人气标的放量首板",
+                ),
+                make_ladder_stock(
+                    "002585", "双星新材", 1, 10.06, 9.85, "光学膜/固态电池",
+                    "13:55:12", 1, 11.8, "多属性低位首板补涨跟风",
+                ),
+                make_ladder_stock(
+                    "002657", "中科金财", 1, 10.02, 12.40, "金融科技/AI应用",
+                    "14:22:30", 2, 14.0, "尾盘跟随AI应用与互金情绪封板",
+                ),
+            ],
+        },
     ]
 
     for grp in ladders_groups:
         grp["count"] = len(grp["stocks"])
+
+    broken_watch = [
+        {
+            "code": "002371",
+            "name": "北方华创",
+            "board_type": "主板",
+            "tradable": True,
+            "prev_boards": 2,
+            "pct_chg": 3.45,
+            "close": 412.50,
+            "turnover_yi": 68.20,
+            "sector": "半导体设备",
+            "watch_type": "趋势断板承接",
+            "note": "昨日涨停今日放量换手收红，机构承接强，关注回踩5日线低吸",
+        },
+        {
+            "code": "300339",
+            "name": "润和软件",
+            "board_type": "创业板",
+            "tradable": True,
+            "prev_boards": 2,
+            "pct_chg": 4.82,
+            "close": 56.40,
+            "turnover_yi": 82.60,
+            "sector": "华为鸿蒙/金融科技",
+            "watch_type": "断板反包观察",
+            "note": "鸿蒙+互金双属性20cm高人气中军，断板放量收阳具备强反包基因",
+        },
+        {
+            "code": "603960",
+            "name": "克来机电",
+            "board_type": "主板",
+            "tradable": True,
+            "prev_boards": 4,
+            "pct_chg": 1.65,
+            "close": 31.42,
+            "turnover_yi": 29.80,
+            "sector": "人形机器人/工业母机",
+            "watch_type": "主动绕异动",
+            "note": "4连板后主动控幅收小红盘绕开10日严重异动红线，盯紧次日弱转强",
+        },
+        {
+            "code": "000636",
+            "name": "风华高科",
+            "board_type": "主板",
+            "tradable": True,
+            "prev_boards": 1,
+            "pct_chg": 5.18,
+            "close": 16.85,
+            "turnover_yi": 22.40,
+            "sector": "MLCC/被动元件",
+            "watch_type": "炸板强承接",
+            "note": "盘中冲板受缩量环境影响炸板，尾盘稳住+5%上方，承接扎实",
+        },
+        {
+            "code": "002456",
+            "name": "欧菲光",
+            "board_type": "主板",
+            "tradable": True,
+            "prev_boards": 2,
+            "pct_chg": -1.85,
+            "close": 14.32,
+            "turnover_yi": 54.10,
+            "sector": "华为手机/消费电子",
+            "watch_type": "断板反包观察",
+            "note": "多属性超级人气大票，缩量回踩5日线未破位，观察主线回流反包",
+        },
+    ]
 
     radar_688 = [
         {
@@ -616,6 +726,9 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         },
     ]
 
+    tagger = RoleTagger(config_path=DEFAULT_PROFILES_PATH)
+    tagger.enrich_ladders(ladders_groups, radar_688, limit_down_list, broken_watch)
+
     ladders = {
         "trade_date": trade_date,
         "max_boards": 5,
@@ -623,6 +736,7 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "ladders": ladders_groups,
         "radar_688": radar_688,
         "limit_down_list": limit_down_list,
+        "broken_watch": broken_watch,
     }
 
     # 3. LHB data
@@ -814,6 +928,12 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         )
     )
 
+    ladder_roles_map: Dict[str, List[str]] = {}
+    for grp in ladders_groups:
+        for st in grp["stocks"]:
+            ladder_roles_map[st["code"]] = st.get("roles", [])
+    tagger.enrich_lhb_items(lhb_items, ladder_roles_map=ladder_roles_map)
+
     lhb = {
         "trade_date": trade_date,
         "summary": {
@@ -836,7 +956,18 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "688041": 136.85,
         "300663": 14.24,
         "600481": 6.22,
+        "002050": 27.94,
+        "600111": 24.16,
+        "000002": 9.32,
+        "300058": 11.40,
+        "000733": 52.80,
+        "600392": 13.48,
+        "001696": 26.85,
+        "002585": 7.34,
+        "002657": 24.60,
     }
+    for bw in broken_watch:
+        demo_close_map[bw["code"]] = float(bw["close"])
     for item in lhb_items:
         demo_close_map[item["code"]] = float(item["close"])
     for etf in market["etf_radar"]:
@@ -868,6 +999,21 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
                 "pct_chg": float(st["pct_chg"]),
                 "boards": 1 if float(st["pct_chg"]) >= 19.5 else 0,
                 "first_seal_time": "10:36:14" if float(st["pct_chg"]) >= 19.5 else "",
+                "is_etf": False,
+                "is_limit_down": False,
+            },
+        )
+    for st in broken_watch:
+        kline_specs.setdefault(
+            st["code"],
+            {
+                "code": st["code"],
+                "name": st["name"],
+                "board_type": st["board_type"],
+                "close": float(st["close"]),
+                "pct_chg": float(st["pct_chg"]),
+                "boards": 0,
+                "first_seal_time": "",
                 "is_etf": False,
                 "is_limit_down": False,
             },

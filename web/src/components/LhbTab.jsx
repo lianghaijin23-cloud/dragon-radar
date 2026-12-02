@@ -20,6 +20,11 @@ import {
   isStock688,
 } from '../utils/format';
 import { EmptyState } from './EmptyState';
+import {
+  resolveStockAttributes,
+  RoleBadges,
+  ConceptPills,
+} from './StockBadges';
 
 function getGradeStyle(grade) {
   const g = String(grade || '').toUpperCase().trim();
@@ -133,6 +138,7 @@ function SeatTable({ title, seats, side }) {
 
 export function LhbTab({
   lhb,
+  stockProfiles,
   onRetry,
   isWatchlisted,
   onToggleWatchlist,
@@ -299,6 +305,7 @@ export function LhbTab({
               });
 
             const starred = item.code ? isWatchlisted?.(item.code) : false;
+            const attrs = resolveStockAttributes(item, stockProfiles);
 
             return (
               <article
@@ -334,6 +341,7 @@ export function LhbTab({
                           <span className="text-[11px] text-slate-400 tabular-nums">
                             {item.code}
                           </span>
+                          <RoleBadges roles={attrs.roles} />
                           {item.board_type && (
                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/70">
                               {item.board_type}
@@ -345,6 +353,11 @@ export function LhbTab({
                             </span>
                           )}
                         </div>
+                        {attrs.concepts.length > 0 && (
+                          <div className="flex items-center gap-1 flex-wrap mt-1">
+                            <ConceptPills concepts={attrs.concepts} max={4} />
+                          </div>
+                        )}
                         {/* Key Metrics Row */}
                         <div className="flex items-center gap-3 mt-1.5 text-[11px] tabular-nums flex-wrap">
                           <div>

@@ -9,6 +9,7 @@ const ENDPOINTS = {
   seats: './data/seats.json',
   klines: './data/klines.json',
   news: './data/news.json',
+  stockProfiles: './data/stock_profiles.json',
 };
 
 const WATCHLIST_STORAGE_KEY = 'dragon_radar_watchlist_v1';
@@ -168,11 +169,28 @@ function applyLiveOverlay(baseData, quotesBySym) {
         })
       : nextLadders.limit_down_list;
 
+    const nextBrokenWatch = Array.isArray(nextLadders.broken_watch)
+      ? nextLadders.broken_watch.map((st) => {
+          const q = getStockQuote(st.code);
+          if (!q) return st;
+          return {
+            ...st,
+            close: q.price,
+            pct_chg: q.pctChg ?? st.pct_chg,
+            turnover_yi:
+              q.turnoverYi > 0
+                ? Number(q.turnoverYi.toFixed(2))
+                : st.turnover_yi,
+          };
+        })
+      : nextLadders.broken_watch;
+
     nextLadders = {
       ...nextLadders,
       ladders: nextGroups,
       radar_688: nextRadar688,
       limit_down_list: nextLimitDown,
+      broken_watch: nextBrokenWatch,
     };
   }
 
@@ -215,6 +233,7 @@ export function useRadarData() {
     seats: null,
     klines: null,
     news: null,
+    stockProfiles: null,
   });
   const [liveQuotes, setLiveQuotes] = useState({});
   const [isLiveOverlay, setIsLiveOverlay] = useState(false);
@@ -287,6 +306,11 @@ export function useRadarData() {
         if (st?.code) symbols.push(toTencentSymbol(st.code, false));
       });
     }
+    if (Array.isArray(nextData.ladders?.broken_watch)) {
+      nextData.ladders.broken_watch.forEach((st) => {
+        if (st?.code) symbols.push(toTencentSymbol(st.code, false));
+      });
+    }
     if (Array.isArray(nextData.lhb?.items)) {
       nextData.lhb.items.forEach((st) => {
         if (st?.code) symbols.push(toTencentSymbol(st.code, false));
@@ -321,6 +345,7 @@ export function useRadarData() {
         seats: nextData.seats ?? prev.seats,
         klines: nextData.klines ?? prev.klines,
         news: nextData.news ?? prev.news,
+        stockProfiles: nextData.stockProfiles ?? prev.stockProfiles,
       };
       if (!hasLive) return combined;
       const { merged } = applyLiveOverlay(combined, quotesBySym);

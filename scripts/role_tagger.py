@@ -1,0 +1,321 @@
+"""Multi-attribute stock profile enrichment and dynamic role tagging engine."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+DEFAULT_PROFILES_PATH = Path(__file__).resolve().parent.parent / "config" / "stock_profiles.json"
+
+SECTOR_TO_THEME_RULES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    (
+        "AI算力与芯片链",
+        (
+            "算力",
+            "CPO",
+            "光模块",
+            "光芯片",
+            "光学",
+            "半导体",
+            "芯片",
+            "PCB",
+            "服务器",
+            "液冷",
+            "消费电子",
+            "光刻",
+            "封装",
+        ),
+    ),
+    (
+        "AI应用与鸿蒙信创",
+        (
+            "鸿蒙",
+            "信创",
+            "软件",
+            "计算机",
+            "AI应用",
+            "大模型",
+            "传媒",
+            "游戏",
+            "短剧",
+            "营销",
+            "金融科技",
+            "数据库",
+        ),
+    ),
+    (
+        "机器人与智驾低空",
+        (
+            "机器人",
+            "减速器",
+            "轴承",
+            "工业母机",
+            "汽车",
+            "汽配",
+            "智能驾驶",
+            "机械",
+            "自动化",
+            "低空",
+            "飞行汽车",
+            "eVTOL",
+            "商业航天",
+            "航天",
+            "卫星",
+            "雷达",
+            "无人机",
+        ),
+    ),
+    (
+        "新能源与战略资源",
+        (
+            "稀土",
+            "永磁",
+            "锂",
+            "固态电池",
+            "光伏",
+            "储能",
+            "风电",
+            "新能源",
+            "黄金",
+            "有色",
+            "煤炭",
+            "石油",
+            "化工",
+            "金属",
+            "MLCC",
+            "被动元件",
+            "电网",
+        ),
+    ),
+    (
+        "大金融与地产化债",
+        ("金融", "券商", "证券", "银行", "保险", "地产", "房地产", "建筑", "基建", "化债", "水泥"),
+    ),
+    (
+        "大消费与医药健康",
+        ("消费", "家电", "白酒", "食品", "饮料", "零售", "旅游", "医药", "医疗", "生物", "中药", "农业"),
+    ),
+)
+
+
+def map_sector_to_themes(sector: str) -> List[str]:
+    """Infer one or more canonical upstream-downstream supply-chain themes from a raw sector string."""
+    s = str(sector or "").strip()
+    if not s:
+        return ["其他独立题材"]
+    matched: List[str] = []
+    for theme_name, keywords in SECTOR_TO_THEME_RULES:
+        if any(kw in s for kw in keywords):
+            matched.append(theme_name)
+    return matched or ["其他独立题材"]
+
+
+def _split_sector_concepts(sector: str) -> List[str]:
+    raw = str(sector or "").strip()
+    if not raw:
+        return []
+    parts = [p.strip() for p in raw.replace("、", "/").replace(",", "/").split("/") if p.strip()]
+    return parts[:3]
+
+
+class RoleTagger:
+    """Enriches stocks with multi-attribute concepts/themes and dynamic roles."""
+
+    def __init__(
+        self,
+        profiles_config: Optional[Dict[str, Any]] = None,
+        config_path: Optional[Path] = None,
+    ):
+        if profiles_config is not None:
+            self.config = profiles_config
+        else:
+            path = Path(config_path) if config_path else DEFAULT_PROFILES_PATH
+            with path.open("r", encoding="utf-8") as f:
+                self.config = json.load(f)
+        self.stocks: Dict[str, Dict[str, Any]] = self.config.get("stocks", {})
+
+    def get_profile(self, code: str, sector: str = "") -> Dict[str, Any]:
+        """Return multi-attribute concepts, themes, base_roles, and note for a stock."""
+        c = str(code).strip().zfill(6)
+        prof = self.stocks.get(c)
+        if prof:
+            return {
+                "concepts": list(prof.get("concepts", [])),
+                "themes": list(prof.get("themes", [])),
+                "base_roles": list(prof.get("base_roles", [])),
+                "note": str(prof.get("note", "")),
+            }
+        inferred_themes = map_sector_to_themes(sector)
+        inferred_concepts = _split_sector_concepts(sector) or inferred_themes[:1]
+        return {
+            "concepts": inferred_concepts,
+            "themes": inferred_themes,
+            "base_roles": [],
+            "note": "",
+        }
+
+    def assign_roles(
+        self,
+        code: str,
+        boards: int = 0,
+        max_boards: int = 1,
+        theme_max_boards: int = 1,
+        turnover_yi: float = 0.0,
+        first_seal_time: str = "",
+        is_earliest_top_in_theme: bool = False,
+        is_broken: bool = False,
+        sector: str = "",
+    ) -> List[str]:
+        """Assign 1–2 crisp roles from: 情绪龙头 / 板块龙头 / 行业龙头 / 容量中军 / 跟风."""
+        prof = self.get_profile(code, sector=sector)
+        base_roles = prof["base_roles"]
+        roles: List[str] = []
+
+        if not is_broken:
+            if boards >= 3 and max_boards >= 3 and boards == max_boards:
+                roles.append("情绪龙头")
+            if (
+                boards >= 2
+                and theme_max_boards >= 2
+                and (boards == theme_max_boards or is_earliest_top_in_theme)
+                and "情绪龙头" not in roles
+            ):
+                roles.append("板块龙头")
+
+        if "行业龙头" in base_roles:
+            roles.append("行业龙头")
+
+        if turnover_yi >= 25.0 or "容量中军" in base_roles:
+            roles.append("容量中军")
+
+        # Keep at most 2 highest-priority badges
+        if roles:
+            return roles[:2]
+
+        # Follower fallback for lower-board / small-turnover non-leaders
+        return ["跟风"]
+
+    def enrich_ladders(
+        self,
+        ladders_groups: List[Dict[str, Any]],
+        radar_688: List[Dict[str, Any]],
+        limit_down_list: List[Dict[str, Any]],
+        broken_watch: List[Dict[str, Any]],
+    ) -> None:
+        """Mutate ladder groups, 688 radar, limit-down, and broken_watch in place with concepts, themes, roles."""
+        # First pass: compute global max_boards and per-theme max_boards + earliest seal at top height
+        max_boards = 1
+        theme_max: Dict[str, int] = {}
+        theme_earliest_seal: Dict[str, Tuple[int, str]] = {}
+
+        for grp in ladders_groups:
+            b = int(grp.get("boards", 1))
+            max_boards = max(max_boards, b)
+            for st in grp.get("stocks", []):
+                prof = self.get_profile(st["code"], sector=st.get("sector", ""))
+                st["concepts"] = prof["concepts"]
+                st["themes"] = prof["themes"]
+                seal = str(st.get("first_seal_time") or "15:00:00")
+                for th in prof["themes"]:
+                    prev_b = theme_max.get(th, 0)
+                    if b > prev_b:
+                        theme_max[th] = b
+                        theme_earliest_seal[th] = (b, seal)
+                    elif b == prev_b:
+                        cur_b, cur_seal = theme_earliest_seal.get(th, (b, "15:00:00"))
+                        if seal < cur_seal:
+                            theme_earliest_seal[th] = (cur_b, seal)
+
+        # Second pass: assign roles to ladder stocks
+        for grp in ladders_groups:
+            b = int(grp.get("boards", 1))
+            for st in grp.get("stocks", []):
+                themes = st.get("themes") or ["其他热点"]
+                th_max = max((theme_max.get(th, b) for th in themes), default=b)
+                seal = str(st.get("first_seal_time") or "15:00:00")
+                is_earliest = any(
+                    theme_earliest_seal.get(th) == (b, seal) for th in themes
+                )
+                st["roles"] = self.assign_roles(
+                    code=st["code"],
+                    boards=b,
+                    max_boards=max_boards,
+                    theme_max_boards=th_max,
+                    turnover_yi=float(st.get("turnover_yi", 0.0)),
+                    first_seal_time=seal,
+                    is_earliest_top_in_theme=is_earliest,
+                    is_broken=False,
+                    sector=st.get("sector", ""),
+                )
+
+        # Enrich 688 radar
+        for st in radar_688:
+            prof = self.get_profile(st["code"], sector=st.get("sector", ""))
+            st["concepts"] = prof["concepts"]
+            st["themes"] = prof["themes"]
+            st["roles"] = self.assign_roles(
+                code=st["code"],
+                boards=1 if float(st.get("pct_chg", 0.0)) >= 19.5 else 0,
+                max_boards=max_boards,
+                theme_max_boards=2,
+                turnover_yi=float(st.get("turnover_yi", 0.0)),
+                is_broken=False,
+                sector=st.get("sector", ""),
+            )
+
+        # Enrich limit-down list
+        for st in limit_down_list:
+            prof = self.get_profile(st["code"], sector=st.get("sector", ""))
+            st["concepts"] = prof["concepts"]
+            st["themes"] = prof["themes"]
+            st["roles"] = self.assign_roles(
+                code=st["code"],
+                boards=0,
+                max_boards=max_boards,
+                theme_max_boards=1,
+                turnover_yi=float(st.get("turnover_yi", 0.0)),
+                is_broken=True,
+                sector=st.get("sector", ""),
+            )
+
+        # Enrich broken_watch
+        for st in broken_watch:
+            prof = self.get_profile(st["code"], sector=st.get("sector", ""))
+            if not st.get("concepts"):
+                st["concepts"] = prof["concepts"]
+            if not st.get("themes"):
+                st["themes"] = prof["themes"]
+            if not st.get("roles"):
+                st["roles"] = self.assign_roles(
+                    code=st["code"],
+                    boards=0,
+                    max_boards=max_boards,
+                    theme_max_boards=1,
+                    turnover_yi=float(st.get("turnover_yi", 0.0)),
+                    is_broken=True,
+                    sector=st.get("sector", ""),
+                )
+
+    def enrich_lhb_items(
+        self,
+        lhb_items: List[Dict[str, Any]],
+        ladder_roles_map: Optional[Dict[str, List[str]]] = None,
+    ) -> None:
+        """Attach multi-attribute concepts, themes, and roles to every LHB item."""
+        for item in lhb_items:
+            code = str(item["code"]).strip().zfill(6)
+            prof = self.get_profile(code)
+            item["concepts"] = prof["concepts"]
+            item["themes"] = prof["themes"]
+            if ladder_roles_map and code in ladder_roles_map:
+                item["roles"] = list(ladder_roles_map[code])
+            else:
+                item["roles"] = self.assign_roles(
+                    code=code,
+                    boards=1 if float(item.get("pct_chg", 0.0)) >= 9.8 else 0,
+                    max_boards=5,
+                    theme_max_boards=2,
+                    turnover_yi=float(item.get("turnover_yi", 0.0)),
+                    is_broken=float(item.get("pct_chg", 0.0)) < 9.5,
+                )

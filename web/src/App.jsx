@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useRadarData } from './hooks/useRadarData';
 import { useWatchlist } from './hooks/useWatchlist';
 import { PasscodeGate } from './components/PasscodeGate';
@@ -19,6 +19,72 @@ export default function App() {
   const [lockTrigger, setLockTrigger] = useState(0);
   const [selectedStock, setSelectedStock] = useState(null);
   const [installPromptEvent, setInstallPromptEvent] = useState(null);
+
+  const klineOpenRef = useRef(false);
+  const settingsOpenRef = useRef(false);
+  klineOpenRef.current = Boolean(selectedStock);
+  settingsOpenRef.current = settingsOpen;
+
+  const openKline = useCallback((stock) => {
+    if (!stock) return;
+    if (typeof window !== 'undefined' && window.history) {
+      if (!klineOpenRef.current) {
+        window.history.pushState(
+          { dragonModal: 'kline', code: stock.code || '' },
+          ''
+        );
+      } else {
+        window.history.replaceState(
+          { dragonModal: 'kline', code: stock.code || '' },
+          ''
+        );
+      }
+    }
+    setSelectedStock(stock);
+  }, []);
+
+  const closeKline = useCallback(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.history?.state?.dragonModal === 'kline'
+    ) {
+      window.history.back();
+      return;
+    }
+    setSelectedStock(null);
+  }, []);
+
+  const openSettings = useCallback(() => {
+    if (typeof window !== 'undefined' && window.history) {
+      if (!settingsOpenRef.current) {
+        window.history.pushState({ dragonModal: 'settings' }, '');
+      }
+    }
+    setSettingsOpen(true);
+  }, []);
+
+  const closeSettings = useCallback(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.history?.state?.dragonModal === 'settings'
+    ) {
+      window.history.back();
+      return;
+    }
+    setSettingsOpen(false);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      if (klineOpenRef.current) {
+        setSelectedStock(null);
+      } else if (settingsOpenRef.current) {
+        setSettingsOpen(false);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     const handler = (e) => {
@@ -78,7 +144,7 @@ export default function App() {
           tradeDateFallback={tradeDateFallback}
           refreshing={refreshing}
           onRefresh={refresh}
-          onOpenSettings={() => setSettingsOpen(true)}
+          onOpenSettings={openSettings}
         />
 
         <main className="flex-1 w-full max-w-lg mx-auto px-3.5 pt-3 pb-24">
@@ -93,7 +159,7 @@ export default function App() {
                   onRetry={refresh}
                   isWatchlisted={isWatchlisted}
                   onToggleWatchlist={toggleWatchlist}
-                  onOpenKline={setSelectedStock}
+                  onOpenKline={openKline}
                   onGoNews={() => goTab('news')}
                 />
               )}
@@ -103,7 +169,7 @@ export default function App() {
                   onRetry={refresh}
                   isWatchlisted={isWatchlisted}
                   onToggleWatchlist={toggleWatchlist}
-                  onOpenKline={setSelectedStock}
+                  onOpenKline={openKline}
                 />
               )}
               {activeTab === 'lhb' && (
@@ -112,7 +178,7 @@ export default function App() {
                   onRetry={refresh}
                   isWatchlisted={isWatchlisted}
                   onToggleWatchlist={toggleWatchlist}
-                  onOpenKline={setSelectedStock}
+                  onOpenKline={openKline}
                 />
               )}
               {activeTab === 'news' && (
@@ -125,7 +191,7 @@ export default function App() {
                   onAdd={addWatchlist}
                   onAddMany={addManyWatchlist}
                   onRemove={removeWatchlist}
-                  onOpenKline={setSelectedStock}
+                  onOpenKline={openKline}
                 />
               )}
             </>
@@ -143,12 +209,12 @@ export default function App() {
           klinesData={data.klines}
           isWatchlisted={isWatchlisted}
           onToggleWatchlist={toggleWatchlist}
-          onClose={() => setSelectedStock(null)}
+          onClose={closeKline}
         />
 
         <SettingsModal
           open={settingsOpen}
-          onClose={() => setSettingsOpen(false)}
+          onClose={closeSettings}
           meta={data.meta}
           onLockChanged={() => setLockTrigger((n) => n + 1)}
           canInstallPwa={Boolean(installPromptEvent)}

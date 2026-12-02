@@ -9,7 +9,14 @@ import {
   MarkLineComponent,
 } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
-import { X, Star, Loader2, TrendingUp, AlertCircle } from 'lucide-react';
+import {
+  X,
+  ArrowLeft,
+  Star,
+  Loader2,
+  TrendingUp,
+  AlertCircle,
+} from 'lucide-react';
 import {
   computeChartIndicators,
   aggregateBars,
@@ -888,41 +895,53 @@ export function KlineModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Header */}
-        <div className="px-4 py-3 bg-[#111827] border-b border-white/[0.07] flex items-center justify-between gap-2 shrink-0">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <h2 className="text-base font-bold text-slate-100 truncate">
-                {displayName}
-              </h2>
-              <span className="text-xs text-slate-400 tabular-nums">
-                {code}
-              </span>
-              {displayBoard && (
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/70">
-                  {displayBoard}
+        <div className="px-3 py-3 bg-[#111827] border-b border-white/[0.07] flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={onClose}
+              className="h-8 px-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-semibold flex items-center gap-1 shrink-0 transition-all"
+              aria-label="返回"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>返回</span>
+            </button>
+
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <h2 className="text-[15px] font-bold text-slate-100 truncate">
+                  {displayName}
+                </h2>
+                <span className="text-[11px] text-slate-400 tabular-nums">
+                  {code}
                 </span>
-              )}
-            </div>
-            <div className="flex items-baseline gap-2.5 mt-0.5 tabular-nums">
-              <span
-                className={`text-sm font-bold ${getChgTextClass(displayPct)}`}
-              >
-                {displayClose != null
-                  ? formatNum(displayClose, priceDecimals)
-                  : '--'}
-              </span>
-              <span
-                className={`text-xs font-semibold ${getChgTextClass(
-                  displayPct
-                )}`}
-              >
-                {formatPct(displayPct)}
-              </span>
-              {preClose != null && period === 'intraday' && (
-                <span className="text-[10px] text-slate-500">
-                  昨收 {formatNum(preClose, priceDecimals)}
+                {displayBoard && (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/70">
+                    {displayBoard}
+                  </span>
+                )}
+              </div>
+              <div className="flex items-baseline gap-2 mt-0.5 tabular-nums">
+                <span
+                  className={`text-sm font-bold ${getChgTextClass(displayPct)}`}
+                >
+                  {displayClose != null
+                    ? formatNum(displayClose, priceDecimals)
+                    : '--'}
                 </span>
-              )}
+                <span
+                  className={`text-xs font-semibold ${getChgTextClass(
+                    displayPct
+                  )}`}
+                >
+                  {formatPct(displayPct)}
+                </span>
+                {preClose != null && period === 'intraday' && (
+                  <span className="text-[10px] text-slate-500">
+                    昨收 {formatNum(preClose, priceDecimals)}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 

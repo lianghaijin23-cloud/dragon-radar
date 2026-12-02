@@ -6,6 +6,8 @@ const ENDPOINTS = {
   ladders: './data/ladders.json',
   lhb: './data/lhb.json',
   seats: './data/seats.json',
+  klines: './data/klines.json',
+  news: './data/news.json',
 };
 
 async function fetchJsonSafe(url, ts) {
@@ -27,6 +29,8 @@ export function useRadarData() {
     ladders: null,
     lhb: null,
     seats: null,
+    klines: null,
+    news: null,
   });
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -64,6 +68,8 @@ export function useRadarData() {
       ladders: nextData.ladders ?? prev.ladders,
       lhb: nextData.lhb ?? prev.lhb,
       seats: nextData.seats ?? prev.seats,
+      klines: nextData.klines ?? prev.klines,
+      news: nextData.news ?? prev.news,
     }));
     setErrors(nextErrors);
     setLastFetchedAt(new Date());

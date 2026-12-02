@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+import datetime as dt
+import hashlib
+import random
+from typing import Any, Dict, List, Optional, Tuple
 
 from seat_matcher import (
     SeatMatcher,
@@ -12,8 +15,257 @@ from seat_matcher import (
 )
 
 
+def _recent_trading_dates(end_date_iso: str, count: int = 60) -> List[str]:
+    """Generate `count` weekday trading dates ending on `end_date_iso` (ascending)."""
+    end_d = dt.date.fromisoformat(end_date_iso)
+    dates: List[str] = []
+    cur = end_d
+    while len(dates) < count:
+        if cur.weekday() < 5:
+            dates.append(cur.isoformat())
+        cur -= dt.timedelta(days=1)
+    dates.reverse()
+    return dates
+
+
+def _generate_demo_kline_bars(
+    code: str,
+    final_close: float,
+    final_pct_chg: float,
+    dates: List[str],
+    boards: int = 0,
+    is_etf: bool = False,
+    is_limit_down: bool = False,
+) -> List[Dict[str, Any]]:
+    """Generate deterministic 60-day OHLCV bars matching the final bar's close & pct_chg."""
+    seed = int(hashlib.md5(code.encode("utf-8")).hexdigest()[:8], 16)
+    rng = random.Random(seed)
+    n = len(dates)
+    digits = 3 if is_etf else 2
+    limit_pct = 20.0 if code.startswith(("300", "301", "688")) else 10.0
+
+    # Build daily pct_chg sequence backwards-anchored at final_pct_chg
+    pcts: List[float] = [0.0] * n
+    pcts[-1] = float(final_pct_chg)
+
+    # Multi-board consecutive limit-ups before final bar
+    tail_boards = max(boards - 1, 0)
+    for i in range(1, tail_boards + 1):
+        idx = n - 1 - i
+        if idx >= 0:
+            pcts[idx] = round(limit_pct + rng.uniform(-0.04, 0.04), 2)
+
+    # Earlier bars: realistic wave + drift
+    vol_scale = 1.1 if is_etf else (3.6 if limit_pct >= 20.0 else 2.6)
+    end_random = n - 1 - tail_boards
+    for idx in range(end_random):
+        wave = 0.35 if (idx > end_random - 12 and not is_limit_down) else (
+            -0.25 if (idx > end_random - 6 and is_limit_down) else 0.05
+        )
+        raw = rng.gauss(wave, vol_scale)
+        cap = 4.5 if is_etf else min(limit_pct - 0.5, 9.5)
+        pcts[idx] = round(max(-cap, min(cap, raw)), 2)
+
+    # Compute closes working backwards from final_close so closes[-1] == final_close
+    closes: List[float] = [0.0] * n
+    closes[-1] = round(final_close, digits)
+    for idx in range(n - 2, -1, -1):
+        denom = 1.0 + pcts[idx + 1] / 100.0
+        prev_c = closes[idx + 1] / max(denom, 0.5)
+        closes[idx] = round(max(prev_c, 0.1), digits)
+
+    # Base volume scaled to price & ETF vs stock
+    base_vol = int(rng.uniform(420000, 1400000)) if not is_etf else int(rng.uniform(3500000, 9000000))
+    bars: List[Dict[str, Any]] = []
+    for idx, d in enumerate(dates):
+        close = closes[idx]
+        prev_close = closes[idx - 1] if idx > 0 else round(close / (1.0 + pcts[idx] / 100.0), digits)
+        actual_pct = round(((close - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0
+        if idx == n - 1:
+            actual_pct = round(final_pct_chg, 2)
+
+        # Open relative to prev_close
+        if idx >= n - max(boards, 1) and boards >= 2:
+            open_gap = rng.uniform(0.01, 0.045)
+        elif idx == n - 1 and is_limit_down:
+            open_gap = rng.uniform(-0.06, -0.01)
+        else:
+            open_gap = rng.uniform(-0.018, 0.018)
+        open_p = round(max(prev_close * (1.0 + open_gap), 0.05), digits)
+
+        # High and Low respecting OHLC invariants
+        upper_wick = abs(rng.gauss(0.012 if not is_etf else 0.005, 0.008))
+        lower_wick = abs(rng.gauss(0.012 if not is_etf else 0.005, 0.008))
+        high_p = round(max(open_p, close) * (1.0 + (0.0 if actual_pct >= limit_pct - 0.2 else upper_wick)), digits)
+        low_p = round(min(open_p, close) * (1.0 - (0.0 if actual_pct <= -limit_pct + 0.2 else lower_wick)), digits)
+        high_p = max(high_p, open_p, close)
+        low_p = min(low_p, open_p, close)
+
+        # Volume expands on big move / limit-up / limit-down days
+        vol_mult = 1.0 + min(abs(actual_pct) / 6.0, 2.5) + rng.uniform(-0.25, 0.45)
+        if idx >= n - max(boards, 1) and boards >= 2:
+            vol_mult *= 1.45
+        volume = max(int(base_vol * max(vol_mult, 0.35)), 10000)
+
+        bars.append(
+            {
+                "date": d,
+                "open": open_p,
+                "high": high_p,
+                "low": low_p,
+                "close": close,
+                "volume": volume,
+                "pct_chg": actual_pct,
+            }
+        )
+
+    return bars
+
+
+def build_demo_news() -> Dict[str, Any]:
+    """Return 12 realistic domestic & international breaking news items for 2026-12-01."""
+    items = [
+        {
+            "id": "n1",
+            "time": "2026-12-01 18:15",
+            "region": "domestic",
+            "importance": "high",
+            "sentiment": "bullish",
+            "title": "工信部等部门推进算力基础设施高质量发展，加速1.6T光模块与国产智算集群部署",
+            "summary": "政策明确提出加快高速光互联、液冷智算中心及国产算力卡规模化落地，CPO/光模块及华为昇腾生态链迎持续催化。",
+            "source": "财联社",
+            "sectors": ["CPO/光模块", "华为算力"],
+        },
+        {
+            "id": "n2",
+            "time": "2026-12-01 17:48",
+            "region": "domestic",
+            "importance": "high",
+            "sentiment": "bearish",
+            "title": "5连板证通电子盘后公告澄清：目前未与华为昇腾开展算力合作",
+            "summary": "连板高度标证通电子发布异动澄清公告，提示短期涨幅偏离基本面且不存在市场传闻合作，次日需严防高标竞价核按钮。",
+            "source": "证券时报",
+            "sectors": ["华为算力", "信创/金融科技"],
+        },
+        {
+            "id": "n3",
+            "time": "2026-12-01 17:20",
+            "region": "international",
+            "importance": "high",
+            "sentiment": "bullish",
+            "title": "英伟达新一代AI机柜光互联需求超预期，北美云厂商上调2027年光模块采购指引",
+            "summary": "华尔街研报显示北美四大云巨头800G/1.6T光模块订单能见度延伸至明年下半年，海外AI硬件链走强直接提振A股CPO中军。",
+            "source": "华尔街见闻",
+            "sectors": ["CPO/光模块", "半导体/AI芯片"],
+        },
+        {
+            "id": "n4",
+            "time": "2026-12-01 16:55",
+            "region": "international",
+            "importance": "high",
+            "sentiment": "neutral",
+            "title": "美联储多位官员释放谨慎降息信号，美元指数小幅反弹至高位震荡",
+            "summary": "市场对年底议息会议降息节奏分歧加大，美债收益率维持高位，外资配置盘短期偏向业绩确定性高的科技中军。",
+            "source": "金十数据",
+            "sectors": ["宏观/汇率"],
+        },
+        {
+            "id": "n5",
+            "time": "2026-12-01 16:30",
+            "region": "domestic",
+            "importance": "high",
+            "sentiment": "bearish",
+            "title": "科蓝软件突发收到行政处罚事先告知书，股票将被实施其他风险警示（ST）",
+            "summary": "个股因历史财务披露违规触发ST红线，一字20cm跌停引发部分高位游资踩雷，再次警示龙虎榜排雷须紧盯盘后公告。",
+            "source": "财联社",
+            "sectors": ["信创/金融科技"],
+        },
+        {
+            "id": "n6",
+            "time": "2026-12-01 15:40",
+            "region": "domestic",
+            "importance": "normal",
+            "sentiment": "bullish",
+            "title": "两市缩量至1.9万亿但机构与北向逆势大买光通信，福晶科技/光迅科技获超7亿净买入",
+            "summary": "龙虎榜显示全市场强分歧缩量背景下，真机构席位与深股通逆势重仓硬科技光学及光模块核心，筹码结构显著优于纯情绪小票。",
+            "source": "东方财富",
+            "sectors": ["CPO/光模块", "半导体/AI芯片"],
+        },
+        {
+            "id": "n7",
+            "time": "2026-12-01 14:50",
+            "region": "international",
+            "importance": "high",
+            "sentiment": "bearish",
+            "title": "美国拟对部分东南亚光伏组件及小家电供应链升级关税审查",
+            "summary": "海外贸易摩擦担忧升温，出口依赖度较高的光伏设备与小家电板块承压明显，机构资金加速撤离相关权重与题材股。",
+            "source": "路透财经",
+            "sectors": ["新能源/光伏", "消费/家电"],
+        },
+        {
+            "id": "n8",
+            "time": "2026-12-01 13:15",
+            "region": "international",
+            "importance": "normal",
+            "sentiment": "bullish",
+            "title": "国际现货黄金站稳高位，中东地缘风险反复推动避险买盘回流",
+            "summary": "COMEX黄金与布伦特原油日内小幅走强，海外避险情绪升温但对A股内资科技主线扰动有限。",
+            "source": "金十数据",
+            "sectors": ["贵金属/原油"],
+        },
+        {
+            "id": "n9",
+            "time": "2026-12-01 11:25",
+            "region": "domestic",
+            "importance": "normal",
+            "sentiment": "bullish",
+            "title": "国内多家头部车企公布2026人形机器人量产时间表，精密轴承与灵巧手订单加速",
+            "summary": "机器人产业链由概念炒作转向定点量产验证，汽车零部件跨界标的获资金轮动关注。",
+            "source": "财联社",
+            "sectors": ["机器人"],
+        },
+        {
+            "id": "n10",
+            "time": "2026-12-01 10:18",
+            "region": "international",
+            "importance": "normal",
+            "sentiment": "bullish",
+            "title": "台积电与海力士加速扩充CoWoS与HBM4先进封装产能，国产封测设备迎外溢机遇",
+            "summary": "全球AI算力芯片供不应求推动先进封装资本开支上调，A股半导体封装与设备板块盘中异动走强。",
+            "source": "华尔街见闻",
+            "sectors": ["半导体/AI芯片"],
+        },
+        {
+            "id": "n11",
+            "time": "2026-12-01 09:42",
+            "region": "domestic",
+            "importance": "normal",
+            "sentiment": "neutral",
+            "title": "央行今日开展逆回购操作维稳月初流动性，银行间资金面保持平稳",
+            "summary": "跨月后市场短期利率回落，宏观流动性充裕，但短线量能萎缩制约题材普涨高度。",
+            "source": "财联社",
+            "sectors": ["宏观/汇率"],
+        },
+        {
+            "id": "n12",
+            "time": "2026-12-01 08:30",
+            "region": "international",
+            "importance": "normal",
+            "sentiment": "neutral",
+            "title": "日本央行行长重申视通胀数据审慎评估加息路径，日元汇率小幅波动",
+            "summary": "亚太市场早盘反应平淡，日经指数窄幅震荡，未引发跨境套息交易剧烈平仓。",
+            "source": "金十数据",
+            "sectors": ["宏观/汇率"],
+        },
+    ]
+    return {
+        "updated_at": "2026-12-01 18:30:00",
+        "items": items,
+    }
+
+
 def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
-    """Generate complete demo payloads for meta, market, ladders, and lhb."""
+    """Generate complete demo payloads for meta, market, ladders, lhb, klines, and news."""
     trade_date = "2026-12-01"
     updated_at = "2026-12-01T15:30:00+08:00"
 
@@ -644,6 +896,116 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "items": lhb_items,
     }
 
+    # 4. K-lines data (60 trading days for every unique stock across ladders, radar_688, limit_down, lhb, etf_radar)
+    dates_60 = _recent_trading_dates(trade_date, count=60)
+    demo_close_map: Dict[str, float] = {
+        "002197": 13.84,
+        "002708": 12.16,
+        "603005": 35.62,
+        "300308": 156.40,
+        "688256": 584.20,
+        "688041": 136.85,
+        "300663": 14.24,
+        "600481": 6.22,
+    }
+    for item in lhb_items:
+        demo_close_map[item["code"]] = float(item["close"])
+    for etf in market["etf_radar"]:
+        demo_close_map[etf["code"]] = float(etf["price"])
+
+    kline_specs: Dict[str, Dict[str, Any]] = {}
+    for grp in ladders_groups:
+        boards = int(grp["boards"])
+        for st in grp["stocks"]:
+            kline_specs[st["code"]] = {
+                "code": st["code"],
+                "name": st["name"],
+                "board_type": st["board_type"],
+                "close": demo_close_map.get(st["code"], 20.0),
+                "pct_chg": float(st["pct_chg"]),
+                "boards": boards,
+                "is_etf": False,
+                "is_limit_down": False,
+            }
+    for st in radar_688:
+        kline_specs.setdefault(
+            st["code"],
+            {
+                "code": st["code"],
+                "name": st["name"],
+                "board_type": st["board_type"],
+                "close": demo_close_map.get(st["code"], 50.0),
+                "pct_chg": float(st["pct_chg"]),
+                "boards": 1 if float(st["pct_chg"]) >= 19.5 else 0,
+                "is_etf": False,
+                "is_limit_down": False,
+            },
+        )
+    for st in limit_down_list:
+        kline_specs.setdefault(
+            st["code"],
+            {
+                "code": st["code"],
+                "name": st["name"],
+                "board_type": st["board_type"],
+                "close": demo_close_map.get(st["code"], 10.0),
+                "pct_chg": float(st["pct_chg"]),
+                "boards": 0,
+                "is_etf": False,
+                "is_limit_down": True,
+            },
+        )
+    for item in lhb_items:
+        kline_specs.setdefault(
+            item["code"],
+            {
+                "code": item["code"],
+                "name": item["name"],
+                "board_type": item["board_type"],
+                "close": float(item["close"]),
+                "pct_chg": float(item["pct_chg"]),
+                "boards": 0,
+                "is_etf": False,
+                "is_limit_down": float(item["pct_chg"]) <= -9.5,
+            },
+        )
+    for etf in market["etf_radar"]:
+        kline_specs[etf["code"]] = {
+            "code": etf["code"],
+            "name": etf["name"],
+            "board_type": "ETF",
+            "close": float(etf["price"]),
+            "pct_chg": float(etf["pct_chg"]),
+            "boards": 0,
+            "is_etf": True,
+            "is_limit_down": False,
+        }
+
+    kline_stocks: Dict[str, Any] = {}
+    for code, spec in kline_specs.items():
+        kline_stocks[code] = {
+            "code": code,
+            "name": spec["name"],
+            "board_type": spec["board_type"],
+            "bars": _generate_demo_kline_bars(
+                code=code,
+                final_close=spec["close"],
+                final_pct_chg=spec["pct_chg"],
+                dates=dates_60,
+                boards=spec["boards"],
+                is_etf=spec["is_etf"],
+                is_limit_down=spec["is_limit_down"],
+            ),
+        }
+
+    klines = {
+        "trade_date": trade_date,
+        "stocks": kline_stocks,
+    }
+
+    # 5. News data
+    news = build_demo_news()
+
     meta = {
         "updated_at": updated_at,
         "trade_date": trade_date,
@@ -657,4 +1019,6 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "market": market,
         "ladders": ladders,
         "lhb": lhb,
+        "klines": klines,
+        "news": news,
     }

@@ -24,6 +24,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from demo_data import build_demo_dataset
+from news_classifier import classify_news_item
 from seat_matcher import (
     DEFAULT_SEATS_PATH,
     SeatMatcher,
@@ -47,6 +48,8 @@ TARGET_ETFS = [
     ("588000", "科创50ETF", "硬科技风向标"),
     ("510300", "沪深300ETF", "权重大盘锚"),
 ]
+
+ETF_CODES = {code for code, _, _ in TARGET_ETFS}
 
 
 def now_bj() -> dt.datetime:
@@ -571,6 +574,249 @@ def fetch_live_lhb(
     }
 
 
+def collect_target_symbols(
+    market_data: Optional[Dict[str, Any]],
+    ladders_data: Optional[Dict[str, Any]],
+    lhb_data: Optional[Dict[str, Any]],
+    max_symbols: int = 40,
+) -> List[Dict[str, Any]]:
+    """Collect unique symbols from ladders, lhb, and etf_radar in priority order."""
+    seen: Dict[str, Dict[str, Any]] = {}
+
+    def add(code: str, name: str, board_type: str, is_etf: bool = False) -> None:
+        c = str(code).strip().zfill(6)
+        if not c or c in seen:
+            return
+        seen[c] = {"code": c, "name": name, "board_type": board_type, "is_etf": is_etf}
+
+    if market_data:
+        for etf in market_data.get("etf_radar", []):
+            add(etf["code"], etf["name"], "ETF", is_etf=True)
+
+    if lhb_data:
+        for item in lhb_data.get("items", []):
+            add(item["code"], item["name"], item.get("board_type", "主板"))
+
+    if ladders_data:
+        for grp in ladders_data.get("ladders", []):
+            for st in grp.get("stocks", []):
+                add(st["code"], st["name"], st.get("board_type", "主板"))
+        for st in ladders_data.get("radar_688", []):
+            add(st["code"], st["name"], st.get("board_type", "科创板"))
+        for st in ladders_data.get("limit_down_list", []):
+            add(st["code"], st["name"], st.get("board_type", "主板"))
+
+    return list(seen.values())[:max_symbols]
+
+
+def fetch_live_klines(
+    ak: Any,
+    trade_date_ymd: str,
+    trade_date_iso: str,
+    symbols: List[Dict[str, Any]],
+    warnings: List[str],
+    days: int = 60,
+) -> Optional[Dict[str, Any]]:
+    """Fetch ~60 trading days of daily OHLCV bars for each target symbol."""
+    if not symbols:
+        return None
+
+    end_dt = dt.datetime.strptime(trade_date_ymd, "%Y%m%d")
+    start_ymd = (end_dt - dt.timedelta(days=days * 2 + 20)).strftime("%Y%m%d")
+    stocks: Dict[str, Any] = {}
+    failed = 0
+
+    for sym in symbols:
+        code = sym["code"]
+        is_etf = bool(sym.get("is_etf")) or code in ETF_CODES
+        try:
+            if is_etf:
+                df = retry_call(
+                    lambda c=code: ak.fund_etf_hist_em(
+                        symbol=c,
+                        period="daily",
+                        start_date=start_ymd,
+                        end_date=trade_date_ymd,
+                        adjust="qfq",
+                    ),
+                    retries=1,
+                    delay=0.5,
+                    label=f"etf_hist_{code}",
+                )
+            else:
+                df = retry_call(
+                    lambda c=code: ak.stock_zh_a_hist(
+                        symbol=c,
+                        period="daily",
+                        start_date=start_ymd,
+                        end_date=trade_date_ymd,
+                        adjust="qfq",
+                    ),
+                    retries=1,
+                    delay=0.5,
+                    label=f"a_hist_{code}",
+                )
+
+            if df is None or df.empty:
+                failed += 1
+                continue
+
+            df = df.tail(days)
+            bars: List[Dict[str, Any]] = []
+            for _, r in df.iterrows():
+                d_str = str(r.get("日期", ""))[:10]
+                if not d_str:
+                    continue
+                bars.append(
+                    {
+                        "date": d_str,
+                        "open": round(safe_float(r.get("开盘")), 3 if is_etf else 2),
+                        "high": round(safe_float(r.get("最高")), 3 if is_etf else 2),
+                        "low": round(safe_float(r.get("最低")), 3 if is_etf else 2),
+                        "close": round(safe_float(r.get("收盘")), 3 if is_etf else 2),
+                        "volume": max(safe_int(r.get("成交量"), 0), 0),
+                        "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
+                    }
+                )
+            if bars:
+                bars.sort(key=lambda x: x["date"])
+                stocks[code] = {
+                    "code": code,
+                    "name": sym["name"],
+                    "board_type": sym["board_type"],
+                    "bars": bars,
+                }
+        except Exception:  # noqa: BLE001
+            failed += 1
+
+    if not stocks:
+        warnings.append("K线历史数据全部拉取失败")
+        return None
+    if failed > 0:
+        warnings.append(f"K线拉取完成 {len(stocks)} 只，{failed} 只失败已跳过")
+
+    return {
+        "trade_date": trade_date_iso,
+        "stocks": stocks,
+    }
+
+
+def fetch_live_news(
+    ak: Any,
+    warnings: List[str],
+    max_items: int = 25,
+) -> Optional[Dict[str, Any]]:
+    """Fetch breaking domestic & international financial news via akshare."""
+    raw_items: List[Dict[str, str]] = []
+
+    # Primary: Cailian Press (财联社电报)
+    try:
+        cls_df = retry_call(
+            lambda: ak.stock_info_global_cls(symbol="全部"),
+            retries=2,
+            label="news_cls",
+        )
+        if cls_df is not None and not cls_df.empty:
+            for _, r in cls_df.head(60).iterrows():
+                title = str(r.get("标题") or "").strip()
+                content = str(r.get("内容") or "").strip()
+                if not title and content:
+                    title = content[:48] + ("..." if len(content) > 48 else "")
+                if not title:
+                    continue
+                pub_date = str(r.get("发布日期") or "").strip()
+                pub_time = str(r.get("发布时间") or "").strip()
+                ts = f"{pub_date} {pub_time[:5]}".strip() if pub_date else pub_time[:16]
+                raw_items.append(
+                    {
+                        "time": ts,
+                        "title": title,
+                        "summary": content[:180] if content else title,
+                        "source": "财联社",
+                    }
+                )
+    except Exception as exc:  # noqa: BLE001
+        warnings.append(f"财联社快讯获取失败: {exc}")
+
+    # Secondary: Eastmoney global news (东方财富全球财经快讯)
+    if len(raw_items) < max_items:
+        try:
+            em_df = retry_call(
+                lambda: ak.stock_info_global_em(),
+                retries=1,
+                label="news_em",
+            )
+            if em_df is not None and not em_df.empty:
+                for _, r in em_df.head(40).iterrows():
+                    title = str(r.get("标题") or "").strip()
+                    summary = str(r.get("摘要") or title).strip()
+                    if not title:
+                        continue
+                    ts = str(r.get("发布时间") or "").strip()[:16]
+                    raw_items.append(
+                        {
+                            "time": ts,
+                            "title": title,
+                            "summary": summary[:180],
+                            "source": "东方财富",
+                        }
+                    )
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"东财全球快讯获取失败: {exc}")
+
+    if not raw_items:
+        return None
+
+    seen_titles = set()
+    domestic: List[Dict[str, Any]] = []
+    international: List[Dict[str, Any]] = []
+
+    for r in raw_items:
+        key = r["title"][:32]
+        if key in seen_titles:
+            continue
+        seen_titles.add(key)
+        meta_cls = classify_news_item(r["title"], r["summary"])
+        item = {
+            "id": "",
+            "time": r["time"] or now_bj().strftime("%Y-%m-%d %H:%M"),
+            "region": meta_cls["region"],
+            "importance": meta_cls["importance"],
+            "sentiment": meta_cls["sentiment"],
+            "title": r["title"],
+            "summary": r["summary"],
+            "source": r["source"],
+            "sectors": meta_cls["sectors"],
+        }
+        if item["region"] == "international":
+            international.append(item)
+        else:
+            domestic.append(item)
+
+    # Balance domestic and international items up to max_items (preferring high importance first)
+    def sort_key(x: Dict[str, Any]) -> Tuple[int, str]:
+        return (0 if x["importance"] == "high" else 1, x["time"])
+
+    domestic.sort(key=lambda x: (0 if x["importance"] == "high" else 1))
+    international.sort(key=lambda x: (0 if x["importance"] == "high" else 1))
+
+    intl_quota = min(len(international), max(10, max_items // 2))
+    dom_quota = min(len(domestic), max_items - intl_quota)
+    selected = domestic[:dom_quota] + international[:intl_quota]
+    if len(selected) < max_items:
+        rem = domestic[dom_quota:] + international[intl_quota:]
+        selected.extend(rem[: max_items - len(selected)])
+
+    selected.sort(key=lambda x: x["time"], reverse=True)
+    for idx, item in enumerate(selected, start=1):
+        item["id"] = f"n{idx}"
+
+    return {
+        "updated_at": now_bj().strftime("%Y-%m-%d %H:%M:%S"),
+        "items": selected,
+    }
+
+
 def run_pipeline(
     mode: str,
     out_dir: Path,
@@ -588,6 +834,8 @@ def run_pipeline(
         write_json(out_dir / "market.json", dataset["market"])
         write_json(out_dir / "ladders.json", dataset["ladders"])
         write_json(out_dir / "lhb.json", dataset["lhb"])
+        write_json(out_dir / "klines.json", dataset["klines"])
+        write_json(out_dir / "news.json", dataset["news"])
         return 0
 
     warnings: List[str] = []
@@ -620,8 +868,14 @@ def run_pipeline(
         promotion_rate=ladder_stats["promotion_rate"],
     )
     lhb_data = fetch_live_lhb(ak, trade_date_ymd, trade_date_iso, matcher, warnings)
+    news_data = fetch_live_news(ak, warnings)
 
-    live_hits = sum(1 for x in (market_data, ladders_data, lhb_data) if x is not None)
+    target_symbols = collect_target_symbols(market_data, ladders_data, lhb_data, max_symbols=40)
+    klines_data = fetch_live_klines(ak, trade_date_ymd, trade_date_iso, target_symbols, warnings)
+
+    live_hits = sum(
+        1 for x in (market_data, ladders_data, lhb_data, klines_data, news_data) if x is not None
+    )
     if live_hits == 0:
         if mode == "live":
             print(f"ERROR: all live fetches failed: {warnings}", file=sys.stderr)
@@ -644,6 +898,8 @@ def run_pipeline(
     write_json(out_dir / "market.json", resolve_section("market", market_data))
     write_json(out_dir / "ladders.json", resolve_section("ladders", ladders_data))
     write_json(out_dir / "lhb.json", resolve_section("lhb", lhb_data))
+    write_json(out_dir / "klines.json", resolve_section("klines", klines_data))
+    write_json(out_dir / "news.json", resolve_section("news", news_data))
 
     meta = {
         "updated_at": now_bj().isoformat(timespec="seconds"),
@@ -660,7 +916,7 @@ def _fallback_auto(out_dir: Path, matcher: SeatMatcher, warnings: List[str]) -> 
     """Keep existing JSON files if present, otherwise seed from demo, and update meta.json."""
     demo_dataset = build_demo_dataset(matcher)
     kept_existing = True
-    for name in ("market", "ladders", "lhb"):
+    for name in ("market", "ladders", "lhb", "klines", "news"):
         target = out_dir / f"{name}.json"
         if not target.exists():
             write_json(target, demo_dataset[name])

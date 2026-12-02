@@ -1,0 +1,166 @@
+{
+  "updated_at": "2026-12-01 18:30:00",
+  "items": [
+    {
+      "id": "n1",
+      "time": "2026-12-01 18:15",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "bullish",
+      "title": "工信部等部门推进算力基础设施高质量发展，加速1.6T光模块与国产智算集群部署",
+      "summary": "政策明确提出加快高速光互联、液冷智算中心及国产算力卡规模化落地，CPO/光模块及华为昇腾生态链迎持续催化。",
+      "source": "财联社",
+      "sectors": [
+        "CPO/光模块",
+        "华为算力"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-01 17:48",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "bearish",
+      "title": "5连板证通电子盘后公告澄清：目前未与华为昇腾开展算力合作",
+      "summary": "连板高度标证通电子发布异动澄清公告，提示短期涨幅偏离基本面且不存在市场传闻合作，次日需严防高标竞价核按钮。",
+      "source": "证券时报",
+      "sectors": [
+        "华为算力",
+        "信创/金融科技"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-01 17:20",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "bullish",
+      "title": "英伟达新一代AI机柜光互联需求超预期，北美云厂商上调2027年光模块采购指引",
+      "summary": "华尔街研报显示北美四大云巨头800G/1.6T光模块订单能见度延伸至明年下半年，海外AI硬件链走强直接提振A股CPO中军。",
+      "source": "华尔街见闻",
+      "sectors": [
+        "CPO/光模块",
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-01 16:55",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美联储多位官员释放谨慎降息信号，美元指数小幅反弹至高位震荡",
+      "summary": "市场对年底议息会议降息节奏分歧加大，美债收益率维持高位，外资配置盘短期偏向业绩确定性高的科技中军。",
+      "source": "金十数据",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-01 16:30",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "bearish",
+      "title": "科蓝软件突发收到行政处罚事先告知书，股票将被实施其他风险警示（ST）",
+      "summary": "个股因历史财务披露违规触发ST红线，一字20cm跌停引发部分高位游资踩雷，再次警示龙虎榜排雷须紧盯盘后公告。",
+      "source": "财联社",
+      "sectors": [
+        "信创/金融科技"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-01 15:40",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "两市缩量至1.9万亿但机构与北向逆势大买光通信，福晶科技/光迅科技获超7亿净买入",
+      "summary": "龙虎榜显示全市场强分歧缩量背景下，真机构席位与深股通逆势重仓硬科技光学及光模块核心，筹码结构显著优于纯情绪小票。",
+      "source": "东方财富",
+      "sectors": [
+        "CPO/光模块",
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-01 14:50",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "bearish",
+      "title": "美国拟对部分东南亚光伏组件及小家电供应链升级关税审查",
+      "summary": "海外贸易摩擦担忧升温，出口依赖度较高的光伏设备与小家电板块承压明显，机构资金加速撤离相关权重与题材股。",
+      "source": "路透财经",
+      "sectors": [
+        "新能源/光伏",
+        "消费/家电"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-01 13:15",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "国际现货黄金站稳高位，中东地缘风险反复推动避险买盘回流",
+      "summary": "COMEX黄金与布伦特原油日内小幅走强，海外避险情绪升温但对A股内资科技主线扰动有限。",
+      "source": "金十数据",
+      "sectors": [
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-01 11:25",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "国内多家头部车企公布2026人形机器人量产时间表，精密轴承与灵巧手订单加速",
+      "summary": "机器人产业链由概念炒作转向定点量产验证，汽车零部件跨界标的获资金轮动关注。",
+      "source": "财联社",
+      "sectors": [
+        "机器人"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-01 10:18",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "台积电与海力士加速扩充CoWoS与HBM4先进封装产能，国产封测设备迎外溢机遇",
+      "summary": "全球AI算力芯片供不应求推动先进封装资本开支上调，A股半导体封装与设备板块盘中异动走强。",
+      "source": "华尔街见闻",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-01 09:42",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "央行今日开展逆回购操作维稳月初流动性，银行间资金面保持平稳",
+      "summary": "跨月后市场短期利率回落，宏观流动性充裕，但短线量能萎缩制约题材普涨高度。",
+      "source": "财联社",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-01 08:30",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "日本央行行长重申视通胀数据审慎评估加息路径，日元汇率小幅波动",
+      "summary": "亚太市场早盘反应平淡，日经指数窄幅震荡，未引发跨境套息交易剧烈平仓。",
+      "source": "金十数据",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import {
   Eye,
   Skull,
   Radar,
+  Star,
+  CandlestickChart,
 } from 'lucide-react';
 import {
   toNumber,
@@ -59,7 +61,13 @@ function getAbnormalBadge(risk, pct10d) {
   return null;
 }
 
-export function LaddersTab({ ladders, onRetry }) {
+export function LaddersTab({
+  ladders,
+  onRetry,
+  isWatchlisted,
+  onToggleWatchlist,
+  onOpenKline,
+}) {
   // Default ON since user has no 688 permission
   const [hide688, setHide688] = useState(true);
   const [showRadar688, setShowRadar688] = useState(false);
@@ -209,10 +217,37 @@ export function LaddersTab({ ladders, onRetry }) {
                     );
                     const unTradable = isStock688(st);
                     const openCount = toNumber(st.open_count);
+                    const starred = st.code ? isWatchlisted?.(st.code) : false;
 
                     return (
-                      <div key={st.code || st.name || stIdx} className="p-3.5">
-                        {/* Row 1: Name, Code, Board Type, Pct */}
+                      <div
+                        key={st.code || st.name || stIdx}
+                        onClick={() =>
+                          onOpenKline?.({
+                            code: st.code,
+                            name: st.name,
+                            board_type: st.board_type,
+                            pct_chg: st.pct_chg,
+                            source: `${grp.boards}板梯队`,
+                          })
+                        }
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onOpenKline?.({
+                              code: st.code,
+                              name: st.name,
+                              board_type: st.board_type,
+                              pct_chg: st.pct_chg,
+                              source: `${grp.boards}板梯队`,
+                            });
+                          }
+                        }}
+                        className="p-3.5 hover:bg-white/[0.02] active:bg-white/[0.04] transition-colors cursor-pointer"
+                      >
+                        {/* Row 1: Name, Code, Board Type, Pct + Star */}
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap">
@@ -232,6 +267,9 @@ export function LaddersTab({ ladders, onRetry }) {
                                   不可买
                                 </span>
                               )}
+                              <span className="inline-flex items-center gap-0.5 text-[10px] text-red-400/80">
+                                <CandlestickChart className="w-3 h-3" />
+                              </span>
                             </div>
 
                             {/* Sector & Meta */}
@@ -260,12 +298,38 @@ export function LaddersTab({ ladders, onRetry }) {
                             </div>
                           </div>
 
-                          <div
-                            className={`text-sm font-bold tabular-nums shrink-0 ${getChgTextClass(
-                              st.pct_chg
-                            )}`}
-                          >
-                            {formatPct(st.pct_chg)}
+                          <div className="flex items-center gap-2 shrink-0">
+                            <div
+                              className={`text-sm font-bold tabular-nums ${getChgTextClass(
+                                st.pct_chg
+                              )}`}
+                            >
+                              {formatPct(st.pct_chg)}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onToggleWatchlist?.({
+                                  code: st.code,
+                                  name: st.name,
+                                  board_type: st.board_type,
+                                  source: `${grp.boards}板梯队`,
+                                });
+                              }}
+                              className={`w-7 h-7 rounded-lg border flex items-center justify-center transition-colors ${
+                                starred
+                                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-400'
+                                  : 'bg-slate-800/70 border-white/[0.06] text-slate-400 hover:text-amber-300'
+                              }`}
+                              aria-label={starred ? '取消自选' : '加入自选'}
+                            >
+                              <Star
+                                className={`w-3.5 h-3.5 ${
+                                  starred ? 'fill-amber-400' : ''
+                                }`}
+                              />
+                            </button>
                           </div>
                         </div>
 
@@ -330,37 +394,88 @@ export function LaddersTab({ ladders, onRetry }) {
                 今日暂无科创板高标观察
               </div>
             ) : (
-              radar688.map((item, idx) => (
-                <div key={item.code || idx} className="p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="text-xs font-bold text-slate-100 truncate">
-                        {item.name}
-                      </span>
-                      <span className="text-[11px] text-slate-400 tabular-nums">
-                        {item.code}
-                      </span>
-                      {item.sector && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 truncate">
-                          {item.sector}
+              radar688.map((item, idx) => {
+                const starred = item.code ? isWatchlisted?.(item.code) : false;
+                return (
+                  <div
+                    key={item.code || idx}
+                    onClick={() =>
+                      onOpenKline?.({
+                        code: item.code,
+                        name: item.name,
+                        board_type: '科创雷达',
+                        pct_chg: item.pct_chg,
+                        source: '688雷达',
+                      })
+                    }
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onOpenKline?.({
+                          code: item.code,
+                          name: item.name,
+                          board_type: '科创雷达',
+                          pct_chg: item.pct_chg,
+                          source: '688雷达',
+                        });
+                      }
+                    }}
+                    className="p-3 hover:bg-white/[0.02] cursor-pointer transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="text-xs font-bold text-slate-100 truncate">
+                          {item.name}
                         </span>
-                      )}
+                        <span className="text-[11px] text-slate-400 tabular-nums">
+                          {item.code}
+                        </span>
+                        {item.sector && (
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 truncate">
+                            {item.sector}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span
+                          className={`text-xs font-bold tabular-nums ${getChgTextClass(
+                            item.pct_chg
+                          )}`}
+                        >
+                          {formatPct(item.pct_chg)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onToggleWatchlist?.({
+                              code: item.code,
+                              name: item.name,
+                              board_type: '科创雷达',
+                              source: '688雷达',
+                            });
+                          }}
+                          className="p-1 rounded text-slate-400 hover:text-amber-400"
+                          aria-label={starred ? '取消自选' : '加入自选'}
+                        >
+                          <Star
+                            className={`w-3.5 h-3.5 ${
+                              starred ? 'fill-amber-400 text-amber-400' : ''
+                            }`}
+                          />
+                        </button>
+                      </div>
                     </div>
-                    <span
-                      className={`text-xs font-bold tabular-nums shrink-0 ${getChgTextClass(
-                        item.pct_chg
-                      )}`}
-                    >
-                      {formatPct(item.pct_chg)}
-                    </span>
+                    {item.note && (
+                      <div className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                        {item.note}
+                      </div>
+                    )}
                   </div>
-                  {item.note && (
-                    <div className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                      {item.note}
-                    </div>
-                  )}
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         )}

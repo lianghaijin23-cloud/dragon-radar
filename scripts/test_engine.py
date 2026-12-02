@@ -12,7 +12,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from fetch_and_analyze import run_pipeline
+from fetch_and_analyze import collect_target_symbols, run_pipeline
+from news_classifier import classify_news_item
 from seat_matcher import (
     DEFAULT_SEATS_PATH,
     SeatMatcher,
@@ -196,6 +197,37 @@ class TestSeatMatcher(unittest.TestCase):
         self.assertEqual(level, "cold")
 
 
+class TestNewsClassifier(unittest.TestCase):
+    def test_international_bullish_high(self) -> None:
+        res = classify_news_item(
+            "英伟达新一代AI机柜光模块需求超预期，纳斯达克科技股大涨",
+            "北美云厂商上调1.6T光模块订单指引",
+        )
+        self.assertEqual(res["region"], "international")
+        self.assertEqual(res["importance"], "high")
+        self.assertEqual(res["sentiment"], "bullish")
+        self.assertIn("CPO/光模块", res["sectors"])
+
+    def test_domestic_bearish_high(self) -> None:
+        res = classify_news_item(
+            "科蓝软件突发行政处罚告知书将被实施ST",
+            "股票存在风险警示与跌停压力",
+        )
+        self.assertEqual(res["region"], "domestic")
+        self.assertEqual(res["importance"], "high")
+        self.assertEqual(res["sentiment"], "bearish")
+
+    def test_international_tariff_bearish(self) -> None:
+        res = classify_news_item(
+            "美国拟对东南亚光伏组件加征关税，板块承压大跌",
+            "海外贸易摩擦升温",
+        )
+        self.assertEqual(res["region"], "international")
+        self.assertEqual(res["importance"], "high")
+        self.assertEqual(res["sentiment"], "bearish")
+        self.assertIn("新能源/光伏", res["sectors"])
+
+
 class TestDemoAndSchema(unittest.TestCase):
     def test_demo_pipeline_and_json_schemas(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -203,7 +235,15 @@ class TestDemoAndSchema(unittest.TestCase):
             rc = run_pipeline(mode="demo", out_dir=out_dir, seats_path=DEFAULT_SEATS_PATH)
             self.assertEqual(rc, 0)
 
-            for fname in ("meta.json", "market.json", "ladders.json", "lhb.json", "seats.json"):
+            for fname in (
+                "meta.json",
+                "market.json",
+                "ladders.json",
+                "lhb.json",
+                "seats.json",
+                "klines.json",
+                "news.json",
+            ):
                 self.assertTrue((out_dir / fname).exists(), f"Missing {fname}")
 
             meta = json.loads((out_dir / "meta.json").read_text(encoding="utf-8"))
@@ -211,6 +251,8 @@ class TestDemoAndSchema(unittest.TestCase):
             ladders = json.loads((out_dir / "ladders.json").read_text(encoding="utf-8"))
             lhb = json.loads((out_dir / "lhb.json").read_text(encoding="utf-8"))
             seats = json.loads((out_dir / "seats.json").read_text(encoding="utf-8"))
+            klines = json.loads((out_dir / "klines.json").read_text(encoding="utf-8"))
+            news = json.loads((out_dir / "news.json").read_text(encoding="utf-8"))
 
             # meta.json
             for key in ("updated_at", "trade_date", "mode", "source", "warnings"):
@@ -277,6 +319,58 @@ class TestDemoAndSchema(unittest.TestCase):
             for s in seats["seats"]:
                 for k in ("alias", "camp", "keywords", "scale", "habit", "advice"):
                     self.assertIn(k, s)
+
+            # klines.json
+            self.assertEqual(klines["trade_date"], "2026-12-01")
+            self.assertIn("stocks", klines)
+            expected_symbols = collect_target_symbols(market, ladders, lhb, max_symbols=100)
+            for sym in expected_symbols:
+                code = sym["code"]
+                self.assertIn(code, klines["stocks"], f"Missing kline for {code}")
+                entry = klines["stocks"][code]
+                self.assertEqual(entry["code"], code)
+                bars = entry["bars"]
+                self.assertEqual(len(bars), 60)
+                dates = [b["date"] for b in bars]
+                self.assertEqual(dates, sorted(dates))
+                self.assertEqual(dates[-1], "2026-12-01")
+                for b in bars:
+                    for k in ("date", "open", "high", "low", "close", "volume", "pct_chg"):
+                        self.assertIn(k, b)
+                    self.assertLessEqual(b["low"], min(b["open"], b["close"]))
+                    self.assertGreaterEqual(b["high"], max(b["open"], b["close"]))
+                    self.assertGreater(b["volume"], 0)
+            # Final bar alignment check
+            self.assertAlmostEqual(klines["stocks"]["002261"]["bars"][-1]["close"], 28.68)
+            self.assertAlmostEqual(klines["stocks"]["002261"]["bars"][-1]["pct_chg"], 10.01)
+            self.assertAlmostEqual(klines["stocks"]["002242"]["bars"][-1]["close"], 11.42)
+            self.assertAlmostEqual(klines["stocks"]["002242"]["bars"][-1]["pct_chg"], -10.01)
+            self.assertAlmostEqual(klines["stocks"]["588000"]["bars"][-1]["close"], 1.124)
+
+            # news.json
+            self.assertIn("updated_at", news)
+            self.assertGreaterEqual(len(news["items"]), 10)
+            regions = {item["region"] for item in news["items"]}
+            sentiments = {item["sentiment"] for item in news["items"]}
+            importances = {item["importance"] for item in news["items"]}
+            self.assertEqual(regions, {"domestic", "international"})
+            self.assertEqual(sentiments, {"bullish", "bearish", "neutral"})
+            self.assertEqual(importances, {"high", "normal"})
+            for item in news["items"]:
+                for k in (
+                    "id",
+                    "time",
+                    "region",
+                    "importance",
+                    "sentiment",
+                    "title",
+                    "summary",
+                    "source",
+                    "sectors",
+                ):
+                    self.assertIn(k, item)
+                self.assertIsInstance(item["sectors"], list)
+                self.assertGreaterEqual(len(item["sectors"]), 1)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,10 @@ import {
   BarChart3,
   Radio,
   Compass,
+  Star,
+  Newspaper,
+  ChevronRight,
+  CandlestickChart,
 } from 'lucide-react';
 import {
   toNumber,
@@ -25,7 +29,15 @@ function normalizeRate(val) {
   return n;
 }
 
-export function MarketTab({ market, onRetry }) {
+export function MarketTab({
+  market,
+  news,
+  onRetry,
+  isWatchlisted,
+  onToggleWatchlist,
+  onOpenKline,
+  onGoNews,
+}) {
   if (!market) {
     return (
       <EmptyState
@@ -272,29 +284,83 @@ export function MarketTab({ market, onRetry }) {
       {/* 5. ETF Radar */}
       {etfRadar.length > 0 && (
         <section className="rounded-2xl bg-[#111827] border border-white/[0.06] p-3.5">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200 mb-2.5">
-            <Radio className="w-3.5 h-3.5 text-red-400" />
-            <span>ETF 风向标</span>
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
+              <Radio className="w-3.5 h-3.5 text-red-400" />
+              <span>ETF 风向标</span>
+            </div>
+            <span className="text-[10px] text-slate-500">点击看K线</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
             {etfRadar.map((etf, idx) => {
               const pct = toNumber(etf.pct_chg);
+              const priceVal = etf.price ?? etf.close;
+              const starred = etf.code ? isWatchlisted?.(etf.code) : false;
               return (
                 <div
                   key={etf.code || etf.name || idx}
-                  className="rounded-xl bg-[#0b0f19] border border-white/[0.06] p-2.5"
+                  onClick={() =>
+                    onOpenKline?.({
+                      code: etf.code,
+                      name: etf.name,
+                      board_type: 'ETF',
+                      close: priceVal,
+                      pct_chg: pct,
+                      source: 'ETF风向标',
+                    })
+                  }
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onOpenKline?.({
+                        code: etf.code,
+                        name: etf.name,
+                        board_type: 'ETF',
+                        close: priceVal,
+                        pct_chg: pct,
+                        source: 'ETF风向标',
+                      });
+                    }
+                  }}
+                  className="rounded-xl bg-[#0b0f19] border border-white/[0.06] hover:border-white/15 active:scale-[0.99] p-2.5 cursor-pointer transition-all"
                 >
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-semibold text-slate-100 truncate">
                       {etf.name}
                     </span>
-                    <span className="text-[10px] text-slate-500 tabular-nums shrink-0">
-                      {etf.code}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleWatchlist?.({
+                          code: etf.code,
+                          name: etf.name,
+                          board_type: 'ETF',
+                          source: 'ETF风向标',
+                        });
+                      }}
+                      className="p-0.5 rounded text-slate-400 hover:text-amber-400 shrink-0"
+                      aria-label={starred ? '取消自选' : '加入自选'}
+                    >
+                      <Star
+                        className={`w-3.5 h-3.5 ${
+                          starred ? 'fill-amber-400 text-amber-400' : ''
+                        }`}
+                      />
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between text-[10px] text-slate-500 tabular-nums mt-0.5">
+                    <span>{etf.code}</span>
+                    <span className="inline-flex items-center gap-0.5 text-red-400/75">
+                      <CandlestickChart className="w-2.5 h-2.5" />
+                      K线
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between mt-1.5">
                     <span className="text-sm font-bold text-slate-200 tabular-nums">
-                      {formatNum(etf.price ?? etf.close, 3)}
+                      {formatNum(priceVal, 3)}
                     </span>
                     <span
                       className={`text-xs font-bold tabular-nums ${getChgTextClass(
@@ -315,6 +381,79 @@ export function MarketTab({ market, onRetry }) {
           </div>
         </section>
       )}
+
+      {/* 5.5 Domestic & International Major News Preview */}
+      {(() => {
+        const allNews = Array.isArray(news?.items) ? news.items : [];
+        const highNews = allNews.filter((n) => n.importance === 'high');
+        const previewNews = (highNews.length > 0 ? highNews : allNews).slice(0, 2);
+        if (previewNews.length === 0) return null;
+        return (
+          <section className="rounded-2xl bg-[#111827] border border-white/[0.06] p-3.5">
+            <div className="flex items-center justify-between gap-2 mb-2.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
+                <Newspaper className="w-3.5 h-3.5 text-red-400" />
+                <span>国内外重磅快讯</span>
+              </div>
+              <button
+                type="button"
+                onClick={onGoNews}
+                className="inline-flex items-center gap-0.5 text-[11px] font-medium text-red-400 hover:text-red-300"
+              >
+                <span>查看全部</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="space-y-2">
+              {previewNews.map((item, idx) => {
+                const isIntl = item.region === 'international';
+                const sent = String(item.sentiment || '').toLowerCase();
+                const sentCls =
+                  sent === 'bullish'
+                    ? 'text-red-400 bg-red-500/15 border-red-500/30'
+                    : sent === 'bearish'
+                    ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
+                    : 'text-slate-300 bg-slate-700/60 border-slate-600/50';
+                const sentLabel =
+                  sent === 'bullish' ? '利好' : sent === 'bearish' ? '利空' : '中性';
+                return (
+                  <button
+                    key={item.id || idx}
+                    type="button"
+                    onClick={onGoNews}
+                    className="w-full text-left rounded-xl bg-[#0b0f19] border border-white/[0.05] hover:border-white/10 p-2.5 transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-1.5 mb-1">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold ${
+                            isIntl
+                              ? 'bg-sky-500/15 text-sky-300 border-sky-500/35'
+                              : 'bg-orange-500/15 text-orange-300 border-orange-500/35'
+                          }`}
+                        >
+                          {isIntl ? '国际' : '国内'}
+                        </span>
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold ${sentCls}`}
+                        >
+                          {sentLabel}
+                        </span>
+                      </div>
+                      <span className="text-[10px] text-slate-500 tabular-nums">
+                        {item.time || '--'}
+                      </span>
+                    </div>
+                    <div className="text-xs font-semibold text-slate-100 leading-snug line-clamp-2">
+                      {item.title}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* 6. Hot vs Cold Sectors */}
       {(hotSectors.length > 0 || coldSectors.length > 0) && (

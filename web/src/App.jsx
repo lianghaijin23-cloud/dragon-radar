@@ -1,21 +1,33 @@
 import React, { useState } from 'react';
 import { useRadarData } from './hooks/useRadarData';
+import { useWatchlist } from './hooks/useWatchlist';
 import { PasscodeGate } from './components/PasscodeGate';
 import { Header } from './components/Header';
 import { BottomNav } from './components/BottomNav';
 import { SettingsModal } from './components/SettingsModal';
+import { KlineModal } from './components/KlineModal';
 import { MarketTab } from './components/MarketTab';
 import { LaddersTab } from './components/LaddersTab';
 import { LhbTab } from './components/LhbTab';
-import { SeatsTab } from './components/SeatsTab';
+import { NewsTab } from './components/NewsTab';
+import { WatchlistTab } from './components/WatchlistTab';
 import { LoadingSkeleton } from './components/EmptyState';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('market');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [lockTrigger, setLockTrigger] = useState(0);
+  const [selectedStock, setSelectedStock] = useState(null);
 
   const { data, loading, refreshing, refresh } = useRadarData();
+  const {
+    watchlist,
+    isWatchlisted,
+    addWatchlist,
+    addManyWatchlist,
+    removeWatchlist,
+    toggleWatchlist,
+  } = useWatchlist();
 
   const tradeDateFallback =
     data.market?.trade_date ||
@@ -30,6 +42,11 @@ export default function App() {
           (i) => String(i.grade || '').toUpperCase() === 'S'
         ).length
       : 0);
+
+  const goTab = (tab) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <PasscodeGate lockTrigger={lockTrigger}>
@@ -48,16 +65,46 @@ export default function App() {
           ) : (
             <>
               {activeTab === 'market' && (
-                <MarketTab market={data.market} onRetry={refresh} />
+                <MarketTab
+                  market={data.market}
+                  news={data.news}
+                  onRetry={refresh}
+                  isWatchlisted={isWatchlisted}
+                  onToggleWatchlist={toggleWatchlist}
+                  onOpenKline={setSelectedStock}
+                  onGoNews={() => goTab('news')}
+                />
               )}
               {activeTab === 'ladders' && (
-                <LaddersTab ladders={data.ladders} onRetry={refresh} />
+                <LaddersTab
+                  ladders={data.ladders}
+                  onRetry={refresh}
+                  isWatchlisted={isWatchlisted}
+                  onToggleWatchlist={toggleWatchlist}
+                  onOpenKline={setSelectedStock}
+                />
               )}
               {activeTab === 'lhb' && (
-                <LhbTab lhb={data.lhb} onRetry={refresh} />
+                <LhbTab
+                  lhb={data.lhb}
+                  onRetry={refresh}
+                  isWatchlisted={isWatchlisted}
+                  onToggleWatchlist={toggleWatchlist}
+                  onOpenKline={setSelectedStock}
+                />
               )}
-              {activeTab === 'seats' && (
-                <SeatsTab seatsData={data.seats} onRetry={refresh} />
+              {activeTab === 'news' && (
+                <NewsTab news={data.news} onRetry={refresh} />
+              )}
+              {activeTab === 'watchlist' && (
+                <WatchlistTab
+                  watchlist={watchlist}
+                  data={data}
+                  onAdd={addWatchlist}
+                  onAddMany={addManyWatchlist}
+                  onRemove={removeWatchlist}
+                  onOpenKline={setSelectedStock}
+                />
               )}
             </>
           )}
@@ -65,11 +112,16 @@ export default function App() {
 
         <BottomNav
           activeTab={activeTab}
-          onChange={(tab) => {
-            setActiveTab(tab);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          badges={{ lhb: sCount }}
+          onChange={goTab}
+          badges={{ lhb: sCount, watchlist: watchlist.length }}
+        />
+
+        <KlineModal
+          stock={selectedStock}
+          klinesData={data.klines}
+          isWatchlisted={isWatchlisted}
+          onToggleWatchlist={toggleWatchlist}
+          onClose={() => setSelectedStock(null)}
         />
 
         <SettingsModal

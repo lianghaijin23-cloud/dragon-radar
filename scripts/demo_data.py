@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import random
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List
 
 from seat_matcher import (
     SeatMatcher,
@@ -15,7 +15,7 @@ from seat_matcher import (
 )
 
 
-def _recent_trading_dates(end_date_iso: str, count: int = 60) -> List[str]:
+def _recent_trading_dates(end_date_iso: str, count: int = 120) -> List[str]:
     """Generate `count` weekday trading dates ending on `end_date_iso` (ascending)."""
     end_d = dt.date.fromisoformat(end_date_iso)
     dates: List[str] = []
@@ -28,6 +28,121 @@ def _recent_trading_dates(end_date_iso: str, count: int = 60) -> List[str]:
     return dates
 
 
+def _intraday_minute_labels() -> List[str]:
+    """Return standard 241 A-share intraday minute timestamps (09:30-11:30, 13:00-15:00)."""
+    labels: List[str] = []
+    cur = dt.datetime(2026, 12, 1, 9, 30)
+    end_am = dt.datetime(2026, 12, 1, 11, 30)
+    while cur <= end_am:
+        labels.append(cur.strftime("%H:%M"))
+        cur += dt.timedelta(minutes=1)
+    cur = dt.datetime(2026, 12, 1, 13, 1)
+    end_pm = dt.datetime(2026, 12, 1, 15, 0)
+    while cur <= end_pm:
+        labels.append(cur.strftime("%H:%M"))
+        cur += dt.timedelta(minutes=1)
+    return labels
+
+
+def _generate_demo_intraday(
+    code: str,
+    pre_close: float,
+    final_close: float,
+    final_pct_chg: float,
+    first_seal_time: str = "",
+    is_etf: bool = False,
+    is_limit_down: bool = False,
+) -> List[Dict[str, Any]]:
+    """Generate realistic 241-point intraday timeshare curve with VWAP `avg` and `volume`."""
+    labels = _intraday_minute_labels()
+    n = len(labels)
+    seed = int(hashlib.md5(f"{code}_intra".encode("utf-8")).hexdigest()[:8], 16)
+    rng = random.Random(seed)
+    digits = 3 if is_etf else 2
+    limit_pct = 20.0 if code.startswith(("300", "301", "688")) else 10.0
+    is_limit_up = (not is_etf) and (final_pct_chg >= limit_pct - 0.3)
+
+    # Determine seal minute index for limit-up stocks
+    seal_idx = n - 1
+    if is_limit_up:
+        hhmm = first_seal_time[:5] if first_seal_time else "10:15"
+        if hhmm in labels:
+            seal_idx = labels.index(hhmm)
+        else:
+            seal_idx = min(max(int(n * 0.25), 10), n - 20)
+
+    # Determine start price at 09:30
+    if is_limit_up:
+        open_p = round(pre_close * (1.0 + rng.uniform(0.015, 0.045)), digits)
+    elif is_limit_down:
+        open_p = round(pre_close * (1.0 - rng.uniform(0.03, 0.07)), digits)
+    elif is_etf:
+        open_p = round(pre_close * (1.0 + rng.uniform(-0.004, 0.004)), digits)
+    else:
+        open_p = round(pre_close * (1.0 + rng.uniform(-0.015, 0.025)), digits)
+
+    hi_bound = round(pre_close * (1.0 + limit_pct / 100.0), digits) if not is_etf else pre_close * 1.1
+    lo_bound = round(pre_close * (1.0 - limit_pct / 100.0), digits) if not is_etf else pre_close * 0.9
+
+    prices: List[float] = []
+    cur_p = open_p
+    for i in range(n):
+        if is_limit_up:
+            if i >= seal_idx:
+                cur_p = final_close
+            else:
+                progress = i / max(seal_idx, 1)
+                target = open_p + (final_close - open_p) * (progress ** 0.85)
+                noise = rng.gauss(0, pre_close * 0.005)
+                cur_p = round(min(max(target + noise, lo_bound), final_close), digits)
+        elif is_limit_down:
+            drop_idx = min(35, n - 1)
+            if i >= drop_idx:
+                cur_p = final_close
+            else:
+                progress = i / max(drop_idx, 1)
+                target = open_p + (final_close - open_p) * progress
+                noise = rng.gauss(0, pre_close * 0.004)
+                cur_p = round(max(min(target + noise, hi_bound), final_close), digits)
+        else:
+            progress = i / max(n - 1, 1)
+            target = open_p + (final_close - open_p) * progress
+            amp = pre_close * (0.0018 if is_etf else 0.0065)
+            cur_p = round(cur_p + (target - cur_p) * 0.14 + rng.gauss(0, amp), digits)
+            cur_p = round(min(max(cur_p, lo_bound), hi_bound), digits)
+        prices.append(cur_p)
+    prices[-1] = round(final_close, digits)
+
+    base_vol = 28000 if is_etf else int(rng.uniform(4000, 14000))
+    points: List[Dict[str, Any]] = []
+    cum_pv = 0.0
+    cum_v = 0
+    for i, t_str in enumerate(labels):
+        p = prices[i]
+        # U-shaped intraday volume profile, lower while flat-sealed
+        if i < 15 or i > n - 15:
+            mult = rng.uniform(1.5, 2.6)
+        elif is_limit_up and i > seal_idx + 2:
+            mult = rng.uniform(0.15, 0.45)
+        elif is_limit_down and i > 38:
+            mult = rng.uniform(0.2, 0.6)
+        else:
+            mult = rng.uniform(0.6, 1.4)
+        vol = max(int(base_vol * mult), 200)
+        cum_pv += p * vol
+        cum_v += vol
+        avg_p = round(cum_pv / cum_v, digits)
+        points.append(
+            {
+                "time": t_str,
+                "price": p,
+                "avg": avg_p,
+                "volume": vol,
+            }
+        )
+    return points
+
+
 def _generate_demo_kline_bars(
     code: str,
     final_close: float,
@@ -37,36 +152,32 @@ def _generate_demo_kline_bars(
     is_etf: bool = False,
     is_limit_down: bool = False,
 ) -> List[Dict[str, Any]]:
-    """Generate deterministic 60-day OHLCV bars matching the final bar's close & pct_chg."""
+    """Generate deterministic 120-day OHLCV bars matching the final bar's close & pct_chg."""
     seed = int(hashlib.md5(code.encode("utf-8")).hexdigest()[:8], 16)
     rng = random.Random(seed)
     n = len(dates)
     digits = 3 if is_etf else 2
     limit_pct = 20.0 if code.startswith(("300", "301", "688")) else 10.0
 
-    # Build daily pct_chg sequence backwards-anchored at final_pct_chg
     pcts: List[float] = [0.0] * n
     pcts[-1] = float(final_pct_chg)
 
-    # Multi-board consecutive limit-ups before final bar
     tail_boards = max(boards - 1, 0)
     for i in range(1, tail_boards + 1):
         idx = n - 1 - i
         if idx >= 0:
             pcts[idx] = round(limit_pct + rng.uniform(-0.04, 0.04), 2)
 
-    # Earlier bars: realistic wave + drift
     vol_scale = 1.1 if is_etf else (3.6 if limit_pct >= 20.0 else 2.6)
     end_random = n - 1 - tail_boards
     for idx in range(end_random):
-        wave = 0.35 if (idx > end_random - 12 and not is_limit_down) else (
-            -0.25 if (idx > end_random - 6 and is_limit_down) else 0.05
+        wave = 0.25 if (idx > end_random - 14 and not is_limit_down) else (
+            -0.25 if (idx > end_random - 8 and is_limit_down) else 0.04
         )
         raw = rng.gauss(wave, vol_scale)
         cap = 4.5 if is_etf else min(limit_pct - 0.5, 9.5)
         pcts[idx] = round(max(-cap, min(cap, raw)), 2)
 
-    # Compute closes working backwards from final_close so closes[-1] == final_close
     closes: List[float] = [0.0] * n
     closes[-1] = round(final_close, digits)
     for idx in range(n - 2, -1, -1):
@@ -74,7 +185,6 @@ def _generate_demo_kline_bars(
         prev_c = closes[idx + 1] / max(denom, 0.5)
         closes[idx] = round(max(prev_c, 0.1), digits)
 
-    # Base volume scaled to price & ETF vs stock
     base_vol = int(rng.uniform(420000, 1400000)) if not is_etf else int(rng.uniform(3500000, 9000000))
     bars: List[Dict[str, Any]] = []
     for idx, d in enumerate(dates):
@@ -84,7 +194,6 @@ def _generate_demo_kline_bars(
         if idx == n - 1:
             actual_pct = round(final_pct_chg, 2)
 
-        # Open relative to prev_close
         if idx >= n - max(boards, 1) and boards >= 2:
             open_gap = rng.uniform(0.01, 0.045)
         elif idx == n - 1 and is_limit_down:
@@ -93,7 +202,6 @@ def _generate_demo_kline_bars(
             open_gap = rng.uniform(-0.018, 0.018)
         open_p = round(max(prev_close * (1.0 + open_gap), 0.05), digits)
 
-        # High and Low respecting OHLC invariants
         upper_wick = abs(rng.gauss(0.012 if not is_etf else 0.005, 0.008))
         lower_wick = abs(rng.gauss(0.012 if not is_etf else 0.005, 0.008))
         high_p = round(max(open_p, close) * (1.0 + (0.0 if actual_pct >= limit_pct - 0.2 else upper_wick)), digits)
@@ -101,7 +209,6 @@ def _generate_demo_kline_bars(
         high_p = max(high_p, open_p, close)
         low_p = min(low_p, open_p, close)
 
-        # Volume expands on big move / limit-up / limit-down days
         vol_mult = 1.0 + min(abs(actual_pct) / 6.0, 2.5) + rng.uniform(-0.25, 0.45)
         if idx >= n - max(boards, 1) and boards >= 2:
             vol_mult *= 1.45
@@ -269,7 +376,7 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
     trade_date = "2026-12-01"
     updated_at = "2026-12-01T15:30:00+08:00"
 
-    # 1. Market data (2026-12-01: 上证 3653.22 -0.58%, 成交 18995.65亿 缩量4241.8亿, 涨停72/跌停18/炸板38)
+    # 1. Market data
     turnover_yi = 18995.65
     turnover_delta_yi = -4241.80
     prev_turnover_yi = round(turnover_yi - turnover_delta_yi, 2)
@@ -364,48 +471,16 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             },
         ],
         "hot_sectors": [
-            {
-                "name": "CPO/光模块",
-                "pct_chg": 3.82,
-                "tag": "9涨停 · 领涨 光迅科技",
-            },
-            {
-                "name": "华为算力/信创",
-                "pct_chg": 2.94,
-                "tag": "11涨停 · 领涨 拓维信息",
-            },
-            {
-                "name": "光学光电子/PCB",
-                "pct_chg": 2.41,
-                "tag": "7涨停 · 领涨 福晶科技",
-            },
-            {
-                "name": "机器人/汽车零部件",
-                "pct_chg": 1.76,
-                "tag": "8涨停 · 领涨 光洋股份",
-            },
+            {"name": "CPO/光模块", "pct_chg": 3.82, "tag": "9涨停 · 领涨 光迅科技"},
+            {"name": "华为算力/信创", "pct_chg": 2.94, "tag": "11涨停 · 领涨 拓维信息"},
+            {"name": "光学光电子/PCB", "pct_chg": 2.41, "tag": "7涨停 · 领涨 福晶科技"},
+            {"name": "机器人/汽车零部件", "pct_chg": 1.76, "tag": "8涨停 · 领涨 光洋股份"},
         ],
         "cold_sectors": [
-            {
-                "name": "小家电/消费",
-                "pct_chg": -2.85,
-                "tag": "4跌停 · 领跌 九阳股份",
-            },
-            {
-                "name": "稀土永磁",
-                "pct_chg": -2.14,
-                "tag": "机构派发 · 中国稀土",
-            },
-            {
-                "name": "光伏设备",
-                "pct_chg": -1.96,
-                "tag": "3跌停 · 领跌 双良节能",
-            },
-            {
-                "name": "白酒/食品饮料",
-                "pct_chg": -1.68,
-                "tag": "资金流出 · 弱势补跌",
-            },
+            {"name": "小家电/消费", "pct_chg": -2.85, "tag": "4跌停 · 领跌 九阳股份"},
+            {"name": "稀土永磁", "pct_chg": -2.14, "tag": "机构派发 · 中国稀土"},
+            {"name": "光伏设备", "pct_chg": -1.96, "tag": "3跌停 · 领跌 双良节能"},
+            {"name": "白酒/食品饮料", "pct_chg": -1.68, "tag": "资金流出 · 弱势补跌"},
         ],
     }
 
@@ -444,16 +519,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             "boards": 5,
             "stocks": [
                 make_ladder_stock(
-                    "002197",
-                    "证通电子",
-                    5,
-                    10.02,
-                    18.45,
-                    "算力/金融科技",
-                    "09:32:15",
-                    1,
-                    61.2,
-                    "盘后公告澄清无华为昇腾合作，严防次日竞价核按钮",
+                    "002197", "证通电子", 5, 10.02, 18.45, "华为算力/信创",
+                    "09:32:15", 1, 61.2, "盘后公告澄清无华为昇腾合作，严防次日竞价核按钮",
                 )
             ],
         },
@@ -461,28 +528,12 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             "boards": 4,
             "stocks": [
                 make_ladder_stock(
-                    "002261",
-                    "拓维信息",
-                    4,
-                    10.01,
-                    68.40,
-                    "华为算力/鸿蒙",
-                    "10:18:42",
-                    2,
-                    48.5,
-                    "容量核心换手板，卖一开源量化止盈，机构+北向承接强劲",
+                    "002261", "拓维信息", 4, 10.01, 68.40, "华为算力/信创",
+                    "10:18:42", 2, 48.5, "容量核心换手板，卖一开源量化止盈，机构+北向承接强劲",
                 ),
                 make_ladder_stock(
-                    "000158",
-                    "常山北明",
-                    4,
-                    10.00,
-                    74.12,
-                    "华为信创/鸿蒙",
-                    "10:42:09",
-                    3,
-                    56.8,
-                    "4板高换手分歧晋级，需观察次日承接力度",
+                    "000158", "常山北明", 4, 10.00, 74.12, "华为算力/信创",
+                    "10:42:09", 3, 56.8, "4板高换手分歧晋级，需观察次日承接力度",
                 ),
             ],
         },
@@ -490,40 +541,16 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             "boards": 3,
             "stocks": [
                 make_ladder_stock(
-                    "000823",
-                    "超声电子",
-                    3,
-                    10.03,
-                    24.36,
-                    "PCB/算力硬件",
-                    "09:46:30",
-                    1,
-                    35.4,
-                    "机构+北向+成都天府大道共振，筹码健康",
+                    "000823", "超声电子", 3, 10.03, 24.36, "CPO/光模块",
+                    "09:46:30", 1, 35.4, "机构+北向+成都天府大道共振，筹码健康",
                 ),
                 make_ladder_stock(
-                    "002708",
-                    "光洋股份",
-                    3,
-                    10.05,
-                    19.82,
-                    "机器人/汽车轴承",
-                    "10:05:18",
-                    1,
-                    34.8,
-                    "板块前排换手身位龙",
+                    "002708", "光洋股份", 3, 10.05, 19.82, "机器人/汽车零部件",
+                    "10:05:18", 1, 34.8, "板块前排换手身位龙",
                 ),
                 make_ladder_stock(
-                    "603005",
-                    "晶方科技",
-                    3,
-                    10.01,
-                    31.25,
-                    "半导体封装",
-                    "13:21:05",
-                    2,
-                    36.2,
-                    "午后回封，封单偏弱需防次日分歧",
+                    "603005", "晶方科技", 3, 10.01, 31.25, "半导体/AI芯片",
+                    "13:21:05", 2, 36.2, "午后回封，封单偏弱需防次日分歧",
                 ),
             ],
         },
@@ -531,52 +558,20 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             "boards": 2,
             "stocks": [
                 make_ladder_stock(
-                    "002281",
-                    "光迅科技",
-                    2,
-                    10.00,
-                    46.82,
-                    "CPO/光模块",
-                    "10:11:24",
-                    0,
-                    24.6,
-                    "机构净买2.66亿+北向+格局游资共振，S级中军",
+                    "002281", "光迅科技", 2, 10.00, 46.82, "CPO/光模块",
+                    "10:11:24", 0, 24.6, "机构净买2.66亿+北向+格局游资共振，S级中军",
                 ),
                 make_ladder_stock(
-                    "002222",
-                    "福晶科技",
-                    2,
-                    10.01,
-                    39.54,
-                    "光学晶体/CPO",
-                    "09:54:12",
-                    0,
-                    25.1,
-                    "机构净买4.83亿主导，趋势主升形态",
+                    "002222", "福晶科技", 2, 10.01, 39.54, "CPO/光模块",
+                    "09:54:12", 0, 25.1, "机构净买4.83亿主导，趋势主升形态",
                 ),
                 make_ladder_stock(
-                    "300308",
-                    "中际旭创",
-                    2,
-                    20.00,
-                    112.40,
-                    "CPO/光模块",
-                    "13:45:00",
-                    1,
-                    42.3,
-                    "20cm权重中军放量涨停，引领算力硬件回流",
+                    "300308", "中际旭创", 2, 20.00, 112.40, "CPO/光模块",
+                    "13:45:00", 1, 42.3, "20cm权重中军放量涨停，引领算力硬件回流",
                 ),
                 make_ladder_stock(
-                    "002413",
-                    "雷科防务",
-                    2,
-                    10.04,
-                    14.62,
-                    "商业航天/雷达",
-                    "14:18:33",
-                    2,
-                    23.5,
-                    "尾盘偷袭封板，量化扎堆注意次日兑现",
+                    "002413", "雷科防务", 2, 10.04, 14.62, "商业航天/雷达",
+                    "14:18:33", 2, 23.5, "尾盘偷袭封板，量化扎堆注意次日兑现",
                 ),
             ],
         },
@@ -587,66 +582,36 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
 
     radar_688 = [
         {
-            "code": "688313",
-            "name": "仕佳光子",
-            "board_type": "科创板",
-            "tradable": False,
-            "pct_chg": 20.00,
-            "turnover_yi": 21.85,
-            "sector": "CPO/光芯片",
+            "code": "688313", "name": "仕佳光子", "board_type": "科创板", "tradable": False,
+            "pct_chg": 20.00, "turnover_yi": 21.85, "sector": "CPO/光模块",
             "note": "20cm涨停带动主板光迅科技/福晶科技走强（无688权限仅观察）",
         },
         {
-            "code": "688256",
-            "name": "寒武纪",
-            "board_type": "科创板",
-            "tradable": False,
-            "pct_chg": 12.45,
-            "turnover_yi": 84.20,
-            "sector": "AI芯片/算力",
+            "code": "688256", "name": "寒武纪", "board_type": "科创板", "tradable": False,
+            "pct_chg": 12.45, "turnover_yi": 84.20, "sector": "半导体/AI芯片",
             "note": "AI算力方向情绪风向标（无688权限仅观察）",
         },
         {
-            "code": "688041",
-            "name": "海光信息",
-            "board_type": "科创板",
-            "tradable": False,
-            "pct_chg": 8.62,
-            "turnover_yi": 62.10,
-            "sector": "国产CPU/信创",
+            "code": "688041", "name": "海光信息", "board_type": "科创板", "tradable": False,
+            "pct_chg": 8.62, "turnover_yi": 62.10, "sector": "华为算力/信创",
             "note": "映射主板信创与算力中军情绪（无688权限仅观察）",
         },
     ]
 
     limit_down_list = [
         {
-            "code": "002242",
-            "name": "九阳股份",
-            "board_type": "主板",
-            "tradable": True,
-            "pct_chg": -10.01,
-            "turnover_yi": 14.28,
-            "sector": "小家电/消费",
+            "code": "002242", "name": "九阳股份", "board_type": "主板", "tradable": True,
+            "pct_chg": -10.01, "turnover_yi": 14.28, "sector": "小家电/消费",
             "reason": "机构净卖1.49亿，国信浙江互联网+拉萨系抄底接盘，C级避坑",
         },
         {
-            "code": "300663",
-            "name": "科蓝软件",
-            "board_type": "创业板",
-            "tradable": True,
-            "pct_chg": -20.00,
-            "turnover_yi": 9.65,
-            "sector": "金融科技",
+            "code": "300663", "name": "科蓝软件", "board_type": "创业板", "tradable": True,
+            "pct_chg": -20.00, "turnover_yi": 9.65, "sector": "信创/金融科技",
             "reason": "突发行政处罚拟实施ST，一字跌停排雷警示",
         },
         {
-            "code": "600481",
-            "name": "双良节能",
-            "board_type": "主板",
-            "tradable": True,
-            "pct_chg": -9.98,
-            "turnover_yi": 11.42,
-            "sector": "光伏设备",
+            "code": "600481", "name": "双良节能", "board_type": "主板", "tradable": True,
+            "pct_chg": -9.98, "turnover_yi": 11.42, "sector": "光伏设备",
             "reason": "高位补跌放量封死跌停，严禁盲目抄底",
         },
     ]
@@ -660,15 +625,11 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "limit_down_list": limit_down_list,
     }
 
-    # 3. LHB data — all items graded dynamically through SeatMatcher
+    # 3. LHB data
     raw_lhb_cases: List[Dict[str, Any]] = [
         {
-            "code": "002222",
-            "name": "福晶科技",
-            "pct_chg": 10.01,
-            "close": 41.88,
-            "turnover_yi": 39.54,
-            "extra_tags": ["光学晶体", "2连板"],
+            "code": "002222", "name": "福晶科技", "pct_chg": 10.01, "close": 41.88,
+            "turnover_yi": 39.54, "extra_tags": ["光学晶体", "2连板"],
             "buy_seats": [
                 {"name": "机构专用", "buy_wan": 21540.0, "sell_wan": 820.0},
                 {"name": "机构专用", "buy_wan": 17260.0, "sell_wan": 540.0},
@@ -685,12 +646,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             ],
         },
         {
-            "code": "002281",
-            "name": "光迅科技",
-            "pct_chg": 10.00,
-            "close": 54.12,
-            "turnover_yi": 46.82,
-            "extra_tags": ["光模块中军", "2连板"],
+            "code": "002281", "name": "光迅科技", "pct_chg": 10.00, "close": 54.12,
+            "turnover_yi": 46.82, "extra_tags": ["光模块中军", "2连板"],
             "buy_seats": [
                 {"name": "机构专用", "buy_wan": 16800.0, "sell_wan": 1120.0},
                 {"name": "机构专用", "buy_wan": 12450.0, "sell_wan": 680.0},
@@ -707,12 +664,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             ],
         },
         {
-            "code": "002261",
-            "name": "拓维信息",
-            "pct_chg": 10.01,
-            "close": 28.68,
-            "turnover_yi": 68.40,
-            "extra_tags": ["华为算力", "4连板"],
+            "code": "002261", "name": "拓维信息", "pct_chg": 10.01, "close": 28.68,
+            "turnover_yi": 68.40, "extra_tags": ["华为算力", "4连板"],
             "buy_seats": [
                 {"name": "深股通专用", "buy_wan": 15420.0, "sell_wan": 6120.0},
                 {"name": "机构专用", "buy_wan": 12860.0, "sell_wan": 1450.0},
@@ -729,12 +682,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             ],
         },
         {
-            "code": "000823",
-            "name": "超声电子",
-            "pct_chg": 10.03,
-            "close": 14.59,
-            "turnover_yi": 24.36,
-            "extra_tags": ["PCB硬件", "3连板"],
+            "code": "000823", "name": "超声电子", "pct_chg": 10.03, "close": 14.59,
+            "turnover_yi": 24.36, "extra_tags": ["PCB硬件", "3连板"],
             "buy_seats": [
                 {"name": "机构专用", "buy_wan": 8420.0, "sell_wan": 560.0},
                 {"name": "深股通专用", "buy_wan": 6850.0, "sell_wan": 2140.0},
@@ -751,12 +700,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             ],
         },
         {
-            "code": "000158",
-            "name": "常山北明",
-            "pct_chg": 10.00,
-            "close": 26.40,
-            "turnover_yi": 74.12,
-            "extra_tags": ["华为信创", "4连板"],
+            "code": "000158", "name": "常山北明", "pct_chg": 10.00, "close": 26.40,
+            "turnover_yi": 74.12, "extra_tags": ["华为信创", "4连板"],
             "buy_seats": [
                 {"name": "中国银河证券股份有限公司大连黄河路证券营业部", "buy_wan": 12400.0, "sell_wan": 840.0},
                 {"name": "中国银河证券股份有限公司上海浦东新闸路证券营业部", "buy_wan": 9850.0, "sell_wan": 420.0},
@@ -773,12 +718,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             ],
         },
         {
-            "code": "002413",
-            "name": "雷科防务",
-            "pct_chg": 10.04,
-            "close": 7.89,
-            "turnover_yi": 14.62,
-            "extra_tags": ["商业航天", "尾盘板"],
+            "code": "002413", "name": "雷科防务", "pct_chg": 10.04, "close": 7.89,
+            "turnover_yi": 14.62, "extra_tags": ["商业航天", "尾盘板"],
             "buy_seats": [
                 {"name": "华鑫证券有限责任公司上海分公司", "buy_wan": 4280.0, "sell_wan": 620.0},
                 {"name": "开源证券股份有限公司西安西大街证券营业部", "buy_wan": 3650.0, "sell_wan": 480.0},
@@ -795,12 +736,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             ],
         },
         {
-            "code": "000831",
-            "name": "中国稀土",
-            "pct_chg": 3.42,
-            "close": 34.18,
-            "turnover_yi": 41.25,
-            "extra_tags": ["稀土永磁", "游资机构博弈"],
+            "code": "000831", "name": "中国稀土", "pct_chg": 3.42, "close": 34.18,
+            "turnover_yi": 41.25, "extra_tags": ["稀土永磁", "游资机构博弈"],
             "buy_seats": [
                 {"name": "国泰海通证券股份有限公司上海江苏路证券营业部", "buy_wan": 9840.0, "sell_wan": 320.0},
                 {"name": "深股通专用", "buy_wan": 6420.0, "sell_wan": 5980.0},
@@ -817,12 +754,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             ],
         },
         {
-            "code": "002242",
-            "name": "九阳股份",
-            "pct_chg": -10.01,
-            "close": 11.42,
-            "turnover_yi": 14.28,
-            "extra_tags": ["跌停板", "小家电"],
+            "code": "002242", "name": "九阳股份", "pct_chg": -10.01, "close": 11.42,
+            "turnover_yi": 14.28, "extra_tags": ["跌停板", "小家电"],
             "buy_seats": [
                 {"name": "国信证券股份有限公司浙江互联网分公司", "buy_wan": 2840.0, "sell_wan": 410.0},
                 {"name": "东方财富证券股份有限公司拉萨团结路第二证券营业部", "buy_wan": 2310.0, "sell_wan": 680.0},
@@ -839,12 +772,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             ],
         },
         {
-            "code": "688313",
-            "name": "仕佳光子",
-            "pct_chg": 20.00,
-            "close": 24.72,
-            "turnover_yi": 21.85,
-            "extra_tags": ["光芯片", "20cm首板"],
+            "code": "688313", "name": "仕佳光子", "pct_chg": 20.00, "close": 24.72,
+            "turnover_yi": 21.85, "extra_tags": ["光芯片", "20cm首板"],
             "buy_seats": [
                 {"name": "机构专用", "buy_wan": 7650.0, "sell_wan": 320.0},
                 {"name": "沪股通专用", "buy_wan": 5840.0, "sell_wan": 1820.0},
@@ -896,8 +825,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "items": lhb_items,
     }
 
-    # 4. K-lines data (60 trading days for every unique stock across ladders, radar_688, limit_down, lhb, etf_radar)
-    dates_60 = _recent_trading_dates(trade_date, count=60)
+    # 4. K-lines data (120 trading days + 241-point intraday curve per stock)
+    dates_120 = _recent_trading_dates(trade_date, count=120)
     demo_close_map: Dict[str, float] = {
         "002197": 13.84,
         "002708": 12.16,
@@ -924,6 +853,7 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
                 "close": demo_close_map.get(st["code"], 20.0),
                 "pct_chg": float(st["pct_chg"]),
                 "boards": boards,
+                "first_seal_time": st.get("first_seal_time", ""),
                 "is_etf": False,
                 "is_limit_down": False,
             }
@@ -937,6 +867,7 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
                 "close": demo_close_map.get(st["code"], 50.0),
                 "pct_chg": float(st["pct_chg"]),
                 "boards": 1 if float(st["pct_chg"]) >= 19.5 else 0,
+                "first_seal_time": "10:36:14" if float(st["pct_chg"]) >= 19.5 else "",
                 "is_etf": False,
                 "is_limit_down": False,
             },
@@ -951,6 +882,7 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
                 "close": demo_close_map.get(st["code"], 10.0),
                 "pct_chg": float(st["pct_chg"]),
                 "boards": 0,
+                "first_seal_time": "",
                 "is_etf": False,
                 "is_limit_down": True,
             },
@@ -965,6 +897,7 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
                 "close": float(item["close"]),
                 "pct_chg": float(item["pct_chg"]),
                 "boards": 0,
+                "first_seal_time": "",
                 "is_etf": False,
                 "is_limit_down": float(item["pct_chg"]) <= -9.5,
             },
@@ -977,25 +910,39 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             "close": float(etf["price"]),
             "pct_chg": float(etf["pct_chg"]),
             "boards": 0,
+            "first_seal_time": "",
             "is_etf": True,
             "is_limit_down": False,
         }
 
     kline_stocks: Dict[str, Any] = {}
     for code, spec in kline_specs.items():
+        bars = _generate_demo_kline_bars(
+            code=code,
+            final_close=spec["close"],
+            final_pct_chg=spec["pct_chg"],
+            dates=dates_120,
+            boards=spec["boards"],
+            is_etf=spec["is_etf"],
+            is_limit_down=spec["is_limit_down"],
+        )
+        pre_close = bars[-2]["close"] if len(bars) >= 2 else spec["close"]
+        intraday = _generate_demo_intraday(
+            code=code,
+            pre_close=pre_close,
+            final_close=spec["close"],
+            final_pct_chg=spec["pct_chg"],
+            first_seal_time=spec["first_seal_time"],
+            is_etf=spec["is_etf"],
+            is_limit_down=spec["is_limit_down"],
+        )
         kline_stocks[code] = {
             "code": code,
             "name": spec["name"],
             "board_type": spec["board_type"],
-            "bars": _generate_demo_kline_bars(
-                code=code,
-                final_close=spec["close"],
-                final_pct_chg=spec["pct_chg"],
-                dates=dates_60,
-                boards=spec["boards"],
-                is_etf=spec["is_etf"],
-                is_limit_down=spec["is_limit_down"],
-            ),
+            "pre_close": pre_close,
+            "intraday": intraday,
+            "bars": bars,
         }
 
     klines = {
@@ -1011,6 +958,13 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "trade_date": trade_date,
         "mode": "demo",
         "source": "demo_2026_12_01",
+        "sources_used": {
+            "indices": "demo",
+            "klines": "demo",
+            "intraday": "demo",
+            "news": "demo",
+            "lhb": "demo",
+        },
         "warnings": [],
     }
 

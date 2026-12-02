@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "龙头雷达 · 战法3.0",
   "short_name": "龙头雷达",
-  "description": "A股短线情绪周期、连板梯队、龙虎榜评级与游资席位终端",
+  "description": "A股短线情绪周期、连板梯队、龙虎榜评级、分时K线与重磅要闻终端",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,10 +11,28 @@
   "theme_color": "#0b0f19",
   "icons": [
     {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

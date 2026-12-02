@@ -1,12 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { X, Lock, Unlock, Shield, Info, AlertTriangle } from 'lucide-react';
+import {
+  X,
+  Lock,
+  Unlock,
+  Shield,
+  Info,
+  AlertTriangle,
+  Download,
+} from 'lucide-react';
 import {
   getActivePasscode,
   setLocalPasscode,
   lockSession,
 } from './PasscodeGate';
 
-export function SettingsModal({ open, onClose, meta, onLockChanged }) {
+export function SettingsModal({
+  open,
+  onClose,
+  meta,
+  onLockChanged,
+  canInstallPwa,
+  onInstallPwa,
+}) {
   const [codeInput, setCodeInput] = useState('');
   const [savedNotice, setSavedNotice] = useState('');
   const envCode = String(import.meta.env.VITE_ACCESS_CODE || '').trim();
@@ -104,6 +119,20 @@ export function SettingsModal({ open, onClose, meta, onLockChanged }) {
             </div>
           )}
         </div>
+
+        {/* PWA Install Button (Android Chrome beforeinstallprompt) */}
+        {canInstallPwa && (
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={onInstallPwa}
+              className="w-full py-2.5 px-3.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              <span>安装到桌面（独立 App 体验）</span>
+            </button>
+          </div>
+        )}
 
         {/* Passcode Settings */}
         <form onSubmit={handleSave} className="space-y-3">

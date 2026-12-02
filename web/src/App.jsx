@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRadarData } from './hooks/useRadarData';
 import { useWatchlist } from './hooks/useWatchlist';
 import { PasscodeGate } from './components/PasscodeGate';
@@ -18,6 +18,28 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [lockTrigger, setLockTrigger] = useState(0);
   const [selectedStock, setSelectedStock] = useState(null);
+  const [installPromptEvent, setInstallPromptEvent] = useState(null);
+
+  useEffect(() => {
+    const handler = (e) => {
+      e.preventDefault();
+      setInstallPromptEvent(e);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const handleInstallPwa = async () => {
+    if (!installPromptEvent) return;
+    try {
+      await installPromptEvent.prompt();
+      await installPromptEvent.userChoice;
+    } catch {
+      // Ignore prompt errors
+    } finally {
+      setInstallPromptEvent(null);
+    }
+  };
 
   const { data, loading, refreshing, refresh } = useRadarData();
   const {
@@ -129,6 +151,8 @@ export default function App() {
           onClose={() => setSettingsOpen(false)}
           meta={data.meta}
           onLockChanged={() => setLockTrigger((n) => n + 1)}
+          canInstallPwa={Boolean(installPromptEvent)}
+          onInstallPwa={handleInstallPwa}
         />
       </div>
     </PasscodeGate>

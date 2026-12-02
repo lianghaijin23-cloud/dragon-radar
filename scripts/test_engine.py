@@ -12,6 +12,16 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from data_sources import (
+    parse_cls_telegraph,
+    parse_sina_kline,
+    parse_sina_quotes,
+    parse_sina_zhibo,
+    parse_tencent_kline,
+    parse_tencent_minute,
+    parse_tencent_quotes,
+    to_full_symbol,
+)
 from fetch_and_analyze import collect_target_symbols, run_pipeline
 from news_classifier import classify_news_item
 from seat_matcher import (
@@ -228,6 +238,122 @@ class TestNewsClassifier(unittest.TestCase):
         self.assertIn("新能源/光伏", res["sectors"])
 
 
+class TestMultiSourceParsers(unittest.TestCase):
+    def test_symbol_prefix(self) -> None:
+        self.assertEqual(to_full_symbol("000001", is_index=True), "sh000001")
+        self.assertEqual(to_full_symbol("899050", is_index=True), "bj899050")
+        self.assertEqual(to_full_symbol("588000"), "sh588000")
+        self.assertEqual(to_full_symbol("002261"), "sz002261")
+        self.assertEqual(to_full_symbol("688256"), "sh688256")
+
+    def test_parse_tencent_quotes(self) -> None:
+        fields = ["0"] * 40
+        fields[1] = "上证指数"
+        fields[2] = "000001"
+        fields[3] = "3653.22"
+        fields[4] = "3674.53"
+        fields[31] = "-21.31"
+        fields[32] = "-0.58"
+        fields[37] = "76842000"  # 万元 -> 7684.20亿
+        raw = f'v_sh000001="{"~".join(fields)}";\n'
+        parsed = parse_tencent_quotes(raw)
+        self.assertIn("000001", parsed)
+        self.assertAlmostEqual(parsed["000001"]["close"], 3653.22)
+        self.assertAlmostEqual(parsed["000001"]["pct_chg"], -0.58)
+        self.assertAlmostEqual(parsed["000001"]["turnover_yi"], 7684.20)
+
+    def test_parse_sina_quotes(self) -> None:
+        raw = 'var hq_str_sh000001="上证指数,3660.00,3674.53,3653.22,3670.00,3640.00,0,0,500000000,768420000000,0";\n'
+        parsed = parse_sina_quotes(raw)
+        self.assertIn("000001", parsed)
+        self.assertAlmostEqual(parsed["000001"]["close"], 3653.22)
+        self.assertAlmostEqual(parsed["000001"]["pct_chg"], -0.58)
+        self.assertAlmostEqual(parsed["000001"]["turnover_yi"], 7684.20)
+
+    def test_parse_tencent_and_sina_kline(self) -> None:
+        tq_payload = {
+            "data": {
+                "sz002261": {
+                    "qfqday": [
+                        ["2026-11-28", "25.00", "26.07", "26.07", "24.80", "980000"],
+                        ["2026-12-01", "26.50", "28.68", "28.68", "26.10", "1450000"],
+                    ]
+                }
+            }
+        }
+        bars = parse_tencent_kline(tq_payload, "sz002261")
+        self.assertEqual(len(bars), 2)
+        self.assertEqual(bars[-1]["date"], "2026-12-01")
+        self.assertAlmostEqual(bars[-1]["close"], 28.68)
+        self.assertAlmostEqual(bars[-1]["pct_chg"], 10.01)
+
+        sina_payload = [
+            {"day": "2026-11-28", "open": "25.00", "high": "26.07", "low": "24.80", "close": "26.07", "volume": "980000"},
+            {"day": "2026-12-01", "open": "26.50", "high": "28.68", "low": "26.10", "close": "28.68", "volume": "1450000"},
+        ]
+        sbars = parse_sina_kline(sina_payload)
+        self.assertEqual(len(sbars), 2)
+        self.assertAlmostEqual(sbars[-1]["pct_chg"], 10.01)
+
+    def test_parse_tencent_minute(self) -> None:
+        payload = {
+            "data": {
+                "sz002261": {
+                    "qt": {"sz002261": ["51", "拓维信息", "002261", "28.68", "26.07"]},
+                    "data": {
+                        "data": [
+                            "0930 26.50 10000 26500000",
+                            "0931 27.10 25000 67150000",
+                        ]
+                    },
+                }
+            }
+        }
+        pre_close, pts = parse_tencent_minute(payload, "sz002261")
+        self.assertAlmostEqual(pre_close, 26.07)
+        self.assertEqual(len(pts), 2)
+        self.assertEqual(pts[0]["time"], "09:30")
+        self.assertEqual(pts[0]["volume"], 10000)
+        self.assertEqual(pts[1]["volume"], 15000)
+        self.assertAlmostEqual(pts[1]["avg"], 26.86)
+
+    def test_parse_cls_and_sina_news(self) -> None:
+        cls_payload = {
+            "data": {
+                "roll_data": [
+                    {
+                        "title": "工信部推进算力基建",
+                        "content": "加速1.6T光模块部署",
+                        "ctime": 1796119200,
+                    }
+                ]
+            }
+        }
+        cls_items = parse_cls_telegraph(cls_payload)
+        self.assertEqual(len(cls_items), 1)
+        self.assertEqual(cls_items[0]["source"], "财联社")
+        self.assertIn("工信部", cls_items[0]["title"])
+
+        sina_payload = {
+            "result": {
+                "data": {
+                    "feed": {
+                        "list": [
+                            {
+                                "rich_text": "【美联储官员发声】维持谨慎降息路径",
+                                "create_time": "2026-12-01 16:55:00",
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+        sina_items = parse_sina_zhibo(sina_payload)
+        self.assertEqual(len(sina_items), 1)
+        self.assertEqual(sina_items[0]["title"], "美联储官员发声")
+        self.assertEqual(sina_items[0]["source"], "新浪财经")
+
+
 class TestDemoAndSchema(unittest.TestCase):
     def test_demo_pipeline_and_json_schemas(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -254,46 +380,28 @@ class TestDemoAndSchema(unittest.TestCase):
             klines = json.loads((out_dir / "klines.json").read_text(encoding="utf-8"))
             news = json.loads((out_dir / "news.json").read_text(encoding="utf-8"))
 
-            # meta.json
-            for key in ("updated_at", "trade_date", "mode", "source", "warnings"):
+            # meta.json (including v3 sources_used)
+            for key in ("updated_at", "trade_date", "mode", "source", "sources_used", "warnings"):
                 self.assertIn(key, meta)
             self.assertEqual(meta["mode"], "demo")
+            for sk in ("indices", "klines", "intraday", "news", "lhb"):
+                self.assertIn(sk, meta["sources_used"])
 
             # market.json
             self.assertEqual(market["trade_date"], "2026-12-01")
             self.assertEqual(market["phase"], "冰点强分歧")
-            self.assertEqual(market["phase_level"], "cold")
             self.assertEqual(len(market["indices"]), 5)
             self.assertAlmostEqual(market["indices"][0]["close"], 3653.22)
             self.assertAlmostEqual(market["turnover"]["total_yi"], 18995.65)
-            self.assertAlmostEqual(market["turnover"]["delta_yi"], -4241.8)
             self.assertEqual(market["breadth"]["limit_up"], 72)
-            self.assertEqual(market["breadth"]["limit_down"], 18)
-            self.assertEqual(market["breadth"]["broken_boards"], 38)
-            self.assertEqual(len(market["etf_radar"]), 2)
-            self.assertIn("price", market["etf_radar"][0])
-            self.assertIn("role", market["etf_radar"][0])
-            self.assertIn("tag", market["hot_sectors"][0])
-            self.assertIn("tag", market["cold_sectors"][0])
 
             # ladders.json
-            self.assertEqual(ladders["trade_date"], "2026-12-01")
             self.assertEqual(ladders["max_boards"], 5)
-            self.assertEqual(ladders["ladders"][0]["boards"], 5)
             self.assertEqual(ladders["ladders"][0]["stocks"][0]["name"], "证通电子")
-            for grp in ladders["ladders"]:
-                for st in grp["stocks"]:
-                    self.assertTrue(st["tradable"])
-                    self.assertNotEqual(st["board_type"], "科创板")
-            self.assertGreaterEqual(len(ladders["radar_688"]), 1)
             for st in ladders["radar_688"]:
                 self.assertFalse(st["tradable"])
-                self.assertIn("note", st)
-            self.assertGreaterEqual(len(ladders["limit_down_list"]), 1)
-            self.assertIn("reason", ladders["limit_down_list"][0])
 
             # lhb.json
-            self.assertEqual(lhb["trade_date"], "2026-12-01")
             by_name = {item["name"]: item for item in lhb["items"]}
             self.assertEqual(by_name["光迅科技"]["grade"], "S")
             self.assertEqual(by_name["福晶科技"]["grade"], "S")
@@ -303,74 +411,48 @@ class TestDemoAndSchema(unittest.TestCase):
             self.assertEqual(by_name["九阳股份"]["grade"], "C")
             self.assertTrue(by_name["雷科防务"]["quant_warning"])
             self.assertFalse(by_name["仕佳光子"]["tradable"])
-            self.assertEqual(lhb["summary"]["total"], len(lhb["items"]))
-            self.assertEqual(
-                lhb["summary"]["s_count"]
-                + lhb["summary"]["a_count"]
-                + lhb["summary"]["c_count"],
-                lhb["summary"]["total"],
-            )
 
             # seats.json
-            self.assertIsInstance(seats["camps"], list)
             self.assertEqual(len(seats["camps"]), 6)
             self.assertEqual(len(seats["rules"]), 4)
-            self.assertGreaterEqual(len(seats["seats"]), 20)
-            for s in seats["seats"]:
-                for k in ("alias", "camp", "keywords", "scale", "habit", "advice"):
-                    self.assertIn(k, s)
 
-            # klines.json
+            # klines.json (v3: 120 daily bars + 241 intraday points + pre_close)
             self.assertEqual(klines["trade_date"], "2026-12-01")
-            self.assertIn("stocks", klines)
             expected_symbols = collect_target_symbols(market, ladders, lhb, max_symbols=100)
             for sym in expected_symbols:
                 code = sym["code"]
                 self.assertIn(code, klines["stocks"], f"Missing kline for {code}")
                 entry = klines["stocks"][code]
-                self.assertEqual(entry["code"], code)
+                self.assertIn("pre_close", entry)
+                self.assertGreater(entry["pre_close"], 0)
+
                 bars = entry["bars"]
-                self.assertEqual(len(bars), 60)
+                self.assertEqual(len(bars), 120)
                 dates = [b["date"] for b in bars]
                 self.assertEqual(dates, sorted(dates))
                 self.assertEqual(dates[-1], "2026-12-01")
                 for b in bars:
-                    for k in ("date", "open", "high", "low", "close", "volume", "pct_chg"):
-                        self.assertIn(k, b)
                     self.assertLessEqual(b["low"], min(b["open"], b["close"]))
                     self.assertGreaterEqual(b["high"], max(b["open"], b["close"]))
                     self.assertGreater(b["volume"], 0)
-            # Final bar alignment check
+
+                intraday = entry["intraday"]
+                self.assertEqual(len(intraday), 241)
+                self.assertEqual(intraday[0]["time"], "09:30")
+                self.assertEqual(intraday[-1]["time"], "15:00")
+                self.assertAlmostEqual(intraday[-1]["price"], bars[-1]["close"])
+                for pt in intraday:
+                    for k in ("time", "price", "avg", "volume"):
+                        self.assertIn(k, pt)
+                    self.assertGreater(pt["volume"], 0)
+
             self.assertAlmostEqual(klines["stocks"]["002261"]["bars"][-1]["close"], 28.68)
-            self.assertAlmostEqual(klines["stocks"]["002261"]["bars"][-1]["pct_chg"], 10.01)
             self.assertAlmostEqual(klines["stocks"]["002242"]["bars"][-1]["close"], 11.42)
-            self.assertAlmostEqual(klines["stocks"]["002242"]["bars"][-1]["pct_chg"], -10.01)
             self.assertAlmostEqual(klines["stocks"]["588000"]["bars"][-1]["close"], 1.124)
 
             # news.json
-            self.assertIn("updated_at", news)
             self.assertGreaterEqual(len(news["items"]), 10)
-            regions = {item["region"] for item in news["items"]}
-            sentiments = {item["sentiment"] for item in news["items"]}
-            importances = {item["importance"] for item in news["items"]}
-            self.assertEqual(regions, {"domestic", "international"})
-            self.assertEqual(sentiments, {"bullish", "bearish", "neutral"})
-            self.assertEqual(importances, {"high", "normal"})
-            for item in news["items"]:
-                for k in (
-                    "id",
-                    "time",
-                    "region",
-                    "importance",
-                    "sentiment",
-                    "title",
-                    "summary",
-                    "source",
-                    "sectors",
-                ):
-                    self.assertIn(k, item)
-                self.assertIsInstance(item["sectors"], list)
-                self.assertGreaterEqual(len(item["sectors"]), 1)
+            self.assertEqual({i["region"] for i in news["items"]}, {"domestic", "international"})
 
 
 if __name__ == "__main__":

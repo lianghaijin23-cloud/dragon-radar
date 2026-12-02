@@ -288,16 +288,35 @@ export function LhbTab({
               )
             );
 
+            const openStockKline = () =>
+              onOpenKline?.({
+                code: item.code,
+                name: item.name,
+                board_type: item.board_type,
+                close: item.close,
+                pct_chg: item.pct_chg,
+                source: `${String(item.grade || '').toUpperCase()}级龙虎榜`,
+              });
+
+            const starred = item.code ? isWatchlisted?.(item.code) : false;
+
             return (
               <article
                 key={cardKey}
                 className={`rounded-2xl bg-[#111827] border ${gradeStyle.border} overflow-hidden transition-colors`}
               >
-                {/* Tappable Summary Header */}
-                <button
-                  type="button"
-                  onClick={() => toggleExpand(cardKey)}
-                  className="w-full p-3.5 text-left active:bg-white/[0.02] transition-colors"
+                {/* Tappable Stock Info Header -> Opens K-line / 分时 Modal Directly */}
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={openStockKline}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openStockKline();
+                    }
+                  }}
+                  className="w-full p-3.5 text-left hover:bg-white/[0.02] active:bg-white/[0.04] transition-colors cursor-pointer"
                 >
                   {/* Row 1: Grade + Stock Name + Pct/Close */}
                   <div className="flex items-start justify-between gap-2">
@@ -423,98 +442,64 @@ export function LhbTab({
                     </div>
                   )}
 
-                  {/* Expand Cue + K-line + Star Actions */}
-                  <div className="mt-2.5 pt-2 border-t border-white/[0.05] flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                  {/* Action Bar: 分时/K线 + 自选 + Separate 展开席位 Toggle */}
+                  <div className="mt-2.5 pt-2 border-t border-white/[0.05] flex items-center justify-between gap-2 text-[11px]">
                     <div className="flex items-center gap-1.5">
-                      <span
-                        role="button"
-                        tabIndex={0}
+                      <button
+                        type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          onOpenKline?.({
+                          openStockKline();
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-[11px] font-semibold text-red-300 transition-colors"
+                      >
+                        <CandlestickChart className="w-3.5 h-3.5" />
+                        <span>分时/K线</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleWatchlist?.({
                             code: item.code,
                             name: item.name,
                             board_type: item.board_type,
-                            close: item.close,
-                            pct_chg: item.pct_chg,
                             source: `${String(item.grade || '').toUpperCase()}级龙虎榜`,
                           });
                         }}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onOpenKline?.({
-                              code: item.code,
-                              name: item.name,
-                              board_type: item.board_type,
-                              close: item.close,
-                              pct_chg: item.pct_chg,
-                              source: `${String(item.grade || '').toUpperCase()}级龙虎榜`,
-                            });
-                          }
-                        }}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0b0f19] hover:bg-slate-800 border border-white/[0.08] text-[11px] font-medium text-red-400 transition-colors"
+                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors ${
+                          starred
+                            ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                            : 'bg-[#0b0f19] hover:bg-slate-800 border-white/[0.08] text-slate-300'
+                        }`}
                       >
-                        <CandlestickChart className="w-3.5 h-3.5" />
-                        <span>K线</span>
-                      </span>
-                      {(() => {
-                        const starred = item.code
-                          ? isWatchlisted?.(item.code)
-                          : false;
-                        return (
-                          <span
-                            role="button"
-                            tabIndex={0}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onToggleWatchlist?.({
-                                code: item.code,
-                                name: item.name,
-                                board_type: item.board_type,
-                                source: `${String(item.grade || '').toUpperCase()}级龙虎榜`,
-                              });
-                            }}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                onToggleWatchlist?.({
-                                  code: item.code,
-                                  name: item.name,
-                                  board_type: item.board_type,
-                                  source: `${String(item.grade || '').toUpperCase()}级龙虎榜`,
-                                });
-                              }
-                            }}
-                            className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors ${
-                              starred
-                                ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                                : 'bg-[#0b0f19] hover:bg-slate-800 border-white/[0.08] text-slate-300'
-                            }`}
-                          >
-                            <Star
-                              className={`w-3 h-3 ${
-                                starred ? 'fill-amber-400 text-amber-400' : ''
-                              }`}
-                            />
-                            <span>{starred ? '已自选' : '+自选'}</span>
-                          </span>
-                        );
-                      })()}
+                        <Star
+                          className={`w-3 h-3 ${
+                            starred ? 'fill-amber-400 text-amber-400' : ''
+                          }`}
+                        />
+                        <span>{starred ? '已自选' : '+自选'}</span>
+                      </button>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 text-slate-400">
-                      <span>{expanded ? '收起席位' : '买五/卖五'}</span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleExpand(cardKey);
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0b0f19] hover:bg-slate-800 border border-white/[0.08] text-[11px] font-medium text-slate-300 transition-colors"
+                    >
+                      <span>{expanded ? '收起席位' : '展开席位'}</span>
                       {expanded ? (
-                        <ChevronUp className="w-4 h-4 text-slate-400" />
+                        <ChevronUp className="w-3.5 h-3.5 text-slate-400" />
                       ) : (
-                        <ChevronDown className="w-4 h-4 text-slate-400" />
+                        <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
                       )}
-                    </div>
+                    </button>
                   </div>
-                </button>
+                </div>
 
                 {/* Expanded Buy5 / Sell5 Details */}
                 {expanded && (

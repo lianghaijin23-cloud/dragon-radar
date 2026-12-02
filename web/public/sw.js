@@ -1,5 +1,13 @@
-const CACHE_NAME = 'dragon-radar-shell-v1';
-const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'dragon-radar-v3';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './icon.svg',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -33,7 +41,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Always fetch market/lhb/ladder/seat JSON data network-first
+  // Always fetch market/lhb/ladder/klines/news JSON data network-first
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(request, { cache: 'no-store' })
@@ -49,7 +57,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // App shell & static assets: stale-while-revalidate
+  // Navigation requests (HTML): network-first with app shell fallback
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match('./index.html') || caches.match('./'))
+    );
+    return;
+  }
+
+  // Static assets: stale-while-revalidate
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)

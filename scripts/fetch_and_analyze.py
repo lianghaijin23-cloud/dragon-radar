@@ -15,6 +15,7 @@ import json
 import shutil
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple, TypeVar
 
@@ -23,6 +24,12 @@ REPO_ROOT = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from data_sources import (
+    fetch_daily_kline_multi,
+    fetch_intraday_multi,
+    fetch_news_multi,
+    fetch_quotes_fallback,
+)
 from demo_data import build_demo_dataset
 from news_classifier import classify_news_item
 from seat_matcher import (
@@ -121,17 +128,18 @@ def get_latest_trade_date(ak: Any, date_override: Optional[str] = None) -> str:
     if date_override:
         return date_override.replace("-", "")
     today = now_bj()
-    try:
-        cal_df = retry_call(lambda: ak.tool_trade_date_hist_sina(), retries=1, label="trade_calendar")
-        today_str = today.strftime("%Y-%m-%d")
-        dates = [str(d)[:10] for d in cal_df["trade_date"].tolist() if str(d)[:10] <= today_str]
-        if dates:
-            latest = dates[-1]
-            if latest == today_str and (today.hour * 100 + today.minute) < 925 and len(dates) >= 2:
-                latest = dates[-2]
-            return latest.replace("-", "")
-    except Exception:  # noqa: BLE001
-        pass
+    if ak is not None:
+        try:
+            cal_df = retry_call(lambda: ak.tool_trade_date_hist_sina(), retries=1, label="trade_calendar")
+            today_str = today.strftime("%Y-%m-%d")
+            dates = [str(d)[:10] for d in cal_df["trade_date"].tolist() if str(d)[:10] <= today_str]
+            if dates:
+                latest = dates[-1]
+                if latest == today_str and (today.hour * 100 + today.minute) < 925 and len(dates) >= 2:
+                    latest = dates[-2]
+                return latest.replace("-", "")
+        except Exception:  # noqa: BLE001
+            pass
     d = today.date()
     while d.weekday() >= 5:
         d -= dt.timedelta(days=1)
@@ -147,80 +155,131 @@ def fetch_live_market(
     dt_count: Optional[int] = None,
     zb_count: Optional[int] = None,
     promotion_rate: Optional[float] = None,
-) -> Optional[Dict[str, Any]]:
-    """Fetch indices, breadth, turnover, ETF radar, and hot/cold sectors."""
+) -> Tuple[Optional[Dict[str, Any]], str]:
+    """Fetch indices, breadth, turnover, ETF radar, and hot/cold sectors with multi-source failover."""
     indices: List[Dict[str, Any]] = []
+    etf_radar: List[Dict[str, Any]] = []
     sh_pct = 0.0
     total_turnover_yi = 0.0
+    indices_source = "none"
 
-    try:
-        idx_df = retry_call(lambda: ak.stock_zh_index_spot_em(), retries=2, label="indices_em")
-        code_col = "代码"
-        for code, default_name in TARGET_INDICES:
-            row_df = idx_df[idx_df[code_col].astype(str).str.endswith(code)]
-            if not row_df.empty:
-                row = row_df.iloc[0]
-                pct = round(safe_float(row.get("涨跌幅")), 2)
-                close = round(safe_float(row.get("最新价")), 2)
-                chg = round(safe_float(row.get("涨跌额")), 2)
-                amt_yi = round(safe_float(row.get("成交额")) / 1e8, 2)
-                indices.append(
-                    {
-                        "code": code,
-                        "name": str(row.get("名称") or default_name),
-                        "close": close,
-                        "pct_chg": pct,
-                        "chg": chg,
-                        "turnover_yi": amt_yi,
-                    }
-                )
-                if code == "000001":
-                    sh_pct = pct
-                if code in ("000001", "399001"):
-                    total_turnover_yi += amt_yi
-    except Exception as exc:  # noqa: BLE001
-        warnings.append(f"指数行情获取失败: {exc}")
+    # 1. Indices: Primary akshare -> Fallback Tencent -> Sina
+    if ak is not None:
+        try:
+            idx_df = retry_call(lambda: ak.stock_zh_index_spot_em(), retries=1, label="indices_em")
+            code_col = "代码"
+            for code, default_name in TARGET_INDICES:
+                row_df = idx_df[idx_df[code_col].astype(str).str.endswith(code)]
+                if not row_df.empty:
+                    row = row_df.iloc[0]
+                    pct = round(safe_float(row.get("涨跌幅")), 2)
+                    close = round(safe_float(row.get("最新价")), 2)
+                    chg = round(safe_float(row.get("涨跌额")), 2)
+                    amt_yi = round(safe_float(row.get("成交额")) / 1e8, 2)
+                    indices.append(
+                        {
+                            "code": code,
+                            "name": str(row.get("名称") or default_name),
+                            "close": close,
+                            "pct_chg": pct,
+                            "chg": chg,
+                            "turnover_yi": amt_yi,
+                        }
+                    )
+                    if code == "000001":
+                        sh_pct = pct
+                    if code in ("000001", "399001"):
+                        total_turnover_yi += amt_yi
+            if indices:
+                indices_source = "akshare_em"
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"指数主源(akshare)失败，切换腾讯/新浪备用源: {exc}")
 
+    if not indices:
+        all_codes = [c for c, _ in TARGET_INDICES] + [c for c, _, _ in TARGET_ETFS]
+        quotes, fb_src = fetch_quotes_fallback(all_codes, is_index=True)
+        if quotes:
+            indices_source = fb_src
+            for code, default_name in TARGET_INDICES:
+                q = quotes.get(code)
+                if q:
+                    indices.append(
+                        {
+                            "code": code,
+                            "name": q.get("name") or default_name,
+                            "close": q["close"],
+                            "pct_chg": q["pct_chg"],
+                            "chg": q["chg"],
+                            "turnover_yi": q["turnover_yi"],
+                        }
+                    )
+                    if code == "000001":
+                        sh_pct = q["pct_chg"]
+                    if code in ("000001", "399001"):
+                        total_turnover_yi += q["turnover_yi"]
+            for code, default_name, role_prefix in TARGET_ETFS:
+                q = quotes.get(code)
+                if q:
+                    pct = q["pct_chg"]
+                    hint = (
+                        "放量走强，风险偏好回升"
+                        if pct >= 1.0
+                        else ("逆势微红，承接尚可" if pct >= 0 else "缩量回踩，观察均线支撑")
+                    )
+                    etf_radar.append(
+                        {
+                            "code": code,
+                            "name": q.get("name") or default_name,
+                            "price": q["close"],
+                            "pct_chg": pct,
+                            "turnover_yi": q["turnover_yi"],
+                            "role": f"{role_prefix} · {hint}",
+                        }
+                    )
+
+    # 2. A-share breadth & total turnover
     up = down = flat = 0
     spot_turnover_yi = 0.0
-    try:
-        spot_df = retry_call(lambda: ak.stock_zh_a_spot_em(), retries=2, label="a_spot_em")
-        pct_series = spot_df["涨跌幅"].apply(safe_float)
-        up = int((pct_series > 0).sum())
-        down = int((pct_series < 0).sum())
-        flat = int((pct_series == 0).sum())
-        spot_turnover_yi = round(float(spot_df["成交额"].apply(safe_float).sum()) / 1e8, 2)
-        if spot_turnover_yi > 0:
-            total_turnover_yi = spot_turnover_yi
-    except Exception as exc:  # noqa: BLE001
-        warnings.append(f"全市场涨跌家数获取失败: {exc}")
+    if ak is not None:
+        try:
+            spot_df = retry_call(lambda: ak.stock_zh_a_spot_em(), retries=1, label="a_spot_em")
+            pct_series = spot_df["涨跌幅"].apply(safe_float)
+            up = int((pct_series > 0).sum())
+            down = int((pct_series < 0).sum())
+            flat = int((pct_series == 0).sum())
+            spot_turnover_yi = round(float(spot_df["成交额"].apply(safe_float).sum()) / 1e8, 2)
+            if spot_turnover_yi > 0:
+                total_turnover_yi = spot_turnover_yi
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"全市场涨跌家数获取失败: {exc}")
 
     if not indices and up == 0 and down == 0:
-        return None
+        return None, "none"
 
     prev_turnover_yi = total_turnover_yi
     turnover_delta_yi = 0.0
-    try:
-        end_d = trade_date_ymd
-        start_d = (dt.datetime.strptime(trade_date_ymd, "%Y%m%d") - dt.timedelta(days=15)).strftime("%Y%m%d")
-        sh_hist = retry_call(
-            lambda: ak.index_zh_a_hist(symbol="000001", period="daily", start_date=start_d, end_date=end_d),
-            retries=1,
-            label="sh_hist",
-        )
-        sz_hist = retry_call(
-            lambda: ak.index_zh_a_hist(symbol="399001", period="daily", start_date=start_d, end_date=end_d),
-            retries=1,
-            label="sz_hist",
-        )
-        if len(sh_hist) >= 2 and len(sz_hist) >= 2:
-            prev_sh = safe_float(sh_hist.iloc[-2].get("成交额")) / 1e8
-            prev_sz = safe_float(sz_hist.iloc[-2].get("成交额")) / 1e8
-            if prev_sh + prev_sz > 0:
-                prev_turnover_yi = round(prev_sh + prev_sz, 2)
-                turnover_delta_yi = round(total_turnover_yi - prev_turnover_yi, 2)
-    except Exception as exc:  # noqa: BLE001
-        warnings.append(f"昨日成交额对比获取失败: {exc}")
+    if ak is not None:
+        try:
+            end_d = trade_date_ymd
+            start_d = (dt.datetime.strptime(trade_date_ymd, "%Y%m%d") - dt.timedelta(days=15)).strftime("%Y%m%d")
+            sh_hist = retry_call(
+                lambda: ak.index_zh_a_hist(symbol="000001", period="daily", start_date=start_d, end_date=end_d),
+                retries=1,
+                label="sh_hist",
+            )
+            sz_hist = retry_call(
+                lambda: ak.index_zh_a_hist(symbol="399001", period="daily", start_date=start_d, end_date=end_d),
+                retries=1,
+                label="sz_hist",
+            )
+            if len(sh_hist) >= 2 and len(sz_hist) >= 2:
+                prev_sh = safe_float(sh_hist.iloc[-2].get("成交额")) / 1e8
+                prev_sz = safe_float(sz_hist.iloc[-2].get("成交额")) / 1e8
+                if prev_sh + prev_sz > 0:
+                    prev_turnover_yi = round(prev_sh + prev_sz, 2)
+                    turnover_delta_yi = round(total_turnover_yi - prev_turnover_yi, 2)
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"昨日成交额对比获取失败: {exc}")
 
     limit_up = zt_count if zt_count is not None else 0
     limit_down = dt_count if dt_count is not None else 0
@@ -246,80 +305,100 @@ def fetch_live_market(
         sh_pct_chg=sh_pct,
     )
 
-    etf_radar: List[Dict[str, Any]] = []
-    try:
-        etf_df = retry_call(lambda: ak.fund_etf_spot_em(), retries=2, label="etf_spot_em")
-        for code, default_name, role_prefix in TARGET_ETFS:
-            row_df = etf_df[etf_df["代码"].astype(str) == code]
-            if not row_df.empty:
-                row = row_df.iloc[0]
-                pct = round(safe_float(row.get("涨跌幅")), 2)
-                price = round(safe_float(row.get("最新价")), 3)
-                amt_yi = round(safe_float(row.get("成交额")) / 1e8, 2)
-                hint = (
-                    "放量走强，风险偏好回升"
-                    if pct >= 1.0
-                    else ("逆势微红，承接尚可" if pct >= 0 else "缩量回踩，观察均线支撑")
-                )
-                etf_radar.append(
-                    {
-                        "code": code,
-                        "name": str(row.get("名称") or default_name),
-                        "price": price,
-                        "pct_chg": pct,
-                        "turnover_yi": amt_yi,
-                        "role": f"{role_prefix} · {hint}",
-                    }
-                )
-    except Exception as exc:  # noqa: BLE001
-        warnings.append(f"ETF风向标获取失败: {exc}")
+    # 3. ETF Radar (if not already populated by Tencent/Sina fallback)
+    if not etf_radar and ak is not None:
+        try:
+            etf_df = retry_call(lambda: ak.fund_etf_spot_em(), retries=1, label="etf_spot_em")
+            for code, default_name, role_prefix in TARGET_ETFS:
+                row_df = etf_df[etf_df["代码"].astype(str) == code]
+                if not row_df.empty:
+                    row = row_df.iloc[0]
+                    pct = round(safe_float(row.get("涨跌幅")), 2)
+                    price = round(safe_float(row.get("最新价")), 3)
+                    amt_yi = round(safe_float(row.get("成交额")) / 1e8, 2)
+                    hint = (
+                        "放量走强，风险偏好回升"
+                        if pct >= 1.0
+                        else ("逆势微红，承接尚可" if pct >= 0 else "缩量回踩，观察均线支撑")
+                    )
+                    etf_radar.append(
+                        {
+                            "code": code,
+                            "name": str(row.get("名称") or default_name),
+                            "price": price,
+                            "pct_chg": pct,
+                            "turnover_yi": amt_yi,
+                            "role": f"{role_prefix} · {hint}",
+                        }
+                    )
+        except Exception:  # noqa: BLE001
+            quotes, _ = fetch_quotes_fallback([c for c, _, _ in TARGET_ETFS], is_index=True)
+            for code, default_name, role_prefix in TARGET_ETFS:
+                q = quotes.get(code)
+                if q:
+                    pct = q["pct_chg"]
+                    hint = "逆势微红，承接尚可" if pct >= 0 else "缩量回踩，观察均线支撑"
+                    etf_radar.append(
+                        {
+                            "code": code,
+                            "name": q.get("name") or default_name,
+                            "price": q["close"],
+                            "pct_chg": pct,
+                            "turnover_yi": q["turnover_yi"],
+                            "role": f"{role_prefix} · {hint}",
+                        }
+                    )
 
     hot_sectors: List[Dict[str, Any]] = []
     cold_sectors: List[Dict[str, Any]] = []
-    try:
-        sec_df = retry_call(lambda: ak.stock_board_industry_name_em(), retries=2, label="industry_em")
-        sec_df = sec_df.copy()
-        sec_df["_pct"] = sec_df["涨跌幅"].apply(safe_float)
-        top_df = sec_df.sort_values("_pct", ascending=False).head(4)
-        bot_df = sec_df.sort_values("_pct", ascending=True).head(4)
-        for _, r in top_df.iterrows():
-            leader = str(r.get("领涨股票", ""))
-            up_cnt = safe_int(r.get("上涨家数"), 0)
-            hot_sectors.append(
-                {
-                    "name": str(r.get("板块名称", "")),
-                    "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
-                    "tag": f"{up_cnt}家上涨 · 领涨 {leader}" if leader else f"{up_cnt}家上涨",
-                }
-            )
-        for _, r in bot_df.iterrows():
-            down_cnt = safe_int(r.get("下跌家数"), 0)
-            cold_sectors.append(
-                {
-                    "name": str(r.get("板块名称", "")),
-                    "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
-                    "tag": f"{down_cnt}家下跌 · 资金流出",
-                }
-            )
-    except Exception as exc:  # noqa: BLE001
-        warnings.append(f"行业板块热度获取失败: {exc}")
+    if ak is not None:
+        try:
+            sec_df = retry_call(lambda: ak.stock_board_industry_name_em(), retries=1, label="industry_em")
+            sec_df = sec_df.copy()
+            sec_df["_pct"] = sec_df["涨跌幅"].apply(safe_float)
+            top_df = sec_df.sort_values("_pct", ascending=False).head(4)
+            bot_df = sec_df.sort_values("_pct", ascending=True).head(4)
+            for _, r in top_df.iterrows():
+                leader = str(r.get("领涨股票", ""))
+                up_cnt = safe_int(r.get("上涨家数"), 0)
+                hot_sectors.append(
+                    {
+                        "name": str(r.get("板块名称", "")),
+                        "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
+                        "tag": f"{up_cnt}家上涨 · 领涨 {leader}" if leader else f"{up_cnt}家上涨",
+                    }
+                )
+            for _, r in bot_df.iterrows():
+                down_cnt = safe_int(r.get("下跌家数"), 0)
+                cold_sectors.append(
+                    {
+                        "name": str(r.get("板块名称", "")),
+                        "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
+                        "tag": f"{down_cnt}家下跌 · 资金流出",
+                    }
+                )
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"行业板块热度获取失败: {exc}")
 
-    return {
-        "trade_date": trade_date_iso,
-        "phase": phase,
-        "phase_level": phase_level,
-        "position_advice": position_advice,
-        "indices": indices,
-        "turnover": {
-            "total_yi": round(total_turnover_yi, 2),
-            "delta_yi": turnover_delta_yi,
-            "prev_yi": round(prev_turnover_yi, 2),
+    return (
+        {
+            "trade_date": trade_date_iso,
+            "phase": phase,
+            "phase_level": phase_level,
+            "position_advice": position_advice,
+            "indices": indices,
+            "turnover": {
+                "total_yi": round(total_turnover_yi, 2),
+                "delta_yi": turnover_delta_yi,
+                "prev_yi": round(prev_turnover_yi, 2),
+            },
+            "breadth": breadth,
+            "etf_radar": etf_radar,
+            "hot_sectors": hot_sectors,
+            "cold_sectors": cold_sectors,
         },
-        "breadth": breadth,
-        "etf_radar": etf_radar,
-        "hot_sectors": hot_sectors,
-        "cold_sectors": cold_sectors,
-    }
+        indices_source,
+    )
 
 
 def fetch_live_ladders(
@@ -335,23 +414,25 @@ def fetch_live_ladders(
         "zb_count": None,
         "promotion_rate": None,
     }
+    if ak is None:
+        return None, stats
 
     zt_df = None
     try:
-        zt_df = retry_call(lambda: ak.stock_zt_pool_em(date=trade_date_ymd), retries=2, label="zt_pool")
+        zt_df = retry_call(lambda: ak.stock_zt_pool_em(date=trade_date_ymd), retries=1, label="zt_pool")
         stats["zt_count"] = int(len(zt_df))
     except Exception as exc:  # noqa: BLE001
         warnings.append(f"涨停池获取失败: {exc}")
 
     try:
-        zb_df = retry_call(lambda: ak.stock_zt_pool_zbgc_em(date=trade_date_ymd), retries=2, label="zb_pool")
+        zb_df = retry_call(lambda: ak.stock_zt_pool_zbgc_em(date=trade_date_ymd), retries=1, label="zb_pool")
         stats["zb_count"] = int(len(zb_df))
     except Exception as exc:  # noqa: BLE001
         warnings.append(f"炸板池获取失败: {exc}")
 
     dt_list: List[Dict[str, Any]] = []
     try:
-        dt_df = retry_call(lambda: ak.stock_zt_pool_dtgc_em(date=trade_date_ymd), retries=2, label="dt_pool")
+        dt_df = retry_call(lambda: ak.stock_zt_pool_dtgc_em(date=trade_date_ymd), retries=1, label="dt_pool")
         stats["dt_count"] = int(len(dt_df))
         for _, r in dt_df.head(15).iterrows():
             code = str(r.get("代码", "")).zfill(6)
@@ -467,21 +548,23 @@ def fetch_live_lhb(
     matcher: SeatMatcher,
     warnings: List[str],
     max_items: int = 18,
-) -> Optional[Dict[str, Any]]:
+) -> Tuple[Optional[Dict[str, Any]], str]:
     """Fetch LHB list and per-stock buy5/sell5 seat details, then grade each item."""
+    if ak is None:
+        return None, "none"
     try:
         lhb_df = retry_call(
             lambda: ak.stock_lhb_detail_em(start_date=trade_date_ymd, end_date=trade_date_ymd),
-            retries=2,
+            retries=1,
             label="lhb_detail",
         )
     except Exception as exc:  # noqa: BLE001
         warnings.append(f"龙虎榜列表获取失败: {exc}")
-        return None
+        return None, "none"
 
     if lhb_df is None or lhb_df.empty:
         warnings.append(f"{trade_date_ymd} 暂未公布龙虎榜数据")
-        return None
+        return None, "none"
 
     lhb_df = lhb_df.copy()
     lhb_df["_code"] = lhb_df["代码"].astype(str).str.zfill(6)
@@ -504,7 +587,7 @@ def fetch_live_lhb(
             buy_df = retry_call(
                 lambda c=code: ak.stock_lhb_stock_detail_em(symbol=c, date=trade_date_ymd, flag="买入"),
                 retries=1,
-                delay=0.6,
+                delay=0.5,
                 label=f"lhb_buy_{code}",
             )
             for _, sr in buy_df.head(5).iterrows():
@@ -522,7 +605,7 @@ def fetch_live_lhb(
             sell_df = retry_call(
                 lambda c=code: ak.stock_lhb_stock_detail_em(symbol=c, date=trade_date_ymd, flag="卖出"),
                 retries=1,
-                delay=0.6,
+                delay=0.5,
                 label=f"lhb_sell_{code}",
             )
             for _, sr in sell_df.head(5).iterrows():
@@ -551,7 +634,7 @@ def fetch_live_lhb(
         items.append(graded)
 
     if not items:
-        return None
+        return None, "none"
 
     grade_order = {"S": 0, "A": 1, "C": 2}
     items.sort(
@@ -562,16 +645,19 @@ def fetch_live_lhb(
         )
     )
 
-    return {
-        "trade_date": trade_date_iso,
-        "summary": {
-            "total": len(items),
-            "s_count": sum(1 for x in items if x["grade"] == "S"),
-            "a_count": sum(1 for x in items if x["grade"] == "A"),
-            "c_count": sum(1 for x in items if x["grade"] == "C"),
+    return (
+        {
+            "trade_date": trade_date_iso,
+            "summary": {
+                "total": len(items),
+                "s_count": sum(1 for x in items if x["grade"] == "S"),
+                "a_count": sum(1 for x in items if x["grade"] == "A"),
+                "c_count": sum(1 for x in items if x["grade"] == "C"),
+            },
+            "items": items,
         },
-        "items": items,
-    }
+        "akshare_em",
+    )
 
 
 def collect_target_symbols(
@@ -615,157 +701,90 @@ def fetch_live_klines(
     trade_date_iso: str,
     symbols: List[Dict[str, Any]],
     warnings: List[str],
-    days: int = 60,
-) -> Optional[Dict[str, Any]]:
-    """Fetch ~60 trading days of daily OHLCV bars for each target symbol."""
+    days: int = 120,
+) -> Tuple[Optional[Dict[str, Any]], str, str]:
+    """Fetch ~120d daily OHLCV + intraday timeshare per symbol with multi-source failover."""
     if not symbols:
-        return None
+        return None, "none", "none"
 
     end_dt = dt.datetime.strptime(trade_date_ymd, "%Y%m%d")
-    start_ymd = (end_dt - dt.timedelta(days=days * 2 + 20)).strftime("%Y%m%d")
+    start_ymd = (end_dt - dt.timedelta(days=days * 2 + 30)).strftime("%Y%m%d")
     stocks: Dict[str, Any] = {}
+    kline_sources: Counter = Counter()
+    intraday_sources: Counter = Counter()
     failed = 0
 
     for sym in symbols:
         code = sym["code"]
         is_etf = bool(sym.get("is_etf")) or code in ETF_CODES
-        try:
-            if is_etf:
-                df = retry_call(
-                    lambda c=code: ak.fund_etf_hist_em(
-                        symbol=c,
-                        period="daily",
-                        start_date=start_ymd,
-                        end_date=trade_date_ymd,
-                        adjust="qfq",
-                    ),
-                    retries=1,
-                    delay=0.5,
-                    label=f"etf_hist_{code}",
-                )
-            else:
-                df = retry_call(
-                    lambda c=code: ak.stock_zh_a_hist(
-                        symbol=c,
-                        period="daily",
-                        start_date=start_ymd,
-                        end_date=trade_date_ymd,
-                        adjust="qfq",
-                    ),
-                    retries=1,
-                    delay=0.5,
-                    label=f"a_hist_{code}",
-                )
+        bars, k_src = fetch_daily_kline_multi(
+            ak=ak,
+            code=code,
+            is_etf=is_etf,
+            start_ymd=start_ymd,
+            end_ymd=trade_date_ymd,
+            days=days,
+        )
+        pre_close_intra, intraday_pts, i_src = fetch_intraday_multi(
+            ak=ak,
+            code=code,
+            is_etf=is_etf,
+        )
+        if k_src != "none":
+            kline_sources[k_src] += 1
+        if i_src != "none":
+            intraday_sources[i_src] += 1
 
-            if df is None or df.empty:
-                failed += 1
-                continue
-
-            df = df.tail(days)
-            bars: List[Dict[str, Any]] = []
-            for _, r in df.iterrows():
-                d_str = str(r.get("日期", ""))[:10]
-                if not d_str:
-                    continue
-                bars.append(
-                    {
-                        "date": d_str,
-                        "open": round(safe_float(r.get("开盘")), 3 if is_etf else 2),
-                        "high": round(safe_float(r.get("最高")), 3 if is_etf else 2),
-                        "low": round(safe_float(r.get("最低")), 3 if is_etf else 2),
-                        "close": round(safe_float(r.get("收盘")), 3 if is_etf else 2),
-                        "volume": max(safe_int(r.get("成交量"), 0), 0),
-                        "pct_chg": round(safe_float(r.get("涨跌幅")), 2),
-                    }
-                )
-            if bars:
-                bars.sort(key=lambda x: x["date"])
-                stocks[code] = {
-                    "code": code,
-                    "name": sym["name"],
-                    "board_type": sym["board_type"],
-                    "bars": bars,
-                }
-        except Exception:  # noqa: BLE001
+        if not bars and not intraday_pts:
             failed += 1
+            continue
+
+        pre_close = pre_close_intra
+        if pre_close is None:
+            if len(bars) >= 2:
+                pre_close = bars[-2]["close"]
+            elif bars:
+                pre_close = bars[-1]["open"]
+            elif intraday_pts:
+                pre_close = intraday_pts[0]["price"]
+
+        stocks[code] = {
+            "code": code,
+            "name": sym["name"],
+            "board_type": sym["board_type"],
+            "pre_close": pre_close,
+            "intraday": intraday_pts,
+            "bars": bars,
+        }
 
     if not stocks:
-        warnings.append("K线历史数据全部拉取失败")
-        return None
+        warnings.append("K线与分时数据全部拉取失败")
+        return None, "none", "none"
     if failed > 0:
-        warnings.append(f"K线拉取完成 {len(stocks)} 只，{failed} 只失败已跳过")
+        warnings.append(f"K线/分时拉取完成 {len(stocks)} 只，{failed} 只失败已跳过")
 
-    return {
-        "trade_date": trade_date_iso,
-        "stocks": stocks,
-    }
+    top_k_src = kline_sources.most_common(1)[0][0] if kline_sources else "none"
+    top_i_src = intraday_sources.most_common(1)[0][0] if intraday_sources else "none"
+    return (
+        {
+            "trade_date": trade_date_iso,
+            "stocks": stocks,
+        },
+        top_k_src,
+        top_i_src,
+    )
 
 
 def fetch_live_news(
     ak: Any,
     warnings: List[str],
     max_items: int = 25,
-) -> Optional[Dict[str, Any]]:
-    """Fetch breaking domestic & international financial news via akshare."""
-    raw_items: List[Dict[str, str]] = []
-
-    # Primary: Cailian Press (财联社电报)
-    try:
-        cls_df = retry_call(
-            lambda: ak.stock_info_global_cls(symbol="全部"),
-            retries=2,
-            label="news_cls",
-        )
-        if cls_df is not None and not cls_df.empty:
-            for _, r in cls_df.head(60).iterrows():
-                title = str(r.get("标题") or "").strip()
-                content = str(r.get("内容") or "").strip()
-                if not title and content:
-                    title = content[:48] + ("..." if len(content) > 48 else "")
-                if not title:
-                    continue
-                pub_date = str(r.get("发布日期") or "").strip()
-                pub_time = str(r.get("发布时间") or "").strip()
-                ts = f"{pub_date} {pub_time[:5]}".strip() if pub_date else pub_time[:16]
-                raw_items.append(
-                    {
-                        "time": ts,
-                        "title": title,
-                        "summary": content[:180] if content else title,
-                        "source": "财联社",
-                    }
-                )
-    except Exception as exc:  # noqa: BLE001
-        warnings.append(f"财联社快讯获取失败: {exc}")
-
-    # Secondary: Eastmoney global news (东方财富全球财经快讯)
-    if len(raw_items) < max_items:
-        try:
-            em_df = retry_call(
-                lambda: ak.stock_info_global_em(),
-                retries=1,
-                label="news_em",
-            )
-            if em_df is not None and not em_df.empty:
-                for _, r in em_df.head(40).iterrows():
-                    title = str(r.get("标题") or "").strip()
-                    summary = str(r.get("摘要") or title).strip()
-                    if not title:
-                        continue
-                    ts = str(r.get("发布时间") or "").strip()[:16]
-                    raw_items.append(
-                        {
-                            "time": ts,
-                            "title": title,
-                            "summary": summary[:180],
-                            "source": "东方财富",
-                        }
-                    )
-        except Exception as exc:  # noqa: BLE001
-            warnings.append(f"东财全球快讯获取失败: {exc}")
-
+) -> Tuple[Optional[Dict[str, Any]], str]:
+    """Fetch breaking domestic & international news via multi-source failover."""
+    raw_items, news_src = fetch_news_multi(ak)
     if not raw_items:
-        return None
+        warnings.append("国内外要闻多源拉取均失败")
+        return None, "none"
 
     seen_titles = set()
     domestic: List[Dict[str, Any]] = []
@@ -793,10 +812,6 @@ def fetch_live_news(
         else:
             domestic.append(item)
 
-    # Balance domestic and international items up to max_items (preferring high importance first)
-    def sort_key(x: Dict[str, Any]) -> Tuple[int, str]:
-        return (0 if x["importance"] == "high" else 1, x["time"])
-
     domestic.sort(key=lambda x: (0 if x["importance"] == "high" else 1))
     international.sort(key=lambda x: (0 if x["importance"] == "high" else 1))
 
@@ -811,10 +826,13 @@ def fetch_live_news(
     for idx, item in enumerate(selected, start=1):
         item["id"] = f"n{idx}"
 
-    return {
-        "updated_at": now_bj().strftime("%Y-%m-%d %H:%M:%S"),
-        "items": selected,
-    }
+    return (
+        {
+            "updated_at": now_bj().strftime("%Y-%m-%d %H:%M:%S"),
+            "items": selected,
+        },
+        news_src,
+    )
 
 
 def run_pipeline(
@@ -845,19 +863,13 @@ def run_pipeline(
 
         ak = _ak
     except ImportError as exc:
-        warnings.append(f"akshare 未安装 ({exc})，已降级使用现有/演示数据")
-
-    if ak is None:
-        if mode == "live":
-            print("ERROR: akshare is required for --mode live", file=sys.stderr)
-            return 1
-        return _fallback_auto(out_dir, matcher, warnings)
+        warnings.append(f"akshare 未安装 ({exc})，将尝试腾讯/新浪/财联社直连备用源")
 
     trade_date_ymd = get_latest_trade_date(ak, date_override=date_override)
     trade_date_iso = f"{trade_date_ymd[0:4]}-{trade_date_ymd[4:6]}-{trade_date_ymd[6:8]}"
 
     ladders_data, ladder_stats = fetch_live_ladders(ak, trade_date_ymd, trade_date_iso, warnings)
-    market_data = fetch_live_market(
+    market_data, indices_src = fetch_live_market(
         ak,
         trade_date_ymd,
         trade_date_iso,
@@ -867,11 +879,17 @@ def run_pipeline(
         zb_count=ladder_stats["zb_count"],
         promotion_rate=ladder_stats["promotion_rate"],
     )
-    lhb_data = fetch_live_lhb(ak, trade_date_ymd, trade_date_iso, matcher, warnings)
-    news_data = fetch_live_news(ak, warnings)
+    lhb_data, lhb_src = fetch_live_lhb(ak, trade_date_ymd, trade_date_iso, matcher, warnings)
+    news_data, news_src = fetch_live_news(ak, warnings)
 
-    target_symbols = collect_target_symbols(market_data, ladders_data, lhb_data, max_symbols=40)
-    klines_data = fetch_live_klines(ak, trade_date_ymd, trade_date_iso, target_symbols, warnings)
+    # Use live or existing ladders/lhb/market to determine symbols for K-line & intraday fetch
+    sym_market = market_data or load_existing_json(out_dir / "market.json")
+    sym_ladders = ladders_data or load_existing_json(out_dir / "ladders.json")
+    sym_lhb = lhb_data or load_existing_json(out_dir / "lhb.json")
+    target_symbols = collect_target_symbols(sym_market, sym_ladders, sym_lhb, max_symbols=40)
+    klines_data, klines_src, intraday_src = fetch_live_klines(
+        ak, trade_date_ymd, trade_date_iso, target_symbols, warnings, days=120
+    )
 
     live_hits = sum(
         1 for x in (market_data, ladders_data, lhb_data, klines_data, news_data) if x is not None
@@ -885,27 +903,42 @@ def run_pipeline(
 
     demo_fallback = build_demo_dataset(matcher)
 
-    def resolve_section(name: str, live_val: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    def resolve_section(name: str, live_val: Optional[Dict[str, Any]]) -> Tuple[Dict[str, Any], str]:
         if live_val is not None:
-            return live_val
+            return live_val, "live"
         existing = load_existing_json(out_dir / f"{name}.json")
         if existing is not None:
             warnings.append(f"{name}.json 实时拉取失败，保留上次成功数据")
-            return existing
+            return existing, "cached_fallback"
         warnings.append(f"{name}.json 实时拉取失败，使用演示数据兜底")
-        return demo_fallback[name]
+        return demo_fallback[name], "demo"
 
-    write_json(out_dir / "market.json", resolve_section("market", market_data))
-    write_json(out_dir / "ladders.json", resolve_section("ladders", ladders_data))
-    write_json(out_dir / "lhb.json", resolve_section("lhb", lhb_data))
-    write_json(out_dir / "klines.json", resolve_section("klines", klines_data))
-    write_json(out_dir / "news.json", resolve_section("news", news_data))
+    m_out, m_state = resolve_section("market", market_data)
+    ld_out, _ = resolve_section("ladders", ladders_data)
+    lhb_out, lhb_state = resolve_section("lhb", lhb_data)
+    kl_out, kl_state = resolve_section("klines", klines_data)
+    nw_out, nw_state = resolve_section("news", news_data)
+
+    write_json(out_dir / "market.json", m_out)
+    write_json(out_dir / "ladders.json", ld_out)
+    write_json(out_dir / "lhb.json", lhb_out)
+    write_json(out_dir / "klines.json", kl_out)
+    write_json(out_dir / "news.json", nw_out)
+
+    sources_used = {
+        "indices": indices_src if m_state == "live" else m_state,
+        "klines": klines_src if kl_state == "live" else kl_state,
+        "intraday": intraday_src if kl_state == "live" else kl_state,
+        "news": news_src if nw_state == "live" else nw_state,
+        "lhb": lhb_src if lhb_state == "live" else lhb_state,
+    }
 
     meta = {
         "updated_at": now_bj().isoformat(timespec="seconds"),
         "trade_date": trade_date_iso,
         "mode": determine_live_mode(),
-        "source": "akshare_eastmoney",
+        "source": "multi_source_live",
+        "sources_used": sources_used,
         "warnings": warnings,
     }
     write_json(out_dir / "meta.json", meta)
@@ -923,11 +956,19 @@ def _fallback_auto(out_dir: Path, matcher: SeatMatcher, warnings: List[str]) -> 
             kept_existing = False
 
     existing_meta = load_existing_json(out_dir / "meta.json")
+    fb_label = "cached_fallback" if kept_existing else "demo"
     meta = {
         "updated_at": now_bj().isoformat(timespec="seconds"),
         "trade_date": (existing_meta or demo_dataset["meta"]).get("trade_date", "2026-12-01"),
         "mode": "demo" if not kept_existing else (existing_meta or {}).get("mode", "demo"),
         "source": "cached_fallback" if kept_existing else "demo_2026_12_01",
+        "sources_used": {
+            "indices": fb_label,
+            "klines": fb_label,
+            "intraday": fb_label,
+            "news": fb_label,
+            "lhb": fb_label,
+        },
         "warnings": warnings,
     }
     write_json(out_dir / "meta.json", meta)

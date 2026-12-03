@@ -51,9 +51,9 @@
     "prev_yi": 18182.75
   },
   "breadth": {
-    "up": 0,
-    "down": 0,
-    "flat": 0,
+    "up": 3393,
+    "down": 1728,
+    "flat": 174,
     "limit_up": 88,
     "limit_down": 15,
     "broken_boards": 27,
@@ -80,58 +80,52 @@
   ],
   "hot_sectors": [
     {
-      "name": "化工行业",
-      "pct_chg": 1.98,
-      "tag": "领涨·联创股份"
+      "code": "BK1427",
+      "name": "民爆制品",
+      "board_kind": "industry",
+      "pct_chg": 8.86,
+      "lead_name": "保利联合",
+      "lead_code": "002037",
+      "tag": "领涨·保利联合"
     },
     {
-      "name": "纺织机械",
-      "pct_chg": 1.85,
-      "tag": "领涨·中毅达"
+      "code": "BK1424",
+      "name": "氟化工",
+      "board_kind": "industry",
+      "pct_chg": 6.68,
+      "lead_name": "昊华科技",
+      "lead_code": "600378",
+      "tag": "领涨·昊华科技"
     },
     {
-      "name": "摩托车",
-      "pct_chg": 1.63,
-      "tag": "领涨·钱江摩托"
+      "code": "BK1420",
+      "name": "其他化学原料",
+      "board_kind": "industry",
+      "pct_chg": 5.06,
+      "lead_name": "迪尔化工",
+      "lead_code": "920304",
+      "tag": "领涨·迪尔化工"
     },
     {
-      "name": "农药化肥",
-      "pct_chg": 1.24,
-      "tag": "领涨·雅本化学"
+      "code": "BK1448",
+      "name": "横向通用软件",
+      "board_kind": "industry",
+      "pct_chg": 4.9,
+      "lead_name": "盛邦安全",
+      "lead_code": "688651",
+      "tag": "领涨·盛邦安全"
     },
     {
-      "name": "电子信息",
-      "pct_chg": 1.2,
-      "tag": "领涨·飞天诚信"
+      "code": "BK1558",
+      "name": "学历教育",
+      "board_kind": "industry",
+      "pct_chg": 4.68,
+      "lead_name": "国脉科技",
+      "lead_code": "002093",
+      "tag": "领涨·国脉科技"
     }
   ],
-  "cold_sectors": [
-    {
-      "name": "陶瓷行业",
-      "pct_chg": -3.02,
-      "tag": "领跌"
-    },
-    {
-      "name": "开发区",
-      "pct_chg": -1.85,
-      "tag": "领跌"
-    },
-    {
-      "name": "家电行业",
-      "pct_chg": -1.07,
-      "tag": "领跌"
-    },
-    {
-      "name": "石油行业",
-      "pct_chg": -0.96,
-      "tag": "领跌"
-    },
-    {
-      "name": "公路桥梁",
-      "pct_chg": -0.91,
-      "tag": "领跌"
-    }
-  ],
+  "cold_sectors": [],
   "concept_sectors": {
     "hot": [],
     "cold": []

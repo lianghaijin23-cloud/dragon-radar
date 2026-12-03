@@ -1,96 +1,24 @@
 {
-  "trade_date": "2026-12-02",
+  "trade_date": "2026-12-03",
   "max_boards": 6,
-  "total_limit_up": 85,
+  "total_limit_up": 66,
   "ladders": [
     {
       "boards": 6,
       "count": 1,
       "stocks": [
         {
-          "code": "002197",
-          "name": "证通电子",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.01,
-          "turnover_yi": 27.29,
-          "sector": "计算机设",
-          "first_seal_time": "13:15:54",
-          "open_count": 6,
-          "abnormal_10d_pct": 63.0,
-          "abnormal_risk": "danger",
-          "risk_note": "高位临近异动红线，注意公告排雷",
-          "concepts": [
-            "算力IDC",
-            "金融科技",
-            "信创",
-            "华为概念"
-          ],
-          "themes": [
-            "AI算力",
-            "AI应用与鸿蒙信创"
-          ],
-          "l1_theme": "AI算力",
-          "l2_theme": "算力服务器与IDC租赁",
-          "chain_position": "下游",
-          "board_text": "6天6板",
-          "days_boards": "6天6板",
-          "roles": [
-            "情绪龙头",
-            "容量中军"
-          ]
-        }
-      ]
-    },
-    {
-      "boards": 5,
-      "count": 2,
-      "stocks": [
-        {
-          "code": "002261",
-          "name": "拓维信息",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.0,
-          "turnover_yi": 90.12,
-          "sector": "软件开发",
-          "first_seal_time": "11:27:00",
-          "open_count": 0,
-          "abnormal_10d_pct": 52.5,
-          "abnormal_risk": "warning",
-          "risk_note": "高位临近异动红线，注意公告排雷",
-          "concepts": [
-            "华为算力",
-            "鸿蒙",
-            "信创",
-            "国企改革"
-          ],
-          "themes": [
-            "AI算力",
-            "AI应用与鸿蒙信创",
-            "国企改革与并购重组"
-          ],
-          "l1_theme": "AI算力",
-          "l2_theme": "算力服务器与IDC租赁",
-          "chain_position": "下游",
-          "board_text": "5天5板",
-          "days_boards": "5天5板",
-          "roles": [
-            "容量中军"
-          ]
-        },
-        {
           "code": "000158",
           "name": "常山北明",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 10.01,
-          "turnover_yi": 6.02,
+          "pct_chg": 9.99,
+          "turnover_yi": 61.22,
           "sector": "IT服务Ⅱ",
           "first_seal_time": "09:25:00",
-          "open_count": 0,
-          "abnormal_10d_pct": 52.5,
-          "abnormal_risk": "warning",
+          "open_count": 1,
+          "abnormal_10d_pct": 63.0,
+          "abnormal_risk": "danger",
           "risk_note": "高位临近异动红线，注意公告排雷",
           "concepts": [
             "华为鸿蒙",
@@ -106,78 +34,11 @@
           "l1_theme": "AI算力",
           "l2_theme": "算力服务器与IDC租赁",
           "chain_position": "下游",
-          "board_text": "5天5板",
-          "days_boards": "5天5板",
+          "board_text": "6天6板",
+          "days_boards": "6天6板",
           "roles": [
-            "板块龙头",
+            "情绪龙头",
             "容量中军"
-          ]
-        }
-      ]
-    },
-    {
-      "boards": 4,
-      "count": 2,
-      "stocks": [
-        {
-          "code": "002281",
-          "name": "光迅科技",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.0,
-          "turnover_yi": 42.19,
-          "sector": "通信设备",
-          "first_seal_time": "09:43:27",
-          "open_count": 1,
-          "abnormal_10d_pct": 42.0,
-          "abnormal_risk": "warning",
-          "risk_note": "高位临近异动红线，注意公告排雷",
-          "concepts": [
-            "CPO/光模块",
-            "华为算力",
-            "光芯片",
-            "国企改革"
-          ],
-          "themes": [
-            "AI算力",
-            "国企改革与并购重组"
-          ],
-          "l1_theme": "AI算力",
-          "l2_theme": "光模块CPO与PCB液冷",
-          "chain_position": "中游",
-          "board_text": "4天4板",
-          "days_boards": "4天4板",
-          "roles": [
-            "行业龙头",
-            "容量中军"
-          ]
-        },
-        {
-          "code": "603608",
-          "name": "天创股份",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 9.99,
-          "turnover_yi": 1.39,
-          "sector": "服装家纺",
-          "first_seal_time": "09:25:00",
-          "open_count": 0,
-          "abnormal_10d_pct": 42.0,
-          "abnormal_risk": "warning",
-          "risk_note": "高位临近异动红线，注意公告排雷",
-          "concepts": [
-            "服装家纺"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "4天4板",
-          "days_boards": "4天4板",
-          "roles": [
-            "板块龙头"
           ]
         }
       ]
@@ -187,50 +48,16 @@
       "count": 1,
       "stocks": [
         {
-          "code": "000716",
-          "name": "黑芝麻",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.08,
-          "turnover_yi": 13.53,
-          "sector": "休闲食品",
-          "first_seal_time": "09:25:00",
-          "open_count": 4,
-          "abnormal_10d_pct": 31.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "休闲食品"
-          ],
-          "themes": [
-            "大消费与医药健康"
-          ],
-          "l1_theme": "大消费与医药健康",
-          "l2_theme": "白酒家电与零售文旅",
-          "chain_position": "下游",
-          "board_text": "3天3板",
-          "days_boards": "3天3板",
-          "roles": [
-            "板块龙头"
-          ]
-        }
-      ]
-    },
-    {
-      "boards": 2,
-      "count": 6,
-      "stocks": [
-        {
           "code": "000525",
           "name": "红太阳",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 9.98,
-          "turnover_yi": 9.66,
+          "pct_chg": 10.04,
+          "turnover_yi": 7.75,
           "sector": "农化制品",
-          "first_seal_time": "13:26:18",
-          "open_count": 1,
-          "abnormal_10d_pct": 21.0,
+          "first_seal_time": "09:57:21",
+          "open_count": 0,
+          "abnormal_10d_pct": 31.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -242,6 +69,72 @@
           "l1_theme": "其他独立题材",
           "l2_theme": "独立催化",
           "chain_position": "应用",
+          "board_text": "3天3板",
+          "days_boards": "3天3板",
+          "roles": [
+            "板块龙头"
+          ]
+        }
+      ]
+    },
+    {
+      "boards": 2,
+      "count": 9,
+      "stocks": [
+        {
+          "code": "000034",
+          "name": "神州数码",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.01,
+          "turnover_yi": 45.37,
+          "sector": "IT服务Ⅱ",
+          "first_seal_time": "09:52:12",
+          "open_count": 3,
+          "abnormal_10d_pct": 21.0,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "华为算力",
+            "鲲鹏昇腾",
+            "信创",
+            "AI应用"
+          ],
+          "themes": [
+            "AI算力",
+            "AI应用与鸿蒙信创"
+          ],
+          "l1_theme": "AI算力",
+          "l2_theme": "AI芯片与算力卡",
+          "chain_position": "上游",
+          "board_text": "2天2板",
+          "days_boards": "2天2板",
+          "roles": [
+            "容量中军"
+          ]
+        },
+        {
+          "code": "002642",
+          "name": "荣联科技",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.04,
+          "turnover_yi": 11.59,
+          "sector": "IT服务Ⅱ",
+          "first_seal_time": "09:32:21",
+          "open_count": 0,
+          "abnormal_10d_pct": 21.0,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "IT服务Ⅱ"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
           "board_text": "2天2板",
           "days_boards": "2天2板",
           "roles": [
@@ -249,26 +142,26 @@
           ]
         },
         {
-          "code": "600130",
-          "name": "波导股份",
+          "code": "603583",
+          "name": "捷昌驱动",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 10.1,
-          "turnover_yi": 3.25,
-          "sector": "消费电子",
-          "first_seal_time": "09:56:22",
-          "open_count": 4,
+          "pct_chg": 10.02,
+          "turnover_yi": 6.68,
+          "sector": "自动化设",
+          "first_seal_time": "09:52:53",
+          "open_count": 0,
           "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "消费电子"
+            "自动化设"
           ],
           "themes": [
-            "半导体与国产替代"
+            "机器人与智能驾驶"
           ],
-          "l1_theme": "半导体与国产替代",
-          "l2_theme": "消费电子与AI终端",
+          "l1_theme": "机器人与智能驾驶",
+          "l2_theme": "机器人整机与工业母机",
           "chain_position": "下游",
           "board_text": "2天2板",
           "days_boards": "2天2板",
@@ -277,20 +170,20 @@
           ]
         },
         {
-          "code": "000544",
-          "name": "中原环保",
+          "code": "003007",
+          "name": "直真科技",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 10.01,
-          "turnover_yi": 2.79,
-          "sector": "环境治理",
-          "first_seal_time": "09:30:18",
-          "open_count": 4,
+          "pct_chg": 10.0,
+          "turnover_yi": 6.13,
+          "sector": "软件开发",
+          "first_seal_time": "10:47:18",
+          "open_count": 1,
           "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "环境治理"
+            "软件开发"
           ],
           "themes": [
             "其他独立题材"
@@ -305,20 +198,20 @@
           ]
         },
         {
-          "code": "600980",
-          "name": "北矿科技",
+          "code": "002065",
+          "name": "东华软件",
           "board_type": "主板",
           "tradable": true,
           "pct_chg": 9.99,
-          "turnover_yi": 2.64,
-          "sector": "专用设备",
-          "first_seal_time": "09:30:09",
+          "turnover_yi": 5.45,
+          "sector": "IT服务Ⅱ",
+          "first_seal_time": "09:31:21",
           "open_count": 0,
           "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "专用设备"
+            "IT服务Ⅱ"
           ],
           "themes": [
             "其他独立题材"
@@ -333,20 +226,48 @@
           ]
         },
         {
-          "code": "600505",
-          "name": "西昌电力",
+          "code": "000536",
+          "name": "华映科技",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 9.97,
-          "turnover_yi": 2.21,
-          "sector": "电力",
-          "first_seal_time": "09:41:51",
+          "pct_chg": 10.06,
+          "turnover_yi": 2.82,
+          "sector": "光学光电",
+          "first_seal_time": "09:30:00",
           "open_count": 0,
           "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "电力"
+            "光学光电"
+          ],
+          "themes": [
+            "AI算力"
+          ],
+          "l1_theme": "AI算力",
+          "l2_theme": "光模块CPO与PCB液冷",
+          "chain_position": "中游",
+          "board_text": "2天2板",
+          "days_boards": "2天2板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002767",
+          "name": "先锋电子",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.98,
+          "turnover_yi": 1.94,
+          "sector": "通用设备",
+          "first_seal_time": "09:31:51",
+          "open_count": 3,
+          "abnormal_10d_pct": 21.0,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "通用设备"
           ],
           "themes": [
             "其他独立题材"
@@ -361,20 +282,48 @@
           ]
         },
         {
-          "code": "603711",
-          "name": "香飘飘",
+          "code": "603232",
+          "name": "格尔软件",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 9.97,
-          "turnover_yi": 2.17,
-          "sector": "饮料乳品",
-          "first_seal_time": "09:52:51",
+          "pct_chg": 9.99,
+          "turnover_yi": 1.8,
+          "sector": "软件开发",
+          "first_seal_time": "09:30:50",
           "open_count": 0,
           "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "饮料乳品"
+            "软件开发"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "2天2板",
+          "days_boards": "2天2板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "603206",
+          "name": "嘉环科技",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.01,
+          "turnover_yi": 0.63,
+          "sector": "通信服务",
+          "first_seal_time": "09:25:02",
+          "open_count": 0,
+          "abnormal_10d_pct": 21.0,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "通信服务"
           ],
           "themes": [
             "其他独立题材"
@@ -392,34 +341,30 @@
     },
     {
       "boards": 1,
-      "count": 35,
+      "count": 50,
       "stocks": [
         {
-          "code": "600410",
-          "name": "华胜天成",
+          "code": "002407",
+          "name": "多氟多",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 10.0,
-          "turnover_yi": 95.99,
-          "sector": "IT服务Ⅱ",
-          "first_seal_time": "13:12:27",
+          "pct_chg": 10.01,
+          "turnover_yi": 26.61,
+          "sector": "化学制品",
+          "first_seal_time": "10:24:48",
           "open_count": 0,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "华为算力",
-            "信创",
-            "AI应用",
-            "国产软件"
+            "化学制品"
           ],
           "themes": [
-            "AI算力",
-            "AI应用与鸿蒙信创"
+            "其他独立题材"
           ],
-          "l1_theme": "AI算力",
-          "l2_theme": "算力服务器与IDC租赁",
-          "chain_position": "下游",
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
           "board_text": "首板",
           "days_boards": "首板",
           "roles": [
@@ -427,28 +372,27 @@
           ]
         },
         {
-          "code": "000988",
-          "name": "华工科技",
+          "code": "002131",
+          "name": "利欧股份",
           "board_type": "主板",
           "tradable": true,
           "pct_chg": 10.0,
-          "turnover_yi": 50.21,
-          "sector": "自动化设",
-          "first_seal_time": "13:03:39",
-          "open_count": 2,
+          "turnover_yi": 24.05,
+          "sector": "通用设备",
+          "first_seal_time": "09:37:33",
+          "open_count": 1,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "CPO/光模块",
-            "激光设备",
-            "华为算力",
-            "新能源汽配"
+            "AI应用",
+            "AI营销",
+            "液冷泵",
+            "低价人气"
           ],
           "themes": [
             "AI算力",
-            "机器人与智能驾驶",
-            "新能源与储能光伏"
+            "AI应用与鸿蒙信创"
           ],
           "l1_theme": "AI算力",
           "l2_theme": "光模块CPO与PCB液冷",
@@ -456,53 +400,52 @@
           "board_text": "首板",
           "days_boards": "首板",
           "roles": [
-            "行业龙头",
             "容量中军"
           ]
         },
         {
-          "code": "002436",
-          "name": "兴森科技",
+          "code": "600722",
+          "name": "金牛化工",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 9.99,
-          "turnover_yi": 50.18,
-          "sector": "元件",
-          "first_seal_time": "09:43:12",
-          "open_count": 3,
+          "pct_chg": 10.03,
+          "turnover_yi": 15.51,
+          "sector": "化学原料",
+          "first_seal_time": "09:56:25",
+          "open_count": 0,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "元件"
+            "化学原料"
           ],
           "themes": [
-            "其他独立题材"
+            "稀土有色与周期资源"
           ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
+          "l1_theme": "稀土有色与周期资源",
+          "l2_theme": "煤炭化工与油气资源",
+          "chain_position": "下游",
           "board_text": "首板",
           "days_boards": "首板",
           "roles": [
-            "容量中军"
+            "跟风"
           ]
         },
         {
-          "code": "600601",
-          "name": "方正科技",
+          "code": "002265",
+          "name": "建设工业",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 10.06,
-          "turnover_yi": 39.88,
-          "sector": "元件",
-          "first_seal_time": "13:31:41",
+          "pct_chg": 9.98,
+          "turnover_yi": 13.53,
+          "sector": "汽车零部",
+          "first_seal_time": "09:37:39",
           "open_count": 2,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "元件"
+            "汽车零部"
           ],
           "themes": [
             "其他独立题材"
@@ -513,113 +456,24 @@
           "board_text": "首板",
           "days_boards": "首板",
           "roles": [
-            "容量中军"
+            "跟风"
           ]
         },
         {
-          "code": "601869",
-          "name": "长飞光纤",
+          "code": "002549",
+          "name": "凯美特气",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 10.0,
-          "turnover_yi": 34.91,
-          "sector": "通信设备",
-          "first_seal_time": "13:12:25",
-          "open_count": 1,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "通信设备"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "容量中军"
-          ]
-        },
-        {
-          "code": "600839",
-          "name": "四川长虹",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 9.97,
-          "turnover_yi": 27.06,
-          "sector": "黑色家电",
-          "first_seal_time": "10:04:27",
+          "pct_chg": 10.04,
+          "turnover_yi": 8.0,
+          "sector": "化学制品",
+          "first_seal_time": "10:18:33",
           "open_count": 0,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "华为算力",
-            "家电消费",
-            "国企改革",
-            "西部大开发"
-          ],
-          "themes": [
-            "AI算力",
-            "大消费与医药健康",
-            "国企改革与并购重组"
-          ],
-          "l1_theme": "AI算力",
-          "l2_theme": "算力服务器与IDC租赁",
-          "chain_position": "下游",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "容量中军"
-          ]
-        },
-        {
-          "code": "002086",
-          "name": "东方海洋",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.12,
-          "turnover_yi": 25.81,
-          "sector": "农产品加",
-          "first_seal_time": "09:39:12",
-          "open_count": 5,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "农产品加"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "容量中军"
-          ]
-        },
-        {
-          "code": "000062",
-          "name": "深圳华强",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.02,
-          "turnover_yi": 22.04,
-          "sector": "其他电子",
-          "first_seal_time": "10:32:06",
-          "open_count": 1,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "其他电子"
+            "化学制品"
           ],
           "themes": [
             "其他独立题材"
@@ -634,495 +488,15 @@
           ]
         },
         {
-          "code": "603687",
-          "name": "大胜达",
+          "code": "000564",
+          "name": "供销大集",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 10.0,
-          "turnover_yi": 14.7,
-          "sector": "包装印刷",
-          "first_seal_time": "09:25:00",
-          "open_count": 5,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "包装印刷"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "300287",
-          "name": "飞利信",
-          "board_type": "创业板",
-          "tradable": true,
-          "pct_chg": 20.0,
-          "turnover_yi": 12.97,
-          "sector": "IT服务Ⅱ",
-          "first_seal_time": "13:00:00",
-          "open_count": 1,
-          "abnormal_10d_pct": 20.0,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "IT服务Ⅱ"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "002439",
-          "name": "启明星辰",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.02,
-          "turnover_yi": 11.94,
-          "sector": "软件开发",
-          "first_seal_time": "09:37:09",
-          "open_count": 3,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "软件开发"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "002026",
-          "name": "山东威达",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 9.99,
-          "turnover_yi": 11.55,
-          "sector": "通用设备",
-          "first_seal_time": "09:25:00",
-          "open_count": 6,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "通用设备"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "002724",
-          "name": "海洋王",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.05,
-          "turnover_yi": 10.46,
-          "sector": "照明设备",
-          "first_seal_time": "09:35:15",
-          "open_count": 1,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "照明设备"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "603386",
-          "name": "骏亚科技",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.01,
-          "turnover_yi": 10.0,
-          "sector": "元件",
-          "first_seal_time": "14:46:47",
-          "open_count": 0,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "元件"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "603366",
-          "name": "日出东方",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 9.97,
-          "turnover_yi": 9.5,
-          "sector": "厨卫电器",
-          "first_seal_time": "14:36:23",
-          "open_count": 1,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "厨卫电器"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "002792",
-          "name": "通宇通讯",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.0,
-          "turnover_yi": 8.96,
-          "sector": "通信设备",
-          "first_seal_time": "09:38:33",
-          "open_count": 1,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "通信设备"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "603011",
-          "name": "合锻智能",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.01,
-          "turnover_yi": 8.63,
-          "sector": "专用设备",
-          "first_seal_time": "13:34:46",
-          "open_count": 1,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "专用设备"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "603881",
-          "name": "数据港",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.02,
-          "turnover_yi": 8.44,
-          "sector": "通信服务",
-          "first_seal_time": "09:32:01",
-          "open_count": 1,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "通信服务"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "300366",
-          "name": "创意信息",
-          "board_type": "创业板",
-          "tradable": true,
-          "pct_chg": 20.03,
-          "turnover_yi": 7.48,
-          "sector": "软件开发",
-          "first_seal_time": "09:32:21",
-          "open_count": 1,
-          "abnormal_10d_pct": 20.0,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "软件开发"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "002947",
-          "name": "恒铭达",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.01,
-          "turnover_yi": 7.27,
-          "sector": "消费电子",
-          "first_seal_time": "13:09:18",
-          "open_count": 0,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "消费电子"
-          ],
-          "themes": [
-            "半导体与国产替代"
-          ],
-          "l1_theme": "半导体与国产替代",
-          "l2_theme": "消费电子与AI终端",
-          "chain_position": "下游",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "002065",
-          "name": "东华软件",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.0,
-          "turnover_yi": 7.12,
-          "sector": "IT服务Ⅱ",
-          "first_seal_time": "11:25:54",
-          "open_count": 0,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "IT服务Ⅱ"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "000034",
-          "name": "神州数码",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.0,
-          "turnover_yi": 6.82,
-          "sector": "IT服务Ⅱ",
-          "first_seal_time": "09:30:09",
-          "open_count": 0,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "华为算力",
-            "鲲鹏昇腾",
-            "信创",
-            "AI应用"
-          ],
-          "themes": [
-            "AI算力",
-            "AI应用与鸿蒙信创"
-          ],
-          "l1_theme": "AI算力",
-          "l2_theme": "AI芯片与算力卡",
-          "chain_position": "上游",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "容量中军"
-          ]
-        },
-        {
-          "code": "002565",
-          "name": "顺灏股份",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.05,
-          "turnover_yi": 6.34,
-          "sector": "包装印刷",
-          "first_seal_time": "09:31:54",
-          "open_count": 0,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "包装印刷"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "300541",
-          "name": "先进数通",
-          "board_type": "创业板",
-          "tradable": true,
-          "pct_chg": 20.0,
-          "turnover_yi": 6.22,
-          "sector": "IT服务Ⅱ",
-          "first_seal_time": "11:12:54",
-          "open_count": 0,
-          "abnormal_10d_pct": 20.0,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "IT服务Ⅱ"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "002889",
-          "name": "东方嘉盛",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 10.01,
-          "turnover_yi": 6.01,
-          "sector": "物流",
-          "first_seal_time": "09:36:45",
-          "open_count": 1,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "物流"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "603708",
-          "name": "家家悦",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 9.98,
-          "turnover_yi": 5.7,
+          "pct_chg": 10.08,
+          "turnover_yi": 7.83,
           "sector": "一般零售",
-          "first_seal_time": "11:05:07",
-          "open_count": 1,
+          "first_seal_time": "09:47:30",
+          "open_count": 2,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
@@ -1142,48 +516,20 @@
           ]
         },
         {
-          "code": "600611",
-          "name": "大众交通",
+          "code": "002552",
+          "name": "宝鼎科技",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 9.92,
-          "turnover_yi": 5.48,
-          "sector": "铁路公路",
-          "first_seal_time": "13:36:57",
-          "open_count": 2,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "铁路公路"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "603496",
-          "name": "恒为科技",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 9.99,
-          "turnover_yi": 4.86,
-          "sector": "计算机设",
-          "first_seal_time": "10:35:15",
+          "pct_chg": 10.01,
+          "turnover_yi": 6.81,
+          "sector": "元件",
+          "first_seal_time": "10:07:24",
           "open_count": 0,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "计算机设"
+            "元件"
           ],
           "themes": [
             "其他独立题材"
@@ -1198,15 +544,239 @@
           ]
         },
         {
-          "code": "000536",
-          "name": "华映科技",
+          "code": "600343",
+          "name": "航天动力",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 10.07,
-          "turnover_yi": 4.65,
-          "sector": "光学光电",
-          "first_seal_time": "10:20:03",
+          "pct_chg": 10.02,
+          "turnover_yi": 5.68,
+          "sector": "通用设备",
+          "first_seal_time": "10:50:52",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "通用设备"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002971",
+          "name": "和远气体",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.01,
+          "turnover_yi": 5.48,
+          "sector": "化学制品",
+          "first_seal_time": "10:19:00",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "603823",
+          "name": "百合花",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.0,
+          "turnover_yi": 5.36,
+          "sector": "化学制品",
+          "first_seal_time": "10:42:36",
           "open_count": 1,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "601678",
+          "name": "滨化股份",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.95,
+          "turnover_yi": 5.05,
+          "sector": "化学原料",
+          "first_seal_time": "09:59:06",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学原料"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002046",
+          "name": "国机精工",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.0,
+          "turnover_yi": 4.14,
+          "sector": "通用设备",
+          "first_seal_time": "09:39:03",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "通用设备"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "603738",
+          "name": "泰晶科技",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.99,
+          "turnover_yi": 3.74,
+          "sector": "元件",
+          "first_seal_time": "09:43:30",
+          "open_count": 1,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "元件"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002943",
+          "name": "宇晶股份",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.99,
+          "turnover_yi": 3.7,
+          "sector": "通用设备",
+          "first_seal_time": "09:53:09",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "通用设备"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "603977",
+          "name": "国泰集团",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.98,
+          "turnover_yi": 2.87,
+          "sector": "化学制品",
+          "first_seal_time": "09:40:35",
+          "open_count": 1,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002036",
+          "name": "联创电子",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.09,
+          "turnover_yi": 2.74,
+          "sector": "光学光电",
+          "first_seal_time": "09:40:21",
+          "open_count": 0,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
@@ -1226,76 +796,20 @@
           ]
         },
         {
-          "code": "002443",
-          "name": "金洲管道",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 9.98,
-          "turnover_yi": 4.6,
-          "sector": "特钢Ⅱ",
-          "first_seal_time": "13:05:54",
-          "open_count": 0,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "特钢Ⅱ"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "002183",
-          "name": "怡 亚 通",
-          "board_type": "主板",
-          "tradable": true,
-          "pct_chg": 9.89,
-          "turnover_yi": 4.54,
-          "sector": "贸易Ⅱ",
-          "first_seal_time": "13:37:00",
-          "open_count": 1,
-          "abnormal_10d_pct": 10.5,
-          "abnormal_risk": "safe",
-          "risk_note": "",
-          "concepts": [
-            "贸易Ⅱ"
-          ],
-          "themes": [
-            "其他独立题材"
-          ],
-          "l1_theme": "其他独立题材",
-          "l2_theme": "独立催化",
-          "chain_position": "应用",
-          "board_text": "首板",
-          "days_boards": "首板",
-          "roles": [
-            "跟风"
-          ]
-        },
-        {
-          "code": "603232",
-          "name": "格尔软件",
+          "code": "003002",
+          "name": "壶化股份",
           "board_type": "主板",
           "tradable": true,
           "pct_chg": 10.03,
-          "turnover_yi": 4.49,
-          "sector": "软件开发",
-          "first_seal_time": "09:30:58",
+          "turnover_yi": 2.55,
+          "sector": "化学制品",
+          "first_seal_time": "10:37:48",
           "open_count": 1,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "软件开发"
+            "化学制品"
           ],
           "themes": [
             "其他独立题材"
@@ -1310,15 +824,491 @@
           ]
         },
         {
-          "code": "603583",
-          "name": "捷昌驱动",
+          "code": "600378",
+          "name": "昊华科技",
           "board_type": "主板",
           "tradable": true,
           "pct_chg": 9.99,
-          "turnover_yi": 3.89,
-          "sector": "自动化设",
-          "first_seal_time": "10:01:29",
+          "turnover_yi": 2.54,
+          "sector": "化学制品",
+          "first_seal_time": "09:25:01",
           "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002915",
+          "name": "中欣氟材",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.03,
+          "turnover_yi": 2.46,
+          "sector": "化学制品",
+          "first_seal_time": "10:26:30",
+          "open_count": 1,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002058",
+          "name": "紫竹高科",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.0,
+          "turnover_yi": 2.34,
+          "sector": "电池",
+          "first_seal_time": "09:40:39",
+          "open_count": 1,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "电池"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "001308",
+          "name": "康冠科技",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.98,
+          "turnover_yi": 1.93,
+          "sector": "光学光电",
+          "first_seal_time": "10:16:30",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "光学光电"
+          ],
+          "themes": [
+            "AI算力"
+          ],
+          "l1_theme": "AI算力",
+          "l2_theme": "光模块CPO与PCB液冷",
+          "chain_position": "中游",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "600328",
+          "name": "中盐化工",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.98,
+          "turnover_yi": 1.9,
+          "sector": "化学原料",
+          "first_seal_time": "09:55:49",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学原料"
+          ],
+          "themes": [
+            "稀土有色与周期资源"
+          ],
+          "l1_theme": "稀土有色与周期资源",
+          "l2_theme": "煤炭化工与油气资源",
+          "chain_position": "下游",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002069",
+          "name": "獐子岛",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.0,
+          "turnover_yi": 1.65,
+          "sector": "渔业",
+          "first_seal_time": "10:01:51",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "渔业"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "603227",
+          "name": "雪峰科技",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.03,
+          "turnover_yi": 1.56,
+          "sector": "化学制品",
+          "first_seal_time": "09:54:17",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "600500",
+          "name": "中化国际",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.92,
+          "turnover_yi": 1.55,
+          "sector": "化学制品",
+          "first_seal_time": "09:30:09",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002232",
+          "name": "启明信息",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.97,
+          "turnover_yi": 1.52,
+          "sector": "IT服务Ⅱ",
+          "first_seal_time": "09:32:06",
+          "open_count": 1,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "IT服务Ⅱ"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002783",
+          "name": "凯龙股份",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.03,
+          "turnover_yi": 1.43,
+          "sector": "化学制品",
+          "first_seal_time": "09:52:21",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002809",
+          "name": "红墙股份",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.95,
+          "turnover_yi": 1.32,
+          "sector": "化学制品",
+          "first_seal_time": "10:29:18",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "003042",
+          "name": "中农联合",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.97,
+          "turnover_yi": 1.19,
+          "sector": "农化制品",
+          "first_seal_time": "09:55:39",
+          "open_count": 2,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "农化制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "600381",
+          "name": "青海春天",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.02,
+          "turnover_yi": 1.12,
+          "sector": "食品加工",
+          "first_seal_time": "09:36:19",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "食品加工"
+          ],
+          "themes": [
+            "大消费与医药健康"
+          ],
+          "l1_theme": "大消费与医药健康",
+          "l2_theme": "白酒家电与零售文旅",
+          "chain_position": "下游",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "600470",
+          "name": "六国化工",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.93,
+          "turnover_yi": 1.06,
+          "sector": "农化制品",
+          "first_seal_time": "09:31:35",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "农化制品"
+          ],
+          "themes": [
+            "稀土有色与周期资源"
+          ],
+          "l1_theme": "稀土有色与周期资源",
+          "l2_theme": "煤炭化工与油气资源",
+          "chain_position": "下游",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "600579",
+          "name": "中化装备",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.94,
+          "turnover_yi": 1.04,
+          "sector": "专用设备",
+          "first_seal_time": "09:30:37",
+          "open_count": 1,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "专用设备"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002226",
+          "name": "江南化工",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.06,
+          "turnover_yi": 1.01,
+          "sector": "化学制品",
+          "first_seal_time": "09:25:00",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "稀土有色与周期资源"
+          ],
+          "l1_theme": "稀土有色与周期资源",
+          "l2_theme": "煤炭化工与油气资源",
+          "chain_position": "下游",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "000691",
+          "name": "亚太实业",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.07,
+          "turnover_yi": 0.95,
+          "sector": "化学原料",
+          "first_seal_time": "10:04:39",
+          "open_count": 1,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学原料"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "001223",
+          "name": "欧克科技",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.01,
+          "turnover_yi": 0.93,
+          "sector": "自动化设",
+          "first_seal_time": "09:34:21",
+          "open_count": 1,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
@@ -1338,26 +1328,306 @@
           ]
         },
         {
-          "code": "000682",
-          "name": "东方电子",
+          "code": "002383",
+          "name": "合众思壮",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 9.97,
-          "turnover_yi": 3.81,
-          "sector": "电网设备",
-          "first_seal_time": "14:17:15",
-          "open_count": 1,
+          "pct_chg": 10.06,
+          "turnover_yi": 0.91,
+          "sector": "军工电子",
+          "first_seal_time": "09:37:33",
+          "open_count": 0,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "电网设备"
+            "军工电子"
           ],
           "themes": [
-            "新能源与储能光伏"
+            "低空商业航天与军工"
           ],
-          "l1_theme": "新能源与储能光伏",
-          "l2_theme": "新能源汽车与电网",
+          "l1_theme": "低空商业航天与军工",
+          "l2_theme": "军工电子与航发材料",
+          "chain_position": "上游",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002909",
+          "name": "集泰股份",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.02,
+          "turnover_yi": 0.91,
+          "sector": "化学制品",
+          "first_seal_time": "10:05:30",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "003017",
+          "name": "大洋生物",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.02,
+          "turnover_yi": 0.91,
+          "sector": "化学原料",
+          "first_seal_time": "10:17:39",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学原料"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "603169",
+          "name": "兰石重装",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.98,
+          "turnover_yi": 0.75,
+          "sector": "专用设备",
+          "first_seal_time": "09:34:10",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "专用设备"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "605198",
+          "name": "安德利",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.01,
+          "turnover_yi": 0.73,
+          "sector": "农产品加",
+          "first_seal_time": "10:08:53",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "农产品加"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002096",
+          "name": "易普力",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.06,
+          "turnover_yi": 0.67,
+          "sector": "化学制品",
+          "first_seal_time": "09:30:00",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002246",
+          "name": "北化股份",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.0,
+          "turnover_yi": 0.65,
+          "sector": "化学制品",
+          "first_seal_time": "09:25:00",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "605289",
+          "name": "罗曼股份",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.01,
+          "turnover_yi": 0.52,
+          "sector": "专业工程",
+          "first_seal_time": "09:30:29",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "专业工程"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "600560",
+          "name": "金自天正",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.03,
+          "turnover_yi": 0.52,
+          "sector": "专用设备",
+          "first_seal_time": "09:34:46",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "专用设备"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002037",
+          "name": "保利联合",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.01,
+          "turnover_yi": 0.43,
+          "sector": "化学制品",
+          "first_seal_time": "09:25:00",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "化学制品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "000668",
+          "name": "荣丰控股",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.0,
+          "turnover_yi": 0.39,
+          "sector": "房地产开",
+          "first_seal_time": "09:44:33",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "房地产开"
+          ],
+          "themes": [
+            "大金融与地产化债"
+          ],
+          "l1_theme": "大金融与地产化债",
+          "l2_theme": "房地产与化债基建",
           "chain_position": "下游",
           "board_text": "首板",
           "days_boards": "首板",
@@ -1366,20 +1636,104 @@
           ]
         },
         {
-          "code": "002642",
-          "name": "荣联科技",
+          "code": "001255",
+          "name": "博菲电气",
           "board_type": "主板",
           "tradable": true,
-          "pct_chg": 9.99,
-          "turnover_yi": 3.59,
-          "sector": "IT服务Ⅱ",
-          "first_seal_time": "09:25:00",
+          "pct_chg": 10.01,
+          "turnover_yi": 0.38,
+          "sector": "塑料",
+          "first_seal_time": "10:40:06",
+          "open_count": 1,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "塑料"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "002918",
+          "name": "蒙娜丽莎",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.96,
+          "turnover_yi": 0.37,
+          "sector": "家居用品",
+          "first_seal_time": "09:51:51",
           "open_count": 0,
           "abnormal_10d_pct": 10.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
-            "IT服务Ⅱ"
+            "家居用品"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "600212",
+          "name": "绿能慧充",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 10.1,
+          "turnover_yi": 0.32,
+          "sector": "其他电源",
+          "first_seal_time": "09:44:21",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "其他电源"
+          ],
+          "themes": [
+            "其他独立题材"
+          ],
+          "l1_theme": "其他独立题材",
+          "l2_theme": "独立催化",
+          "chain_position": "应用",
+          "board_text": "首板",
+          "days_boards": "首板",
+          "roles": [
+            "跟风"
+          ]
+        },
+        {
+          "code": "001322",
+          "name": "箭牌家居",
+          "board_type": "主板",
+          "tradable": true,
+          "pct_chg": 9.98,
+          "turnover_yi": 0.17,
+          "sector": "家居用品",
+          "first_seal_time": "09:46:36",
+          "open_count": 0,
+          "abnormal_10d_pct": 10.5,
+          "abnormal_risk": "safe",
+          "risk_note": "",
+          "concepts": [
+            "家居用品"
           ],
           "themes": [
             "其他独立题材"
@@ -1398,16 +1752,16 @@
   ],
   "radar_688": [
     {
-      "code": "688030",
-      "name": "山石网科",
-      "board_type": "科创板",
+      "code": "301212",
+      "name": "联盛化学",
+      "board_type": "创业板",
       "tradable": false,
-      "pct_chg": 19.97,
-      "turnover_yi": 1.84,
-      "sector": "软件开发",
+      "pct_chg": 19.98,
+      "turnover_yi": 0.45,
+      "sector": "化学制品",
       "note": "1连板 · 无科创板权限仅作情绪风向标观察",
       "concepts": [
-        "软件开发"
+        "化学制品"
       ],
       "themes": [
         "其他独立题材"
@@ -1421,81 +1775,81 @@
       ]
     },
     {
-      "code": "688636",
-      "name": "智明达",
+      "code": "300641",
+      "name": "正丹股份",
+      "board_type": "创业板",
+      "tradable": false,
+      "pct_chg": 20.04,
+      "turnover_yi": 2.31,
+      "sector": "化学制品",
+      "note": "1连板 · 无科创板权限仅作情绪风向标观察",
+      "concepts": [
+        "化学制品"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "board_text": "20cm首板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "920304",
+      "name": "迪尔化工",
+      "board_type": "北交所",
+      "tradable": false,
+      "pct_chg": 29.9,
+      "turnover_yi": 1.12,
+      "sector": "化学原料",
+      "note": "1连板 · 无科创板权限仅作情绪风向标观察",
+      "concepts": [
+        "化学原料"
+      ],
+      "themes": [
+        "稀土有色与周期资源"
+      ],
+      "l1_theme": "稀土有色与周期资源",
+      "l2_theme": "煤炭化工与油气资源",
+      "chain_position": "下游",
+      "board_text": "20cm首板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "301518",
+      "name": "长华化学",
+      "board_type": "创业板",
+      "tradable": false,
+      "pct_chg": 20.0,
+      "turnover_yi": 1.5,
+      "sector": "化学制品",
+      "note": "1连板 · 无科创板权限仅作情绪风向标观察",
+      "concepts": [
+        "化学制品"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "board_text": "20cm首板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "688146",
+      "name": "中船特气",
       "board_type": "科创板",
       "tradable": false,
       "pct_chg": 20.0,
-      "turnover_yi": 6.86,
-      "sector": "军工电子",
-      "note": "1连板 · 无科创板权限仅作情绪风向标观察",
-      "concepts": [
-        "军工电子"
-      ],
-      "themes": [
-        "低空商业航天与军工"
-      ],
-      "l1_theme": "低空商业航天与军工",
-      "l2_theme": "军工电子与航发材料",
-      "chain_position": "上游",
-      "board_text": "20cm首板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "688020",
-      "name": "方邦股份",
-      "board_type": "科创板",
-      "tradable": false,
-      "pct_chg": 19.99,
-      "turnover_yi": 4.91,
-      "sector": "元件",
-      "note": "1连板 · 无科创板权限仅作情绪风向标观察",
-      "concepts": [
-        "元件"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "20cm首板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "688386",
-      "name": "泛亚微透",
-      "board_type": "科创板",
-      "tradable": false,
-      "pct_chg": 20.01,
-      "turnover_yi": 7.33,
-      "sector": "塑料",
-      "note": "1连板 · 无科创板权限仅作情绪风向标观察",
-      "concepts": [
-        "塑料"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "20cm首板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "688801",
-      "name": "燧原科技-U",
-      "board_type": "科创板",
-      "tradable": false,
-      "pct_chg": 20.0,
-      "turnover_yi": 18.6,
+      "turnover_yi": 36.57,
       "sector": "半导体",
       "note": "1连板 · 无科创板权限仅作情绪风向标观察",
       "concepts": [
@@ -1509,26 +1863,118 @@
       "chain_position": "中游",
       "board_text": "20cm首板",
       "roles": [
-        "跟风"
+        "容量中军"
       ]
     }
   ],
   "limit_down_list": [],
   "broken_watch": [
     {
-      "code": "603373",
-      "name": "安邦护卫",
+      "code": "002197",
+      "name": "证通电子",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 6,
+      "pct_chg": -3.29,
+      "close": 9.99,
+      "turnover_yi": 17.2,
+      "sector": "计算机设",
+      "watch_type": "断板反包观察",
+      "note": "昨6板断板换手未核按钮，观察次日主线反包",
+      "concepts": [
+        "算力IDC",
+        "金融科技",
+        "信创",
+        "华为概念"
+      ],
+      "themes": [
+        "AI算力",
+        "AI应用与鸿蒙信创"
+      ],
+      "l1_theme": "AI算力",
+      "l2_theme": "算力服务器与IDC租赁",
+      "chain_position": "下游",
+      "board_text": "昨6板断板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "002261",
+      "name": "拓维信息",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 5,
+      "pct_chg": 4.27,
+      "close": 32.01,
+      "turnover_yi": 70.25,
+      "sector": "软件开发",
+      "watch_type": "主动绕异动",
+      "note": "昨5板高位控幅换手，观察绕异动弱转强",
+      "concepts": [
+        "华为算力",
+        "鸿蒙",
+        "信创",
+        "国企改革"
+      ],
+      "themes": [
+        "AI算力",
+        "AI应用与鸿蒙信创",
+        "国企改革与并购重组"
+      ],
+      "l1_theme": "AI算力",
+      "l2_theme": "算力服务器与IDC租赁",
+      "chain_position": "下游",
+      "board_text": "昨5板断板",
+      "roles": [
+        "容量中军"
+      ]
+    },
+    {
+      "code": "002281",
+      "name": "光迅科技",
       "board_type": "主板",
       "tradable": true,
       "prev_boards": 4,
-      "pct_chg": 5.36,
-      "close": 45.99,
-      "turnover_yi": 4.06,
-      "sector": "专业服务",
+      "pct_chg": 7.84,
+      "close": 124.96,
+      "turnover_yi": 75.86,
+      "sector": "通信设备",
       "watch_type": "主动绕异动",
       "note": "昨4板高位控幅换手，观察绕异动弱转强",
       "concepts": [
-        "专业服务"
+        "CPO/光模块",
+        "华为算力",
+        "光芯片",
+        "国企改革"
+      ],
+      "themes": [
+        "AI算力",
+        "国企改革与并购重组"
+      ],
+      "l1_theme": "AI算力",
+      "l2_theme": "光模块CPO与PCB液冷",
+      "chain_position": "中游",
+      "board_text": "昨4板断板",
+      "roles": [
+        "行业龙头",
+        "容量中军"
+      ]
+    },
+    {
+      "code": "603608",
+      "name": "天创股份",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 4,
+      "pct_chg": 9.95,
+      "close": 21.66,
+      "turnover_yi": 11.71,
+      "sector": "服装家纺",
+      "watch_type": "主动绕异动",
+      "note": "昨4板高位控幅换手，观察绕异动弱转强",
+      "concepts": [
+        "服装家纺"
       ],
       "themes": [
         "其他独立题材"
@@ -1542,17 +1988,235 @@
       ]
     },
     {
-      "code": "603186",
-      "name": "华正新材",
+      "code": "000716",
+      "name": "黑芝麻",
       "board_type": "主板",
       "tradable": true,
       "prev_boards": 3,
-      "pct_chg": 4.18,
-      "close": 157.89,
-      "turnover_yi": 56.85,
-      "sector": "元件",
+      "pct_chg": 2.85,
+      "close": 6.85,
+      "turnover_yi": 12.1,
+      "sector": "休闲食品",
       "watch_type": "主动绕异动",
       "note": "昨3板高位控幅换手，观察绕异动弱转强",
+      "concepts": [
+        "休闲食品"
+      ],
+      "themes": [
+        "大消费与医药健康"
+      ],
+      "l1_theme": "大消费与医药健康",
+      "l2_theme": "白酒家电与零售文旅",
+      "chain_position": "下游",
+      "board_text": "昨3板断板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "600505",
+      "name": "西昌电力",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 2,
+      "pct_chg": 2.1,
+      "close": 10.7,
+      "turnover_yi": 3.08,
+      "sector": "电力",
+      "watch_type": "断板反包观察",
+      "note": "昨2板断板换手未核按钮，观察次日主线反包",
+      "concepts": [
+        "电力"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "board_text": "昨2板断板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "603711",
+      "name": "香飘飘",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 2,
+      "pct_chg": -3.81,
+      "close": 11.88,
+      "turnover_yi": 2.81,
+      "sector": "饮料乳品",
+      "watch_type": "断板反包观察",
+      "note": "昨2板断板换手未核按钮，观察次日主线反包",
+      "concepts": [
+        "饮料乳品"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "board_text": "昨2板断板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "600980",
+      "name": "北矿科技",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 2,
+      "pct_chg": -3.71,
+      "close": 19.19,
+      "turnover_yi": 2.74,
+      "sector": "专用设备",
+      "watch_type": "断板反包观察",
+      "note": "昨2板断板换手未核按钮，观察次日主线反包",
+      "concepts": [
+        "专用设备"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "board_text": "昨2板断板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "000544",
+      "name": "中原环保",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 2,
+      "pct_chg": -4.49,
+      "close": 7.66,
+      "turnover_yi": 2.68,
+      "sector": "环境治理",
+      "watch_type": "断板反包观察",
+      "note": "昨2板断板换手未核按钮，观察次日主线反包",
+      "concepts": [
+        "环境治理"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "board_text": "昨2板断板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "600130",
+      "name": "波导股份",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 2,
+      "pct_chg": -5.73,
+      "close": 4.11,
+      "turnover_yi": 2.02,
+      "sector": "消费电子",
+      "watch_type": "断板反包观察",
+      "note": "昨2板断板换手未核按钮，观察次日主线反包",
+      "concepts": [
+        "消费电子"
+      ],
+      "themes": [
+        "半导体与国产替代"
+      ],
+      "l1_theme": "半导体与国产替代",
+      "l2_theme": "消费电子与AI终端",
+      "chain_position": "下游",
+      "board_text": "昨2板断板",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "600410",
+      "name": "华胜天成",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 1,
+      "pct_chg": -2.75,
+      "close": 25.46,
+      "turnover_yi": 65.4,
+      "sector": "IT服务Ⅱ",
+      "watch_type": "断板反包观察",
+      "note": "昨1板断板换手未核按钮，观察次日主线反包",
+      "concepts": [
+        "华为算力",
+        "信创",
+        "AI应用",
+        "国产软件"
+      ],
+      "themes": [
+        "AI算力",
+        "AI应用与鸿蒙信创"
+      ],
+      "l1_theme": "AI算力",
+      "l2_theme": "算力服务器与IDC租赁",
+      "chain_position": "下游",
+      "board_text": "昨1板断板",
+      "roles": [
+        "容量中军"
+      ]
+    },
+    {
+      "code": "000988",
+      "name": "华工科技",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 1,
+      "pct_chg": 0.34,
+      "close": 79.38,
+      "turnover_yi": 55.81,
+      "sector": "自动化设",
+      "watch_type": "趋势断板承接",
+      "note": "大容量中军断板放量收红，关注回踩5日线低吸",
+      "concepts": [
+        "CPO/光模块",
+        "激光设备",
+        "华为算力",
+        "新能源汽配"
+      ],
+      "themes": [
+        "AI算力",
+        "机器人与智能驾驶",
+        "新能源与储能光伏"
+      ],
+      "l1_theme": "AI算力",
+      "l2_theme": "光模块CPO与PCB液冷",
+      "chain_position": "中游",
+      "board_text": "昨1板断板",
+      "roles": [
+        "行业龙头",
+        "容量中军"
+      ]
+    },
+    {
+      "code": "002436",
+      "name": "兴森科技",
+      "board_type": "主板",
+      "tradable": true,
+      "prev_boards": 1,
+      "pct_chg": 4.38,
+      "close": 35.05,
+      "turnover_yi": 48.91,
+      "sector": "元件",
+      "watch_type": "趋势断板承接",
+      "note": "大容量中军断板放量收红，关注回踩5日线低吸",
       "concepts": [
         "元件"
       ],
@@ -1562,341 +2226,56 @@
       "l1_theme": "其他独立题材",
       "l2_theme": "独立催化",
       "chain_position": "应用",
-      "board_text": "昨3板断板",
+      "board_text": "昨1板断板",
       "roles": [
         "容量中军"
       ]
     },
     {
-      "code": "600641",
-      "name": "先导基电",
+      "code": "600839",
+      "name": "四川长虹",
       "board_type": "主板",
       "tradable": true,
-      "prev_boards": 3,
-      "pct_chg": 5.45,
-      "close": 35.42,
-      "turnover_yi": 55.76,
-      "sector": "半导体",
-      "watch_type": "主动绕异动",
-      "note": "昨3板高位控幅换手，观察绕异动弱转强",
+      "prev_boards": 1,
+      "pct_chg": 4.6,
+      "close": 7.96,
+      "turnover_yi": 38.46,
+      "sector": "黑色家电",
+      "watch_type": "趋势断板承接",
+      "note": "大容量中军断板放量收红，关注回踩5日线低吸",
       "concepts": [
-        "半导体"
+        "华为算力",
+        "家电消费",
+        "国企改革",
+        "西部大开发"
       ],
       "themes": [
-        "半导体与国产替代"
+        "AI算力",
+        "大消费与医药健康",
+        "国企改革与并购重组"
       ],
-      "l1_theme": "半导体与国产替代",
-      "l2_theme": "芯片设计与晶圆封测",
-      "chain_position": "中游",
-      "board_text": "昨3板断板",
-      "roles": [
-        "容量中军"
-      ]
-    },
-    {
-      "code": "603061",
-      "name": "金海通",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 3,
-      "pct_chg": 4.37,
-      "close": 240.79,
-      "turnover_yi": 17.14,
-      "sector": "半导体",
-      "watch_type": "主动绕异动",
-      "note": "昨3板高位控幅换手，观察绕异动弱转强",
-      "concepts": [
-        "半导体"
-      ],
-      "themes": [
-        "半导体与国产替代"
-      ],
-      "l1_theme": "半导体与国产替代",
-      "l2_theme": "芯片设计与晶圆封测",
-      "chain_position": "中游",
-      "board_text": "昨3板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "000026",
-      "name": "飞亚达",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 3,
-      "pct_chg": 3.63,
-      "close": 27.42,
-      "turnover_yi": 15.69,
-      "sector": "饰品",
-      "watch_type": "主动绕异动",
-      "note": "昨3板高位控幅换手，观察绕异动弱转强",
-      "concepts": [
-        "饰品"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "昨3板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "603306",
-      "name": "华懋科技",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 3,
-      "pct_chg": 1.4,
-      "close": 48.6,
-      "turnover_yi": 15.54,
-      "sector": "汽车零部",
-      "watch_type": "主动绕异动",
-      "note": "昨3板高位控幅换手，观察绕异动弱转强",
-      "concepts": [
-        "汽车零部"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "昨3板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "603009",
-      "name": "北特科技",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 3,
-      "pct_chg": 2.87,
-      "close": 56.22,
-      "turnover_yi": 12.36,
-      "sector": "汽车零部",
-      "watch_type": "主动绕异动",
-      "note": "昨3板高位控幅换手，观察绕异动弱转强",
-      "concepts": [
-        "人形机器人",
-        "丝杠",
-        "特斯拉链",
-        "新能源汽配"
-      ],
-      "themes": [
-        "机器人与智能驾驶",
-        "新能源与储能光伏"
-      ],
-      "l1_theme": "机器人与智能驾驶",
-      "l2_theme": "丝杠减速器与传感器",
-      "chain_position": "上游",
-      "board_text": "昨3板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "000766",
-      "name": "通化金马",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 3,
-      "pct_chg": 2.99,
-      "close": 13.1,
-      "turnover_yi": 9.34,
-      "sector": "化学制药",
-      "watch_type": "主动绕异动",
-      "note": "昨3板高位控幅换手，观察绕异动弱转强",
-      "concepts": [
-        "化学制药"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "昨3板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "603739",
-      "name": "蔚蓝生物",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 3,
-      "pct_chg": -1.43,
-      "close": 13.74,
-      "turnover_yi": 4.69,
-      "sector": "化学制品",
-      "watch_type": "主动绕异动",
-      "note": "昨3板高位控幅换手，观察绕异动弱转强",
-      "concepts": [
-        "化学制品"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "昨3板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "605178",
-      "name": "时空科技",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 3,
-      "pct_chg": 3.24,
-      "close": 59.95,
-      "turnover_yi": 3.61,
-      "sector": "专业工程",
-      "watch_type": "主动绕异动",
-      "note": "昨3板高位控幅换手，观察绕异动弱转强",
-      "concepts": [
-        "专业工程"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "昨3板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "300984",
-      "name": "金沃股份",
-      "board_type": "创业板",
-      "tradable": true,
-      "prev_boards": 2,
-      "pct_chg": 2.88,
-      "close": 38.6,
-      "turnover_yi": 9.89,
-      "sector": "通用设备",
-      "watch_type": "断板反包观察",
-      "note": "昨2板断板换手未核按钮，观察次日主线反包",
-      "concepts": [
-        "通用设备"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "昨2板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "003029",
-      "name": "吉大正元",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 2,
-      "pct_chg": 1.8,
-      "close": 18.63,
-      "turnover_yi": 8.0,
-      "sector": "软件开发",
-      "watch_type": "断板反包观察",
-      "note": "昨2板断板换手未核按钮，观察次日主线反包",
-      "concepts": [
-        "软件开发"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "昨2板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "603500",
-      "name": "祥和实业",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 2,
-      "pct_chg": 6.07,
-      "close": 12.23,
-      "turnover_yi": 4.63,
-      "sector": "轨交设备",
-      "watch_type": "断板反包观察",
-      "note": "昨2板断板换手未核按钮，观察次日主线反包",
-      "concepts": [
-        "轨交设备"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "board_text": "昨2板断板",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "600381",
-      "name": "青海春天",
-      "board_type": "主板",
-      "tradable": true,
-      "prev_boards": 2,
-      "pct_chg": 3.23,
-      "close": 4.79,
-      "turnover_yi": 2.6,
-      "sector": "食品加工",
-      "watch_type": "断板反包观察",
-      "note": "昨2板断板换手未核按钮，观察次日主线反包",
-      "concepts": [
-        "食品加工"
-      ],
-      "themes": [
-        "大消费与医药健康"
-      ],
-      "l1_theme": "大消费与医药健康",
-      "l2_theme": "白酒家电与零售文旅",
+      "l1_theme": "AI算力",
+      "l2_theme": "算力服务器与IDC租赁",
       "chain_position": "下游",
-      "board_text": "昨2板断板",
+      "board_text": "昨1板断板",
       "roles": [
-        "跟风"
+        "容量中军"
       ]
     },
     {
-      "code": "600165",
-      "name": "宁科生物",
+      "code": "600601",
+      "name": "方正科技",
       "board_type": "主板",
       "tradable": true,
-      "prev_boards": 2,
-      "pct_chg": -1.64,
-      "close": 3.0,
-      "turnover_yi": 2.18,
-      "sector": "化学制品",
-      "watch_type": "断板反包观察",
-      "note": "昨2板断板换手未核按钮，观察次日主线反包",
+      "prev_boards": 1,
+      "pct_chg": 3.45,
+      "close": 10.19,
+      "turnover_yi": 35.35,
+      "sector": "元件",
+      "watch_type": "趋势断板承接",
+      "note": "大容量中军断板放量收红，关注回踩5日线低吸",
       "concepts": [
-        "化学制品"
+        "元件"
       ],
       "themes": [
         "其他独立题材"
@@ -1904,9 +2283,9 @@
       "l1_theme": "其他独立题材",
       "l2_theme": "独立催化",
       "chain_position": "应用",
-      "board_text": "昨2板断板",
+      "board_text": "昨1板断板",
       "roles": [
-        "跟风"
+        "容量中军"
       ]
     }
   ]

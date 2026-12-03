@@ -1,5 +1,5 @@
 {
-  "trade_date": "2026-12-02",
+  "trade_date": "2026-12-03",
   "phase": "修复回暖",
   "phase_level": "warm",
   "position_advice": "4～6成仓位顺势参与主线弱转强与二波趋势中军，优先选择S级/A级良性换手标的。",
@@ -7,129 +7,127 @@
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3667.76,
-      "pct_chg": 0.4,
-      "chg": 14.54,
-      "turnover_yi": 8354.37
+      "close": 3667.17,
+      "pct_chg": -0.02,
+      "chg": -0.59,
+      "turnover_yi": 4084.47
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 11062.43,
-      "pct_chg": 0.55,
-      "chg": 60.97,
-      "turnover_yi": 9828.38
+      "close": 11091.31,
+      "pct_chg": 0.26,
+      "chg": 28.88,
+      "turnover_yi": 5128.56
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2484.3,
-      "pct_chg": 0.62,
-      "chg": 15.21,
-      "turnover_yi": 4846.52
+      "close": 2478.13,
+      "pct_chg": -0.25,
+      "chg": -6.17,
+      "turnover_yi": 2334.07
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1397.74,
-      "pct_chg": 1.9,
-      "chg": 26.06,
-      "turnover_yi": 1168.04
+      "close": 1387.73,
+      "pct_chg": -0.72,
+      "chg": -10.01,
+      "turnover_yi": 487.79
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 879.99,
-      "pct_chg": 2.53,
-      "chg": 21.68,
-      "turnover_yi": 167.35
+      "close": 884.66,
+      "pct_chg": 0.53,
+      "chg": 4.67,
+      "turnover_yi": 97.0
     }
   ],
   "turnover": {
-    "total_yi": 18182.75,
-    "delta_yi": 7191.43,
-    "prev_yi": 10991.32
+    "total_yi": 9213.03,
+    "delta_yi": -8969.72,
+    "prev_yi": 18182.75
   },
   "breadth": {
-    "up": 3537,
-    "down": 1573,
-    "flat": 185,
-    "limit_up": 85,
+    "up": 3887,
+    "down": 1245,
+    "flat": 163,
+    "limit_up": 66,
     "limit_down": 0,
-    "broken_boards": 29,
-    "seal_rate": 74.6,
-    "promotion_rate": 18.5
+    "broken_boards": 13,
+    "seal_rate": 83.5,
+    "promotion_rate": 12.9
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.477,
-      "pct_chg": 1.79,
-      "turnover_yi": 115.86,
-      "role": "硬科技风向标 · 放量走强，风险偏好回升"
+      "price": 1.467,
+      "pct_chg": -0.68,
+      "turnover_yi": 45.65,
+      "role": "硬科技风向标 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.151,
+      "price": 4.143,
       "pct_chg": -0.19,
-      "turnover_yi": 43.02,
+      "turnover_yi": 10.63,
       "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     }
   ],
   "hot_sectors": [
     {
-      "name": "电子信息",
-      "pct_chg": 3.54,
-      "tag": "领涨·创意信息"
+      "code": "BK1427",
+      "name": "民爆制品",
+      "board_kind": "industry",
+      "pct_chg": 8.63,
+      "lead_name": "保利联合",
+      "lead_code": "002037",
+      "tag": "领涨·保利联合"
     },
     {
-      "name": "次新股",
-      "pct_chg": 3.41,
-      "tag": "领涨·燧原科技"
+      "code": "BK1424",
+      "name": "氟化工",
+      "board_kind": "industry",
+      "pct_chg": 6.44,
+      "lead_name": "昊华科技",
+      "lead_code": "600378",
+      "tag": "领涨·昊华科技"
     },
     {
-      "name": "玻璃行业",
-      "pct_chg": 2.31,
-      "tag": "领涨·再升科技"
+      "code": "BK1420",
+      "name": "其他化学原料",
+      "board_kind": "industry",
+      "pct_chg": 6.04,
+      "lead_name": "迪尔化工",
+      "lead_code": "920304",
+      "tag": "领涨·迪尔化工"
     },
     {
-      "name": "物资外贸",
-      "pct_chg": 2.27,
-      "tag": "领涨·汇通能源"
+      "code": "BK1332",
+      "name": "电子化学品Ⅲ",
+      "board_kind": "industry",
+      "pct_chg": 4.74,
+      "lead_name": "华特气体",
+      "lead_code": "688268",
+      "tag": "领涨·华特气体"
     },
     {
-      "name": "开发区",
-      "pct_chg": 2.18,
-      "tag": "领涨·高新发展"
+      "code": "BK1039",
+      "name": "电子化学品Ⅱ",
+      "board_kind": "industry",
+      "pct_chg": 4.74,
+      "lead_name": "华特气体",
+      "lead_code": "688268",
+      "tag": "领涨·华特气体"
     }
   ],
-  "cold_sectors": [
-    {
-      "name": "水泥行业",
-      "pct_chg": -0.8,
-      "tag": "领跌"
-    },
-    {
-      "name": "金融行业",
-      "pct_chg": -0.73,
-      "tag": "领跌"
-    },
-    {
-      "name": "船舶制造",
-      "pct_chg": -0.61,
-      "tag": "领跌"
-    },
-    {
-      "name": "公路桥梁",
-      "pct_chg": -0.34,
-      "tag": "领跌"
-    },
-    {
-      "name": "供水供气",
-      "pct_chg": -0.3,
-      "tag": "领跌"
-    }
-  ]
+  "cold_sectors": [],
+  "concept_sectors": {
+    "hot": [],
+    "cold": []
+  }
 }

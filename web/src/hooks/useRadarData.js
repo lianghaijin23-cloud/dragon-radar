@@ -214,6 +214,11 @@ function applyLiveOverlay(baseData, quotesBySym) {
         if (!q) return st;
         return {
           ...st,
+          lhb_pct_chg: st.lhb_pct_chg ?? st.pct_chg,
+          live_price: q.price,
+          live_pct_chg: q.pctChg ?? st.pct_chg,
+          live_turnover_yi:
+            q.turnoverYi > 0 ? Number(q.turnoverYi.toFixed(2)) : st.turnover_yi,
           close: q.price,
           pct_chg: q.pctChg ?? st.pct_chg,
           turnover_yi:
@@ -384,7 +389,6 @@ export function useRadarData() {
       }),
     ]);
 
-    const hasLiveQuotes = Object.keys(quotesBySym).length > 0;
     const hasEmDualSectors = Boolean(
       emSectors && (emSectors.industry || emSectors.concept)
     );
@@ -404,6 +408,27 @@ export function useRadarData() {
     const hasLiveLhb = Boolean(
       liveLhb && Array.isArray(liveLhb.items) && liveLhb.items.length > 0
     );
+
+    // Fetch today's live Tencent quotes for any newly fetched LHB stocks missing from quotesBySym
+    let mergedQuotesBySym = quotesBySym;
+    if (hasLiveLhb) {
+      const missingSyms = [];
+      liveLhb.items.forEach((st) => {
+        if (!st?.code) return;
+        const sym = toTencentSymbol(st.code, false);
+        if (sym && !mergedQuotesBySym[sym]) {
+          missingSyms.push(sym);
+        }
+      });
+      if (missingSyms.length > 0) {
+        const extraQuotes = await fetchLiveTencentQuotes(missingSyms, 4500);
+        if (extraQuotes && Object.keys(extraQuotes).length > 0) {
+          mergedQuotesBySym = { ...mergedQuotesBySym, ...extraQuotes };
+        }
+      }
+    }
+
+    const hasLiveQuotes = Object.keys(mergedQuotesBySym).length > 0;
     const hasLive =
       hasLiveQuotes ||
       hasLiveSectors ||
@@ -414,7 +439,7 @@ export function useRadarData() {
 
     if (hasLiveQuotes) {
       const stockQuotesByCode = {};
-      Object.entries(quotesBySym).forEach(([sym, q]) => {
+      Object.entries(mergedQuotesBySym).forEach(([sym, q]) => {
         if (!q || sym === 'sh000001') return;
         stockQuotesByCode[sym.slice(2)] = q;
       });
@@ -443,14 +468,14 @@ export function useRadarData() {
         meta: nextData.meta ?? prev.meta,
         market: nextData.market ?? prev.market,
         ladders: nextData.ladders ?? prev.ladders,
-        lhb: nextData.lhb ?? prev.lhb,
+        lhb: hasLiveLhb ? liveLhb : nextData.lhb ?? prev.lhb,
         seats: nextData.seats ?? prev.seats,
         klines: nextData.klines ?? prev.klines,
         news: nextData.news ?? prev.news,
         stockProfiles: nextData.stockProfiles ?? prev.stockProfiles,
       };
       let next = hasLiveQuotes
-        ? applyLiveOverlay(combined, quotesBySym).merged
+        ? applyLiveOverlay(combined, mergedQuotesBySym).merged
         : combined;
 
       if (next.market) {
@@ -530,10 +555,6 @@ export function useRadarData() {
 
       if (hasLiveNews) {
         next = { ...next, news: liveNews };
-      }
-
-      if (hasLiveLhb) {
-        next = { ...next, lhb: liveLhb };
       }
 
       return next;

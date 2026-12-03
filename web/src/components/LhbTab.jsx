@@ -20,6 +20,7 @@ import {
   getAnchorType,
   isStockNonTradable,
 } from '../utils/format';
+import { getShanghaiDateInfo } from '../utils/liveQuotes';
 import { EmptyState } from './EmptyState';
 import {
   resolveStockAttributes,
@@ -139,6 +140,7 @@ function SeatTable({ title, seats, side }) {
 
 export function LhbTab({
   lhb,
+  liveQuotes = {},
   stockProfiles,
   onRetry,
   isWatchlisted,
@@ -148,6 +150,11 @@ export function LhbTab({
   const [gradeFilter, setGradeFilter] = useState('ALL');
   const [tradableOnly, setTradableOnly] = useState(false);
   const [expandedMap, setExpandedMap] = useState({});
+
+  const todayDateStr = useMemo(() => getShanghaiDateInfo().dateStr, []);
+  const isHistoricalLhb = Boolean(
+    lhb?.trade_date && lhb.trade_date !== todayDateStr
+  );
 
   const items = useMemo(
     () => (Array.isArray(lhb?.items) ? lhb.items : []),
@@ -296,13 +303,23 @@ export function LhbTab({
               )
             );
 
+            const todayQuote = item.code ? liveQuotes?.[item.code] : null;
+            const hasTodayLive = Boolean(
+              todayQuote || item.live_pct_chg != null
+            );
+            const displayPct =
+              todayQuote?.pctChg ?? item.live_pct_chg ?? item.pct_chg;
+            const displayClose =
+              todayQuote?.price ?? item.live_price ?? item.close;
+            const lhbDayPct = item.lhb_pct_chg ?? item.pct_chg;
+
             const openStockKline = () =>
               onOpenKline?.({
                 code: item.code,
                 name: item.name,
                 board_type: item.board_type,
-                close: item.close,
-                pct_chg: item.pct_chg,
+                close: displayClose,
+                pct_chg: displayPct,
                 source: `${String(item.grade || '').toUpperCase()}级龙虎榜`,
               });
 
@@ -408,14 +425,20 @@ export function LhbTab({
                     <div className="text-right shrink-0 tabular-nums">
                       <div
                         className={`text-sm font-bold ${getChgTextClass(
-                          item.pct_chg
+                          displayPct
                         )}`}
                       >
-                        {formatPct(item.pct_chg)}
+                        {isHistoricalLhb && hasTodayLive ? '今 ' : ''}
+                        {formatPct(displayPct)}
                       </div>
-                      {item.close != null && (
+                      {displayClose != null && (
                         <div className="text-[11px] text-slate-400 mt-0.5">
-                          ¥{formatNum(item.close, 2)}
+                          ¥{formatNum(displayClose, 2)}
+                        </div>
+                      )}
+                      {isHistoricalLhb && hasTodayLive && lhbDayPct != null && (
+                        <div className="text-[10px] text-slate-500 mt-0.5">
+                          榜日 {formatPct(lhbDayPct)}
                         </div>
                       )}
                     </div>

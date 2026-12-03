@@ -226,6 +226,7 @@ export default function App() {
               {activeTab === 'lhb' && (
                 <LhbTab
                   lhb={data.lhb}
+                  liveQuotes={liveQuotes}
                   stockProfiles={data.stockProfiles}
                   onRetry={refresh}
                   isWatchlisted={isWatchlisted}

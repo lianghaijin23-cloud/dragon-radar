@@ -125,9 +125,147 @@
       "tag": "领涨·国脉科技"
     }
   ],
-  "cold_sectors": [],
+  "cold_sectors": [
+    {
+      "code": "BK1296",
+      "name": "视频媒体",
+      "board_kind": "industry",
+      "pct_chg": -11.21,
+      "lead_name": "芒果超媒",
+      "lead_code": "300413",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1295",
+      "name": "其他数字媒体",
+      "board_kind": "industry",
+      "pct_chg": -6.49,
+      "lead_name": "凡拓数创",
+      "lead_code": "301313",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1556",
+      "name": "教育运营及其他",
+      "board_kind": "industry",
+      "pct_chg": -5.07,
+      "lead_name": "ST豆神",
+      "lead_code": "300010",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1298",
+      "name": "文字媒体",
+      "board_kind": "industry",
+      "pct_chg": -3.7,
+      "lead_name": "中文在线",
+      "lead_code": "300364",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1469",
+      "name": "涂料",
+      "board_kind": "industry",
+      "pct_chg": -3.29,
+      "lead_name": "三棵树",
+      "lead_code": "603737",
+      "tag": "领跌"
+    }
+  ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1066",
+        "name": "民爆概念",
+        "board_kind": "concept",
+        "pct_chg": 6.22,
+        "lead_name": "保利联合",
+        "lead_code": "002037",
+        "tag": "领涨·保利联合"
+      },
+      {
+        "code": "BK1075",
+        "name": "电子身份证",
+        "board_kind": "concept",
+        "pct_chg": 5.58,
+        "lead_name": "格尔软件",
+        "lead_code": "603232",
+        "tag": "领涨·格尔软件"
+      },
+      {
+        "code": "BK0949",
+        "name": "氦气概念",
+        "board_kind": "concept",
+        "pct_chg": 5.27,
+        "lead_name": "昊华科技",
+        "lead_code": "600378",
+        "tag": "领涨·昊华科技"
+      },
+      {
+        "code": "BK0981",
+        "name": "工业气体",
+        "board_kind": "concept",
+        "pct_chg": 4.7,
+        "lead_name": "昊华科技",
+        "lead_code": "600378",
+        "tag": "领涨·昊华科技"
+      },
+      {
+        "code": "BK0710",
+        "name": "量子科技",
+        "board_kind": "concept",
+        "pct_chg": 4.62,
+        "lead_name": "格尔软件",
+        "lead_code": "603232",
+        "tag": "领涨·格尔软件"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK1715",
+        "name": "趋势股",
+        "board_kind": "concept",
+        "pct_chg": -2.27,
+        "lead_name": "嘉环科技",
+        "lead_code": "603206",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1761",
+        "name": "AI视频",
+        "board_kind": "concept",
+        "pct_chg": -1.6,
+        "lead_name": "三六零",
+        "lead_code": "601360",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0855",
+        "name": "纳米银",
+        "board_kind": "concept",
+        "pct_chg": -1.59,
+        "lead_name": "万顺新材",
+        "lead_code": "300057",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1793",
+        "name": "物理AI",
+        "board_kind": "concept",
+        "pct_chg": -1.37,
+        "lead_name": "罗普特",
+        "lead_code": "688619",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0578",
+        "name": "稀土永磁",
+        "board_kind": "concept",
+        "pct_chg": -1.35,
+        "lead_name": "国机通用",
+        "lead_code": "600444",
+        "tag": "领跌"
+      }
+    ]
   }
 }

@@ -1,133 +1,183 @@
-import React, { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { CandlestickChart, ChevronDown, Search, Star } from 'lucide-react';
 import {
-  ChevronDown,
-  ChevronUp,
-  AlertTriangle,
-  Filter,
-  Sparkles,
-  Bot,
-  Star,
-  CandlestickChart,
-} from 'lucide-react';
-import {
-  toNumber,
-  formatPct,
   formatNum,
-  formatYi,
+  formatPct,
   formatWan,
-  getChgTextClass,
-  getCampStyle,
+  formatYi,
   getAnchorType,
+  getCampStyle,
   isStockNonTradable,
+  toNumber,
 } from '../utils/format';
 import { getShanghaiDateInfo } from '../utils/liveQuotes';
 import { EmptyState } from './EmptyState';
-import {
-  resolveStockAttributes,
-  RoleBadges,
-  ConceptPills,
-} from './StockBadges';
+import { resolveStockAttributes } from './StockBadges';
 
-function getGradeStyle(grade) {
-  const g = String(grade || '').toUpperCase().trim();
-  if (g === 'S') {
-    return {
-      badge: 'bg-gradient-to-br from-red-500 to-orange-500 text-white shadow-sm shadow-red-900/40',
-      border: 'border-red-500/35',
-      label: 'S级',
-    };
-  }
-  if (g === 'A') {
-    return {
-      badge: 'bg-amber-500/20 text-amber-300 border border-amber-500/45',
-      border: 'border-amber-500/25',
-      label: 'A级',
-    };
-  }
-  if (g === 'C') {
-    return {
-      badge: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35',
-      border: 'border-white/[0.06]',
-      label: 'C级',
-    };
-  }
+const VIEWS = [
+  ['focus', '核心精选'],
+  ['institution', '机构/北向'],
+  ['youzi', '游资热点'],
+  ['all', '全部榜单'],
+];
+
+const GRADES = {
+  S: 'bg-red-500/15 text-red-400',
+  A: 'bg-amber-500/15 text-amber-300',
+  C: 'bg-slate-700/60 text-slate-300',
+};
+
+const FOCUS_SIZE = 15;
+const NET_COLUMN = 'w-[59px] shrink-0 text-right min-[375px]:w-[72px] min-[430px]:w-[82px]';
+const QUOTE_COLUMN = 'w-[60px] shrink-0 text-right min-[375px]:w-[76px] min-[430px]:w-[78px]';
+const ACTION_WIDTH = 'w-[54px] shrink-0';
+const ACTION_BUTTON = 'grid h-6 w-6 place-items-center rounded text-slate-400 hover:bg-white/5 hover:text-slate-200';
+
+function asList(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+function amountColor(value) {
+  if (value === null) return 'text-slate-400';
+  return value < 0 ? 'text-[#10b981]' : 'text-[#ef4444]';
+}
+
+function institutionalSeat(seat) {
+  return (
+    seat.camp === 'institution' ||
+    seat.camp === 'northbound' ||
+    /机构专用|股通|北向/.test(`${seat.name || ''} ${seat.alias || ''}`)
+  );
+}
+
+function describeStock(item, index, stockProfiles) {
+  const buySeats = asList(item.buy_seats);
+  const sellSeats = asList(item.sell_seats);
+  const seats = [...buySeats, ...sellSeats];
+  const hasInstitutionBuy = buySeats.some(institutionalSeat);
+  const instNetWan = seats
+    .filter(institutionalSeat)
+    .reduce((total, seat) => total + (toNumber(seat.net_wan) ?? 0), 0);
+  const patternSeat = buySeats.find((seat) => seat.camp === 'pattern');
+  const emotionSeat = buySeats.find((seat) => seat.camp === 'emotion');
+  const youziSeat = patternSeat ?? emotionSeat;
+  const { concepts, themes, subChain } = resolveStockAttributes(item, stockProfiles);
+  const tags = asList(item.tags);
+  const lhbDayPct = toNumber(item.lhb_pct_chg ?? item.pct_chg);
+  const severeSelloff = (lhbDayPct !== null && lhbDayPct <= -9) || tags.includes('机构砸盘');
+  const hasInstitutionSupport = hasInstitutionBuy && instNetWan > 0;
+  const youziLabel = patternSeat ? '格局游资' : emotionSeat ? '情绪游资' : '';
+  const capital = hasInstitutionSupport
+    ? `机构${formatWan(instNetWan, true)}`
+    : youziSeat?.alias || youziLabel;
+  const context = (hasInstitutionSupport && youziLabel) || (concepts[0] ?? themes[0] ?? subChain);
+  const searchText = [
+    item.name,
+    item.code,
+    item.sector,
+    ...concepts,
+    ...themes,
+    subChain,
+    ...tags,
+    ...seats.flatMap((seat) => [
+      seat.name,
+      seat.alias,
+      institutionalSeat(seat) ? '机构' : getCampStyle(seat.camp, seat.color).label,
+      seat.camp === 'northbound' || /北向|股通/.test(`${seat.name || ''} ${seat.alias || ''}`) ? '北向 股通' : '',
+    ]),
+  ].join(' ').toLowerCase();
+
   return {
-    badge: 'bg-slate-700 text-slate-200',
-    border: 'border-white/[0.06]',
-    label: g || '-',
+    item,
+    key: `${item.code || 'stock'}-${index}`,
+    grade: String(item.grade || '').trim().toUpperCase(),
+    netBuy: toNumber(item.net_buy_wan),
+    netRatio: toNumber(item.net_buy_ratio),
+    untradable: isStockNonTradable(item),
+    hasInstitutionBuy,
+    instNetWan,
+    youziSeat,
+    severeSelloff,
+    focusScore: Number(hasInstitutionSupport && Boolean(patternSeat)) -
+      Number(Boolean(item.quant_warning)),
+    capitalSummary: [...new Set([capital, context].filter(Boolean))].join(' · '),
+    searchText,
+    lhbDayPct,
   };
 }
 
-function SeatTable({ title, seats, side }) {
-  const list = Array.isArray(seats) ? seats : [];
-  const isBuy = side === 'buy';
+function descending(a, b) {
+  if (a === b) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return b - a;
+}
 
+function rankNetBuy(a, b) {
+  return descending(a.netBuy, b.netBuy);
+}
+
+function buildViews(rows) {
+  const ranked = rows
+    .filter((row) => row.grade === 'S' || (
+      row.grade === 'A' && row.netBuy > 0 && !row.severeSelloff
+    ))
+    .sort((a, b) =>
+      Number(b.grade === 'S') - Number(a.grade === 'S') ||
+      b.focusScore - a.focusScore ||
+      rankNetBuy(a, b)
+    );
+  const sCount = ranked.filter((row) => row.grade === 'S').length;
+  const focus = ranked.length
+    ? ranked.slice(0, Math.max(FOCUS_SIZE, sCount))
+    : rows.filter((row) => row.netBuy > 0).sort(rankNetBuy).slice(0, FOCUS_SIZE);
+
+  return {
+    focus,
+    institution: rows
+      .filter((row) => row.hasInstitutionBuy && row.instNetWan > 0)
+      .sort((a, b) => descending(a.instNetWan, b.instNetWan)),
+    youzi: rows.filter((row) => row.youziSeat).sort(rankNetBuy),
+    all: [...rows].sort(rankNetBuy),
+  };
+}
+
+function SeatTable({ title, seats, buySide }) {
   return (
     <div>
-      <div className="flex items-center justify-between mb-1.5">
-        <span
-          className={`text-[11px] font-bold ${
-            isBuy ? 'text-red-400' : 'text-emerald-400'
-          }`}
-        >
+      <div className="flex items-center justify-between py-1">
+        <span className={`font-semibold ${buySide ? 'text-red-400' : 'text-emerald-400'}`}>
           {title}
         </span>
-        <span className="text-[10px] text-slate-500">买 / 卖 / 净额</span>
+        <span className="text-[10px] text-slate-400">净额 · 买 / 卖</span>
       </div>
-
-      {list.length === 0 ? (
-        <div className="text-[11px] text-slate-500 py-2 text-center bg-[#0b0f19] rounded-lg">
-          暂无席位明细
-        </div>
+      {seats.length === 0 ? (
+        <div className="py-1 text-slate-400">暂无席位明细</div>
       ) : (
-        <div className="space-y-1.5">
-          {list.map((seat, idx) => {
-            const campStyle = getCampStyle(seat.camp, seat.color);
-            const netVal = toNumber(seat.net_wan);
-            return (
-              <div
-                key={`${seat.name || idx}-${idx}`}
-                className="rounded-xl bg-[#0b0f19] border border-white/[0.05] px-2.5 py-2"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${campStyle.dot}`}
-                      />
-                      <span
-                        className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border leading-none ${campStyle.badge}`}
-                      >
-                        {seat.alias || campStyle.label}
-                      </span>
-                    </div>
-                    <div className="text-[11px] text-slate-300 mt-1 leading-snug break-all">
-                      {seat.name || '未知营业部'}
-                    </div>
-                  </div>
+        <div className="divide-y divide-white/[0.05]">
+          {seats.slice(0, 5).map((seat, i) => {
+            const camp = getCampStyle(seat.camp, seat.color);
+            const name = seat.name || '未知营业部';
+            const shortName = name
+              .replace(/股份有限公司|有限责任公司/g, '')
+              .replace(/证券营业部$/, '') || name;
+            const label = seat.alias || camp.label;
+            const net = toNumber(seat.net_wan);
 
-                  <div className="text-right shrink-0 tabular-nums">
-                    <div
-                      className={`text-xs font-bold ${
-                        netVal === null
-                          ? 'text-slate-300'
-                          : netVal >= 0
-                          ? 'text-red-400'
-                          : 'text-emerald-400'
-                      }`}
-                    >
-                      {formatWan(seat.net_wan, true)}
-                    </div>
-                    <div className="text-[10px] text-slate-500 mt-0.5">
-                      <span className="text-red-400/80">
-                        {formatWan(seat.buy_wan)}
-                      </span>
-                      <span className="mx-0.5">/</span>
-                      <span className="text-emerald-400/80">
-                        {formatWan(seat.sell_wan)}
-                      </span>
-                    </div>
-                  </div>
+            return (
+              <div key={`${name}-${i}`} className="flex min-h-[26px] items-center gap-1.5 py-1">
+                <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${camp.dot}`} />
+                  <span title={label} className={`max-w-[64px] shrink-0 truncate rounded px-1 text-[9.5px] leading-4 ${camp.badge}`}>
+                    {label}
+                  </span>
+                  <span title={name} className="min-w-0 truncate text-slate-300">{shortName}</span>
+                </div>
+                <div className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap tabular-nums">
+                  <span className={`font-bold ${amountColor(net)}`}>{formatWan(net, true)}</span>
+                  <span className="text-[10px] text-slate-400">
+                    {formatWan(seat.buy_wan)} / {formatWan(seat.sell_wan)}
+                  </span>
                 </div>
               </div>
             );
@@ -135,6 +185,108 @@ function SeatTable({ title, seats, side }) {
         </div>
       )}
     </div>
+  );
+}
+
+function StockRow({ row, quote, historical, expanded, onExpand, isWatchlisted, onToggleWatchlist, onOpenKline }) {
+  const { item, grade, netBuy, netRatio, capitalSummary, untradable, lhbDayPct } = row;
+  const anchor = getAnchorType(item.code);
+  const anchorLabel = untradable && anchor.isAnchor ? anchor.label.replace(/点$/, '') : '';
+  const reasons = asList(item.grade_reasons).join(' · ');
+  const starred = Boolean(item.code && isWatchlisted?.(item.code));
+  const price = toNumber(quote.price);
+  const historicalPct = historical && quote.hasTodayPct && lhbDayPct !== null
+    ? `榜${formatPct(lhbDayPct, Number.isInteger(lhbDayPct) ? 0 : 1)}`
+    : '';
+  const priceLabel = price === null ? '' : `¥${historicalPct ? price : formatNum(price, 2)}`;
+  const priceText = [priceLabel, historicalPct].filter(Boolean).join(' ');
+  const ratioText = netRatio === null ? '' : `占${formatPct(netRatio, 1, false)}`;
+  const turnoverText = toNumber(item.turnover_yi) === null ? '' : `额${formatYi(item.turnover_yi)}`;
+  const stock = {
+    code: item.code,
+    name: item.name,
+    board_type: item.board_type,
+    source: `${grade}级龙虎榜`,
+  };
+  const openKline = () => onOpenKline?.({ ...stock, close: quote.price, pct_chg: quote.pct });
+  const drawerId = `lhb-seats-${row.key}`;
+  const starLabel = starred ? '移除自选' : '加入自选';
+  const expandLabel = expanded ? '收起席位' : '展开席位';
+
+  return (
+    <article>
+      <div onClick={openKline} className="flex min-h-[54px] cursor-pointer items-stretch px-2 hover:bg-white/[0.03]">
+        <button type="button" aria-label={`${item.name}分时/K线`} className="flex min-w-0 flex-1 items-center gap-1.5 text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-[-1px] focus-visible:outline-slate-400">
+          <span className="min-w-0 flex-1">
+            <span className="flex min-w-0 items-center gap-1 whitespace-nowrap">
+              <span className={`grid h-4 w-4 shrink-0 place-items-center rounded text-[10px] font-black ${GRADES[grade] || GRADES.C}`}>{grade || '-'}</span>
+              <span title={item.name} className="min-w-0 truncate text-[13px] font-semibold text-slate-100">{item.name}</span>
+              <span className="shrink-0 text-[10px] text-slate-400">{item.code}</span>
+              {anchorLabel ? (
+                <span className="hidden shrink-0 rounded bg-slate-700/60 px-0.5 text-[9px] text-slate-300 min-[375px]:inline">{anchorLabel}</span>
+              ) : item.quant_warning && (
+                <span title="量化席位占比较高" className="shrink-0 rounded bg-purple-500/15 px-0.5 text-[9px] text-purple-300">量</span>
+              )}
+            </span>
+            <span title={capitalSummary} className="mt-0.5 block truncate text-[10px] text-slate-400">{capitalSummary || '—'}</span>
+          </span>
+          <span className={NET_COLUMN}>
+            <span className={`block whitespace-nowrap text-[12px] font-bold ${amountColor(netBuy)}`}>{formatWan(netBuy, true)}</span>
+            <span title={[ratioText, turnoverText].filter(Boolean).join(' · ')} className="block truncate text-[10px] text-slate-400">{ratioText || turnoverText || '—'}</span>
+          </span>
+          <span className={QUOTE_COLUMN}>
+            <span className={`block whitespace-nowrap text-[12px] font-bold ${quote.pctValue ? amountColor(quote.pctValue) : 'text-slate-400'}`}>
+              {historical && quote.hasTodayPct ? '今 ' : ''}{formatPct(quote.pct)}
+            </span>
+            <span title={priceText} className="block truncate text-[10px] text-slate-400">{priceText || '—'}</span>
+          </span>
+        </button>
+        <div className={`flex items-center gap-0.5 pl-1 ${ACTION_WIDTH}`}>
+          <button
+            type="button"
+            title={starLabel}
+            aria-label={`${item.name}自选`}
+            aria-pressed={starred}
+            className={ACTION_BUTTON}
+            onClick={(event) => {
+              event.stopPropagation();
+              onToggleWatchlist?.(stock);
+            }}
+          >
+            <Star className={`h-3.5 w-3.5 ${starred ? 'fill-amber-400 text-amber-400' : ''}`} />
+          </button>
+          <button
+            type="button"
+            title={expandLabel}
+            aria-label={`${expandLabel} · ${item.name}`}
+            aria-expanded={expanded}
+            aria-controls={expanded ? drawerId : undefined}
+            className={ACTION_BUTTON}
+            onClick={(event) => {
+              event.stopPropagation();
+              onExpand();
+            }}
+          >
+            <ChevronDown className={`h-3.5 w-3.5 ${expanded ? 'rotate-180' : ''}`} />
+          </button>
+        </div>
+      </div>
+
+      {expanded && (
+        <div id={drawerId} className="space-y-1 border-t border-white/[0.05] bg-[#0b101c] px-3 py-2.5 text-[11px]">
+          <div className="flex items-center justify-between gap-2">
+            <div title={reasons} className="min-w-0 truncate text-slate-300">{reasons || '暂无评级说明'}</div>
+            <button type="button" onClick={openKline} className="flex shrink-0 items-center gap-1 rounded px-1 py-0.5 text-red-300 hover:bg-red-500/10">
+              <CandlestickChart className="h-3 w-3" />
+              分时/K线
+            </button>
+          </div>
+          {item.quant_warning && <div className="text-purple-300">量化席位集中，留意次日早盘波动</div>}
+          <SeatTable title="买入前五" seats={asList(item.buy_seats)} buySide />
+          <SeatTable title="卖出前五" seats={asList(item.sell_seats)} />
+        </div>
+      )}
+    </article>
   );
 }
 
@@ -147,48 +299,55 @@ export function LhbTab({
   onToggleWatchlist,
   onOpenKline,
 }) {
-  const [gradeFilter, setGradeFilter] = useState('ALL');
+  const [view, setView] = useState('focus');
+  const [gradeFilter, setGradeFilter] = useState('');
+  const [sort, setSort] = useState('net');
   const [tradableOnly, setTradableOnly] = useState(false);
-  const [expandedMap, setExpandedMap] = useState({});
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [expandedKey, setExpandedKey] = useState(null);
 
-  const todayDateStr = useMemo(() => getShanghaiDateInfo().dateStr, []);
-  const isHistoricalLhb = Boolean(
-    lhb?.trade_date && lhb.trade_date !== todayDateStr
+  const isHistorical = Boolean(lhb?.trade_date && lhb.trade_date !== getShanghaiDateInfo().dateStr);
+  const rows = useMemo(
+    () => asList(lhb?.items).map((item, i) => describeStock(item, i, stockProfiles)),
+    [lhb?.items, stockProfiles]
   );
+  const viewRows = useMemo(() => {
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matching = rows.filter((row) =>
+      (!tradableOnly || !row.untradable) && terms.every((term) => row.searchText.includes(term))
+    );
+    return buildViews(matching);
+  }, [rows, tradableOnly, query]);
+  const summary = lhb?.summary;
+  const gradeCounts = {
+    S: summary?.s_count ?? rows.filter((row) => row.grade === 'S').length,
+    A: summary?.a_count ?? rows.filter((row) => row.grade === 'A').length,
+    C: summary?.c_count ?? rows.filter((row) => row.grade === 'C').length,
+  };
 
-  const items = useMemo(
-    () => (Array.isArray(lhb?.items) ? lhb.items : []),
-    [lhb]
-  );
-
-  const summary = useMemo(() => {
-    const s = lhb?.summary || {};
-    const total = s.total ?? items.length;
-    const sCount =
-      s.s_count ??
-      items.filter((i) => String(i.grade || '').toUpperCase() === 'S').length;
-    const aCount =
-      s.a_count ??
-      items.filter((i) => String(i.grade || '').toUpperCase() === 'A').length;
-    const cCount =
-      s.c_count ??
-      items.filter((i) => String(i.grade || '').toUpperCase() === 'C').length;
-    return { total, sCount, aCount, cCount };
-  }, [lhb, items]);
-
-  const filteredItems = useMemo(() => {
-    return items.filter((item) => {
-      if (gradeFilter !== 'ALL') {
-        if (String(item.grade || '').toUpperCase() !== gradeFilter) {
-          return false;
-        }
-      }
-      if (tradableOnly && isStockNonTradable(item)) {
-        return false;
-      }
-      return true;
+  const visibleRows = viewRows[view]
+    .filter((row) => view !== 'all' || !gradeFilter || row.grade === gradeFilter)
+    .map((row) => {
+      const { item } = row;
+      const live = liveQuotes?.[item.code];
+      const livePct = toNumber(live?.pctChg) ?? toNumber(item.live_pct_chg);
+      const pct = livePct ?? item.pct_chg ?? item.lhb_pct_chg;
+      return {
+        row,
+        quote: {
+          pct,
+          pctValue: toNumber(pct),
+          hasTodayPct: livePct !== null,
+          price: live?.price ?? item.live_price ?? item.close,
+        },
+      };
     });
-  }, [items, gradeFilter, tradableOnly]);
+  if (sort === 'pct') {
+    visibleRows.sort((a, b) => descending(a.quote.pctValue, b.quote.pctValue));
+  } else if (sort === 'ratio') {
+    visibleRows.sort((a, b) => descending(a.row.netRatio, b.row.netRatio));
+  }
 
   if (!lhb) {
     return (
@@ -200,378 +359,126 @@ export function LhbTab({
     );
   }
 
-  const toggleExpand = (key) => {
-    setExpandedMap((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
-
   return (
-    <div className="space-y-3">
-      {/* Summary Strip */}
-      <section className="grid grid-cols-4 gap-2">
-        <div className="rounded-xl bg-[#111827] border border-white/[0.06] py-2.5 px-2 text-center">
-          <div className="text-[10px] text-slate-400">上榜总数</div>
-          <div className="text-base font-extrabold text-slate-100 tabular-nums mt-0.5">
-            {summary.total}
-          </div>
-        </div>
-        <div className="rounded-xl bg-[#111827] border border-red-500/25 py-2.5 px-2 text-center">
-          <div className="text-[10px] text-red-300">S级精选</div>
-          <div className="text-base font-extrabold text-red-500 tabular-nums mt-0.5">
-            {summary.sCount}
-          </div>
-        </div>
-        <div className="rounded-xl bg-[#111827] border border-amber-500/25 py-2.5 px-2 text-center">
-          <div className="text-[10px] text-amber-300">A级关注</div>
-          <div className="text-base font-extrabold text-amber-400 tabular-nums mt-0.5">
-            {summary.aCount}
-          </div>
-        </div>
-        <div className="rounded-xl bg-[#111827] border border-emerald-500/20 py-2.5 px-2 text-center">
-          <div className="text-[10px] text-emerald-300">C级回避</div>
-          <div className="text-base font-extrabold text-emerald-400 tabular-nums mt-0.5">
-            {summary.cCount}
-          </div>
-        </div>
-      </section>
+    <div className="space-y-1.5 bg-[#0b0f19] tabular-nums">
+      <div role="group" aria-label="龙虎榜视图" className="grid grid-cols-4 rounded-lg border border-white/[0.06] bg-[#111827]">
+        {VIEWS.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={view === id}
+            onClick={() => {
+              setView(id);
+              setGradeFilter('');
+              setSort('net');
+            }}
+            className={`min-h-[34px] whitespace-nowrap rounded-t-md border-b-2 px-0.5 text-[11px] font-semibold ${view === id
+              ? 'border-red-500 bg-red-500/[0.08] text-red-300'
+              : 'border-transparent text-slate-400 hover:text-slate-200'}`}
+          >
+            {label}
+            {id === 'focus' && <span className="ml-1 rounded bg-white/[0.07] px-0.5 text-[10px]">{viewRows.focus.length}</span>}
+          </button>
+        ))}
+      </div>
 
-      {/* Filter Pills */}
-      <section className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-        {[
-          { id: 'ALL', label: '全部' },
-          { id: 'S', label: 'S级' },
-          { id: 'A', label: 'A级' },
-          { id: 'C', label: 'C级' },
-        ].map((pill) => {
-          const active = gradeFilter === pill.id;
-          return (
-            <button
-              key={pill.id}
-              type="button"
-              onClick={() => setGradeFilter(pill.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-all ${
-                active
-                  ? 'bg-red-500/20 text-red-300 border-red-500/50'
-                  : 'bg-[#111827] text-slate-400 border-white/[0.07] hover:text-slate-200'
-              }`}
-            >
-              {pill.label}
-            </button>
-          );
-        })}
-
-        <button
-          type="button"
-          onClick={() => setTradableOnly((v) => !v)}
-          className={`ml-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-all ${
-            tradableOnly
-              ? 'bg-amber-500/20 text-amber-300 border-amber-500/50'
-              : 'bg-[#111827] text-slate-400 border-white/[0.07] hover:text-slate-200'
-          }`}
-        >
-          <Filter className="w-3 h-3" />
-          <span>仅可买</span>
-        </button>
-      </section>
-
-      {/* LHB Stock Cards */}
-      {filteredItems.length === 0 ? (
-        <EmptyState
-          title="没有符合条件的龙虎榜标的"
-          subtitle="可切换评级筛选或关闭「仅可买」查看全部上榜个股。"
-        />
-      ) : (
-        <div className="space-y-2.5">
-          {filteredItems.map((item, idx) => {
-            const cardKey = `${item.code || idx}-${idx}`;
-            const expanded = Boolean(expandedMap[cardKey]);
-            const gradeStyle = getGradeStyle(item.grade);
-            const netBuyVal = toNumber(item.net_buy_wan);
-            const netRatio = toNumber(item.net_buy_ratio);
-            const anchorInfo = getAnchorType(item.code);
-            const unTradable = isStockNonTradable(item);
-            const tags = Array.isArray(item.tags) ? item.tags : [];
-            const reasons = Array.isArray(item.grade_reasons)
-              ? item.grade_reasons
-              : [];
-
-            // Collect unique camps present in buy_seats for quick visual scan
-            const buyCamps = Array.from(
-              new Set(
-                (Array.isArray(item.buy_seats) ? item.buy_seats : [])
-                  .map((s) => s.camp)
-                  .filter(Boolean)
-              )
-            );
-
-            const todayQuote = item.code ? liveQuotes?.[item.code] : null;
-            const hasTodayLive = Boolean(
-              todayQuote || item.live_pct_chg != null
-            );
-            const displayPct =
-              todayQuote?.pctChg ?? item.live_pct_chg ?? item.pct_chg;
-            const displayClose =
-              todayQuote?.price ?? item.live_price ?? item.close;
-            const lhbDayPct = item.lhb_pct_chg ?? item.pct_chg;
-
-            const openStockKline = () =>
-              onOpenKline?.({
-                code: item.code,
-                name: item.name,
-                board_type: item.board_type,
-                close: displayClose,
-                pct_chg: displayPct,
-                source: `${String(item.grade || '').toUpperCase()}级龙虎榜`,
-              });
-
-            const starred = item.code ? isWatchlisted?.(item.code) : false;
-            const attrs = resolveStockAttributes(item, stockProfiles);
-
+      <div className="flex min-h-7 flex-wrap items-center justify-between gap-x-1 gap-y-0.5 text-[11px]">
+        <div className="flex items-center gap-1 whitespace-nowrap">
+          <span className="text-slate-400">{lhb.trade_date?.slice(5) || '--'} · {summary?.total ?? rows.length}只</span>
+          {Object.entries(gradeCounts).map(([grade, count]) => {
+            const active = view === 'all' && gradeFilter === grade;
             return (
-              <article
-                key={cardKey}
-                className={`rounded-2xl bg-[#111827] border ${gradeStyle.border} overflow-hidden transition-colors`}
+              <button
+                key={grade}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setView('all');
+                  setGradeFilter(active ? '' : grade);
+                }}
+                className={`rounded px-1 py-0.5 text-[10px] font-semibold ${GRADES[grade]} ${active ? 'ring-1 ring-current' : ''}`}
               >
-                {/* Tappable Stock Info Header -> Opens K-line / 分时 Modal Directly */}
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={openStockKline}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      openStockKline();
-                    }
-                  }}
-                  className="w-full p-3.5 text-left hover:bg-white/[0.02] active:bg-white/[0.04] transition-colors cursor-pointer"
-                >
-                  {/* Row 1: Grade + Stock Name + Pct/Close */}
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-start gap-2.5 min-w-0">
-                      <span
-                        className={`w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center shrink-0 mt-0.5 ${gradeStyle.badge}`}
-                      >
-                        {String(item.grade || '-').toUpperCase()}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-sm font-bold text-slate-100">
-                            {item.name}
-                          </span>
-                          <span className="text-[11px] text-slate-400 tabular-nums">
-                            {item.code}
-                          </span>
-                          <RoleBadges roles={attrs.roles} />
-                          {item.board_type && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/70">
-                              {item.board_type}
-                            </span>
-                          )}
-                          {anchorInfo.isAnchor ? (
-                            <span
-                              className={`text-[10px] px-1.5 py-0.5 rounded border font-semibold leading-none ${anchorInfo.badgeCls}`}
-                            >
-                              {anchorInfo.label}
-                            </span>
-                          ) : unTradable ? (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                              不可买
-                            </span>
-                          ) : null}
-                        </div>
-                        {attrs.concepts.length > 0 && (
-                          <div className="flex items-center gap-1 flex-wrap mt-1">
-                            <ConceptPills concepts={attrs.concepts} max={2} />
-                          </div>
-                        )}
-                        {/* Key Metrics Row */}
-                        <div className="flex items-center gap-3 mt-1.5 text-[11px] tabular-nums flex-wrap">
-                          <div>
-                            <span className="text-slate-500 mr-1">净买</span>
-                            <span
-                              className={`font-bold ${
-                                netBuyVal === null
-                                  ? 'text-slate-300'
-                                  : netBuyVal >= 0
-                                  ? 'text-red-400'
-                                  : 'text-emerald-400'
-                              }`}
-                            >
-                              {formatWan(item.net_buy_wan, true)}
-                            </span>
-                          </div>
-                          {netRatio !== null && (
-                            <div>
-                              <span className="text-slate-500 mr-1">占比</span>
-                              <span
-                                className={`font-semibold ${
-                                  netRatio >= 0
-                                    ? 'text-red-400'
-                                    : 'text-emerald-400'
-                                }`}
-                              >
-                                {formatPct(netRatio, 1, true)}
-                              </span>
-                            </div>
-                          )}
-                          {item.turnover_yi != null && (
-                            <div className="text-slate-400">
-                              额 {formatYi(item.turnover_yi, false, 1)}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="text-right shrink-0 tabular-nums">
-                      <div
-                        className={`text-sm font-bold ${getChgTextClass(
-                          displayPct
-                        )}`}
-                      >
-                        {isHistoricalLhb && hasTodayLive ? '今 ' : ''}
-                        {formatPct(displayPct)}
-                      </div>
-                      {displayClose != null && (
-                        <div className="text-[11px] text-slate-400 mt-0.5">
-                          ¥{formatNum(displayClose, 2)}
-                        </div>
-                      )}
-                      {isHistoricalLhb && hasTodayLive && lhbDayPct != null && (
-                        <div className="text-[10px] text-slate-500 mt-0.5">
-                          榜日 {formatPct(lhbDayPct)}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Quant Warning + Camp & Custom Tags */}
-                  {(item.quant_warning ||
-                    buyCamps.length > 0 ||
-                    tags.length > 0) && (
-                    <div className="flex items-center gap-1.5 flex-wrap mt-2.5">
-                      {item.quant_warning && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/45 text-[10px] font-bold">
-                          <Bot className="w-3 h-3" />
-                          量化霸榜警惕
-                        </span>
-                      )}
-                      {buyCamps.map((camp) => {
-                        const cs = getCampStyle(camp);
-                        return (
-                          <span
-                            key={camp}
-                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border ${cs.badge}`}
-                          >
-                            <span className={`w-1.5 h-1.5 rounded-full ${cs.dot}`} />
-                            {cs.label}
-                          </span>
-                        );
-                      })}
-                      {tags.map((tag, tIdx) => (
-                        <span
-                          key={`${tag}-${tIdx}`}
-                          className="px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-slate-700/70 text-[10px]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Grade Reasons */}
-                  {reasons.length > 0 && (
-                    <div className="mt-2 flex items-start gap-1.5 text-[11px] text-slate-300/90 leading-relaxed">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                      <span>{reasons.join(' · ')}</span>
-                    </div>
-                  )}
-
-                  {/* Action Bar: 分时/K线 + 自选 + Separate 展开席位 Toggle */}
-                  <div className="mt-2.5 pt-2 border-t border-white/[0.05] flex items-center justify-between gap-2 text-[11px]">
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openStockKline();
-                        }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-[11px] font-semibold text-red-300 transition-colors"
-                      >
-                        <CandlestickChart className="w-3.5 h-3.5" />
-                        <span>分时/K线</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleWatchlist?.({
-                            code: item.code,
-                            name: item.name,
-                            board_type: item.board_type,
-                            source: `${String(item.grade || '').toUpperCase()}级龙虎榜`,
-                          });
-                        }}
-                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors ${
-                          starred
-                            ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                            : 'bg-[#0b0f19] hover:bg-slate-800 border-white/[0.08] text-slate-300'
-                        }`}
-                      >
-                        <Star
-                          className={`w-3 h-3 ${
-                            starred ? 'fill-amber-400 text-amber-400' : ''
-                          }`}
-                        />
-                        <span>{starred ? '已自选' : '+自选'}</span>
-                      </button>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleExpand(cardKey);
-                      }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0b0f19] hover:bg-slate-800 border border-white/[0.08] text-[11px] font-medium text-slate-300 transition-colors"
-                    >
-                      <span>{expanded ? '收起席位' : '展开席位'}</span>
-                      {expanded ? (
-                        <ChevronUp className="w-3.5 h-3.5 text-slate-400" />
-                      ) : (
-                        <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-                      )}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Expanded Buy5 / Sell5 Details */}
-                {expanded && (
-                  <div className="px-3.5 pb-3.5 pt-1 border-t border-white/[0.06] bg-[#0e1422] space-y-3.5">
-                    {item.quant_warning && (
-                      <div className="flex items-start gap-1.5 rounded-xl bg-purple-500/10 border border-purple-500/30 px-2.5 py-2 text-[11px] text-purple-200 leading-relaxed">
-                        <AlertTriangle className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
-                        <span>
-                          量化/T+0席位占比较高，次日早盘易出现高开秒砸或剧烈分歧，切忌无脑追高。
-                        </span>
-                      </div>
-                    )}
-                    <SeatTable
-                      title="买入前五 (Buy 5)"
-                      seats={item.buy_seats}
-                      side="buy"
-                    />
-                    <SeatTable
-                      title="卖出前五 (Sell 5)"
-                      seats={item.sell_seats}
-                      side="sell"
-                    />
-                  </div>
-                )}
-              </article>
+                {grade}{count}
+              </button>
             );
           })}
         </div>
+        <div className="ml-auto flex items-center gap-1 whitespace-nowrap">
+          <label className="relative text-slate-300">
+            <select
+              aria-label="榜单排序"
+              title={sort === 'net' && view === 'focus' ? '精选优先级：评级、机构与格局游资共振、量化警示、净买额' : undefined}
+              value={sort}
+              onChange={(event) => setSort(event.target.value)}
+              className="h-6 appearance-none rounded border border-white/[0.08] bg-[#111827] pl-1 pr-3.5 text-[11px]"
+            >
+              <option value="net">净买</option>
+              <option value="pct">今日涨幅</option>
+              <option value="ratio">占比</option>
+            </select>
+            <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-0.5 top-1/2 h-2.5 w-2.5 -translate-y-1/2" />
+          </label>
+          <button
+            type="button"
+            aria-pressed={tradableOnly}
+            onClick={() => setTradableOnly((value) => !value)}
+            className={`h-6 rounded border px-1 ${tradableOnly
+              ? 'border-red-500/40 bg-red-500/10 text-red-300'
+              : 'border-white/[0.08] bg-[#111827] text-slate-300'}`}
+          >
+            仅主板
+          </button>
+          <button
+            type="button"
+            aria-label="搜索龙虎榜"
+            title="搜索龙虎榜"
+            aria-expanded={searchOpen}
+            onClick={() => {
+              setSearchOpen(!searchOpen);
+              if (searchOpen) setQuery('');
+            }}
+            className={ACTION_BUTTON}
+          >
+            <Search className={`h-3.5 w-3.5 ${searchOpen ? 'text-red-300' : ''}`} />
+          </button>
+        </div>
+      </div>
+      {searchOpen && (
+        <input
+          autoFocus
+          type="search"
+          aria-label="搜索股票、概念或席位"
+          placeholder="股票 / 代码 / 概念 / 席位"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          className="h-7 w-full rounded border border-white/10 bg-[#111827] px-2 text-[11px] text-slate-200 placeholder:text-slate-400"
+        />
+      )}
+
+      {visibleRows.length === 0 ? (
+        <EmptyState title="没有符合条件的龙虎榜标的" />
+      ) : (
+        <section aria-label="龙虎榜标的" className="divide-y divide-white/[0.05] overflow-hidden rounded-xl border border-white/[0.06] bg-[#111827]">
+          <div className="flex items-center gap-1.5 px-2 py-1.5 text-[10px] text-slate-400">
+            <span className="min-w-0 flex-1">标的 / 资金特征</span>
+            <span className={NET_COLUMN}>龙虎榜净买</span>
+            <span className={QUOTE_COLUMN}>当日涨跌</span>
+            <span aria-hidden="true" className="-ml-1.5 w-[54px] shrink-0" />
+          </div>
+          {visibleRows.map(({ row, quote }) => (
+            <StockRow
+              key={row.key}
+              row={row}
+              quote={quote}
+              historical={isHistorical}
+              expanded={expandedKey === row.key}
+              onExpand={() => setExpandedKey((key) => key === row.key ? null : row.key)}
+              isWatchlisted={isWatchlisted}
+              onToggleWatchlist={onToggleWatchlist}
+              onOpenKline={onOpenKline}
+            />
+          ))}
+        </section>
       )}
     </div>
   );

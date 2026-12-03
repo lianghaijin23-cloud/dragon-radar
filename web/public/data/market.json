@@ -7,74 +7,74 @@
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3667.17,
-      "pct_chg": -0.02,
-      "chg": -0.59,
-      "turnover_yi": 4084.47
+      "close": 3654.38,
+      "pct_chg": -0.36,
+      "chg": -13.38,
+      "turnover_yi": 5333.3
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 11091.31,
-      "pct_chg": 0.26,
-      "chg": 28.88,
-      "turnover_yi": 5128.56
+      "close": 11033.53,
+      "pct_chg": -0.26,
+      "chg": -28.9,
+      "turnover_yi": 6680.9
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2478.13,
-      "pct_chg": -0.25,
-      "chg": -6.17,
-      "turnover_yi": 2334.07
+      "close": 2467.03,
+      "pct_chg": -0.7,
+      "chg": -17.27,
+      "turnover_yi": 3096.16
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1387.73,
-      "pct_chg": -0.72,
-      "chg": -10.01,
-      "turnover_yi": 487.79
+      "close": 1380.66,
+      "pct_chg": -1.22,
+      "chg": -17.08,
+      "turnover_yi": 634.05
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 884.66,
-      "pct_chg": 0.53,
-      "chg": 4.67,
-      "turnover_yi": 97.0
+      "close": 877.13,
+      "pct_chg": -0.33,
+      "chg": -2.86,
+      "turnover_yi": 120.9
     }
   ],
   "turnover": {
-    "total_yi": 9213.03,
-    "delta_yi": -8969.72,
+    "total_yi": 12014.2,
+    "delta_yi": -6168.55,
     "prev_yi": 18182.75
   },
   "breadth": {
-    "up": 3887,
-    "down": 1245,
-    "flat": 163,
-    "limit_up": 66,
-    "limit_down": 0,
-    "broken_boards": 13,
-    "seal_rate": 83.5,
+    "up": 3030,
+    "down": 2029,
+    "flat": 236,
+    "limit_up": 76,
+    "limit_down": 5,
+    "broken_boards": 23,
+    "seal_rate": 76.8,
     "promotion_rate": 12.9
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.467,
-      "pct_chg": -0.68,
-      "turnover_yi": 45.65,
+      "price": 1.461,
+      "pct_chg": -1.08,
+      "turnover_yi": 62.19,
       "role": "硬科技风向标 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.143,
-      "pct_chg": -0.19,
-      "turnover_yi": 10.63,
+      "price": 4.129,
+      "pct_chg": -0.53,
+      "turnover_yi": 15.24,
       "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     }
   ],
@@ -83,7 +83,7 @@
       "code": "BK1427",
       "name": "民爆制品",
       "board_kind": "industry",
-      "pct_chg": 8.63,
+      "pct_chg": 8.73,
       "lead_name": "保利联合",
       "lead_code": "002037",
       "tag": "领涨·保利联合"
@@ -92,7 +92,7 @@
       "code": "BK1424",
       "name": "氟化工",
       "board_kind": "industry",
-      "pct_chg": 6.44,
+      "pct_chg": 5.74,
       "lead_name": "昊华科技",
       "lead_code": "600378",
       "tag": "领涨·昊华科技"
@@ -101,33 +101,171 @@
       "code": "BK1420",
       "name": "其他化学原料",
       "board_kind": "industry",
-      "pct_chg": 6.04,
+      "pct_chg": 4.97,
       "lead_name": "迪尔化工",
       "lead_code": "920304",
       "tag": "领涨·迪尔化工"
     },
     {
-      "code": "BK1332",
-      "name": "电子化学品Ⅲ",
+      "code": "BK1558",
+      "name": "学历教育",
       "board_kind": "industry",
-      "pct_chg": 4.74,
-      "lead_name": "华特气体",
-      "lead_code": "688268",
-      "tag": "领涨·华特气体"
+      "pct_chg": 4.29,
+      "lead_name": "国脉科技",
+      "lead_code": "002093",
+      "tag": "领涨·国脉科技"
     },
     {
-      "code": "BK1039",
-      "name": "电子化学品Ⅱ",
+      "code": "BK1421",
+      "name": "钛白粉",
       "board_kind": "industry",
-      "pct_chg": 4.74,
-      "lead_name": "华特气体",
-      "lead_code": "688268",
-      "tag": "领涨·华特气体"
+      "pct_chg": 3.73,
+      "lead_name": "金浦钛业",
+      "lead_code": "000545",
+      "tag": "领涨·金浦钛业"
     }
   ],
-  "cold_sectors": [],
+  "cold_sectors": [
+    {
+      "code": "BK1296",
+      "name": "视频媒体",
+      "board_kind": "industry",
+      "pct_chg": -11.64,
+      "lead_name": "芒果超媒",
+      "lead_code": "300413",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1295",
+      "name": "其他数字媒体",
+      "board_kind": "industry",
+      "pct_chg": -6.34,
+      "lead_name": "凡拓数创",
+      "lead_code": "301313",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1556",
+      "name": "教育运营及其他",
+      "board_kind": "industry",
+      "pct_chg": -5.07,
+      "lead_name": "ST豆神",
+      "lead_code": "300010",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1469",
+      "name": "涂料",
+      "board_kind": "industry",
+      "pct_chg": -3.9,
+      "lead_name": "三棵树",
+      "lead_code": "603737",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1298",
+      "name": "文字媒体",
+      "board_kind": "industry",
+      "pct_chg": -3.71,
+      "lead_name": "中文在线",
+      "lead_code": "300364",
+      "tag": "领跌"
+    }
+  ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1066",
+        "name": "民爆概念",
+        "board_kind": "concept",
+        "pct_chg": 5.79,
+        "lead_name": "保利联合",
+        "lead_code": "002037",
+        "tag": "领涨·保利联合"
+      },
+      {
+        "code": "BK0949",
+        "name": "氦气概念",
+        "board_kind": "concept",
+        "pct_chg": 5.12,
+        "lead_name": "昊华科技",
+        "lead_code": "600378",
+        "tag": "领涨·昊华科技"
+      },
+      {
+        "code": "BK0981",
+        "name": "工业气体",
+        "board_kind": "concept",
+        "pct_chg": 4.47,
+        "lead_name": "昊华科技",
+        "lead_code": "600378",
+        "tag": "领涨·昊华科技"
+      },
+      {
+        "code": "BK1103",
+        "name": "熔盐储能",
+        "board_kind": "concept",
+        "pct_chg": 3.98,
+        "lead_name": "迪尔化工",
+        "lead_code": "920304",
+        "tag": "领涨·迪尔化工"
+      },
+      {
+        "code": "BK1012",
+        "name": "PVDF概念",
+        "board_kind": "concept",
+        "pct_chg": 3.56,
+        "lead_name": "昊华科技",
+        "lead_code": "600378",
+        "tag": "领涨·昊华科技"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK0855",
+        "name": "纳米银",
+        "board_kind": "concept",
+        "pct_chg": -1.86,
+        "lead_name": "欧菲光",
+        "lead_code": "002456",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1761",
+        "name": "AI视频",
+        "board_kind": "concept",
+        "pct_chg": -1.8,
+        "lead_name": "三六零",
+        "lead_code": "601360",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1715",
+        "name": "趋势股",
+        "board_kind": "concept",
+        "pct_chg": -1.73,
+        "lead_name": "嘉环科技",
+        "lead_code": "603206",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1151",
+        "name": "短剧互动游戏",
+        "board_kind": "concept",
+        "pct_chg": -1.62,
+        "lead_name": "小崧股份",
+        "lead_code": "002723",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1793",
+        "name": "物理AI",
+        "board_kind": "concept",
+        "pct_chg": -1.58,
+        "lead_name": "豪恩汽电",
+        "lead_code": "301488",
+        "tag": "领跌"
+      }
+    ]
   }
 }

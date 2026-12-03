@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Flame,
   TrendingUp,
@@ -36,8 +36,10 @@ export function MarketTab({
   isWatchlisted,
   onToggleWatchlist,
   onOpenKline,
+  onSelectSector,
   onGoNews,
 }) {
+  const [sectorKind, setSectorKind] = useState('industry');
   if (!market) {
     return (
       <EmptyState
@@ -57,8 +59,23 @@ export function MarketTab({
   const prevYi = turnoverObj.prev_yi ?? market.prev_turnover_yi;
   const breadth = market.breadth || {};
   const etfRadar = Array.isArray(market.etf_radar) ? market.etf_radar : [];
-  const hotSectors = Array.isArray(market.hot_sectors) ? market.hot_sectors : [];
-  const coldSectors = Array.isArray(market.cold_sectors) ? market.cold_sectors : [];
+  const sectorBoards = market.sector_boards || null;
+  const hotSectors =
+    sectorKind === 'concept' && Array.isArray(sectorBoards?.concept?.hot)
+      ? sectorBoards.concept.hot
+      : sectorKind === 'industry' && Array.isArray(sectorBoards?.industry?.hot)
+      ? sectorBoards.industry.hot
+      : Array.isArray(market.hot_sectors)
+      ? market.hot_sectors
+      : [];
+  const coldSectors =
+    sectorKind === 'concept' && Array.isArray(sectorBoards?.concept?.cold)
+      ? sectorBoards.concept.cold
+      : sectorKind === 'industry' && Array.isArray(sectorBoards?.industry?.cold)
+      ? sectorBoards.industry.cold
+      : Array.isArray(market.cold_sectors)
+      ? market.cold_sectors
+      : [];
 
   const up = toNumber(breadth.up) ?? 0;
   const flat = toNumber(breadth.flat) ?? 0;
@@ -455,90 +472,144 @@ export function MarketTab({
         );
       })()}
 
-      {/* 6. Hot vs Cold Sectors */}
+      {/* 6. Hot vs Cold Sectors (Eastmoney 行业板块 / 概念板块 + Clickable) */}
       {(hotSectors.length > 0 || coldSectors.length > 0) && (
-        <section className="grid grid-cols-2 gap-2.5">
-          {/* Hot Sectors */}
-          <div className="rounded-2xl bg-[#111827] border border-red-500/20 p-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-red-400 mb-2">
-              <TrendingUp className="w-3.5 h-3.5" />
-              <span>领涨主线</span>
+        <section className="space-y-2">
+          <div className="flex items-center justify-between gap-2 px-0.5">
+            <div className="flex items-center gap-1 p-0.5 rounded-xl bg-[#111827] border border-white/[0.07]">
+              <button
+                type="button"
+                onClick={() => setSectorKind('industry')}
+                className={`px-3 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                  sectorKind === 'industry'
+                    ? 'bg-red-500/20 text-red-300 border border-red-500/40'
+                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                }`}
+              >
+                行业板块
+              </button>
+              <button
+                type="button"
+                onClick={() => setSectorKind('concept')}
+                className={`px-3 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                  sectorKind === 'concept'
+                    ? 'bg-red-500/20 text-red-300 border border-red-500/40'
+                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                }`}
+              >
+                概念板块
+              </button>
             </div>
-            <div className="space-y-2">
-              {hotSectors.length === 0 ? (
-                <div className="text-xs text-slate-500">暂无数据</div>
-              ) : (
-                hotSectors.map((sec, idx) => (
-                  <div
-                    key={sec.name || idx}
-                    className="flex items-center justify-between gap-1.5 py-1 border-b border-white/[0.04] last:border-0"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-slate-100 truncate">
-                        {sec.name}
-                      </div>
-                      {(sec.tag || sec.leader || sec.limit_up_count != null) && (
-                        <div className="text-[10px] text-red-400/80 truncate">
-                          {sec.tag ||
-                            [
-                              sec.leader ? `领涨 ${sec.leader}` : null,
-                              sec.limit_up_count != null
-                                ? `${sec.limit_up_count}涨停`
-                                : null,
-                            ]
-                              .filter(Boolean)
-                              .join(' · ')}
-                        </div>
-                      )}
-                    </div>
-                    <span className="text-xs font-bold text-red-500 tabular-nums shrink-0">
-                      {formatPct(sec.pct_chg)}
-                    </span>
-                  </div>
-                ))
-              )}
-            </div>
+            <span className="text-[10px] text-slate-500">点击板块看成分股</span>
           </div>
 
-          {/* Cold Sectors */}
-          <div className="rounded-2xl bg-[#111827] border border-emerald-500/20 p-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 mb-2">
-              <TrendingDown className="w-3.5 h-3.5" />
-              <span>退潮领跌</span>
-            </div>
-            <div className="space-y-2">
-              {coldSectors.length === 0 ? (
-                <div className="text-xs text-slate-500">暂无数据</div>
-              ) : (
-                coldSectors.map((sec, idx) => (
-                  <div
-                    key={sec.name || idx}
-                    className="flex items-center justify-between gap-1.5 py-1 border-b border-white/[0.04] last:border-0"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-slate-100 truncate">
-                        {sec.name}
-                      </div>
-                      {(sec.tag || sec.laggard || sec.limit_down_count != null) && (
-                        <div className="text-[10px] text-emerald-400/80 truncate">
-                          {sec.tag ||
-                            [
-                              sec.laggard ? `领跌 ${sec.laggard}` : null,
-                              sec.limit_down_count != null
-                                ? `${sec.limit_down_count}跌停`
-                                : null,
-                            ]
-                              .filter(Boolean)
-                              .join(' · ')}
+          <div className="grid grid-cols-2 gap-2.5">
+            {/* Hot Sectors */}
+            <div className="rounded-2xl bg-[#111827] border border-red-500/20 p-3">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-red-400 mb-2">
+                <TrendingUp className="w-3.5 h-3.5" />
+                <span>领涨主线</span>
+              </div>
+              <div className="space-y-1">
+                {hotSectors.length === 0 ? (
+                  <div className="text-xs text-slate-500">暂无数据</div>
+                ) : (
+                  hotSectors.map((sec, idx) => (
+                    <button
+                      key={sec.code || sec.name || idx}
+                      type="button"
+                      onClick={() =>
+                        onSelectSector?.({
+                          code: sec.code || '',
+                          name: sec.name,
+                          pct_chg: sec.pct_chg,
+                          initialSort: 'desc',
+                        })
+                      }
+                      className="w-full text-left flex items-center justify-between gap-1 py-1.5 px-1 -mx-1 rounded-lg hover:bg-white/[0.04] active:bg-white/[0.07] border-b border-white/[0.04] last:border-0 transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-slate-100 truncate">
+                          {sec.name}
                         </div>
-                      )}
-                    </div>
-                    <span className="text-xs font-bold text-emerald-500 tabular-nums shrink-0">
-                      {formatPct(sec.pct_chg)}
-                    </span>
-                  </div>
-                ))
-              )}
+                        {(sec.tag || sec.leader || sec.limit_up_count != null) && (
+                          <div className="text-[10px] text-red-400/80 truncate">
+                            {sec.tag ||
+                              [
+                                sec.leader ? `领涨 ${sec.leader}` : null,
+                                sec.limit_up_count != null
+                                  ? `${sec.limit_up_count}涨停`
+                                  : null,
+                              ]
+                                .filter(Boolean)
+                                .join(' · ')}
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-0.5 shrink-0">
+                        <span className="text-xs font-bold text-red-500 tabular-nums">
+                          {formatPct(sec.pct_chg)}
+                        </span>
+                        <ChevronRight className="w-3 h-3 text-slate-600" />
+                      </div>
+                    </button>
+                  ))
+                )}
+              </div>
+            </div>
+
+            {/* Cold Sectors */}
+            <div className="rounded-2xl bg-[#111827] border border-emerald-500/20 p-3">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 mb-2">
+                <TrendingDown className="w-3.5 h-3.5" />
+                <span>退潮领跌</span>
+              </div>
+              <div className="space-y-1">
+                {coldSectors.length === 0 ? (
+                  <div className="text-xs text-slate-500">暂无数据</div>
+                ) : (
+                  coldSectors.map((sec, idx) => (
+                    <button
+                      key={sec.code || sec.name || idx}
+                      type="button"
+                      onClick={() =>
+                        onSelectSector?.({
+                          code: sec.code || '',
+                          name: sec.name,
+                          pct_chg: sec.pct_chg,
+                          initialSort: 'asc',
+                        })
+                      }
+                      className="w-full text-left flex items-center justify-between gap-1 py-1.5 px-1 -mx-1 rounded-lg hover:bg-white/[0.04] active:bg-white/[0.07] border-b border-white/[0.04] last:border-0 transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-slate-100 truncate">
+                          {sec.name}
+                        </div>
+                        {(sec.tag || sec.laggard || sec.limit_down_count != null) && (
+                          <div className="text-[10px] text-emerald-400/80 truncate">
+                            {sec.tag ||
+                              [
+                                sec.laggard ? `领跌 ${sec.laggard}` : null,
+                                sec.limit_down_count != null
+                                  ? `${sec.limit_down_count}跌停`
+                                  : null,
+                              ]
+                                .filter(Boolean)
+                                .join(' · ')}
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-0.5 shrink-0">
+                        <span className="text-xs font-bold text-emerald-500 tabular-nums">
+                          {formatPct(sec.pct_chg)}
+                        </span>
+                        <ChevronRight className="w-3 h-3 text-slate-600" />
+                      </div>
+                    </button>
+                  ))
+                )}
+              </div>
             </div>
           </div>
         </section>

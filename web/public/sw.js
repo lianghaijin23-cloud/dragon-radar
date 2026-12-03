@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dragon-radar-v9';
+const CACHE_NAME = 'dragon-radar-v10';
 const APP_SHELL = [
   './',
   './index.html',

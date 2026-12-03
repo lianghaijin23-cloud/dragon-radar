@@ -30,8 +30,10 @@ from data_sources import (
     fetch_index_hist_akshare,
     fetch_index_spot_akshare,
     fetch_intraday_multi,
+    fetch_lhb_datacenter_em,
     fetch_news_multi,
     fetch_quotes_fallback,
+    fetch_sectors_em,
     fetch_sectors_sina,
 )
 from demo_data import build_demo_dataset
@@ -155,11 +157,15 @@ def fetch_live_sectors(
     ak: Any,
     warnings: List[str],
     top_n: int = 5,
-) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], str]:
-    """Fetch hot & cold sectors: Sina newSinaHy.php FIRST -> fallback akshare EM."""
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Dict[str, List[Dict[str, Any]]], str]:
+    """Fetch hot & cold sectors: Eastmoney industry+concept FIRST -> Sina -> akshare EM."""
+    hot_ind, cold_ind, concept_sectors, em_src = fetch_sectors_em(top_n=top_n)
+    if hot_ind or cold_ind:
+        return hot_ind, cold_ind, concept_sectors, em_src
+
     hot_sectors, cold_sectors, src = fetch_sectors_sina(top_n=top_n)
     if hot_sectors or cold_sectors:
-        return hot_sectors, cold_sectors, src
+        return hot_sectors, cold_sectors, concept_sectors, src
 
     if ak is not None:
         try:
@@ -186,11 +192,11 @@ def fetch_live_sectors(
                     }
                 )
             if hot_sectors or cold_sectors:
-                return hot_sectors, cold_sectors, "akshare_em"
+                return hot_sectors, cold_sectors, concept_sectors, "akshare_em"
         except Exception as exc:  # noqa: BLE001
             warnings.append(f"行业板块热度获取失败: {exc}")
 
-    return [], [], "none"
+    return [], [], {"hot": [], "cold": []}, "none"
 
 
 def fetch_live_market(
@@ -410,7 +416,7 @@ def fetch_live_market(
                         }
                     )
 
-    hot_sectors, cold_sectors, sectors_source = fetch_live_sectors(ak, warnings, top_n=5)
+    hot_sectors, cold_sectors, concept_sectors, sectors_source = fetch_live_sectors(ak, warnings, top_n=5)
 
     return (
         {
@@ -428,6 +434,7 @@ def fetch_live_market(
             "etf_radar": etf_radar,
             "hot_sectors": hot_sectors,
             "cold_sectors": cold_sectors,
+            "concept_sectors": concept_sectors,
         },
         indices_source,
         sectors_source,
@@ -705,9 +712,13 @@ def fetch_live_lhb(
     trade_date_iso: str,
     matcher: SeatMatcher,
     warnings: List[str],
-    max_items: int = 18,
+    max_items: int = 35,
 ) -> Tuple[Optional[Dict[str, Any]], str]:
-    """Fetch LHB list and per-stock buy5/sell5 seat details, then grade each item."""
+    """Fetch latest published LHB: Eastmoney DataCenter bulk API FIRST -> fallback akshare."""
+    dc_data, dc_src = fetch_lhb_datacenter_em(matcher=matcher, max_items=max_items)
+    if dc_data is not None:
+        return dc_data, dc_src
+
     if ak is None:
         return None, "none"
     is_before_lhb_release = now_bj().weekday() < 5 and now_bj().hour < 17 and trade_date_iso == now_bj().strftime("%Y-%m-%d")

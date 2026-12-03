@@ -19,6 +19,8 @@ from data_sources import (
     fetch_index_spot_akshare,
     parse_cls_telegraph,
     parse_em_breadth,
+    parse_em_sectors,
+    parse_lhb_datacenter_rows,
     parse_sina_kline,
     parse_sina_quotes,
     parse_sina_sectors,
@@ -393,6 +395,7 @@ class TestMultiSourceParsers(unittest.TestCase):
         mock_hot = [{"name": "电子器件", "pct_chg": 3.82, "tag": "领涨·光迅科技"}]
         mock_cold = [{"name": "家用电器", "pct_chg": -2.85, "tag": "领跌"}]
         with mock.patch("fetch_and_analyze.fetch_quotes_fallback", return_value=(mock_quotes, "tencent")), \
+             mock.patch("fetch_and_analyze.fetch_sectors_em", return_value=([], [], {"hot": [], "cold": []}, "none")), \
              mock.patch("fetch_and_analyze.fetch_sectors_sina", return_value=(mock_hot, mock_cold, "sina")):
             market, src, sec_src = fetch_live_market(None, "20261201", "2026-12-01", warnings)
         self.assertEqual(src, "tencent")
@@ -456,12 +459,72 @@ class TestMultiSourceParsers(unittest.TestCase):
         prev_market = {"trade_date": "2026-12-01", "turnover": {"total_yi": 18995.65}}
         with mock.patch("fetch_and_analyze.fetch_quotes_fallback", return_value=(mock_quotes, "tencent")), \
              mock.patch("fetch_and_analyze.fetch_em_breadth", return_value=(3200, 1800, 120, "em_light")), \
+             mock.patch("fetch_and_analyze.fetch_sectors_em", return_value=([], [], {"hot": [], "cold": []}, "none")), \
              mock.patch("fetch_and_analyze.fetch_sectors_sina", return_value=([], [], "none")):
             market, _, _ = fetch_live_market(None, "20261202", "2026-12-02", [], prev_market=prev_market)
         self.assertAlmostEqual(market["turnover"]["total_yi"], 21000.0)
         self.assertAlmostEqual(market["turnover"]["prev_yi"], 18995.65)
         self.assertAlmostEqual(market["turnover"]["delta_yi"], 2004.35)
         self.assertEqual(market["breadth"]["up"], 3200)
+
+    def test_parse_em_sectors_and_concept_noise_filter(self) -> None:
+        ind_payload = {
+            "data": {
+                "diff": [
+                    {"f12": "BK0448", "f14": "通信设备", "f3": 4.12, "f128": "光迅科技", "f140": "002281"},
+                    {"f12": "BK1036", "f14": "半导体", "f3": 3.25, "f128": "北方华创", "f140": "002371"},
+                ]
+            }
+        }
+        hot_ind = parse_em_sectors(ind_payload, board_kind="industry", top_n=5, is_cold=False)
+        self.assertEqual(len(hot_ind), 2)
+        self.assertEqual(hot_ind[0]["code"], "BK0448")
+        self.assertEqual(hot_ind[0]["board_kind"], "industry")
+        self.assertEqual(hot_ind[0]["tag"], "领涨·光迅科技")
+
+        con_payload = {
+            "data": {
+                "diff": [
+                    {"f12": "BK0815", "f14": "昨日连板", "f3": 6.50, "f128": "证通电子", "f140": "002197"},
+                    {"f12": "BK0999", "f14": "沪股通", "f3": 5.10, "f128": "中国软件", "f140": "600536"},
+                    {"f12": "BK1128", "f14": "CPO概念", "f3": 4.85, "f128": "中际旭创", "f140": "300308"},
+                    {"f12": "BK1090", "f14": "人形机器人", "f3": 3.60, "f128": "三花智控", "f140": "002050"},
+                ]
+            }
+        }
+        hot_con = parse_em_sectors(con_payload, board_kind="concept", top_n=5, is_cold=False)
+        self.assertEqual([x["name"] for x in hot_con], ["CPO概念", "人形机器人"])
+        self.assertEqual(hot_con[0]["board_kind"], "concept")
+
+    def test_parse_lhb_datacenter_rows(self) -> None:
+        matcher = SeatMatcher(config_path=DEFAULT_SEATS_PATH)
+        stock_rows = [
+            {
+                "SECURITY_CODE": "002281",
+                "SECURITY_NAME_ABBR": "光迅科技",
+                "CLOSE_PRICE": 54.12,
+                "CHANGE_RATE": 10.0,
+                "BILLBOARD_NET_AMT": 384205000,
+                "BILLBOARD_BUY_AMT": 580200000,
+                "BILLBOARD_SELL_AMT": 195995000,
+                "ACCUM_AMOUNT": 4682000000,
+                "EXPLANATION": "日涨幅偏离值达到7%的前五只证券",
+            }
+        ]
+        buy_rows = [
+            {"SECURITY_CODE": "002281", "OPERATEDEPT_NAME": "机构专用", "BUY": 168000000, "SELL": 11200000},
+            {"SECURITY_CODE": "002281", "OPERATEDEPT_NAME": "深股通专用", "BUY": 112400000, "SELL": 48500000},
+            {"SECURITY_CODE": "002281", "OPERATEDEPT_NAME": "国泰海通证券股份有限公司南京太平南路证券营业部", "BUY": 93800000, "SELL": 0},
+        ]
+        sell_rows = [
+            {"SECURITY_CODE": "002281", "OPERATEDEPT_NAME": "开源证券股份有限公司西安西大街证券营业部", "BUY": 9200000, "SELL": 74200000},
+        ]
+        res = parse_lhb_datacenter_rows("2026-12-02", stock_rows, buy_rows, sell_rows, matcher)
+        self.assertIsNotNone(res)
+        self.assertEqual(res["trade_date"], "2026-12-02")
+        self.assertEqual(res["summary"]["total"], 1)
+        self.assertEqual(res["items"][0]["grade"], "S")
+        self.assertEqual(res["items"][0]["buy_seats"][2]["alias"], "作手新一")
 
 
 class TestRoleTagger(unittest.TestCase):

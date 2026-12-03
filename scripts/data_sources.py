@@ -18,6 +18,7 @@ import datetime as dt
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -439,6 +440,328 @@ def fetch_sectors_sina(
     except Exception:  # noqa: BLE001
         pass
     return [], [], "none"
+
+
+CONCEPT_NOISE_RE = re.compile(
+    r"昨日|连板|涨停|百元|低价|高价|微盘|破净|HS300|上证|深证|融资融券|转融券|"
+    r"沪股通|深股通|MSCI|富时|标普|解禁|AB股|AH股|B股|ST"
+)
+
+
+def parse_em_sectors(
+    payload: Dict[str, Any],
+    board_kind: str = "industry",
+    top_n: int = 5,
+    is_cold: bool = False,
+) -> List[Dict[str, Any]]:
+    """Parse Eastmoney push2 clist/get industry or concept board payload."""
+    diff = ((payload or {}).get("data") or {}).get("diff") or []
+    if isinstance(diff, dict):
+        rows = list(diff.values())
+    elif isinstance(diff, list):
+        rows = diff
+    else:
+        return []
+
+    items: List[Dict[str, Any]] = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        name = str(r.get("f14") or "").strip()
+        if not name:
+            continue
+        if board_kind == "concept" and CONCEPT_NOISE_RE.search(name):
+            continue
+        code = str(r.get("f12") or "").strip()
+        pct = round(_sf(r.get("f3")), 2)
+        lead_name = str(r.get("f128") or "").strip()
+        lead_code = str(r.get("f140") or "").strip()
+        if is_cold:
+            tag = "领跌"
+        else:
+            tag = f"领涨·{lead_name}" if lead_name else "领涨"
+        items.append(
+            {
+                "code": code,
+                "name": name,
+                "board_kind": board_kind,
+                "pct_chg": pct,
+                "lead_name": lead_name,
+                "lead_code": lead_code,
+                "tag": tag,
+            }
+        )
+        if len(items) >= top_n:
+            break
+    return items
+
+
+def fetch_sectors_em(
+    top_n: int = 5,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Dict[str, List[Dict[str, Any]]], str]:
+    """Fetch Eastmoney industry (hot/cold) + concept (hot/cold) boards."""
+    base = (
+        "https://push2.eastmoney.com/api/qt/clist/get"
+        "?pn=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&fid=f3"
+        "&fields=f12,f14,f2,f3,f62,f128,f136,f140"
+    )
+    hot_ind: List[Dict[str, Any]] = []
+    cold_ind: List[Dict[str, Any]] = []
+    hot_con: List[Dict[str, Any]] = []
+    cold_con: List[Dict[str, Any]] = []
+
+    try:
+        hot_ind = parse_em_sectors(
+            _http_get_json(f"{base}&pz=8&po=1&fs=m:90+t:2+f:!50", timeout=6.0),
+            board_kind="industry",
+            top_n=top_n,
+            is_cold=False,
+        )
+        cold_ind = parse_em_sectors(
+            _http_get_json(f"{base}&pz=8&po=0&fs=m:90+t:2+f:!50", timeout=6.0),
+            board_kind="industry",
+            top_n=top_n,
+            is_cold=True,
+        )
+    except Exception:  # noqa: BLE001
+        pass
+
+    try:
+        hot_con = parse_em_sectors(
+            _http_get_json(f"{base}&pz=25&po=1&fs=m:90+t:3+f:!50", timeout=6.0),
+            board_kind="concept",
+            top_n=top_n,
+            is_cold=False,
+        )
+        cold_con = parse_em_sectors(
+            _http_get_json(f"{base}&pz=25&po=0&fs=m:90+t:3+f:!50", timeout=6.0),
+            board_kind="concept",
+            top_n=top_n,
+            is_cold=True,
+        )
+    except Exception:  # noqa: BLE001
+        pass
+
+    if hot_ind or cold_ind or hot_con or cold_con:
+        return hot_ind, cold_ind, {"hot": hot_con, "cold": cold_con}, "em_sectors"
+    return [], [], {"hot": [], "cold": []}, "none"
+
+
+def parse_lhb_datacenter_rows(
+    trade_date: str,
+    stock_rows: List[Dict[str, Any]],
+    buy_rows: List[Dict[str, Any]],
+    sell_rows: List[Dict[str, Any]],
+    matcher: Any,
+    max_items: int = 35,
+) -> Optional[Dict[str, Any]]:
+    """Parse Eastmoney DataCenter bulk LHB stock/buy/sell rows into graded lhb.json payload."""
+    if not stock_rows:
+        return None
+
+    # Deduplicate stocks by SECURITY_CODE, keeping largest turnover/net_amt row
+    dedup_stocks: Dict[str, Dict[str, Any]] = {}
+    for r in stock_rows:
+        if not isinstance(r, dict):
+            continue
+        code = str(r.get("SECURITY_CODE") or "").strip().zfill(6)
+        if not code:
+            continue
+        amt = abs(_sf(r.get("ACCUM_AMOUNT"))) or abs(_sf(r.get("BILLBOARD_NET_AMT")))
+        prev = dedup_stocks.get(code)
+        if prev is None or amt > prev["_score"]:
+            dedup_stocks[code] = {"row": r, "_score": amt}
+
+    # Group buy & sell seats by SECURITY_CODE
+    buy_by_code: Dict[str, List[Dict[str, Any]]] = {}
+    buy_seen: Dict[str, set] = {}
+    for sr in buy_rows:
+        if not isinstance(sr, dict):
+            continue
+        code = str(sr.get("SECURITY_CODE") or "").strip().zfill(6)
+        dept = str(sr.get("OPERATEDEPT_NAME") or "").strip()
+        if not code or not dept:
+            continue
+        buy_wan = round(_sf(sr.get("BUY")) / 1e4, 2)
+        sell_wan = round(_sf(sr.get("SELL")) / 1e4, 2)
+        key = (dept, buy_wan, sell_wan)
+        seen = buy_seen.setdefault(code, set())
+        if key in seen:
+            continue
+        seen.add(key)
+        buy_by_code.setdefault(code, []).append(
+            {"name": dept, "buy_wan": buy_wan, "sell_wan": sell_wan}
+        )
+
+    sell_by_code: Dict[str, List[Dict[str, Any]]] = {}
+    sell_seen: Dict[str, set] = {}
+    for sr in sell_rows:
+        if not isinstance(sr, dict):
+            continue
+        code = str(sr.get("SECURITY_CODE") or "").strip().zfill(6)
+        dept = str(sr.get("OPERATEDEPT_NAME") or "").strip()
+        if not code or not dept:
+            continue
+        buy_wan = round(_sf(sr.get("BUY")) / 1e4, 2)
+        sell_wan = round(_sf(sr.get("SELL")) / 1e4, 2)
+        key = (dept, buy_wan, sell_wan)
+        seen = sell_seen.setdefault(code, set())
+        if key in seen:
+            continue
+        seen.add(key)
+        sell_by_code.setdefault(code, []).append(
+            {"name": dept, "buy_wan": buy_wan, "sell_wan": sell_wan}
+        )
+
+    # Sort stocks by absolute BILLBOARD_NET_AMT desc, take top max_items
+    ranked = sorted(
+        (v["row"] for v in dedup_stocks.values()),
+        key=lambda r: -abs(_sf(r.get("BILLBOARD_NET_AMT"))),
+    )[:max_items]
+
+    items: List[Dict[str, Any]] = []
+    for r in ranked:
+        code = str(r.get("SECURITY_CODE") or "").strip().zfill(6)
+        name = str(r.get("SECURITY_NAME_ABBR") or "").strip()
+        pct_chg = round(_sf(r.get("CHANGE_RATE")), 2)
+        close = round(_sf(r.get("CLOSE_PRICE")), 2)
+        turnover_yi = round(_sf(r.get("ACCUM_AMOUNT")) / 1e8, 2)
+        if turnover_yi <= 0:
+            turnover_yi = round((_sf(r.get("BILLBOARD_BUY_AMT")) + _sf(r.get("BILLBOARD_SELL_AMT"))) / 1e8, 2)
+        net_amt = r.get("BILLBOARD_NET_AMT")
+        net_buy_wan_override = round(_sf(net_amt) / 1e4, 2) if net_amt is not None else None
+
+        raw_buy = sorted(buy_by_code.get(code, []), key=lambda x: -x["buy_wan"])[:5]
+        raw_sell = sorted(sell_by_code.get(code, []), key=lambda x: -x["sell_wan"])[:5]
+        if not raw_buy and not raw_sell:
+            continue
+
+        graded = matcher.grade_lhb_item(
+            code=code,
+            name=name,
+            pct_chg=pct_chg,
+            close=close,
+            turnover_yi=max(turnover_yi, 0.01),
+            raw_buy_seats=raw_buy,
+            raw_sell_seats=raw_sell,
+            net_buy_wan_override=net_buy_wan_override,
+        )
+        items.append(graded)
+
+    if not items:
+        return None
+
+    grade_order = {"S": 0, "A": 1, "C": 2}
+    items.sort(
+        key=lambda x: (
+            grade_order.get(x["grade"], 9),
+            0 if x["tradable"] else 1,
+            -x["net_buy_wan"],
+        )
+    )
+    return {
+        "trade_date": trade_date,
+        "summary": {
+            "total": len(items),
+            "s_count": sum(1 for x in items if x["grade"] == "S"),
+            "a_count": sum(1 for x in items if x["grade"] == "A"),
+            "c_count": sum(1 for x in items if x["grade"] == "C"),
+        },
+        "items": items,
+    }
+
+
+def _dc_get(params: Dict[str, Any], timeout: float = 10.0) -> Dict[str, Any]:
+    qs = urllib.parse.urlencode(params)
+    url = f"https://datacenter-web.eastmoney.com/api/data/v1/get?{qs}"
+    return _http_get_json(url, headers={"Referer": "https://data.eastmoney.com/stock/tradedetail.html"}, timeout=timeout)
+
+
+def fetch_lhb_datacenter_em(
+    matcher: Any,
+    max_items: int = 35,
+) -> Tuple[Optional[Dict[str, Any]], str]:
+    """Fetch latest published LHB via Eastmoney DataCenter in 3-5 bulk HTTP requests."""
+    try:
+        # Step 1: Latest published TRADE_DATE
+        latest_resp = _dc_get(
+            {
+                "reportName": "RPT_DAILYBILLBOARD_DETAILSNEW",
+                "columns": "TRADE_DATE",
+                "pageNumber": 1,
+                "pageSize": 1,
+                "sortTypes": -1,
+                "sortColumns": "TRADE_DATE",
+            }
+        )
+        latest_rows = ((latest_resp.get("result") or {}).get("data")) or []
+        if not latest_rows:
+            return None, "none"
+        latest_date = str(latest_rows[0].get("TRADE_DATE") or "")[:10]
+        if len(latest_date) != 10:
+            return None, "none"
+
+        flt = f"(TRADE_DATE='{latest_date}')"
+
+        # Step 2: All LHB stocks on latest_date
+        stocks_resp = _dc_get(
+            {
+                "reportName": "RPT_DAILYBILLBOARD_DETAILSNEW",
+                "columns": "ALL",
+                "filter": flt,
+                "pageNumber": 1,
+                "pageSize": 200,
+                "sortTypes": -1,
+                "sortColumns": "BILLBOARD_NET_AMT",
+            }
+        )
+        stock_rows = ((stocks_resp.get("result") or {}).get("data")) or []
+        if not stock_rows:
+            return None, "none"
+
+        # Step 3: Bulk buy & sell seats (paginate page 2 if pages > 1)
+        def fetch_all_seats(report_name: str) -> List[Dict[str, Any]]:
+            r1 = _dc_get(
+                {
+                    "reportName": report_name,
+                    "columns": "ALL",
+                    "filter": flt,
+                    "pageNumber": 1,
+                    "pageSize": 500,
+                }
+            )
+            res = r1.get("result") or {}
+            rows = list(res.get("data") or [])
+            pages = int(res.get("pages") or 1)
+            if pages > 1:
+                r2 = _dc_get(
+                    {
+                        "reportName": report_name,
+                        "columns": "ALL",
+                        "filter": flt,
+                        "pageNumber": 2,
+                        "pageSize": 500,
+                    }
+                )
+                rows.extend((r2.get("result") or {}).get("data") or [])
+            return rows
+
+        buy_rows = fetch_all_seats("RPT_BILLBOARD_DAILYDETAILSBUY")
+        sell_rows = fetch_all_seats("RPT_BILLBOARD_DAILYDETAILSSELL")
+
+        parsed = parse_lhb_datacenter_rows(
+            trade_date=latest_date,
+            stock_rows=stock_rows,
+            buy_rows=buy_rows,
+            sell_rows=sell_rows,
+            matcher=matcher,
+            max_items=max_items,
+        )
+        if parsed:
+            return parsed, "em_datacenter"
+    except Exception:  # noqa: BLE001
+        pass
+    return None, "none"
 
 
 # ---------------------------------------------------------------------------

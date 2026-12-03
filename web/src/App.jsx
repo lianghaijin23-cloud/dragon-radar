@@ -5,6 +5,7 @@ import { PasscodeGate } from './components/PasscodeGate';
 import { Header } from './components/Header';
 import { BottomNav } from './components/BottomNav';
 import { SettingsModal } from './components/SettingsModal';
+import { SectorModal } from './components/SectorModal';
 import { KlineModal } from './components/KlineModal';
 import { MarketTab } from './components/MarketTab';
 import { LaddersTab } from './components/LaddersTab';
@@ -18,11 +19,14 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [lockTrigger, setLockTrigger] = useState(0);
   const [selectedStock, setSelectedStock] = useState(null);
+  const [selectedSector, setSelectedSector] = useState(null);
   const [installPromptEvent, setInstallPromptEvent] = useState(null);
 
   const klineOpenRef = useRef(false);
+  const sectorOpenRef = useRef(false);
   const settingsOpenRef = useRef(false);
   klineOpenRef.current = Boolean(selectedStock);
+  sectorOpenRef.current = Boolean(selectedSector);
   settingsOpenRef.current = settingsOpen;
 
   const openKline = useCallback((stock) => {
@@ -54,6 +58,35 @@ export default function App() {
     setSelectedStock(null);
   }, []);
 
+  const openSector = useCallback((sector) => {
+    if (!sector) return;
+    if (typeof window !== 'undefined' && window.history) {
+      if (!sectorOpenRef.current) {
+        window.history.pushState(
+          { dragonModal: 'sector', code: sector.code || '' },
+          ''
+        );
+      } else {
+        window.history.replaceState(
+          { dragonModal: 'sector', code: sector.code || '' },
+          ''
+        );
+      }
+    }
+    setSelectedSector(sector);
+  }, []);
+
+  const closeSector = useCallback(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.history?.state?.dragonModal === 'sector'
+    ) {
+      window.history.back();
+      return;
+    }
+    setSelectedSector(null);
+  }, []);
+
   const openSettings = useCallback(() => {
     if (typeof window !== 'undefined' && window.history) {
       if (!settingsOpenRef.current) {
@@ -78,6 +111,8 @@ export default function App() {
     const onPopState = () => {
       if (klineOpenRef.current) {
         setSelectedStock(null);
+      } else if (sectorOpenRef.current) {
+        setSelectedSector(null);
       } else if (settingsOpenRef.current) {
         setSettingsOpen(false);
       }
@@ -174,6 +209,7 @@ export default function App() {
                   isWatchlisted={isWatchlisted}
                   onToggleWatchlist={toggleWatchlist}
                   onOpenKline={openKline}
+                  onSelectSector={openSector}
                   onGoNews={() => goTab('news')}
                 />
               )}
@@ -219,6 +255,15 @@ export default function App() {
           activeTab={activeTab}
           onChange={goTab}
           badges={{ lhb: sCount, watchlist: watchlist.length }}
+        />
+
+        <SectorModal
+          sector={selectedSector}
+          stockProfiles={data.stockProfiles}
+          isWatchlisted={isWatchlisted}
+          onToggleWatchlist={toggleWatchlist}
+          onOpenKline={openKline}
+          onClose={closeSector}
         />
 
         <KlineModal

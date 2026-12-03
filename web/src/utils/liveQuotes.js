@@ -901,3 +901,419 @@ export async function fetchLiveKlineBars(code, period = 'day', opts = {}) {
   writeCache(`kline:${clean}:${period}`, result);
   return result;
 }
+
+const META_CONCEPT_NOISE_RE =
+  /昨日|连板|涨停|百元|低价|高价|微盘|破净|HS300|上证|深证|央视|融资融券|转融券|沪股通|深股通|MSCI|富时|标普|解禁|股权|AB股|AH股|B股|ST|期内|专精特新|机构重仓|基金重仓|社保重仓|QFII|证金|茅指数|宁组合/;
+
+function parseEmSectorRow(row, isCold = false) {
+  if (!row || !row.f12 || !row.f14) return null;
+  const pct = Number(row.f3);
+  if (!Number.isFinite(pct)) return null;
+  const leadName = String(row.f128 || '').trim();
+  const leadCode = String(row.f140 || '').trim();
+  const leadPct = numOrNull(row.f136);
+  return {
+    code: String(row.f12).trim(),
+    name: String(row.f14).trim(),
+    pct_chg: Number(pct.toFixed(2)),
+    lead_name: leadName,
+    lead_code: leadCode,
+    lead_pct: leadPct,
+    tag: leadName ? `${isCold ? '领跌' : '领涨'} ${leadName}` : '',
+  };
+}
+
+/**
+ * Zero-CORS live Eastmoney 行业板块 & 概念板块 (hot top 5 & cold bottom 5 each).
+ */
+export async function fetchLiveEmSectors(timeoutMs = 4500) {
+  const base =
+    'https://push2.eastmoney.com/api/qt/clist/get?fid=f3&fltt=2&invt=2&np=1&pn=1&fields=f12,f14,f2,f3,f62,f128,f136,f140';
+
+  const [indHotRes, indColdRes, conHotRes, conColdRes] = await Promise.all([
+    loadJsonp(`${base}&fs=m:90+t:2+f:!50&po=1&pz=8`, 'cb', timeoutMs),
+    loadJsonp(`${base}&fs=m:90+t:2+f:!50&po=0&pz=8`, 'cb', timeoutMs),
+    loadJsonp(`${base}&fs=m:90+t:3+f:!50&po=1&pz=30`, 'cb', timeoutMs),
+    loadJsonp(`${base}&fs=m:90+t:3+f:!50&po=0&pz=30`, 'cb', timeoutMs),
+  ]);
+
+  const indHot = (Array.isArray(indHotRes?.data?.diff) ? indHotRes.data.diff : [])
+    .map((r) => parseEmSectorRow(r, false))
+    .filter(Boolean)
+    .slice(0, 5);
+  const indCold = (Array.isArray(indColdRes?.data?.diff) ? indColdRes.data.diff : [])
+    .map((r) => parseEmSectorRow(r, true))
+    .filter(Boolean)
+    .slice(0, 5);
+
+  const conHot = (Array.isArray(conHotRes?.data?.diff) ? conHotRes.data.diff : [])
+    .filter((r) => r?.f14 && !META_CONCEPT_NOISE_RE.test(String(r.f14)))
+    .map((r) => parseEmSectorRow(r, false))
+    .filter(Boolean)
+    .slice(0, 5);
+  const conCold = (Array.isArray(conColdRes?.data?.diff) ? conColdRes.data.diff : [])
+    .filter((r) => r?.f14 && !META_CONCEPT_NOISE_RE.test(String(r.f14)))
+    .map((r) => parseEmSectorRow(r, true))
+    .filter(Boolean)
+    .slice(0, 5);
+
+  if (indHot.length === 0 && conHot.length === 0) return null;
+
+  return {
+    industry: { hot: indHot, cold: indCold },
+    concept: { hot: conHot, cold: conCold },
+  };
+}
+
+export function getCachedSectorStocks(bkCode, sortMode = 'desc') {
+  const clean = String(bkCode || '').trim();
+  if (!clean) return null;
+  return readCache(`sector:${clean}:${sortMode}`, 'detail');
+}
+
+/**
+ * Zero-CORS live constituent stocks of an Eastmoney sector (BKxxxx), with smart TTL cache.
+ */
+export async function fetchLiveSectorStocks(
+  bkCode,
+  sortMode = 'desc',
+  opts = {}
+) {
+  const clean = String(bkCode || '').trim();
+  if (!clean) return null;
+  const { force, timeoutMs } = parseFetchOpts(opts, 4500);
+
+  if (!force) {
+    const cached = getCachedSectorStocks(clean, sortMode);
+    if (cached?.isFresh) return cached.data;
+  }
+
+  const fid = sortMode === 'amount' ? 'f6' : 'f3';
+  const po = sortMode === 'asc' ? '0' : '1';
+  const url =
+    `https://push2.eastmoney.com/api/qt/clist/get` +
+    `?pn=1&pz=60&po=${po}&np=1&fltt=2&invt=2&fid=${fid}` +
+    `&fs=b:${encodeURIComponent(clean)}+f:!50` +
+    `&fields=f12,f14,f2,f3,f4,f5,f6,f8,f15,f16,f17,f18`;
+
+  const payload = await loadJsonp(url, 'cb', timeoutMs);
+  const diff = payload?.data?.diff;
+  if (!Array.isArray(diff)) return null;
+
+  const list = diff
+    .filter((row) => row && typeof row.f2 === 'number' && Number.isFinite(row.f2))
+    .map((row) => ({
+      code: String(row.f12 || '').trim(),
+      name: String(row.f14 || row.f12 || '').trim(),
+      close: row.f2,
+      pct_chg: typeof row.f3 === 'number' ? Number(row.f3.toFixed(2)) : 0,
+      turnover_yi:
+        typeof row.f6 === 'number' ? Number((row.f6 / 1e8).toFixed(2)) : null,
+      turnover_rate:
+        typeof row.f8 === 'number' ? Number(row.f8.toFixed(2)) : null,
+    }))
+    .filter((st) => st.code);
+
+  writeCache(`sector:${clean}:${sortMode}`, list);
+  return list;
+}
+
+function matchSeatInfo(seatName, seatsConfig) {
+  const raw = String(seatName || '').trim();
+  if (!raw) {
+    return { camp: 'other', alias: '未知营业部', color: '#94a3b8' };
+  }
+  if (raw.includes('机构专用')) {
+    return { camp: 'institution', alias: '机构专用', color: '#f59e0b' };
+  }
+  if (raw.includes('深股通') || raw.includes('沪股通')) {
+    return { camp: 'northbound', alias: '北向资金', color: '#3b82f6' };
+  }
+
+  const seatsList = Array.isArray(seatsConfig?.seats) ? seatsConfig.seats : [];
+  for (let i = 0; i < seatsList.length; i += 1) {
+    const s = seatsList[i];
+    const kws = Array.isArray(s.patterns)
+      ? s.patterns
+      : Array.isArray(s.keywords)
+      ? s.keywords
+      : [];
+    if (kws.some((kw) => kw && raw.includes(kw))) {
+      return {
+        camp: s.camp || 'other',
+        alias: s.alias || raw.slice(0, 8),
+        color: s.color || '#94a3b8',
+      };
+    }
+  }
+
+  if (raw.includes('拉萨')) {
+    return { camp: 'retail_lhasa', alias: '拉萨天团', color: '#64748b' };
+  }
+  if (raw.includes('量化') || raw.includes('华鑫证券') || raw.includes('开源证券股份有限公司西安西大街')) {
+    return { camp: 'quant', alias: '量化席位', color: '#a855f7' };
+  }
+  return { camp: 'other', alias: '普通营业部', color: '#94a3b8' };
+}
+
+function gradeLiveLhbItem(item, buySeats, sellSeats) {
+  const buyCamps = buySeats.map((s) => s.camp);
+  const sellCamps = sellSeats.map((s) => s.camp);
+
+  const quantBuyCount = buyCamps.filter((c) => c === 'quant').length;
+  const instBuyCount = buyCamps.filter((c) => c === 'institution').length;
+  const instSellCount = sellCamps.filter((c) => c === 'institution').length;
+  const northBuy = buyCamps.includes('northbound');
+  const patternBuy = buyCamps.some((c) => c === 'pattern_youzi' || c === 'pattern');
+  const retailBuyCount = buyCamps.filter(
+    (c) => c === 'retail_lhasa' || c === 'retail'
+  ).length;
+  const hitAndRunBuy = buyCamps.some(
+    (c) => c === 'fast_youzi' || c === 'hit_and_run'
+  );
+
+  const quantWarning = quantBuyCount >= 3;
+  const tags = [];
+  const reasons = [];
+
+  if (instBuyCount >= 1) tags.push('机构大买');
+  if (northBuy) tags.push('北向共振');
+  if (patternBuy) tags.push('格局游资');
+  if (quantWarning) tags.push('量化霸榜');
+  if (retailBuyCount >= 2) tags.push('拉萨散户接盘');
+
+  let grade = 'A';
+  if (
+    item.net_buy_wan < 0 ||
+    retailBuyCount >= 3 ||
+    (instSellCount >= 2 && instBuyCount === 0) ||
+    (hitAndRunBuy && instBuyCount === 0 && !patternBuy)
+  ) {
+    grade = 'C';
+    if (item.net_buy_wan < 0) reasons.push('龙虎榜整体净卖出');
+    if (instSellCount >= 2 && instBuyCount === 0) reasons.push('机构借势派发');
+    if (retailBuyCount >= 3) reasons.push('买榜拉萨散户主导');
+    if (reasons.length === 0) reasons.push('短线筹码结构偏弱，谨慎追高');
+  } else if (
+    !quantWarning &&
+    item.net_buy_wan > 0 &&
+    ((instBuyCount >= 1 && (northBuy || patternBuy)) ||
+      (instBuyCount >= 2 && item.net_buy_ratio >= 5) ||
+      (patternBuy && item.net_buy_ratio >= 8))
+  ) {
+    grade = 'S';
+    reasons.push('机构/北向/格局游资合力净买');
+    if (item.net_buy_ratio >= 8) {
+      reasons.push(`净买占成交${item.net_buy_ratio.toFixed(1)}%`);
+    }
+  } else {
+    grade = 'A';
+    if (quantWarning) {
+      reasons.push('量化席位占比较高，谨防次日冲高回落');
+    } else if (item.net_buy_wan > 0) {
+      reasons.push('资金净流入，关注次日承接与换手');
+    } else {
+      reasons.push('多空分歧换手');
+    }
+  }
+
+  return { grade, grade_reasons: reasons, quant_warning: quantWarning, tags };
+}
+
+/**
+ * Zero-CORS live Eastmoney DataCenter LHB (龙虎榜) fetcher with 5-min sessionStorage cache.
+ */
+export async function fetchLiveEmLhb(
+  seatsConfig,
+  stockProfiles,
+  opts = {}
+) {
+  const { force, timeoutMs } = parseFetchOpts(opts, 6000);
+  const dcBase = 'https://datacenter-web.eastmoney.com/api/data/v1/get';
+
+  if (!force) {
+    ensureSessionLoaded();
+    const cached = memCache.get('lhb:latest');
+    if (cached?.data && Date.now() - cached.ts < 5 * 60 * 1000) {
+      return cached.data;
+    }
+  }
+
+  // Step 1: latest published LHB trade date
+  const latestPayload = await loadJsonp(
+    `${dcBase}?reportName=RPT_DAILYBILLBOARD_DETAILSNEW&columns=TRADE_DATE&pageNumber=1&pageSize=1&sortTypes=-1&sortColumns=TRADE_DATE`,
+    'callback',
+    timeoutMs
+  );
+  const latestRow = latestPayload?.result?.data?.[0];
+  const latestDate = latestRow?.TRADE_DATE
+    ? String(latestRow.TRADE_DATE).slice(0, 10)
+    : '';
+  if (!latestDate) return null;
+
+  const filterExpr = encodeURIComponent(`(TRADE_DATE='${latestDate}')`);
+
+  // Step 2: parallel stock list + buy seats + sell seats
+  const [stocksRes, buyRes, sellRes] = await Promise.all([
+    loadJsonp(
+      `${dcBase}?reportName=RPT_DAILYBILLBOARD_DETAILSNEW&columns=SECURITY_CODE,SECURITY_NAME_ABBR,TRADE_DATE,CLOSE_PRICE,CHANGE_RATE,BILLBOARD_NET_AMT,BILLBOARD_BUY_AMT,BILLBOARD_SELL_AMT,ACCUM_AMOUNT,EXPLANATION&filter=${filterExpr}&pageNumber=1&pageSize=150&sortTypes=-1&sortColumns=BILLBOARD_NET_AMT`,
+      'callback',
+      timeoutMs
+    ),
+    loadJsonp(
+      `${dcBase}?reportName=RPT_BILLBOARD_DAILYDETAILSBUY&columns=SECURITY_CODE,OPERATEDEPT_NAME,BUY,SELL,NET,EXPLANATION&filter=${filterExpr}&pageNumber=1&pageSize=500`,
+      'callback',
+      timeoutMs
+    ),
+    loadJsonp(
+      `${dcBase}?reportName=RPT_BILLBOARD_DAILYDETAILSSELL&columns=SECURITY_CODE,OPERATEDEPT_NAME,BUY,SELL,NET,EXPLANATION&filter=${filterExpr}&pageNumber=1&pageSize=500`,
+      'callback',
+      timeoutMs
+    ),
+  ]);
+
+  const rawStocks = Array.isArray(stocksRes?.result?.data)
+    ? stocksRes.result.data
+    : [];
+  if (rawStocks.length === 0) return null;
+
+  const rawBuys = Array.isArray(buyRes?.result?.data) ? buyRes.result.data : [];
+  const rawSells = Array.isArray(sellRes?.result?.data)
+    ? sellRes.result.data
+    : [];
+
+  // Deduplicate stocks by SECURITY_CODE (keep first = highest net buy)
+  const stockByCode = new Map();
+  rawStocks.forEach((row) => {
+    const code = String(row?.SECURITY_CODE || '').trim();
+    if (!code || stockByCode.has(code)) return;
+    stockByCode.set(code, row);
+  });
+
+  const groupSeats = (rows) => {
+    const byCodeExp = new Map();
+    const byCodeAll = new Map();
+    rows.forEach((r) => {
+      const code = String(r?.SECURITY_CODE || '').trim();
+      if (!code) return;
+      const exp = String(r?.EXPLANATION || '').trim();
+      const key = `${code}||${exp}`;
+      if (!byCodeExp.has(key)) byCodeExp.set(key, []);
+      byCodeExp.get(key).push(r);
+      if (!byCodeAll.has(code)) byCodeAll.set(code, []);
+      byCodeAll.get(code).push(r);
+    });
+    return { byCodeExp, byCodeAll };
+  };
+
+  const buysGrouped = groupSeats(rawBuys);
+  const sellsGrouped = groupSeats(rawSells);
+  const profilesMap = stockProfiles?.stocks || stockProfiles || {};
+
+  const items = Array.from(stockByCode.values())
+    .slice(0, 60)
+    .map((row) => {
+      const code = String(row.SECURITY_CODE || '').trim();
+      const exp = String(row.EXPLANATION || '').trim();
+      const netBuyWan = Number(((Number(row.BILLBOARD_NET_AMT) || 0) / 10000).toFixed(1));
+      const turnoverYi = Number(((Number(row.ACCUM_AMOUNT) || 0) / 1e8).toFixed(2));
+      const netBuyRatio =
+        turnoverYi > 0
+          ? Number(((netBuyWan / (turnoverYi * 10000)) * 100).toFixed(2))
+          : 0;
+
+      const matchedBuys =
+        buysGrouped.byCodeExp.get(`${code}||${exp}`) ||
+        buysGrouped.byCodeAll.get(code) ||
+        [];
+      const matchedSells =
+        sellsGrouped.byCodeExp.get(`${code}||${exp}`) ||
+        sellsGrouped.byCodeAll.get(code) ||
+        [];
+
+      const buySeats = [...matchedBuys]
+        .sort((a, b) => (Number(b.BUY) || 0) - (Number(a.BUY) || 0))
+        .slice(0, 5)
+        .map((s) => {
+          const info = matchSeatInfo(s.OPERATEDEPT_NAME, seatsConfig);
+          return {
+            name: String(s.OPERATEDEPT_NAME || '').trim(),
+            buy_wan: Number(((Number(s.BUY) || 0) / 10000).toFixed(1)),
+            sell_wan: Number(((Number(s.SELL) || 0) / 10000).toFixed(1)),
+            net_wan: Number(((Number(s.NET) || 0) / 10000).toFixed(1)),
+            ...info,
+          };
+        });
+
+      const sellSeats = [...matchedSells]
+        .sort((a, b) => (Number(b.SELL) || 0) - (Number(a.SELL) || 0))
+        .slice(0, 5)
+        .map((s) => {
+          const info = matchSeatInfo(s.OPERATEDEPT_NAME, seatsConfig);
+          return {
+            name: String(s.OPERATEDEPT_NAME || '').trim(),
+            buy_wan: Number(((Number(s.BUY) || 0) / 10000).toFixed(1)),
+            sell_wan: Number(((Number(s.SELL) || 0) / 10000).toFixed(1)),
+            net_wan: Number(((Number(s.NET) || 0) / 10000).toFixed(1)),
+            ...info,
+          };
+        });
+
+      const isTradable =
+        !code.startsWith('688') &&
+        !code.startsWith('300') &&
+        !code.startsWith('301') &&
+        !code.startsWith('8') &&
+        !code.startsWith('4') &&
+        !code.startsWith('92');
+
+      const baseItem = {
+        code,
+        name: String(row.SECURITY_NAME_ABBR || code).trim(),
+        board_type: inferBoardTypeFromCode(code),
+        tradable: isTradable,
+        pct_chg: Number((Number(row.CHANGE_RATE) || 0).toFixed(2)),
+        close: numOrNull(row.CLOSE_PRICE),
+        turnover_yi: turnoverYi,
+        net_buy_wan: netBuyWan,
+        net_buy_ratio: netBuyRatio,
+        buy_seats: buySeats,
+        sell_seats: sellSeats,
+      };
+
+      const graded = gradeLiveLhbItem(baseItem, buySeats, sellSeats);
+      const prof = profilesMap[code] || null;
+
+      return {
+        ...baseItem,
+        ...graded,
+        concepts: prof?.concepts || [],
+        roles: prof?.base_roles || [],
+      };
+    });
+
+  // Sort S -> A -> C, then net_buy_wan desc
+  const gradeRank = { S: 0, A: 1, C: 2 };
+  items.sort((a, b) => {
+    const ga = gradeRank[a.grade] ?? 9;
+    const gb = gradeRank[b.grade] ?? 9;
+    if (ga !== gb) return ga - gb;
+    return (b.net_buy_wan ?? 0) - (a.net_buy_wan ?? 0);
+  });
+
+  const summary = {
+    total: items.length,
+    s_count: items.filter((i) => i.grade === 'S').length,
+    a_count: items.filter((i) => i.grade === 'A').length,
+    c_count: items.filter((i) => i.grade === 'C').length,
+  };
+
+  const result = {
+    trade_date: latestDate,
+    summary,
+    items,
+  };
+
+  writeCache('lhb:latest', result);
+  return result;
+}

@@ -2,10 +2,12 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   toTencentSymbol,
   fetchLiveTencentQuotes,
+  fetchLiveEmSectors,
   fetchLiveSinaSectors,
   fetchLiveEmBreadth,
   fetchLiveEmPools,
   fetchLiveSinaNews,
+  fetchLiveEmLhb,
   getShanghaiDateInfo,
 } from '../utils/liveQuotes';
 
@@ -359,23 +361,39 @@ export function useRadarData() {
     });
 
     const shDate = getShanghaiDateInfo();
-    const [quotesBySym, liveSectors, liveBreadth, livePools, liveNews] =
-      await Promise.all([
-        fetchLiveTencentQuotes(symbols, 4500),
-        fetchLiveSinaSectors(4500),
-        fetchLiveEmBreadth(4500),
-        shDate.isAfterOpen
-          ? fetchLiveEmPools(shDate.yyyymmdd, 5000)
-          : Promise.resolve(null),
-        fetchLiveSinaNews(4500),
-      ]);
+    const [
+      quotesBySym,
+      emSectors,
+      liveBreadth,
+      livePools,
+      liveNews,
+      liveLhb,
+    ] = await Promise.all([
+      fetchLiveTencentQuotes(symbols, 4500),
+      fetchLiveEmSectors(4500).then((res) =>
+        res ? res : fetchLiveSinaSectors(3500)
+      ),
+      fetchLiveEmBreadth(4500),
+      shDate.isAfterOpen
+        ? fetchLiveEmPools(shDate.yyyymmdd, 5000)
+        : Promise.resolve(null),
+      fetchLiveSinaNews(4500),
+      fetchLiveEmLhb(nextData.seats, nextData.stockProfiles, {
+        force: isManual,
+        timeoutMs: 6000,
+      }),
+    ]);
 
     const hasLiveQuotes = Object.keys(quotesBySym).length > 0;
-    const hasLiveSectors = Boolean(
-      liveSectors &&
-        Array.isArray(liveSectors.hot_sectors) &&
-        liveSectors.hot_sectors.length > 0
+    const hasEmDualSectors = Boolean(
+      emSectors && (emSectors.industry || emSectors.concept)
     );
+    const hasSinaFallbackSectors = Boolean(
+      emSectors &&
+        Array.isArray(emSectors.hot_sectors) &&
+        emSectors.hot_sectors.length > 0
+    );
+    const hasLiveSectors = hasEmDualSectors || hasSinaFallbackSectors;
     const hasLiveBreadth = Boolean(liveBreadth);
     const hasLivePools = Boolean(
       livePools && Array.isArray(livePools.ladders) && livePools.ladders.length > 0
@@ -383,12 +401,16 @@ export function useRadarData() {
     const hasLiveNews = Boolean(
       liveNews && Array.isArray(liveNews.items) && liveNews.items.length > 0
     );
+    const hasLiveLhb = Boolean(
+      liveLhb && Array.isArray(liveLhb.items) && liveLhb.items.length > 0
+    );
     const hasLive =
       hasLiveQuotes ||
       hasLiveSectors ||
       hasLiveBreadth ||
       hasLivePools ||
-      hasLiveNews;
+      hasLiveNews ||
+      hasLiveLhb;
 
     if (hasLiveQuotes) {
       const stockQuotesByCode = {};
@@ -433,9 +455,17 @@ export function useRadarData() {
 
       if (next.market) {
         let nextMarket = { ...next.market };
-        if (hasLiveSectors) {
-          nextMarket.hot_sectors = liveSectors.hot_sectors;
-          nextMarket.cold_sectors = liveSectors.cold_sectors;
+        if (hasEmDualSectors) {
+          nextMarket.sector_boards = emSectors;
+          if (emSectors.industry?.hot?.length > 0) {
+            nextMarket.hot_sectors = emSectors.industry.hot;
+          }
+          if (emSectors.industry?.cold?.length > 0) {
+            nextMarket.cold_sectors = emSectors.industry.cold;
+          }
+        } else if (hasSinaFallbackSectors) {
+          nextMarket.hot_sectors = emSectors.hot_sectors;
+          nextMarket.cold_sectors = emSectors.cold_sectors;
         }
         if (hasLiveBreadth || hasLivePools) {
           nextMarket.breadth = {
@@ -500,6 +530,10 @@ export function useRadarData() {
 
       if (hasLiveNews) {
         next = { ...next, news: liveNews };
+      }
+
+      if (hasLiveLhb) {
+        next = { ...next, lhb: liveLhb };
       }
 
       return next;

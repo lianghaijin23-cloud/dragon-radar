@@ -80,192 +80,60 @@
   ],
   "hot_sectors": [
     {
-      "code": "BK1575",
-      "name": "白酒Ⅲ",
-      "board_kind": "industry",
-      "pct_chg": 2.13,
-      "lead_name": "金徽酒",
-      "lead_code": "603919",
-      "tag": "领涨·金徽酒"
+      "name": "开发区",
+      "pct_chg": 4.84,
+      "tag": "领涨·张江高科"
     },
     {
-      "code": "BK1277",
-      "name": "白酒Ⅱ",
-      "board_kind": "industry",
-      "pct_chg": 2.13,
-      "lead_name": "金徽酒",
-      "lead_code": "603919",
-      "tag": "领涨·金徽酒"
+      "name": "酿酒行业",
+      "pct_chg": 2.0,
+      "tag": "领涨·皇台酒业"
     },
     {
-      "code": "BK1449",
-      "name": "冰洗",
-      "board_kind": "industry",
-      "pct_chg": 1.95,
-      "lead_name": "长虹美菱",
-      "lead_code": "000521",
+      "name": "陶瓷行业",
+      "pct_chg": 0.19,
+      "tag": "领涨·开尔新材"
+    },
+    {
+      "name": "家电行业",
+      "pct_chg": -0.06,
       "tag": "领涨·长虹美菱"
     },
     {
-      "code": "BK1469",
-      "name": "涂料",
-      "board_kind": "industry",
-      "pct_chg": 1.86,
-      "lead_name": "*ST亚士",
-      "lead_code": "603378",
-      "tag": "领涨·*ST亚士"
-    },
-    {
-      "code": "BK1611",
-      "name": "国有大型银行Ⅲ",
-      "board_kind": "industry",
-      "pct_chg": 1.76,
-      "lead_name": "建设银行",
-      "lead_code": "601939",
-      "tag": "领涨·建设银行"
+      "name": "公路桥梁",
+      "pct_chg": -0.16,
+      "tag": "领涨·山东高速"
     }
   ],
   "cold_sectors": [
     {
-      "code": "BK1424",
-      "name": "氟化工",
-      "board_kind": "industry",
-      "pct_chg": -8.53,
-      "lead_name": "巍华新材",
-      "lead_code": "603310",
+      "name": "玻璃行业",
+      "pct_chg": -5.74,
       "tag": "领跌"
     },
     {
-      "code": "BK1295",
-      "name": "其他数字媒体",
-      "board_kind": "industry",
-      "pct_chg": -8.25,
-      "lead_name": "风语筑",
-      "lead_code": "603466",
+      "name": "化工行业",
+      "pct_chg": -5.59,
       "tag": "领跌"
     },
     {
-      "code": "BK1432",
-      "name": "氮肥",
-      "board_kind": "industry",
-      "pct_chg": -7.62,
-      "lead_name": "华鲁恒升",
-      "lead_code": "600426",
+      "name": "次新股",
+      "pct_chg": -5.33,
       "tag": "领跌"
     },
     {
-      "code": "BK1616",
-      "name": "白银",
-      "board_kind": "industry",
-      "pct_chg": -7.49,
-      "lead_name": "湖南白银",
-      "lead_code": "002716",
+      "name": "有色金属",
+      "pct_chg": -5.23,
       "tag": "领跌"
     },
     {
-      "code": "BK1420",
-      "name": "其他化学原料",
-      "board_kind": "industry",
-      "pct_chg": -7.18,
-      "lead_name": "卫星化学",
-      "lead_code": "002648",
+      "name": "纺织机械",
+      "pct_chg": -5.02,
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [
-      {
-        "code": "BK0477",
-        "name": "酿酒概念",
-        "board_kind": "concept",
-        "pct_chg": 0.77,
-        "lead_name": "金徽酒",
-        "lead_code": "603919",
-        "tag": "领涨·金徽酒"
-      },
-      {
-        "code": "BK1674",
-        "name": "近期新高",
-        "board_kind": "concept",
-        "pct_chg": 0.08,
-        "lead_name": "江南化工",
-        "lead_code": "002226",
-        "tag": "领涨·江南化工"
-      },
-      {
-        "code": "BK0718",
-        "name": "证金持股",
-        "board_kind": "concept",
-        "pct_chg": 0.02,
-        "lead_name": "中信银行",
-        "lead_code": "601998",
-        "tag": "领涨·中信银行"
-      },
-      {
-        "code": "BK0811",
-        "name": "超级品牌",
-        "board_kind": "concept",
-        "pct_chg": -0.05,
-        "lead_name": "登康口腔",
-        "lead_code": "001328",
-        "tag": "领涨·登康口腔"
-      },
-      {
-        "code": "BK1711",
-        "name": "消费风格",
-        "board_kind": "concept",
-        "pct_chg": -0.08,
-        "lead_name": "四川长虹",
-        "lead_code": "600839",
-        "tag": "领涨·四川长虹"
-      }
-    ],
-    "cold": [
-      {
-        "code": "BK0949",
-        "name": "氦气概念",
-        "board_kind": "concept",
-        "pct_chg": -7.83,
-        "lead_name": "ST洲际",
-        "lead_code": "600759",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK0981",
-        "name": "工业气体",
-        "board_kind": "concept",
-        "pct_chg": -7.38,
-        "lead_name": "上海石化",
-        "lead_code": "600688",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1012",
-        "name": "PVDF概念",
-        "board_kind": "concept",
-        "pct_chg": -6.81,
-        "lead_name": "华谊集团",
-        "lead_code": "600623",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK0690",
-        "name": "氟化工概念",
-        "board_kind": "concept",
-        "pct_chg": -6.72,
-        "lead_name": "九洲药业",
-        "lead_code": "603456",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1082",
-        "name": "噪声防治",
-        "board_kind": "concept",
-        "pct_chg": -6.4,
-        "lead_name": "时代新材",
-        "lead_code": "600458",
-        "tag": "领跌"
-      }
-    ]
+    "hot": [],
+    "cold": []
   }
 }

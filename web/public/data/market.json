@@ -1,107 +1,89 @@
 {
   "trade_date": "2026-12-04",
-  "phase": "退潮期",
-  "phase_level": "freeze",
-  "position_advice": "空仓或1成试错，严禁抄底中位补跌股与核按钮高危席位独食板，等待冰点信号。",
+  "phase": "冰点强分歧",
+  "phase_level": "cold",
+  "position_advice": "2～4成仓位防守反击，只低吸S级机构/北向/格局游资共振主线核心，严禁追高跟风与缩量一致板。",
   "indices": [
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3641.17,
-      "pct_chg": -0.62,
-      "chg": -22.85,
-      "turnover_yi": 5907.55
+      "close": 3625.4,
+      "pct_chg": -1.05,
+      "chg": -38.62,
+      "turnover_yi": 8045.15
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 10895.08,
-      "pct_chg": -1.27,
-      "chg": -140.12,
-      "turnover_yi": 7068.58
+      "close": 10792.68,
+      "pct_chg": -2.2,
+      "chg": -242.52,
+      "turnover_yi": 9498.16
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2422.09,
-      "pct_chg": -1.72,
-      "chg": -42.42,
-      "turnover_yi": 3341.18
+      "close": 2386.33,
+      "pct_chg": -3.17,
+      "chg": -78.18,
+      "turnover_yi": 4520.8
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1388.23,
-      "pct_chg": 0.36,
-      "chg": 5.03,
-      "turnover_yi": 774.03
+      "close": 1375.51,
+      "pct_chg": -0.56,
+      "chg": -7.69,
+      "turnover_yi": 1065.93
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 853.31,
-      "pct_chg": -2.98,
-      "chg": -26.19,
-      "turnover_yi": 120.78
+      "close": 847.12,
+      "pct_chg": -3.68,
+      "chg": -32.38,
+      "turnover_yi": 147.76
     }
   ],
   "turnover": {
-    "total_yi": 12976.13,
-    "delta_yi": -3306.57,
+    "total_yi": 17543.31,
+    "delta_yi": 1260.61,
     "prev_yi": 16282.7
   },
   "breadth": {
-    "up": 622,
-    "down": 4627,
-    "flat": 48,
-    "limit_up": 27,
-    "limit_down": 8,
-    "broken_boards": 30,
-    "seal_rate": 47.4,
-    "promotion_rate": 11.2
+    "up": 536,
+    "down": 4727,
+    "flat": 34,
+    "limit_up": 36,
+    "limit_down": 17,
+    "broken_boards": 27,
+    "seal_rate": 57.1,
+    "promotion_rate": 12.4
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.468,
-      "pct_chg": 0.62,
-      "turnover_yi": 75.98,
-      "role": "硬科技风向标 · 逆势微红，承接尚可"
+      "price": 1.455,
+      "pct_chg": -0.27,
+      "turnover_yi": 114.65,
+      "role": "硬科技风向标 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.112,
-      "pct_chg": -0.41,
-      "turnover_yi": 32.04,
+      "price": 4.085,
+      "pct_chg": -1.07,
+      "turnover_yi": 75.54,
       "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     }
   ],
   "hot_sectors": [
     {
-      "code": "BK1518",
-      "name": "种子",
-      "board_kind": "industry",
-      "pct_chg": 3.7,
-      "lead_name": "万向德农",
-      "lead_code": "600371",
-      "tag": "领涨·万向德农"
-    },
-    {
-      "code": "BK1514",
-      "name": "水产养殖",
-      "board_kind": "industry",
-      "pct_chg": 2.94,
-      "lead_name": "獐子岛",
-      "lead_code": "002069",
-      "tag": "领涨·獐子岛"
-    },
-    {
       "code": "BK1575",
       "name": "白酒Ⅲ",
       "board_kind": "industry",
-      "pct_chg": 2.59,
+      "pct_chg": 2.16,
       "lead_name": "金徽酒",
       "lead_code": "603919",
       "tag": "领涨·金徽酒"
@@ -110,7 +92,7 @@
       "code": "BK1277",
       "name": "白酒Ⅱ",
       "board_kind": "industry",
-      "pct_chg": 2.59,
+      "pct_chg": 2.16,
       "lead_name": "金徽酒",
       "lead_code": "603919",
       "tag": "领涨·金徽酒"
@@ -119,15 +101,171 @@
       "code": "BK1449",
       "name": "冰洗",
       "board_kind": "industry",
-      "pct_chg": 1.77,
+      "pct_chg": 2.04,
       "lead_name": "长虹美菱",
       "lead_code": "000521",
       "tag": "领涨·长虹美菱"
+    },
+    {
+      "code": "BK1518",
+      "name": "种子",
+      "board_kind": "industry",
+      "pct_chg": 1.98,
+      "lead_name": "万向德农",
+      "lead_code": "600371",
+      "tag": "领涨·万向德农"
+    },
+    {
+      "code": "BK1453",
+      "name": "彩电",
+      "board_kind": "industry",
+      "pct_chg": 1.54,
+      "lead_name": "四川长虹",
+      "lead_code": "600839",
+      "tag": "领涨·四川长虹"
     }
   ],
-  "cold_sectors": [],
+  "cold_sectors": [
+    {
+      "code": "BK1424",
+      "name": "氟化工",
+      "board_kind": "industry",
+      "pct_chg": -7.7,
+      "lead_name": "巍华新材",
+      "lead_code": "603310",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1432",
+      "name": "氮肥",
+      "board_kind": "industry",
+      "pct_chg": -7.21,
+      "lead_name": "华鲁恒升",
+      "lead_code": "600426",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1616",
+      "name": "白银",
+      "board_kind": "industry",
+      "pct_chg": -6.88,
+      "lead_name": "湖南白银",
+      "lead_code": "002716",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1462",
+      "name": "玻纤制造",
+      "board_kind": "industry",
+      "pct_chg": -6.01,
+      "lead_name": "振石股份",
+      "lead_code": "601112",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1422",
+      "name": "无机盐",
+      "board_kind": "industry",
+      "pct_chg": -5.94,
+      "lead_name": "苏盐井神",
+      "lead_code": "603299",
+      "tag": "领跌"
+    }
+  ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK0477",
+        "name": "酿酒概念",
+        "board_kind": "concept",
+        "pct_chg": 1.02,
+        "lead_name": "金徽酒",
+        "lead_code": "603919",
+        "tag": "领涨·金徽酒"
+      },
+      {
+        "code": "BK1674",
+        "name": "近期新高",
+        "board_kind": "concept",
+        "pct_chg": 0.97,
+        "lead_name": "江南化工",
+        "lead_code": "002226",
+        "tag": "领涨·江南化工"
+      },
+      {
+        "code": "BK1013",
+        "name": "华为欧拉",
+        "board_kind": "concept",
+        "pct_chg": 0.84,
+        "lead_name": "创意信息",
+        "lead_code": "300366",
+        "tag": "领涨·创意信息"
+      },
+      {
+        "code": "BK1071",
+        "name": "跨境支付",
+        "board_kind": "concept",
+        "pct_chg": 0.7,
+        "lead_name": "神州信息",
+        "lead_code": "000555",
+        "tag": "领涨·神州信息"
+      },
+      {
+        "code": "BK1075",
+        "name": "电子身份证",
+        "board_kind": "concept",
+        "pct_chg": 0.39,
+        "lead_name": "格尔软件",
+        "lead_code": "603232",
+        "tag": "领涨·格尔软件"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK0949",
+        "name": "氦气概念",
+        "board_kind": "concept",
+        "pct_chg": -6.28,
+        "lead_name": "ST洲际",
+        "lead_code": "600759",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0981",
+        "name": "工业气体",
+        "board_kind": "concept",
+        "pct_chg": -5.93,
+        "lead_name": "华谊集团",
+        "lead_code": "600623",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1012",
+        "name": "PVDF概念",
+        "board_kind": "concept",
+        "pct_chg": -5.77,
+        "lead_name": "华谊集团",
+        "lead_code": "600623",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0690",
+        "name": "氟化工概念",
+        "board_kind": "concept",
+        "pct_chg": -5.48,
+        "lead_name": "九洲药业",
+        "lead_code": "603456",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1066",
+        "name": "民爆概念",
+        "board_kind": "concept",
+        "pct_chg": -5.39,
+        "lead_name": "江南化工",
+        "lead_code": "002226",
+        "tag": "领跌"
+      }
+    ]
   }
 }

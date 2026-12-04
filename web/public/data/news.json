@@ -1,8 +1,164 @@
 {
-  "updated_at": "2026-12-04 23:23:02",
+  "updated_at": "2026-12-04 23:46:59",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-04 23:46",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "白宫国家经济委员会主任哈塞特：目前看起来不存在推动美联储加息的上行压力。",
+      "summary": "白宫国家经济委员会主任哈塞特：目前看起来不存在推动美联储加息的上行压力。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-04 23:44",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "高市下周或就防卫费总额表明立场",
+      "summary": "据日本共同社12月4日报道，相关人士透露，日本首相高市早苗计划最早于下周，就未来五年、也就是2027至2031财年防卫费总额一事表明政府立场。共同社此前报道称，高市政府拟在未来5年大幅增加防卫费，考虑在今年年底修订“安保三文件”时将其总额提高至60万亿日元，约合2.5万亿元人民币。据悉，围绕未来5年的防卫费预算规模问题，目前日本政府内部意见不一，防卫省和财务",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-04 23:43",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴政府：谴责一起“公然”侵犯古巴领空的事件。",
+      "summary": "古巴政府：谴责一起“公然”侵犯古巴领空的事件。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-04 23:43",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "白宫国家经济委员会主任哈塞特：美国11月就业报告的数据并不令人困惑。这就是充分就业的样子。",
+      "summary": "白宫国家经济委员会主任哈塞特：美国11月就业报告的数据并不令人困惑。这就是充分就业的样子。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-04 23:42",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "英伟达股价重挫 据报该公司将推迟提交季度财报",
+      "summary": "英伟达周五跌幅扩大至9.3%，据报道，英伟达预计将推迟提交原定于周五递交的10-Q季度报告，尚不清楚推迟提交的原因。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-04 23:39",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "欧盟欢迎国际海事组织在减少航运排放措施上取得进展。",
+      "summary": "欧盟欢迎国际海事组织在减少航运排放措施上取得进展。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-04 23:37",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "消息人士：印度政府要求香料航空暂停运营数日。",
+      "summary": "消息人士：印度政府要求香料航空暂停运营数日。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-04 23:37",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "甲骨文股价跌至三年多来最低，下跌8.2%，报98.82美元。",
+      "summary": "甲骨文股价跌至三年多来最低，下跌8.2%，报98.82美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-04 23:35",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "bearish",
+      "title": "欧盟外交与安全政策高级代表卡拉斯：对“影子舰队”施压可切断俄罗斯资金的主要来源，即石油收入。没有...",
+      "summary": "欧盟外交与安全政策高级代表卡拉斯：对“影子舰队”施压可切断俄罗斯资金的主要来源，即石油收入。没有“影子舰队”，就没有石油收入，也就没有战争。今天，数十个国家齐聚巴黎，讨论对俄罗斯“影子舰队”采取更严厉措施。从全面制裁，到登临检查并剥夺油轮船旗，欧盟正不断加大莫斯科运营“影子舰队”的成本。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-04 23:31",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "俄外交部就网传通话记录召见英国和法国驻俄大使",
+      "summary": "俄罗斯外交部4日发表声明称，俄外交部当天分别召见英国驻俄大使凯西和法国驻俄大使德里维埃，就日前网上流传的法国总统马克龙与英国首相伯纳姆的通话记录表达严重关切。俄外交部称，根据这份通话记录，马克龙与伯纳姆10月16日在通话中讨论了两国在乌克兰危机背景下的侵略性计划，以及针对克里米亚和加里宁格勒的相关计划。俄方认为，有关内容与西方国家在政治和军事领域推动局势升级",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-04 23:30",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bearish",
+      "title": "甲骨文信用风险指标升至纪录新高 股价大跌 市场担忧OpenAI收入增长",
+      "summary": "甲骨文股价周五下跌6.8%，同时其一项信用风险指标创下纪录新高，市场担忧该公司对OpenAI的业务敞口。此前有报道称，OpenAI的收入表现落后于既定目标。“甲骨文最初与OpenAI签订的合同金额超过3,000亿美元，因此，这家前沿AI实验室出现任何增长放缓迹象，都会引发市场对其能否履行对这家云服务提供商作出的巨额承诺的担忧，”虽然甲骨文未来12个月的销售额",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-04 23:24",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "英伟达股价延续跌势，下跌9%，创下当日新低。",
+      "summary": "英伟达股价延续跌势，下跌9%，创下当日新低。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n13",
       "time": "2026-12-04 23:18",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +171,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n14",
       "time": "2026-12-04 23:18",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +184,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n15",
       "time": "2026-12-04 23:17",
       "region": "domestic",
       "importance": "normal",
@@ -41,7 +197,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n16",
       "time": "2026-12-04 23:17",
       "region": "domestic",
       "importance": "normal",
@@ -54,46 +210,7 @@
       ]
     },
     {
-      "id": "n5",
-      "time": "2026-12-04 23:16",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国稀土公司股价跌幅迅速扩大至8%。",
-      "summary": "美国稀土公司股价跌幅迅速扩大至8%。",
-      "source": "新浪财经",
-      "sectors": [
-        "稀土永磁"
-      ]
-    },
-    {
-      "id": "n6",
-      "time": "2026-12-04 23:16",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国中期选举后，民主党在众议院已拿下260个席位。",
-      "summary": "美国中期选举后，民主党在众议院已拿下260个席位。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n7",
-      "time": "2026-12-04 23:16",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "惠誉评级：尽管紧张局势初步缓和，中东和北非主权国家仍面临与战争相关的风险。",
-      "summary": "惠誉评级：尽管紧张局势初步缓和，中东和北非主权国家仍面临与战争相关的风险。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n8",
+      "id": "n17",
       "time": "2026-12-04 23:15",
       "region": "domestic",
       "importance": "normal",
@@ -106,7 +223,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n18",
       "time": "2026-12-04 23:15",
       "region": "international",
       "importance": "high",
@@ -119,7 +236,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n19",
       "time": "2026-12-04 23:14",
       "region": "domestic",
       "importance": "normal",
@@ -132,7 +249,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n20",
       "time": "2026-12-04 23:14",
       "region": "domestic",
       "importance": "normal",
@@ -145,7 +262,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n21",
       "time": "2026-12-04 23:14",
       "region": "international",
       "importance": "high",
@@ -158,7 +275,7 @@
       ]
     },
     {
-      "id": "n13",
+      "id": "n22",
       "time": "2026-12-04 23:13",
       "region": "domestic",
       "importance": "normal",
@@ -171,7 +288,7 @@
       ]
     },
     {
-      "id": "n14",
+      "id": "n23",
       "time": "2026-12-04 23:13",
       "region": "domestic",
       "importance": "normal",
@@ -184,7 +301,7 @@
       ]
     },
     {
-      "id": "n15",
+      "id": "n24",
       "time": "2026-12-04 23:12",
       "region": "domestic",
       "importance": "normal",
@@ -197,20 +314,7 @@
       ]
     },
     {
-      "id": "n16",
-      "time": "2026-12-04 23:12",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "巴西总统卢拉：一条红线正被逾越；我们不能一边享受该集团带来的好处，一边表现得仿佛自己并不属于其中...",
-      "summary": "巴西总统卢拉：一条红线正被逾越；我们不能一边享受该集团带来的好处，一边表现得仿佛自己并不属于其中。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
+      "id": "n25",
       "time": "2026-12-04 23:12",
       "region": "international",
       "importance": "high",
@@ -220,113 +324,6 @@
       "source": "新浪财经",
       "sectors": [
         "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-04 23:11",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "巴克莱：预计到2026年底墨西哥通胀率为4%。",
-      "summary": "巴克莱：预计到2026年底墨西哥通胀率为4%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-04 23:11",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "欧洲刑警组织：在打击跨英吉利海峡偷运移民犯罪网络的行动中逮捕12人。",
-      "summary": "欧洲刑警组织：在打击跨英吉利海峡偷运移民犯罪网络的行动中逮捕12人。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-04 23:11",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "白宫国家经济委员会主任哈塞特就英伟达表示，最终责任在董事会。",
-      "summary": "白宫国家经济委员会主任哈塞特就英伟达表示，最终责任在董事会。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-04 23:11",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "布伦特原油日内跌3%，现报90.15美元/桶。",
-      "summary": "布伦特原油日内跌3%，现报90.15美元/桶。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-04 23:10",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "WTI原油日内跌3%，现报81.80美元/桶。",
-      "summary": "WTI原油日内跌3%，现报81.80美元/桶。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-04 23:10",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "WTI原油失守82美元/桶，日内跌2.81%。",
-      "summary": "WTI原油失守82美元/桶，日内跌2.81%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-04 23:08",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "白宫国家经济委员会主任哈塞特：即使经济强劲，非农就业人数也可能下降。",
-      "summary": "白宫国家经济委员会主任哈塞特：即使经济强劲，非农就业人数也可能下降。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-04 23:08",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "巴基斯坦总理办公室：巴基斯坦已邀请伊朗和美国前往伊斯兰堡，并准备主办这些会谈。",
-      "summary": "巴基斯坦总理办公室：巴基斯坦已邀请伊朗和美国前往伊斯兰堡，并准备主办这些会谈。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
       ]
     }
   ]

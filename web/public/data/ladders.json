@@ -1050,94 +1050,6 @@
   ],
   "limit_down_list": [
     {
-      "code": "600691",
-      "name": "潞化科技",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -10.12,
-      "turnover_yi": 1.75,
-      "sector": "农化制品",
-      "reason": "农化制品跌停退潮，严禁无脑抄底",
-      "concepts": [
-        "农化制品"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "600814",
-      "name": "杭州解百",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -9.97,
-      "turnover_yi": 6.5,
-      "sector": "一般零售",
-      "reason": "一般零售跌停退潮，严禁无脑抄底",
-      "concepts": [
-        "一般零售"
-      ],
-      "themes": [
-        "大消费与医药健康"
-      ],
-      "l1_theme": "大消费与医药健康",
-      "l2_theme": "白酒家电与零售文旅",
-      "chain_position": "下游",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "603948",
-      "name": "建业股份",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -10.02,
-      "turnover_yi": 1.15,
-      "sector": "化学制品",
-      "reason": "化学制品跌停退潮，严禁无脑抄底",
-      "concepts": [
-        "化学制品"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "603375",
-      "name": "盛景微",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -10.0,
-      "turnover_yi": 2.14,
-      "sector": "半导体",
-      "reason": "半导体跌停退潮，严禁无脑抄底",
-      "concepts": [
-        "半导体"
-      ],
-      "themes": [
-        "半导体与国产替代"
-      ],
-      "l1_theme": "半导体与国产替代",
-      "l2_theme": "芯片设计与晶圆封测",
-      "chain_position": "中游",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
       "code": "002199",
       "name": "东晶电子",
       "board_type": "主板",
@@ -1204,16 +1116,16 @@
       ]
     },
     {
-      "code": "603373",
-      "name": "安邦护卫",
+      "code": "603395",
+      "name": "红四方",
       "board_type": "主板",
       "tradable": true,
       "pct_chg": -9.99,
-      "turnover_yi": 2.29,
-      "sector": "专业服务",
-      "reason": "专业服务跌停退潮，严禁无脑抄底",
+      "turnover_yi": 2.28,
+      "sector": "农化制品",
+      "reason": "农化制品跌停退潮，严禁无脑抄底",
       "concepts": [
-        "专业服务"
+        "农化制品"
       ],
       "themes": [
         "其他独立题材"
@@ -1226,34 +1138,12 @@
       ]
     },
     {
-      "code": "603001",
-      "name": "奥康国际",
+      "code": "002917",
+      "name": "金奥博",
       "board_type": "主板",
       "tradable": true,
-      "pct_chg": -10.0,
-      "turnover_yi": 1.36,
-      "sector": "服装家纺",
-      "reason": "服装家纺跌停退潮，严禁无脑抄底",
-      "concepts": [
-        "服装家纺"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "605020",
-      "name": "永和股份",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -9.99,
-      "turnover_yi": 6.22,
+      "pct_chg": -9.97,
+      "turnover_yi": 1.84,
       "sector": "化学制品",
       "reason": "化学制品跌停退潮，严禁无脑抄底",
       "concepts": [
@@ -1270,60 +1160,16 @@
       ]
     },
     {
-      "code": "603583",
-      "name": "捷昌驱动",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -9.99,
-      "turnover_yi": 8.72,
-      "sector": "自动化设",
-      "reason": "自动化设跌停退潮，严禁无脑抄底",
-      "concepts": [
-        "自动化设"
-      ],
-      "themes": [
-        "机器人与智能驾驶"
-      ],
-      "l1_theme": "机器人与智能驾驶",
-      "l2_theme": "机器人整机与工业母机",
-      "chain_position": "下游",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "600610",
-      "name": "中毅达",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -10.03,
-      "turnover_yi": 3.61,
-      "sector": "化学原料",
-      "reason": "化学原料跌停退潮，严禁无脑抄底",
-      "concepts": [
-        "化学原料"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "603206",
-      "name": "嘉环科技",
+      "code": "603948",
+      "name": "建业股份",
       "board_type": "主板",
       "tradable": true,
       "pct_chg": -10.02,
-      "turnover_yi": 5.6,
-      "sector": "通信服务",
-      "reason": "通信服务跌停退潮，严禁无脑抄底",
+      "turnover_yi": 1.15,
+      "sector": "化学制品",
+      "reason": "化学制品跌停退潮，严禁无脑抄底",
       "concepts": [
-        "通信服务"
+        "化学制品"
       ],
       "themes": [
         "其他独立题材"
@@ -1358,16 +1204,170 @@
       ]
     },
     {
-      "code": "603360",
-      "name": "百傲化学",
+      "code": "600691",
+      "name": "潞化科技",
       "board_type": "主板",
       "tradable": true,
-      "pct_chg": -10.03,
-      "turnover_yi": 3.64,
+      "pct_chg": -10.12,
+      "turnover_yi": 1.75,
       "sector": "农化制品",
       "reason": "农化制品跌停退潮，严禁无脑抄底",
       "concepts": [
         "农化制品"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "603004",
+      "name": "鼎龙科技",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": -10.02,
+      "turnover_yi": 1.93,
+      "sector": "化学制品",
+      "reason": "化学制品跌停退潮，严禁无脑抄底",
+      "concepts": [
+        "化学制品"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "600610",
+      "name": "中毅达",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": -10.03,
+      "turnover_yi": 3.61,
+      "sector": "化学原料",
+      "reason": "化学原料跌停退潮，严禁无脑抄底",
+      "concepts": [
+        "化学原料"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "003042",
+      "name": "中农联合",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": -10.02,
+      "turnover_yi": 1.58,
+      "sector": "农化制品",
+      "reason": "农化制品跌停退潮，严禁无脑抄底",
+      "concepts": [
+        "农化制品"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "000716",
+      "name": "黑芝麻",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": -10.04,
+      "turnover_yi": 13.36,
+      "sector": "休闲食品",
+      "reason": "休闲食品跌停退潮，严禁无脑抄底",
+      "concepts": [
+        "休闲食品"
+      ],
+      "themes": [
+        "大消费与医药健康"
+      ],
+      "l1_theme": "大消费与医药健康",
+      "l2_theme": "白酒家电与零售文旅",
+      "chain_position": "下游",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "002497",
+      "name": "雅化集团",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": -10.02,
+      "turnover_yi": 11.86,
+      "sector": "化学制品",
+      "reason": "化学制品跌停退潮，严禁无脑抄底",
+      "concepts": [
+        "化学制品"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "603738",
+      "name": "泰晶科技",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": -10.01,
+      "turnover_yi": 11.55,
+      "sector": "元件",
+      "reason": "元件跌停退潮，严禁无脑抄底",
+      "concepts": [
+        "元件"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "603887",
+      "name": "城地香江",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": -10.0,
+      "turnover_yi": 7.88,
+      "sector": "IT服务Ⅱ",
+      "reason": "IT服务Ⅱ跌停退潮，严禁无脑抄底",
+      "concepts": [
+        "IT服务Ⅱ"
       ],
       "themes": [
         "其他独立题材"

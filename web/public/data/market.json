@@ -55,7 +55,7 @@
     "down": 4812,
     "flat": 29,
     "limit_up": 37,
-    "limit_down": 56,
+    "limit_down": 57,
     "broken_boards": 27,
     "seal_rate": 57.8,
     "promotion_rate": 11.2
@@ -173,7 +173,99 @@
     }
   ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK0477",
+        "name": "酿酒概念",
+        "board_kind": "concept",
+        "pct_chg": 0.77,
+        "lead_name": "金徽酒",
+        "lead_code": "603919",
+        "tag": "领涨·金徽酒"
+      },
+      {
+        "code": "BK1674",
+        "name": "近期新高",
+        "board_kind": "concept",
+        "pct_chg": 0.08,
+        "lead_name": "江南化工",
+        "lead_code": "002226",
+        "tag": "领涨·江南化工"
+      },
+      {
+        "code": "BK0718",
+        "name": "证金持股",
+        "board_kind": "concept",
+        "pct_chg": 0.02,
+        "lead_name": "中信银行",
+        "lead_code": "601998",
+        "tag": "领涨·中信银行"
+      },
+      {
+        "code": "BK0811",
+        "name": "超级品牌",
+        "board_kind": "concept",
+        "pct_chg": -0.05,
+        "lead_name": "登康口腔",
+        "lead_code": "001328",
+        "tag": "领涨·登康口腔"
+      },
+      {
+        "code": "BK1711",
+        "name": "消费风格",
+        "board_kind": "concept",
+        "pct_chg": -0.08,
+        "lead_name": "四川长虹",
+        "lead_code": "600839",
+        "tag": "领涨·四川长虹"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK0949",
+        "name": "氦气概念",
+        "board_kind": "concept",
+        "pct_chg": -7.83,
+        "lead_name": "ST洲际",
+        "lead_code": "600759",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0981",
+        "name": "工业气体",
+        "board_kind": "concept",
+        "pct_chg": -7.38,
+        "lead_name": "上海石化",
+        "lead_code": "600688",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1012",
+        "name": "PVDF概念",
+        "board_kind": "concept",
+        "pct_chg": -6.81,
+        "lead_name": "华谊集团",
+        "lead_code": "600623",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0690",
+        "name": "氟化工概念",
+        "board_kind": "concept",
+        "pct_chg": -6.72,
+        "lead_name": "九洲药业",
+        "lead_code": "603456",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1082",
+        "name": "噪声防治",
+        "board_kind": "concept",
+        "pct_chg": -6.4,
+        "lead_name": "时代新材",
+        "lead_code": "600458",
+        "tag": "领跌"
+      }
+    ]
   }
 }

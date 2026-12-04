@@ -18,7 +18,7 @@
       "close": 10895.08,
       "pct_chg": -1.27,
       "chg": -140.12,
-      "turnover_yi": 7068.48
+      "turnover_yi": 7068.58
     },
     {
       "code": "399006",
@@ -26,7 +26,7 @@
       "close": 2422.09,
       "pct_chg": -1.72,
       "chg": -42.42,
-      "turnover_yi": 3341.08
+      "turnover_yi": 3341.18
     },
     {
       "code": "000688",
@@ -46,8 +46,8 @@
     }
   ],
   "turnover": {
-    "total_yi": 12976.03,
-    "delta_yi": -3306.67,
+    "total_yi": 12976.13,
+    "delta_yi": -3306.57,
     "prev_yi": 16282.7
   },
   "breadth": {
@@ -125,53 +125,7 @@
       "tag": "领涨·长虹美菱"
     }
   ],
-  "cold_sectors": [
-    {
-      "code": "BK1424",
-      "name": "氟化工",
-      "board_kind": "industry",
-      "pct_chg": -6.74,
-      "lead_name": "巍华新材",
-      "lead_code": "603310",
-      "tag": "领跌"
-    },
-    {
-      "code": "BK1432",
-      "name": "氮肥",
-      "board_kind": "industry",
-      "pct_chg": -5.73,
-      "lead_name": "华鲁恒升",
-      "lead_code": "600426",
-      "tag": "领跌"
-    },
-    {
-      "code": "BK1616",
-      "name": "白银",
-      "board_kind": "industry",
-      "pct_chg": -5.21,
-      "lead_name": "湖南白银",
-      "lead_code": "002716",
-      "tag": "领跌"
-    },
-    {
-      "code": "BK1416",
-      "name": "粘胶",
-      "board_kind": "industry",
-      "pct_chg": -4.92,
-      "lead_name": "ST海龙",
-      "lead_code": "000677",
-      "tag": "领跌"
-    },
-    {
-      "code": "BK1420",
-      "name": "其他化学原料",
-      "board_kind": "industry",
-      "pct_chg": -4.68,
-      "lead_name": "华尔泰",
-      "lead_code": "001217",
-      "tag": "领跌"
-    }
-  ],
+  "cold_sectors": [],
   "concept_sectors": {
     "hot": [],
     "cold": []

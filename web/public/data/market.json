@@ -1,68 +1,26 @@
 {
-  "trade_date": "2026-12-07",
+  "trade_date": "2026-12-08",
   "phase": "退潮期",
   "phase_level": "freeze",
   "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
-  "index_axis": "弱",
+  "index_axis": "未知",
   "sentiment_axis": "弱",
-  "quadrant": "双弱退潮",
+  "quadrant": "未知",
   "temp_state": "降温退潮",
   "risk_gate": {
     "posture": "守势",
     "headline": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
     "triggers": [
       "系统退潮",
-      "核按钮蔓延",
-      "昨涨停集体大面"
+      "核按钮蔓延"
     ]
   },
   "weight_support_alert": null,
-  "indices": [
-    {
-      "code": "000001",
-      "name": "上证指数",
-      "close": 3600.62,
-      "pct_chg": -0.5,
-      "chg": -18.07,
-      "turnover_yi": 7332.21
-    },
-    {
-      "code": "399001",
-      "name": "深证成指",
-      "close": 10599.24,
-      "pct_chg": -0.95,
-      "chg": -101.82,
-      "turnover_yi": 8410.99
-    },
-    {
-      "code": "399006",
-      "name": "创业板指",
-      "close": 2301.07,
-      "pct_chg": -2.25,
-      "chg": -53.02,
-      "turnover_yi": 3820.0
-    },
-    {
-      "code": "000688",
-      "name": "科创50",
-      "close": 1328.37,
-      "pct_chg": -2.4,
-      "chg": -32.71,
-      "turnover_yi": 1021.08
-    },
-    {
-      "code": "899050",
-      "name": "北证50",
-      "close": 795.82,
-      "pct_chg": -4.02,
-      "chg": -33.3,
-      "turnover_yi": 109.21
-    }
-  ],
+  "indices": [],
   "turnover": {
-    "total_yi": 15743.2,
-    "delta_yi": -4489.4,
-    "prev_yi": 20232.6
+    "total_yi": 0.0,
+    "delta_yi": -15743.2,
+    "prev_yi": 15743.2
   },
   "breadth": {
     "up": 1560,
@@ -314,13 +272,13 @@
   },
   "prev_zt_perf": {
     "sample_count": 37,
-    "coverage": 1.0,
-    "red_rate": 0.622,
-    "avg_pct_chg": 1.66,
-    "first_board_avg_pct": 1.15,
-    "multi_board_avg_pct": 3.01,
-    "big_loss_count": 10,
-    "limit_down_count": 4
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
+    "limit_down_count": 0
   },
   "limit_down_breakdown": {
     "core_retreat": 6,

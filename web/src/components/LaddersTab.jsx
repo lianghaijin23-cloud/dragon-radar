@@ -82,7 +82,9 @@ function LadderStockRow({
   onToggleWatchlist,
   onOpenKline,
 }) {
-  const abnormalLevel = isAbnormalRisk(st.abnormal_risk, st.abnormal_10d_pct);
+  const move10d = toNumber(st.abnormal_10d_pct);
+  const headroom = toNumber(st.abnormal_10d_headroom) ?? (move10d === null ? null : 100 - move10d);
+  const abnormalLevel = isAbnormalRisk(st.abnormal_risk, move10d);
   const starred = st.code ? isWatchlisted?.(st.code) : false;
   const anchorInfo = getAnchorType(st.code);
 
@@ -219,6 +221,12 @@ function LadderStockRow({
             <AlertTriangle className="w-3 h-3" />
           </span>
         )}
+        {move10d !== null && boards >= 2 && (
+          <span className="shrink-0 tabular-nums text-[9px] text-amber-300/80">
+            {st.abnormal_basis !== 'kline_real' ? '估' : ''}10日{formatPct(move10d, 0)} · 距红线{formatPct(headroom, 0)}
+          </span>
+        )}
+        {isBrokenActive && (st.verify_gate || ['主动绕异动', '卡异动'].includes(st.watch_type)) && <span className="basis-full truncate text-[9px] text-slate-500">仅观察·需竞价+承接+助攻三重验证</span>}
       </div>
     </div>
   );
@@ -231,6 +239,8 @@ export function LaddersTab({
   isWatchlisted,
   onToggleWatchlist,
   onOpenKline,
+  themeEtfs,
+  liveQuotes = {},
 }) {
   // Default: 按主线板块 + ALL Level-1 themes COLLAPSED + 含688锚点 ON + 含首板 ON
   const [groupMode, setGroupMode] = useState('sector');
@@ -622,6 +632,16 @@ export function LaddersTab({
                 {/* Level-2 Sub-Chains (上游 → 中游 → 下游) */}
                 {expanded && (
                   <div>
+                    {(themeEtfs?.themes?.[secGrp.sector] || []).length > 0 && (
+                      <div className="flex items-center gap-1.5 overflow-x-auto border-b border-white/[0.04] bg-[#0e1422] px-3.5 py-1.5">
+                        <span className="shrink-0 text-[9px] text-slate-500">平替ETF</span>
+                        {(themeEtfs.themes[secGrp.sector] || []).map((etf) => {
+                          const q = liveQuotes[etf.code];
+                          const pct = q?.pctChg ?? q?.pct_chg;
+                          return <button key={etf.code} type="button" onClick={() => onOpenKline?.({ code: etf.code, name: etf.name, board_type: 'ETF', close: q?.price, pct_chg: pct, source: '主线平替ETF' })} className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[10px] text-slate-300">{etf.name} <span className={getChgTextClass(pct)}>{pct == null ? '--' : formatPct(pct)}</span></button>;
+                        })}
+                      </div>
+                    )}
                     {secGrp.subChains.map((sc) => (
                       <div key={sc.name}>
                         <div className="px-3.5 py-1.5 bg-[#0e1422] border-y border-white/[0.04] flex items-center justify-between">

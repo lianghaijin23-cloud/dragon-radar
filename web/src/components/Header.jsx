@@ -72,7 +72,7 @@ export function Header({
               龙头雷达
             </h1>
             <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/25 shrink-0">
-              战法3.0
+              战法4.0
             </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap mt-1">

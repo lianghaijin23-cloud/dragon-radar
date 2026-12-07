@@ -27,7 +27,7 @@ const GRADES = {
   C: 'bg-slate-700/60 text-slate-300',
 };
 
-const FOCUS_SIZE = 15;
+const FOCUS_SIZE = 10;
 const NET_COLUMN = 'w-[59px] shrink-0 text-right min-[375px]:w-[72px] min-[430px]:w-[82px]';
 const QUOTE_COLUMN = 'w-[60px] shrink-0 text-right min-[375px]:w-[76px] min-[430px]:w-[78px]';
 const ACTION_WIDTH = 'w-[54px] shrink-0';
@@ -127,9 +127,8 @@ function buildViews(rows) {
       b.focusScore - a.focusScore ||
       rankNetBuy(a, b)
     );
-  const sCount = ranked.filter((row) => row.grade === 'S').length;
   const focus = ranked.length
-    ? ranked.slice(0, Math.max(FOCUS_SIZE, sCount))
+    ? ranked.slice(0, FOCUS_SIZE)
     : rows.filter((row) => row.netBuy > 0).sort(rankNetBuy).slice(0, FOCUS_SIZE);
 
   return {
@@ -282,6 +281,7 @@ function StockRow({ row, quote, historical, expanded, onExpand, isWatchlisted, o
             </button>
           </div>
           {item.quant_warning && <div className="text-purple-300">量化席位集中，留意次日早盘波动</div>}
+          {item.expectation_calibration && <div className="flex items-center gap-2 text-slate-400"><span>{item.expectation_calibration}</span>{item.stricter_open_gate && <span className="rounded border border-amber-400/25 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-300">严控开盘承接</span>}</div>}
           <SeatTable title="买入前五" seats={asList(item.buy_seats)} buySide />
           <SeatTable title="卖出前五" seats={asList(item.sell_seats)} />
         </div>
@@ -443,6 +443,7 @@ export function LhbTab({
           </button>
         </div>
       </div>
+      <div className="px-1 text-[10px] leading-3 text-slate-500">盘面共识为主 · 席位作次日预期校准，开盘走弱即失效</div>
       {searchOpen && (
         <input
           autoFocus

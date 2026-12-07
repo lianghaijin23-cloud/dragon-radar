@@ -22,6 +22,11 @@ const ROLE_STYLES = {
     icon: null,
     priority: 4,
   },
+  主板伴生龙: {
+    cls: 'bg-orange-500/20 text-orange-200 border-orange-400/45 font-semibold',
+    icon: null,
+    priority: 0,
+  },
 };
 
 const WATCH_TYPE_STYLES = {

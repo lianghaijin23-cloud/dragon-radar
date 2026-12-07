@@ -128,6 +128,8 @@ def parse_tencent_quotes(text: str) -> Dict[str, Dict[str, Any]]:
             "name": name,
             "close": round(close, 3 if code.startswith("5") else 2),
             "pre_close": round(pre_close, 3 if code.startswith("5") else 2),
+            "quote_date": parts[30][:8] if parts[30][:8].isdigit() else None,
+            "quote_time": parts[30][8:14],
             "chg": round(chg, 3 if code.startswith("5") else 2),
             "pct_chg": round(pct_chg, 2),
             "turnover_yi": turnover_yi,
@@ -158,6 +160,8 @@ def parse_sina_quotes(text: str) -> Dict[str, Dict[str, Any]]:
             "name": name,
             "close": round(close, 3 if code.startswith("5") else 2),
             "pre_close": round(pre_close, 3 if code.startswith("5") else 2),
+            "quote_date": parts[30].replace("-", "") if len(parts) > 31 else None,
+            "quote_time": parts[31].replace(":", "") if len(parts) > 31 else None,
             "chg": round(chg, 3 if code.startswith("5") else 2),
             "pct_chg": round(pct_chg, 2),
             "turnover_yi": turnover_yi,
@@ -769,40 +773,64 @@ def fetch_lhb_datacenter_em(
 # ---------------------------------------------------------------------------
 
 
+def fetch_quotes(codes: List[str], source: str, is_index: bool = False) -> Dict[str, Dict[str, Any]]:
+    """Fetch one independent quote source in bounded batches."""
+    symbols = list(dict.fromkeys(to_full_symbol(code, is_index=is_index) for code in codes))
+    quotes: Dict[str, Dict[str, Any]] = {}
+    for offset in range(0, len(symbols), 80):
+        batch = ",".join(symbols[offset:offset + 80])
+        try:
+            if source == "tencent":
+                raw = _http_get_text(f"https://qt.gtimg.cn/q={batch}", timeout=8.0, encoding="gbk")
+                quotes.update(parse_tencent_quotes(raw))
+            elif source == "sina":
+                raw = _http_get_text(
+                    f"https://hq.sinajs.cn/list={batch}", timeout=8.0, encoding="gbk",
+                    headers={"Referer": "https://finance.sina.com.cn"},
+                )
+                quotes.update(parse_sina_quotes(raw))
+        except (OSError, ValueError):
+            continue
+    return quotes
+
+
 def fetch_quotes_fallback(
     codes: List[str],
     is_index: bool = True,
 ) -> Tuple[Dict[str, Dict[str, Any]], str]:
-    """Fetch quotes via Tencent qt.gtimg.cn (primary) -> Sina hq.sinajs.cn (fallback)."""
-    full_syms = [to_full_symbol(c, is_index=is_index) for c in codes]
-    sym_list = ",".join(full_syms)
-
-    try:
-        text = _http_get_text(
-            f"https://qt.gtimg.cn/q={sym_list}",
-            timeout=8.0,
-            encoding="gbk",
-        )
-        parsed = parse_tencent_quotes(text)
-        if parsed:
-            return parsed, "tencent"
-    except Exception:  # noqa: BLE001
-        pass
-
-    try:
-        text = _http_get_text(
-            f"https://hq.sinajs.cn/list={sym_list}",
-            headers={"Referer": "https://finance.sina.com.cn"},
-            timeout=8.0,
-            encoding="gbk",
-        )
-        parsed = parse_sina_quotes(text)
-        if parsed:
-            return parsed, "sina"
-    except Exception:  # noqa: BLE001
-        pass
-
+    """Fetch quotes via Tencent first, then Sina."""
+    for source in ("tencent", "sina"):
+        quotes = fetch_quotes(codes, source, is_index)
+        if quotes:
+            return quotes, source
     return {}, "none"
+
+
+def quotes_comparable(primary: Dict[str, Any], secondary: Optional[Dict[str, Any]]) -> bool:
+    """Require the same trading date and minute before comparing independent quotes."""
+    return bool(
+        secondary and primary.get("quote_date") and primary["quote_date"] == secondary.get("quote_date")
+        and primary.get("quote_time") and primary["quote_time"][:4] == (secondary.get("quote_time") or "")[:4]
+        and primary.get("close") and primary.get("pre_close")
+        and secondary.get("close") and secondary.get("pre_close")
+    )
+
+
+def quote_anomalies(quote: Dict[str, Any], secondary: Optional[Dict[str, Any]] = None) -> List[str]:
+    """Check pre-close arithmetic and compare quotes timestamped in the same minute."""
+    anomalies = []
+    close = quote.get("close")
+    pre_close = quote.get("pre_close")
+    pct = quote.get("pct_chg")
+    if close and pre_close and pct is not None:
+        difference = abs((close / pre_close - 1) * 100 - pct)
+        if difference > 0.5:
+            anomalies.append(f'{quote["code"]} 前收复算偏差 {difference:.2f} 个百分点')
+    if quotes_comparable(quote, secondary) and pct is not None and secondary["pct_chg"] is not None:
+        difference = abs(pct - secondary["pct_chg"])
+        if difference > 0.5:
+            anomalies.append(f'{quote["code"]} 双源涨跌幅偏差 {difference:.2f} 个百分点')
+    return anomalies
 
 
 def fetch_index_spot_akshare(ak: Any) -> Any:

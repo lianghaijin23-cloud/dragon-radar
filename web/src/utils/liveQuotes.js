@@ -1031,20 +1031,13 @@ function matchSeatInfo(seatName, seatsConfig) {
   }
 
   const seatsList = Array.isArray(seatsConfig?.seats) ? seatsConfig.seats : [];
-  for (let i = 0; i < seatsList.length; i += 1) {
-    const s = seatsList[i];
-    const kws = Array.isArray(s.patterns)
-      ? s.patterns
-      : Array.isArray(s.keywords)
-      ? s.keywords
-      : [];
-    if (kws.some((kw) => kw && raw.includes(kw))) {
-      return {
-        camp: s.camp || 'other',
-        alias: s.alias || raw.slice(0, 8),
-        color: s.color || '#94a3b8',
-      };
-    }
+  const matches = seatsList.flatMap((s) => {
+    const kws = Array.isArray(s.patterns) ? s.patterns : Array.isArray(s.keywords) ? s.keywords : [];
+    return kws.filter((kw) => kw && raw.includes(kw)).map((kw) => ({ length: kw.length, seat: s }));
+  }).sort((a, b) => b.length - a.length);
+  if (matches.length) {
+    const s = matches[0].seat;
+    return { camp: s.camp || 'other', sub_camp: s.sub_camp || s.camp || 'other', alias: s.alias || raw.slice(0, 8), color: s.color || '#94a3b8' };
   }
 
   if (raw.includes('拉萨')) {
@@ -1073,6 +1066,8 @@ function gradeLiveLhbItem(item, buySeats, sellSeats) {
   );
 
   const quantWarning = quantBuyCount >= 3;
+  const buyTotal = buySeats.reduce((sum, seat) => sum + (Number(seat.buy_wan) || 0), 0);
+  const buy1Dominance = buyTotal > 0 ? (Number(buySeats[0]?.buy_wan) || 0) / buyTotal : 0;
   const tags = [];
   const reasons = [];
 
@@ -1084,13 +1079,13 @@ function gradeLiveLhbItem(item, buySeats, sellSeats) {
 
   let grade = 'A';
   if (
-    item.net_buy_wan < 0 ||
     retailBuyCount >= 3 ||
     (instSellCount >= 2 && instBuyCount === 0) ||
-    (hitAndRunBuy && instBuyCount === 0 && !patternBuy)
+    (hitAndRunBuy && instBuyCount === 0 && !patternBuy) ||
+    (item.pct_chg <= liveLimitDownThreshold(item.code, item.name) && item.net_buy_wan < 0)
   ) {
     grade = 'C';
-    if (item.net_buy_wan < 0) reasons.push('龙虎榜整体净卖出');
+    if (item.pct_chg <= liveLimitDownThreshold(item.code, item.name) && item.net_buy_wan < 0) reasons.push('跌停板且龙虎榜整体净卖出');
     if (instSellCount >= 2 && instBuyCount === 0) reasons.push('机构借势派发');
     if (retailBuyCount >= 3) reasons.push('买榜拉萨散户主导');
     if (reasons.length === 0) reasons.push('短线筹码结构偏弱，谨慎追高');
@@ -1117,7 +1112,16 @@ function gradeLiveLhbItem(item, buySeats, sellSeats) {
     }
   }
 
-  return { grade, grade_reasons: reasons, quant_warning: quantWarning, tags };
+  const expectation_calibration = grade === 'S' ? '高溢价预期·防一致过热' : grade === 'A' ? '换手分歧预期·看开盘承接' : '防核按钮/派发·降预期';
+  return { grade, grade_reasons: reasons, quant_warning: quantWarning, tags, expectation_calibration, stricter_open_gate: Boolean(quantWarning || grade === 'C' || buy1Dominance >= 0.45) };
+}
+
+function liveLimitDownThreshold(code, name = '') {
+  if (String(name).trim().startsWith('ST') || String(name).trim().startsWith('*ST')) return -4.8;
+  const c = String(code || '').padStart(6, '0');
+  if (/^(300|301|688|689)/.test(c)) return -19.5;
+  if (/^(8|4|92)/.test(c)) return -29.5;
+  return -9.5;
 }
 
 /**
@@ -1260,12 +1264,7 @@ export async function fetchLiveEmLhb(
         });
 
       const isTradable =
-        !code.startsWith('688') &&
-        !code.startsWith('300') &&
-        !code.startsWith('301') &&
-        !code.startsWith('8') &&
-        !code.startsWith('4') &&
-        !code.startsWith('92');
+        /^(60|00)\d{4}$/.test(code);
 
       const baseItem = {
         code,

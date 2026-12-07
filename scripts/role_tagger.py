@@ -119,6 +119,11 @@ def _split_sector_concepts(sector: str) -> List[str]:
     return parts[:3]
 
 
+def is_one_word_limit_up(stock: Dict[str, Any]) -> bool:
+    seal = str(stock.get("first_seal_time") or "")
+    return stock.get("open_count") == 0 and len(seal) == 8 and "09:15:00" <= seal <= "09:26:00"
+
+
 class RoleTagger:
     """Enriches stocks with multi-attribute concepts/themes and dynamic roles."""
 
@@ -242,6 +247,57 @@ class RoleTagger:
                         if seal < cur_seal:
                             theme_earliest_seal[th] = (cur_b, seal)
 
+        by_theme: Dict[str, List[Tuple[int, Dict[str, Any]]]] = {}
+        for grp in ladders_groups:
+            for stock in grp.get("stocks", []):
+                for theme in stock.get("themes", []):
+                    by_theme.setdefault(theme, []).append((int(grp["boards"]), stock))
+
+        for stock in radar_688:
+            resolved = self.resolver.resolve(
+                code=stock["code"], name=stock.get("name", ""), sector=stock.get("sector", ""),
+            )
+            for field in ("concepts", "themes", "l1_theme", "l2_theme", "chain_position"):
+                stock[field] = resolved[field]
+            board_count = int(stock.get("boards", 1))
+            max_boards = max(max_boards, board_count)
+            for theme in stock["themes"]:
+                by_theme.setdefault(theme, []).append((board_count, stock))
+                if board_count > theme_max.get(theme, 0):
+                    theme_max[theme] = board_count
+                    theme_earliest_seal[theme] = (board_count, stock.get("first_seal_time") or "15:00:00")
+
+        companions = {}
+        for theme, entries in by_theme.items():
+            if theme in ("其他独立题材", "其他/独立题材"):
+                continue
+            ranked = sorted(entries, key=lambda entry: (
+                -entry[0], entry[1].get("first_seal_time") or "15:00:00",
+                -float(entry[1].get("turnover_yi") or 0),
+            ))
+            leader = ranked[0][1]
+            code = str(leader["code"])
+            restricted = code.startswith(("300", "301", "688", "689", "8", "4", "92"))
+            if not restricted and not is_one_word_limit_up(leader):
+                continue
+            eligible = [
+                (height, stock) for height, stock in ranked[1:]
+                if str(stock["code"]).startswith(("60", "00"))
+                and stock.get("tradable", True) and not is_one_word_limit_up(stock)
+            ]
+            if not eligible:
+                continue
+            _, stock = min(eligible, key=lambda entry: (
+                -entry[0], -float(entry[1].get("turnover_yi") or 0),
+                entry[1].get("first_seal_time") or "15:00:00",
+            ))
+            if restricted:
+                board = "30cm" if code.startswith(("8", "4", "92")) else "20cm"
+                reason = f"总龙在{board}受限，主板承接伴生"
+            else:
+                reason = "总龙一字买不进，主板换手伴生"
+            companions.setdefault(stock["code"], reason)
+
         for grp in ladders_groups:
             b = int(grp.get("boards", 1))
             for st in grp.get("stocks", []):
@@ -262,23 +318,18 @@ class RoleTagger:
                     is_broken=False,
                     sector=st.get("sector", ""),
                 )
+                if st["code"] in companions:
+                    st["roles"] = ["主板伴生龙"] + [role for role in st["roles"] if role != "跟风"][:1]
+                    st["companion_reason"] = companions[st["code"]]
 
         for st in radar_688:
-            res = self.resolver.resolve(code=st["code"], name=st.get("name", ""), sector=st.get("sector", ""))
-            st["concepts"] = res["concepts"]
-            st["themes"] = res["themes"]
-            st["l1_theme"] = res["l1_theme"]
-            st["l2_theme"] = res["l2_theme"]
-            st["chain_position"] = res["chain_position"]
-            st["board_text"] = "20cm首板" if float(st.get("pct_chg", 0.0)) >= 19.5 else "趋势"
+            boards = int(st.get("boards", 1 if float(st.get("pct_chg", 0)) >= 19.5 else 0))
+            anchor = "30cm" if str(st["code"]).startswith(("8", "4", "92")) else "20cm"
+            st["board_text"] = f"{anchor}{format_board_text(boards)}" if boards else "趋势"
             st["roles"] = self.assign_roles(
-                code=st["code"],
-                boards=1 if float(st.get("pct_chg", 0.0)) >= 19.5 else 0,
-                max_boards=max_boards,
-                theme_max_boards=2,
-                turnover_yi=float(st.get("turnover_yi", 0.0)),
-                is_broken=False,
-                sector=st.get("sector", ""),
+                code=st["code"], boards=boards, max_boards=max_boards,
+                theme_max_boards=max((theme_max.get(theme, boards) for theme in st["themes"]), default=boards),
+                turnover_yi=float(st.get("turnover_yi", 0.0)), sector=st.get("sector", ""),
             )
 
         for st in limit_down_list:

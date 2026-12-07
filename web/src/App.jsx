@@ -217,6 +217,8 @@ export default function App() {
                 <LaddersTab
                   ladders={data.ladders}
                   stockProfiles={data.stockProfiles}
+                  themeEtfs={data.themeEtfs}
+                  liveQuotes={liveQuotes}
                   onRetry={refresh}
                   isWatchlisted={isWatchlisted}
                   onToggleWatchlist={toggleWatchlist}

@@ -5,7 +5,6 @@ import {
   TrendingDown,
   BarChart3,
   Radio,
-  Compass,
   Star,
   Newspaper,
   ChevronRight,
@@ -50,7 +49,7 @@ export function MarketTab({
     );
   }
 
-  const phaseName = market.phase || market.sentiment_phase || '未知周期';
+  const phaseName = market.temp_state || market.phase || market.sentiment_phase || '未知';
   const phaseStyle = getPhaseStyle(market.phase_level, phaseName);
   const indices = Array.isArray(market.indices) ? market.indices : [];
   const turnoverObj = market.turnover || {};
@@ -58,7 +57,10 @@ export function MarketTab({
   const deltaYiRaw = turnoverObj.delta_yi ?? market.turnover_delta_yi;
   const prevYi = turnoverObj.prev_yi ?? market.prev_turnover_yi;
   const breadth = market.breadth || {};
-  const etfRadar = Array.isArray(market.etf_radar) ? market.etf_radar : [];
+  const etfRadar = Array.isArray(market.etf_radar) ? [...market.etf_radar] : [];
+  if (!etfRadar.some((etf) => etf.code === '512800')) {
+    etfRadar.push({ code: '512800', name: '银行ETF', role: '银行红利权重锚' });
+  }
   const sectorBoards = market.sector_boards || null;
   const hotSectors =
     sectorKind === 'concept' && Array.isArray(sectorBoards?.concept?.hot)
@@ -107,38 +109,15 @@ export function MarketTab({
   return (
     <div className="space-y-3">
       {/* 1. Sentiment Phase Hero Card */}
-      <section
-        className={`rounded-2xl bg-gradient-to-br ${phaseStyle.card} border p-4 shadow-lg`}
-      >
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
-              <Flame className={`w-3.5 h-3.5 ${phaseStyle.accent}`} />
-              <span>短线情绪周期</span>
-            </div>
-            <h2 className="text-xl font-extrabold tracking-tight text-slate-50 mt-1">
-              {phaseName}
-            </h2>
-          </div>
-          {market.phase_level && (
-            <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border shrink-0 ${phaseStyle.badge}`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${phaseStyle.dot}`} />
-              {market.phase_level}
-            </span>
-          )}
+      <section className={`rounded-xl bg-gradient-to-br ${phaseStyle.card} border px-3 py-2.5 shadow-lg`}>
+        <div className="flex items-center gap-1.5 min-w-0">
+          <Flame className={`h-3.5 w-3.5 shrink-0 ${phaseStyle.accent}`} />
+          <span className="text-sm font-extrabold text-slate-50 shrink-0">{phaseName}</span>
+          <span className="truncate rounded-full border border-white/10 bg-black/20 px-2 py-0.5 text-[10px] text-slate-300">{market.quadrant || '未知'}</span>
+          <span className="ml-auto shrink-0 rounded border border-amber-400/25 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-200">{market.risk_gate?.posture || '未知'}</span>
         </div>
-
-        {market.position_advice && (
-          <div className="mt-3 rounded-xl bg-[#0b0f19]/65 border border-white/[0.07] px-3 py-2.5 flex items-start gap-2">
-            <Compass className={`w-4 h-4 shrink-0 mt-0.5 ${phaseStyle.accent}`} />
-            <div className="text-xs leading-relaxed text-slate-200">
-              <span className="text-slate-400 font-medium mr-1">仓位建议：</span>
-              {market.position_advice}
-            </div>
-          </div>
-        )}
+        <div className="mt-1 truncate text-[11px] leading-4 text-slate-300">{market.risk_gate?.headline || market.position_advice || '等待有效情绪数据'}</div>
+        {market.weight_support_alert && <div className="mt-1 truncate rounded bg-amber-500/10 px-2 py-1 text-[10px] text-amber-300">沪深300/红利权重托举提示 · {market.weight_support_alert}</div>}
       </section>
 
       {/* 2. 5-Index Cards */}
@@ -298,6 +277,20 @@ export function MarketTab({
         </div>
       </section>
 
+      <section className="grid grid-cols-2 gap-2">
+        <div className="rounded-xl border border-white/[0.06] bg-[#111827] px-2.5 py-2">
+          <div className="text-[10px] font-semibold text-slate-400">分层晋级率</div>
+          <div className="mt-1 flex justify-between gap-1 text-[11px] tabular-nums text-slate-200">
+            {['1to2','2to3','3plus'].map((key, i) => <span key={key}>{['1→2','2→3','3→4+'][i]} <b>{market.promotion_tiers?.[key]?.rate == null ? '--' : `${market.promotion_tiers[key].rate}%`}</b></span>)}
+          </div>
+        </div>
+        <div className="rounded-xl border border-white/[0.06] bg-[#111827] px-2.5 py-2">
+          <div className="text-[10px] font-semibold text-slate-400">昨板溢价 · 跌停拆分</div>
+          <div className="mt-1 text-[10px] leading-4 tabular-nums text-slate-200">首板 {market.prev_zt_perf?.first_board_avg_pct == null ? '--' : formatPct(market.prev_zt_perf.first_board_avg_pct)} · 连板 {market.prev_zt_perf?.multi_board_avg_pct == null ? '--' : formatPct(market.prev_zt_perf.multi_board_avg_pct)} · 红盘 {market.prev_zt_perf?.red_rate == null ? '--' : `${(market.prev_zt_perf.red_rate * 100).toFixed(0)}%`} · 大面 {market.prev_zt_perf?.coverage > 0 ? market.prev_zt_perf.big_loss_count : '--'}</div>
+          <div className="truncate text-[9px] text-slate-500">高标退潮 {market.limit_down_breakdown?.core_retreat ?? '--'} · 事件/ST {market.limit_down_breakdown?.st_or_event ?? '--'}</div>
+        </div>
+      </section>
+
       {/* 5. ETF Radar */}
       {etfRadar.length > 0 && (
         <section className="rounded-2xl bg-[#111827] border border-white/[0.06] p-3.5">
@@ -308,7 +301,7 @@ export function MarketTab({
             </div>
             <span className="text-[10px] text-slate-500">点击看K线</span>
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-1.5">
             {etfRadar.map((etf, idx) => {
               const pct = toNumber(etf.pct_chg);
               const priceVal = etf.price ?? etf.close;

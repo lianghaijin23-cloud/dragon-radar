@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Dragon Radar — A-share 现代龙头战法 3.0 data fetcher & strategy analyzer.
+"""Dragon Radar — A-share 现代龙头战法 4.0 data fetcher & strategy analyzer.
 
 Usage:
-    python3 scripts/fetch_and_analyze.py --mode demo --out web/public/data
+    python3 scripts/fetch_and_analyze.py --mode demo --out /tmp/dragon-v40-check
     python3 scripts/fetch_and_analyze.py --mode auto --out web/public/data
     python3 scripts/fetch_and_analyze.py --mode live --out web/public/data
 """
@@ -33,6 +33,9 @@ from data_sources import (
     fetch_lhb_datacenter_em,
     fetch_news_multi,
     fetch_quotes_fallback,
+    fetch_quotes,
+    quote_anomalies,
+    quotes_comparable,
     fetch_sectors_em,
     fetch_sectors_sina,
 )
@@ -44,7 +47,11 @@ from seat_matcher import (
     SeatMatcher,
     classify_board,
     evaluate_abnormal_risk,
-    evaluate_sentiment,
+    evaluate_market_state,
+    calculate_promotion_tiers,
+    calculate_prev_zt_perf,
+    classify_limit_down_breakdown,
+    calculate_abnormal_moves,
 )
 
 T = TypeVar("T")
@@ -61,6 +68,7 @@ TARGET_INDICES = [
 TARGET_ETFS = [
     ("588000", "科创50ETF", "硬科技风向标"),
     ("510300", "沪深300ETF", "权重大盘锚"),
+    ("512800", "银行ETF", "银行红利权重锚"),
 ]
 
 ETF_CODES = {code for code, _, _ in TARGET_ETFS}
@@ -209,11 +217,11 @@ def fetch_live_market(
     zb_count: Optional[int] = None,
     promotion_rate: Optional[float] = None,
     prev_market: Optional[Dict[str, Any]] = None,
+    ladder_stats: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Optional[Dict[str, Any]], str, str]:
     """Fetch indices, breadth, turnover, ETF radar, and hot/cold sectors with multi-source failover."""
     indices: List[Dict[str, Any]] = []
     etf_radar: List[Dict[str, Any]] = []
-    sh_pct = 0.0
     total_turnover_yi = 0.0
     indices_source = "none"
 
@@ -221,8 +229,16 @@ def fetch_live_market(
     #    -> Fallback 1: Sina hq.sinajs.cn -> Fallback 2: ak.index_zh_spot_em
     all_quote_codes = [c for c, _ in TARGET_INDICES] + [c for c, _, _ in TARGET_ETFS]
     quotes, q_src = fetch_quotes_fallback(all_quote_codes, is_index=True)
+    if ladder_stats is not None:
+        quotes = {code: quote for code, quote in quotes.items() if quote.get("quote_date") == trade_date_ymd}
+        secondary = fetch_quotes(all_quote_codes, "sina" if q_src == "tencent" else "tencent", is_index=True) if quotes else {}
+        ladder_stats["indices_cross_checked"] = all(
+            code in quotes and quotes_comparable(quotes[code], secondary.get(code)) for code, _ in TARGET_INDICES
+        )
     if quotes:
         indices_source = q_src
+        for code, quote in quotes.items():
+            warnings.extend(quote_anomalies(quote, secondary.get(code) if ladder_stats is not None else None))
         for code, default_name in TARGET_INDICES:
             q = quotes.get(code)
             if q:
@@ -236,8 +252,6 @@ def fetch_live_market(
                         "turnover_yi": q["turnover_yi"],
                     }
                 )
-                if code == "000001":
-                    sh_pct = q["pct_chg"]
                 if code in ("000001", "399001"):
                     total_turnover_yi += q["turnover_yi"]
         for code, default_name, role_prefix in TARGET_ETFS:
@@ -260,7 +274,7 @@ def fetch_live_market(
                     }
                 )
 
-    if not indices and ak is not None:
+    if not indices and ak is not None and trade_date_ymd == now_bj().strftime("%Y%m%d"):
         try:
             idx_df = retry_call(lambda: fetch_index_spot_akshare(ak), retries=1, label="indices_em")
             if idx_df is not None and not idx_df.empty:
@@ -283,8 +297,6 @@ def fetch_live_market(
                                 "turnover_yi": amt_yi,
                             }
                         )
-                        if code == "000001":
-                            sh_pct = pct
                         if code in ("000001", "399001"):
                             total_turnover_yi += amt_yi
                 if indices:
@@ -295,7 +307,7 @@ def fetch_live_market(
     # 2. A-share breadth: lightweight 2-index EM endpoint FIRST, fallback to heavy a_spot_em
     up, down, flat, _ = fetch_em_breadth()
     spot_turnover_yi = 0.0
-    if up + down + flat == 0 and ak is not None:
+    if up + down + flat == 0 and ak is not None and trade_date_ymd == now_bj().strftime("%Y%m%d"):
         try:
             spot_df = retry_call(lambda: ak.stock_zh_a_spot_em(), retries=1, label="a_spot_em")
             pct_series = spot_df["涨跌幅"].apply(safe_float)
@@ -341,39 +353,47 @@ def fetch_live_market(
     if not prev_resolved and prev_market:
         prev_td = str(prev_market.get("trade_date") or "")
         prev_to = prev_market.get("turnover") or {}
-        if prev_td and prev_td != trade_date_iso and safe_float(prev_to.get("total_yi")) > 0:
+        if prev_td and prev_td < trade_date_iso and safe_float(prev_to.get("total_yi")) > 0:
             prev_turnover_yi = round(safe_float(prev_to.get("total_yi")), 2)
             turnover_delta_yi = round(total_turnover_yi - prev_turnover_yi, 2)
         elif prev_td == trade_date_iso and safe_float(prev_to.get("prev_yi")) > 0:
             prev_turnover_yi = round(safe_float(prev_to.get("prev_yi")), 2)
             turnover_delta_yi = round(total_turnover_yi - prev_turnover_yi, 2)
 
+    pools_available = zt_count is not None and dt_count is not None and zb_count is not None
     limit_up = zt_count if zt_count is not None else 0
     limit_down = dt_count if dt_count is not None else 0
     broken_boards = zb_count if zb_count is not None else 0
     seal_denom = limit_up + broken_boards
-    seal_rate = round((limit_up / seal_denom) * 100.0, 1) if seal_denom > 0 else 0.0
+    seal_rate = round((limit_up / seal_denom) * 100.0, 1) if pools_available and seal_denom > 0 else None
 
     breadth = {
         "up": up,
         "down": down,
         "flat": flat,
-        "limit_up": limit_up,
-        "limit_down": limit_down,
-        "broken_boards": broken_boards,
+        "limit_up": limit_up if zt_count is not None else None,
+        "limit_down": limit_down if dt_count is not None else None,
+        "broken_boards": broken_boards if zb_count is not None else None,
         "seal_rate": seal_rate,
-        "promotion_rate": round(promotion_rate or 0.0, 1),
+        "promotion_rate": round(promotion_rate, 1) if promotion_rate is not None else None,
     }
 
-    phase, phase_level, position_advice = evaluate_sentiment(
-        breadth=breadth,
-        turnover_yi=round(total_turnover_yi, 2),
-        turnover_delta_yi=turnover_delta_yi,
-        sh_pct_chg=sh_pct,
+    facts = ladder_stats or {}
+    market_state = evaluate_market_state(
+        breadth, indices, pools_available=pools_available,
+        promotion_tiers=facts.get("promotion_tiers"), prev_zt_perf=facts.get("prev_zt_perf"),
+        down_breakdown=facts.get("limit_down_breakdown"), max_boards=facts.get("max_boards"),
     )
+    state_names = {
+        "低温试探": ("冰点强分歧", "cold"), "升温": ("修复回暖", "warm"),
+        "高温加速": ("普涨高潮", "hot"), "过热分歧": ("强分歧", "neutral"),
+        "降温退潮": ("退潮期", "freeze"), "未知": ("未知", "neutral"),
+    }
+    phase, phase_level = state_names[market_state["temp_state"]]
+    position_advice = market_state["risk_gate"]["headline"]
 
     # 3. ETF Radar (if not already populated by Tencent/Sina fallback)
-    if not etf_radar and ak is not None:
+    if not etf_radar and ak is not None and trade_date_ymd == now_bj().strftime("%Y%m%d"):
         try:
             etf_df = retry_call(lambda: ak.fund_etf_spot_em(), retries=1, label="etf_spot_em")
             for code, default_name, role_prefix in TARGET_ETFS:
@@ -418,12 +438,27 @@ def fetch_live_market(
 
     hot_sectors, cold_sectors, concept_sectors, sectors_source = fetch_live_sectors(ak, warnings, top_n=5)
 
+    etf_moves = {etf["code"]: etf.get("pct_chg") for etf in etf_radar}
+    weight_sectors = [
+        sector for sector in hot_sectors + concept_sectors.get("hot", [])
+        if any(label in sector.get("name", "") for label in ("银行", "红利"))
+    ]
+    weight_alert = None
+    if (
+        market_state["index_axis"] == "强" and market_state["sentiment_axis"] in ("弱", "分歧")
+        and (etf_moves.get("510300") or 0) > 0
+        and ((etf_moves.get("512800") or 0) > 0 or any(x.get("pct_chg", 0) > 0 for x in weight_sectors))
+    ):
+        weight_alert = "沪深300及银行/红利相对走强，留意短线题材抽血风险"
+
     return (
         {
             "trade_date": trade_date_iso,
             "phase": phase,
             "phase_level": phase_level,
             "position_advice": position_advice,
+            **market_state,
+            "weight_support_alert": weight_alert,
             "indices": indices,
             "turnover": {
                 "total_yi": round(total_turnover_yi, 2),
@@ -454,6 +489,9 @@ def fetch_live_ladders(
         "dt_count": None,
         "zb_count": None,
         "promotion_rate": None,
+        "promotion_tiers": {k: {"hit": 0, "total": 0, "rate": None} for k in ("1to2", "2to3", "3plus", "overall")},
+        "prev_zt_perf": {"sample_count": 0, "coverage": None, "red_rate": None, "avg_pct_chg": None,
+                         "first_board_avg_pct": None, "multi_board_avg_pct": None, "big_loss_count": 0, "limit_down_count": 0},
     }
     if ak is None:
         return None, stats
@@ -476,7 +514,7 @@ def fetch_live_ladders(
     try:
         dt_df = retry_call(lambda: ak.stock_zt_pool_dtgc_em(date=trade_date_ymd), retries=1, label="dt_pool")
         stats["dt_count"] = int(len(dt_df))
-        for _, r in dt_df.head(15).iterrows():
+        for _, r in dt_df.iterrows():
             code = str(r.get("代码", "")).zfill(6)
             board_type, tradable = classify_board(code)
             sector = str(r.get("所属行业", ""))
@@ -498,7 +536,7 @@ def fetch_live_ladders(
     if zt_df is None:
         return None, stats
 
-    zt_codes = set(zt_df["代码"].astype(str).str.zfill(6).tolist())
+    zt_codes = {str(row["代码"]).zfill(6) for row in zt_df.to_dict("records")}
     prev_df = None
     try:
         prev_df = retry_call(
@@ -506,12 +544,25 @@ def fetch_live_ladders(
             retries=1,
             label="prev_zt_pool",
         )
-        if len(prev_df) > 0:
-            prev_codes = set(prev_df["代码"].astype(str).str.zfill(6).tolist())
-            promoted = len(zt_codes & prev_codes)
-            stats["promotion_rate"] = round((promoted / len(prev_codes)) * 100.0, 1)
-    except Exception:  # noqa: BLE001
-        pass
+        previous_rows = prev_df.to_dict("records")
+        today_heights = {
+            str(row["代码"]).zfill(6): safe_int(row.get("连板数"))
+            for row in zt_df.to_dict("records")
+        }
+        stats["promotion_tiers"] = calculate_promotion_tiers(previous_rows, today_heights)
+        stats["promotion_rate"] = stats["promotion_tiers"]["overall"]["rate"]
+        prev_codes = sorted({str(row["代码"]).zfill(6) for row in previous_rows})
+        cohort_quotes = fetch_quotes(prev_codes, "tencent")
+        valid_quotes = {
+            code: quote for code, quote in cohort_quotes.items()
+            if quote.get("quote_date") == trade_date_ymd and quote.get("close", 0) > 0
+            and quote.get("pre_close", 0) > 0
+        }
+        for quote in valid_quotes.values():
+            warnings.extend(quote_anomalies(quote))
+        stats["prev_zt_perf"] = calculate_prev_zt_perf(previous_rows, valid_quotes)
+    except Exception as exc:
+        warnings.append(f"昨涨停样本获取失败: {exc}")
 
     grouped: Dict[int, List[Dict[str, Any]]] = {}
     radar_688: List[Dict[str, Any]] = []
@@ -528,7 +579,7 @@ def fetch_live_ladders(
         first_seal = str(r.get("首次封板时间", ""))
         if len(first_seal) == 6 and first_seal.isdigit():
             first_seal = f"{first_seal[0:2]}:{first_seal[2:4]}:{first_seal[4:6]}"
-        open_count = safe_int(r.get("炸板次数"), 0)
+        open_count = safe_int(r.get("炸板次数"), -1)
         approx_10d = round(min(boards * (20.0 if board_type in ("创业板", "科创板") else 10.5), 160.0), 1)
         abnormal_risk = evaluate_abnormal_risk(approx_10d, boards)
 
@@ -539,10 +590,13 @@ def fetch_live_ladders(
                     "name": name,
                     "board_type": board_type,
                     "tradable": False,
+                    "boards": boards,
+                    "first_seal_time": first_seal,
+                    "open_count": open_count,
                     "pct_chg": pct_chg,
                     "turnover_yi": turnover_yi,
                     "sector": sector,
-                    "note": f"{boards}连板 · 无科创板权限仅作情绪风向标观察",
+                    "note": f"{boards}连板 · {board_type}情绪锚，仅观察",
                 }
             )
         else:
@@ -631,7 +685,8 @@ def fetch_live_ladders(
             q_map, _ = fetch_quotes_fallback(list(broken_candidates.keys())[:45], is_index=False)
             for c, item in broken_candidates.items():
                 q = q_map.get(c)
-                if q and q.get("close", 0) > 0:
+                if q and q.get("quote_date") == trade_date_ymd and q.get("close", 0) > 0:
+                    warnings.extend(quote_anomalies(q))
                     item["close"] = q["close"]
                     item["pct_chg"] = q["pct_chg"]
                     if q.get("turnover_yi", 0) > 0:
@@ -676,6 +731,8 @@ def fetch_live_ladders(
                 "sector": item["sector"],
                 "watch_type": wtype,
                 "note": note,
+                **({"verify_gate": "仅观察节点 · 需次日竞价+开盘承接+板块助攻三重验证"}
+                   if wtype in ("主动绕异动", "卡异动") else {}),
             }
         )
 
@@ -692,14 +749,43 @@ def fetch_live_ladders(
             enable_live_lookup=True,
         )
 
+    core_stocks = [stock for group in ladders_groups if group["boards"] >= 2 for stock in group["stocks"]]
+    core_stocks.extend(stock for stock in radar_688 if stock.get("boards", 0) >= 2)
+    core_stocks.extend(broken_watch)
+    core_codes = [stock["code"] for stock in core_stocks]
+    primary_core = fetch_quotes(core_codes, "tencent")
+    secondary_core = fetch_quotes(core_codes, "sina")
+    verified_core = set()
+    for code, quote in primary_core.items():
+        if quote.get("quote_date") != trade_date_ymd:
+            continue
+        second = secondary_core.get(code)
+        warnings.extend(quote_anomalies(quote, second))
+        if quotes_comparable(quote, second):
+            verified_core.add(code)
+    stats["core_quotes_cross_checked"] = verified_core == set(core_codes)
+
+    previous_codes = {str(row["代码"]).zfill(6) for row in prev_df.to_dict("records")} if prev_df is not None else set()
+    if tagger:
+        for item in dt_list:
+            item["high_profile_leader"] = bool(set(tagger.get_profile(item["code"])["base_roles"]) & {"情绪龙头", "板块龙头", "行业龙头"})
+
+    breakdown = classify_limit_down_breakdown(dt_list, previous_codes) if stats["dt_count"] is not None else None
+    stats["limit_down_breakdown"] = breakdown
+    stats["max_boards"] = max(max_boards, max((stock["boards"] for stock in radar_688), default=0))
+
+
     return (
         {
             "trade_date": trade_date_iso,
-            "max_boards": max_boards,
+            "max_boards": stats["max_boards"],
             "total_limit_up": int(len(zt_df)),
             "ladders": ladders_groups,
             "radar_688": radar_688,
             "limit_down_list": dt_list,
+            "limit_down_breakdown": breakdown,
+            "promotion_tiers": stats["promotion_tiers"],
+            "prev_zt_perf": stats["prev_zt_perf"],
             "broken_watch": broken_watch,
         },
         stats,
@@ -716,7 +802,7 @@ def fetch_live_lhb(
 ) -> Tuple[Optional[Dict[str, Any]], str]:
     """Fetch latest published LHB: Eastmoney DataCenter bulk API FIRST -> fallback akshare."""
     dc_data, dc_src = fetch_lhb_datacenter_em(matcher=matcher, max_items=max_items)
-    if dc_data is not None:
+    if dc_data is not None and dc_data.get("trade_date", "") <= trade_date_iso:
         return dc_data, dc_src
 
     if ak is None:
@@ -855,6 +941,18 @@ def collect_target_symbols(
         for etf in market_data.get("etf_radar", []):
             add(etf["code"], etf["name"], "ETF", is_etf=True)
 
+    if ladders_data:
+        for grp in ladders_data.get("ladders", []):
+            if grp.get("boards", 0) >= 2:
+                for st in grp.get("stocks", []):
+                    add(st["code"], st["name"], st.get("board_type", "主板"))
+        for st in ladders_data.get("radar_688", []):
+            if st.get("boards", 0) >= 2:
+                add(st["code"], st["name"], st.get("board_type", "科创板"))
+        for st in ladders_data.get("broken_watch", []):
+            add(st["code"], st["name"], st.get("board_type", "主板"))
+    required_codes = set(seen)
+
     if lhb_data:
         for item in lhb_data.get("items", []):
             add(item["code"], item["name"], item.get("board_type", "主板"))
@@ -870,7 +968,7 @@ def collect_target_symbols(
         for st in ladders_data.get("limit_down_list", []):
             add(st["code"], st["name"], st.get("board_type", "主板"))
 
-    return list(seen.values())[:max_symbols]
+    return list(seen.values())[:max(max_symbols, len(required_codes))]
 
 
 def fetch_live_klines(
@@ -903,6 +1001,7 @@ def fetch_live_klines(
             end_ymd=trade_date_ymd,
             days=days,
         )
+        bars = [bar for bar in bars if bar["date"] <= trade_date_iso]
         pre_close_intra, intraday_pts, i_src = fetch_intraday_multi(
             ak=ak,
             code=code,
@@ -951,6 +1050,24 @@ def fetch_live_klines(
         top_k_src,
         top_i_src,
     )
+
+
+def enrich_abnormal_moves(ladders: Dict[str, Any], kline_stocks: Dict[str, Any], trade_date: str) -> None:
+    """Apply rolling returns only when the closing bar matches the requested session."""
+    candidates = [
+        (stock, group["boards"])
+        for group in ladders.get("ladders", []) if group["boards"] >= 2
+        for stock in group.get("stocks", [])
+    ]
+    candidates.extend((stock, stock["boards"]) for stock in ladders.get("radar_688", []) if stock.get("boards", 0) >= 2)
+    candidates.extend((stock, stock.get("prev_boards", 1)) for stock in ladders.get("broken_watch", []))
+    for stock, boards in candidates:
+        bars = kline_stocks.get(stock["code"], {}).get("bars", [])
+        bars_by_date = {bar["date"]: bar["close"] for bar in bars if bar["date"] <= trade_date}
+        closes = [bars_by_date[date] for date in sorted(bars_by_date)] if trade_date in bars_by_date else []
+        moves = calculate_abnormal_moves(closes, boards, stock.get("board_type", "主板"))
+        stock.update(moves)
+        stock["abnormal_risk"] = evaluate_abnormal_risk(moves["abnormal_10d_pct"], boards, moves["abnormal_30d_pct"])
 
 
 def fetch_live_news(
@@ -1023,6 +1140,7 @@ def run_pipeline(
     """Execute the full fetch/analyze pipeline and write JSON outputs."""
     out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(seats_path, out_dir / "seats.json")
+    shutil.copy2(REPO_ROOT / "config" / "theme_etfs.json", out_dir / "theme_etfs.json")
     if profiles_path.exists():
         shutil.copy2(profiles_path, out_dir / "stock_profiles.json")
     matcher = SeatMatcher(config_path=seats_path)
@@ -1065,7 +1183,13 @@ def run_pipeline(
         zb_count=ladder_stats["zb_count"],
         promotion_rate=ladder_stats["promotion_rate"],
         prev_market=existing_market,
+        ladder_stats=ladder_stats,
     )
+    if market_data:
+        market_data["promotion_tiers"] = ladder_stats["promotion_tiers"]
+        market_data["prev_zt_perf"] = ladder_stats["prev_zt_perf"]
+        if ladders_data:
+            market_data["limit_down_breakdown"] = ladders_data.get("limit_down_breakdown")
     lhb_data, lhb_src = fetch_live_lhb(ak, trade_date_ymd, trade_date_iso, matcher, warnings)
     if lhb_data is not None:
         ladder_roles_map: Dict[str, List[str]] = {}
@@ -1084,6 +1208,9 @@ def run_pipeline(
     klines_data, klines_src, intraday_src = fetch_live_klines(
         ak, trade_date_ymd, trade_date_iso, target_symbols, warnings, days=120
     )
+
+    if ladders_data:
+        enrich_abnormal_moves(ladders_data, (klines_data or {}).get("stocks", {}), trade_date_iso)
 
     live_hits = sum(
         1 for x in (market_data, ladders_data, lhb_data, klines_data, news_data) if x is not None
@@ -1108,7 +1235,7 @@ def run_pipeline(
         return demo_fallback[name], "demo"
 
     m_out, m_state = resolve_section("market", market_data)
-    ld_out, _ = resolve_section("ladders", ladders_data)
+    ld_out, ld_state = resolve_section("ladders", ladders_data)
     lhb_out, lhb_state = resolve_section("lhb", lhb_data)
     kl_out, kl_state = resolve_section("klines", klines_data)
     nw_out, nw_state = resolve_section("news", news_data)
@@ -1128,11 +1255,27 @@ def run_pipeline(
         "lhb": lhb_src if lhb_state == "live" else lhb_state,
     }
 
+    section_states = {"market": m_state, "ladders": ld_state, "lhb": lhb_state, "klines": kl_state, "news": nw_state}
+    missing_modules = [name for name, state in section_states.items() if state != "live"]
+    missing_modules.extend(label for key, label in (
+        ("zt_count", "limit_up_pool"), ("dt_count", "limit_down_pool"), ("zb_count", "broken_board_pool"),
+    ) if ladder_stats[key] is None)
+    if ladder_stats["prev_zt_perf"]["coverage"] != 1:
+        missing_modules.append("prev_zt_quotes")
+    if not ladder_stats.get("indices_cross_checked"):
+        missing_modules.append("index_quote_cross_check")
+    if not ladder_stats.get("core_quotes_cross_checked"):
+        missing_modules.append("core_quote_cross_check")
+    anomalies = list(dict.fromkeys(warning for warning in warnings if "偏差" in warning))
+    quality_status = "degraded" if "demo" in section_states.values() else "partial" if missing_modules or anomalies else "ok"
+
     meta = {
         "updated_at": now_bj().isoformat(timespec="seconds"),
         "trade_date": trade_date_iso,
         "mode": determine_live_mode(),
         "source": "multi_source_live",
+        "strategy_version": "4.0",
+        "data_quality": {"status": quality_status, "missing_modules": missing_modules, "anomalies": anomalies},
         "sources_used": sources_used,
         "warnings": warnings,
     }
@@ -1168,6 +1311,8 @@ def _fallback_auto(out_dir: Path, matcher: SeatMatcher, warnings: List[str]) -> 
         "trade_date": (existing_meta or demo_dataset["meta"]).get("trade_date", "2026-12-01"),
         "mode": "demo" if not kept_existing else (existing_meta or {}).get("mode", "demo"),
         "source": "cached_fallback" if kept_existing else "demo_2026_12_01",
+        "strategy_version": "4.0",
+        "data_quality": {"status": "partial" if kept_existing else "degraded", "missing_modules": [], "anomalies": ["演示或缓存回退"]},
         "sources_used": {
             "indices": fb_label,
             "sectors": fb_label,

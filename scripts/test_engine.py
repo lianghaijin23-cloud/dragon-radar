@@ -29,8 +29,9 @@ from data_sources import (
     parse_tencent_minute,
     parse_tencent_quotes,
     to_full_symbol,
+    quote_anomalies,
 )
-from fetch_and_analyze import collect_target_symbols, fetch_live_market, run_pipeline
+from fetch_and_analyze import collect_target_symbols, enrich_abnormal_moves, fetch_live_market, run_pipeline
 from news_classifier import classify_news_item
 from role_tagger import DEFAULT_PROFILES_PATH, RoleTagger
 from seat_matcher import (
@@ -39,6 +40,12 @@ from seat_matcher import (
     classify_board,
     evaluate_abnormal_risk,
     evaluate_sentiment,
+    evaluate_market_state,
+    calculate_promotion_tiers,
+    calculate_prev_zt_perf,
+    classify_limit_down_breakdown,
+    calculate_abnormal_moves,
+    limit_down_threshold,
 )
 
 
@@ -46,6 +53,24 @@ class TestSeatMatcher(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.matcher = SeatMatcher(config_path=DEFAULT_SEATS_PATH)
+
+    def test_longest_keyword_match_and_sub_camp_preserved(self) -> None:
+        matcher = SeatMatcher(seats_config={"camps": [], "seats": [
+            {"keywords": ["国泰海通"], "camp": "generic", "sub_camp": "generic", "alias": "短匹配"},
+            {"keywords": ["国泰海通证券股份有限公司上海江苏路"], "camp": "specific", "sub_camp": "jingling", "alias": "长匹配"},
+        ]})
+        self.assertEqual(matcher.match_seat("国泰海通证券股份有限公司上海江苏路营业部")["alias"], "长匹配")
+        self.assertEqual(matcher.enrich_seats([{"name": "国泰海通证券股份有限公司上海江苏路", "buy_wan": 1}])[0]["sub_camp"], "jingling")
+
+    def test_board_aware_limit_down_grade_threshold(self) -> None:
+        self.assertEqual(limit_down_threshold("300001"), -19.5)
+        self.assertEqual(limit_down_threshold("600001", "*ST测试"), -4.8)
+        regular = self.matcher.grade_lhb_item("600001", "普通股", -9.3, 10, 1, [], [], net_buy_wan_override=-1)
+        growth_limit = self.matcher.grade_lhb_item("300001", "创业板股", -19.6, 10, 1, [], [], net_buy_wan_override=-1)
+        self.assertEqual(regular["grade"], "A")
+        self.assertEqual(growth_limit["grade"], "C")
+        self.assertEqual(growth_limit["expectation_calibration"], "防核按钮/派发·降预期")
+        self.assertTrue(growth_limit["stricter_open_gate"])
 
     def test_gtht_renaming_and_classic_seats(self) -> None:
         self.assertEqual(
@@ -689,6 +714,120 @@ class TestDemoAndSchema(unittest.TestCase):
             # news.json
             self.assertGreaterEqual(len(news["items"]), 10)
             self.assertEqual({i["region"] for i in news["items"]}, {"domestic", "international"})
+
+
+class TestStrategy40Modules(unittest.TestCase):
+    def test_four_quadrants_and_missing_pool_unknown(self) -> None:
+        indices = [{"code": "000001", "pct_chg": 1.0}]
+        state = evaluate_market_state({"up": 4000, "down": 1000, "limit_up": 70, "limit_down": 3, "broken_boards": 10, "seal_rate": 80}, indices)
+        self.assertEqual((state["index_axis"], state["sentiment_axis"], state["quadrant"]), ("强", "强", "双强共振"))
+        for index_pct, breadth, expected in [
+            (1.0, {"up": 1000, "down": 4000, "limit_up": 20, "limit_down": 20, "broken_boards": 30, "seal_rate": 40}, "指数涨情绪弱·权重托举"),
+            (-1.0, {"up": 4000, "down": 1000, "limit_up": 70, "limit_down": 3, "broken_boards": 10, "seal_rate": 80}, "指数弱情绪强·题材抱团"),
+            (-1.0, {"up": 1000, "down": 4000, "limit_up": 20, "limit_down": 20, "broken_boards": 30, "seal_rate": 40}, "双弱退潮"),
+        ]:
+            result = evaluate_market_state(breadth, [{"code": "000001", "pct_chg": index_pct}])
+            self.assertEqual(result["quadrant"], expected)
+        self.assertEqual(evaluate_market_state({}, [], pools_available=False)["temp_state"], "未知")
+
+    def test_risk_gate_and_five_state(self) -> None:
+        risk = evaluate_market_state({"up": 500, "down": 4500, "limit_up": 10, "limit_down": 35, "broken_boards": 50, "seal_rate": 30}, [{"code": "000001", "pct_chg": -2}])
+        self.assertEqual(risk["temp_state"], "降温退潮")
+        self.assertEqual(risk["risk_gate"]["posture"], "守势")
+        self.assertIn("系统退潮", risk["risk_gate"]["triggers"])
+
+    def test_remaining_temperature_states_and_reentry_evidence(self) -> None:
+        base = {"up": 4000, "down": 800, "limit_up": 75, "limit_down": 3, "broken_boards": 15, "seal_rate": 83}
+        indices = [{"code": "000001", "pct_chg": 1}]
+        cases = [
+            ({"limit_up": 30}, "低温试探", "试探"),
+            ({}, "升温", "试探"),
+            ({"limit_up": 110}, "高温加速", "试探"),
+            ({"limit_down": 12}, "过热分歧", "减仓防分歧"),
+        ]
+        for changes, temperature, posture in cases:
+            with self.subTest(temperature=temperature):
+                state = evaluate_market_state({**base, **changes}, indices)
+                self.assertEqual(state["temp_state"], temperature)
+                self.assertEqual(state["risk_gate"]["posture"], posture)
+        state = evaluate_market_state(
+            base, indices, promotion_tiers={"overall": {"rate": 30}}, max_boards=4,
+            prev_zt_perf={"coverage": 1, "avg_pct_chg": 2, "sample_count": 20},
+        )
+        self.assertEqual(state["risk_gate"]["posture"], "进攻")
+
+    def test_pre_close_and_same_minute_quote_discrepancies(self) -> None:
+        primary = {"code": "600001", "close": 10.2, "pre_close": 10, "pct_chg": 4,
+                   "quote_date": "20261207", "quote_time": "101014"}
+        secondary = {**primary, "pct_chg": 2, "quote_time": "101041"}
+        anomalies = quote_anomalies(primary, secondary)
+        self.assertEqual(len(anomalies), 2)
+        self.assertIn("前收复算", anomalies[0])
+        self.assertIn("双源", anomalies[1])
+        self.assertEqual(len(quote_anomalies(primary, {**secondary, "quote_time": "101101"})), 1)
+
+    def test_rolling_enrichment_excludes_future_and_marks_missing_bars(self) -> None:
+        stock = {"code": "600001"}
+        broken = {"code": "600002", "prev_boards": 3}
+        bars = [{"date": f"2026-11-{i:02}", "close": 100 + i} for i in range(1, 22)]
+        bars.append({"date": "2026-11-30", "close": 999})
+        ladders = {"ladders": [{"boards": 2, "stocks": [stock]}], "broken_watch": [broken]}
+        enrich_abnormal_moves(ladders, {"600001": {"bars": bars}}, "2026-11-21")
+        self.assertEqual(stock["abnormal_10d_pct"], round((121 / 111 - 1) * 100, 1))
+        self.assertIsNone(stock["abnormal_30d_pct"])
+        self.assertEqual(broken["abnormal_basis"], "board_approx")
+
+    def test_tiered_promotion_zero_denominator_is_null(self) -> None:
+        result = calculate_promotion_tiers([{"代码": "000001", "昨日连板数": 1}, {"代码": "000002", "昨日连板数": 2}], {"000001": 2, "000002": 2})
+        self.assertEqual(result["1to2"], {"hit": 1, "total": 1, "rate": 100.0})
+        self.assertIsNone(result["3plus"]["rate"])
+        self.assertEqual(result["overall"]["rate"], 50.0)
+
+    def test_previous_limit_up_performance_and_down_breakdown(self) -> None:
+        cohort = [{"代码": "600001", "名称": "甲", "昨日连板数": 1}, {"代码": "300001", "名称": "乙", "昨日连板数": 2}]
+        perf = calculate_prev_zt_perf(cohort, {"600001": {"pct_chg": -6}, "300001": {"pct_chg": -19.8}})
+        self.assertEqual(perf["sample_count"], 2)
+        self.assertEqual(perf["big_loss_count"], 2)
+        self.assertEqual(perf["limit_down_count"], 1)
+        items = [{"code": "600001", "name": "甲"}, {"code": "600002", "name": "*ST乙"}, {"code": "600003", "name": "丙"}]
+        self.assertEqual(classify_limit_down_breakdown(items, {"600001"}), {"core_retreat": 1, "st_or_event": 1, "independent": 1})
+        self.assertEqual([x["down_source"] for x in items], ["高标退潮", "ST/事件", "独立补跌"])
+
+    def test_real_rolling_abnormal_moves(self) -> None:
+        closes = [100.0] * 31
+        closes[-11] = 50
+        closes[-31] = 25
+        moves = calculate_abnormal_moves(closes, boards=3)
+        self.assertEqual(moves["abnormal_basis"], "kline_real")
+        self.assertEqual(moves["abnormal_10d_pct"], 100.0)
+        self.assertEqual(moves["abnormal_30d_pct"], 300.0)
+        self.assertEqual(moves["abnormal_10d_headroom"], 0.0)
+        approx = calculate_abnormal_moves([], boards=3)
+        self.assertEqual(approx["abnormal_basis"], "board_approx")
+
+    def test_companion_role_for_restricted_theme_leader(self) -> None:
+        tagger = RoleTagger()
+        tagger.resolver.config["stocks"].update({
+            "688001": {"name": "受限锚", "theme_l1": ["半导体与国产替代"], "theme_l2": ["芯片"], "concepts": ["芯片"]},
+            "600001": {"name": "主板核心", "theme_l1": ["半导体与国产替代"], "theme_l2": ["芯片"], "concepts": ["芯片"]},
+        })
+        groups = [{"boards": 2, "stocks": [{"code": "600001", "name": "主板核心", "sector": "半导体", "turnover_yi": 30, "first_seal_time": "10:00:00", "open_count": 1}]}]
+        anchors = [{"code": "688001", "name": "受限锚", "sector": "半导体", "boards": 3}]
+        tagger.enrich_ladders(groups, anchors, [], [], enable_live_lookup=False)
+        self.assertIn("主板伴生龙", groups[0]["stocks"][0]["roles"])
+        self.assertIn("20cm受限", groups[0]["stocks"][0]["companion_reason"])
+
+
+    def test_one_word_leader_marks_only_best_available_companion(self) -> None:
+        tagger = RoleTagger()
+        leader = {"code": "609991", "sector": "半导体", "first_seal_time": "09:26:00", "open_count": 0}
+        weaker = {"code": "609992", "sector": "半导体", "first_seal_time": "09:28:00", "open_count": 0, "turnover_yi": 8}
+        core = {"code": "609993", "sector": "半导体", "first_seal_time": "10:10:00", "open_count": 1, "turnover_yi": 30}
+        tagger.enrich_ladders([{"boards": 5, "stocks": [leader]}, {"boards": 3, "stocks": [weaker, core]}], [], [], [])
+        self.assertEqual(core["roles"][0], "主板伴生龙")
+        self.assertIn("一字", core["companion_reason"])
+        self.assertNotIn("companion_reason", leader)
+        self.assertNotIn("companion_reason", weaker)
 
 
 if __name__ == "__main__":

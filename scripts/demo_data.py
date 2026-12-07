@@ -11,6 +11,8 @@ from role_tagger import DEFAULT_PROFILES_PATH, RoleTagger
 from seat_matcher import (
     SeatMatcher,
     classify_board,
+    calculate_abnormal_moves,
+    classify_limit_down_breakdown,
     evaluate_abnormal_risk,
     evaluate_sentiment,
 )
@@ -405,6 +407,14 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "phase": phase,
         "phase_level": phase_level,
         "position_advice": position_advice,
+        "index_axis": "弱",
+        "sentiment_axis": "分歧",
+        "quadrant": "未知",
+        "temp_state": "过热分歧",
+        "risk_gate": {"posture": "减仓防分歧", "headline": "演示数据：高位分歧加大，收缩风险预算并验证开盘承接", "triggers": []},
+        "weight_support_alert": None,
+        "promotion_tiers": {"1to2": {"hit": 12, "total": 42, "rate": 28.6}, "2to3": {"hit": 5, "total": 16, "rate": 31.2}, "3plus": {"hit": 2, "total": 5, "rate": 40.0}, "overall": {"hit": 19, "total": 63, "rate": 30.2}},
+        "prev_zt_perf": {"sample_count": 63, "coverage": 1.0, "red_rate": 0.63, "avg_pct_chg": 2.14, "first_board_avg_pct": 1.72, "multi_board_avg_pct": 3.08, "big_loss_count": 4, "limit_down_count": 1},
         "indices": [
             {
                 "code": "000001",
@@ -470,6 +480,7 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
                 "turnover_yi": 64.15,
                 "role": "权重大盘锚 · 缩量回踩均线，无恐慌性抛压",
             },
+            {"code": "512800", "name": "银行ETF", "price": 1.312, "pct_chg": 0.22, "turnover_yi": 12.3, "role": "银行红利权重锚"},
         ],
         "hot_sectors": [
             {"name": "CPO/光模块", "pct_chg": 3.82, "tag": "9涨停 · 领涨 光迅科技"},
@@ -511,6 +522,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             "first_seal_time": first_seal_time,
             "open_count": open_count,
             "abnormal_10d_pct": abnormal_10d_pct,
+            "abnormal_10d_headroom": round(100.0 - abnormal_10d_pct, 1),
+            "abnormal_basis": "board_approx",
             "abnormal_risk": abnormal_risk,
             "risk_note": risk_note,
         }
@@ -661,6 +674,7 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             "sector": "人形机器人/工业母机",
             "watch_type": "主动绕异动",
             "note": "4连板后主动控幅收小红盘绕开10日严重异动红线，盯紧次日弱转强",
+            "verify_gate": "仅观察节点 · 需次日竞价+开盘承接+板块助攻三重验证",
         },
         {
             "code": "000636",
@@ -729,6 +743,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
     tagger = RoleTagger(config_path=DEFAULT_PROFILES_PATH)
     tagger.enrich_ladders(ladders_groups, radar_688, limit_down_list, broken_watch)
 
+    market["limit_down_breakdown"] = classify_limit_down_breakdown(limit_down_list, {"002242"})
+
     ladders = {
         "trade_date": trade_date,
         "max_boards": 5,
@@ -736,6 +752,9 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "ladders": ladders_groups,
         "radar_688": radar_688,
         "limit_down_list": limit_down_list,
+        "limit_down_breakdown": market["limit_down_breakdown"],
+        "promotion_tiers": market["promotion_tiers"],
+        "prev_zt_perf": market["prev_zt_perf"],
         "broken_watch": broken_watch,
     }
 
@@ -1091,6 +1110,17 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
             "bars": bars,
         }
 
+    rolling_candidates = [
+        (stock, group["boards"]) for group in ladders_groups if group["boards"] >= 2
+        for stock in group["stocks"]
+    ]
+    rolling_candidates.extend((stock, stock["prev_boards"]) for stock in broken_watch)
+    for stock, boards in rolling_candidates:
+        bars = kline_stocks[stock["code"]]["bars"]
+        moves = calculate_abnormal_moves([bar["close"] for bar in bars], boards, stock["board_type"])
+        stock.update(moves)
+        stock["abnormal_risk"] = evaluate_abnormal_risk(moves["abnormal_10d_pct"], boards, moves["abnormal_30d_pct"])
+
     klines = {
         "trade_date": trade_date,
         "stocks": kline_stocks,
@@ -1104,6 +1134,8 @@ def build_demo_dataset(matcher: SeatMatcher) -> Dict[str, Any]:
         "trade_date": trade_date,
         "mode": "demo",
         "source": "demo_2026_12_01",
+        "strategy_version": "4.0",
+        "data_quality": {"status": "degraded", "missing_modules": [], "anomalies": ["演示数据，不构成实时盘面证据"]},
         "sources_used": {
             "indices": "demo",
             "sectors": "demo",

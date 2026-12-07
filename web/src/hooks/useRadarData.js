@@ -20,6 +20,7 @@ const ENDPOINTS = {
   klines: './data/klines.json',
   news: './data/news.json',
   stockProfiles: './data/stock_profiles.json',
+  themeEtfs: './data/theme_etfs.json',
 };
 
 const WATCHLIST_STORAGE_KEY = 'dragon_radar_watchlist_v1';
@@ -116,18 +117,21 @@ function applyLiveOverlay(baseData, quotesBySym) {
       }
     }
 
-    const nextEtfRadar = Array.isArray(nextMarket.etf_radar)
-      ? nextMarket.etf_radar.map((etf) => {
-          const q = getStockQuote(etf.code);
-          if (!q) return etf;
-          return {
-            ...etf,
-            price: q.price,
-            close: q.price,
-            pct_chg: q.pctChg ?? etf.pct_chg,
-          };
-        })
-      : nextMarket.etf_radar;
+    const nextEtfRadar = (Array.isArray(nextMarket.etf_radar) ? nextMarket.etf_radar : []).map((etf) => {
+      const q = getStockQuote(etf.code);
+      if (!q) return etf;
+      return { ...etf, price: q.price, close: q.price, pct_chg: q.pctChg ?? etf.pct_chg };
+    });
+    if (!nextEtfRadar.some((etf) => etf.code === '512800')) {
+      const quote = getStockQuote('512800');
+      nextEtfRadar.push({
+        code: '512800',
+        name: '银行ETF',
+        price: quote?.price,
+        pct_chg: quote?.pctChg,
+        role: '银行红利权重锚',
+      });
+    }
 
     nextMarket = {
       ...nextMarket,
@@ -249,6 +253,7 @@ export function useRadarData() {
     klines: null,
     news: null,
     stockProfiles: null,
+    themeEtfs: null,
   });
   const [liveQuotes, setLiveQuotes] = useState({});
   const [isLiveOverlay, setIsLiveOverlay] = useState(false);
@@ -306,6 +311,7 @@ export function useRadarData() {
       klines: nextData.klines ?? prev.klines,
       news: nextData.news ?? prev.news,
       stockProfiles: nextData.stockProfiles ?? prev.stockProfiles,
+      themeEtfs: nextData.themeEtfs ?? prev.themeEtfs,
     }));
     setErrors(nextErrors);
     setLastFetchedAt(new Date());
@@ -323,6 +329,11 @@ export function useRadarData() {
       'sh588000',
       'sh510300',
     ];
+    const themeEtfs = nextData.themeEtfs?.themes || {};
+    Object.values(themeEtfs).flat().forEach((etf) => {
+      if (etf?.code) symbols.push(toTencentSymbol(etf.code, false));
+    });
+    symbols.push(toTencentSymbol('512800', false));
 
     if (Array.isArray(nextData.market?.indices)) {
       nextData.market.indices.forEach((idx) => {
@@ -473,6 +484,7 @@ export function useRadarData() {
         klines: nextData.klines ?? prev.klines,
         news: nextData.news ?? prev.news,
         stockProfiles: nextData.stockProfiles ?? prev.stockProfiles,
+        themeEtfs: nextData.themeEtfs ?? prev.themeEtfs,
       };
       let next = hasLiveQuotes
         ? applyLiveOverlay(combined, mergedQuotesBySym).merged

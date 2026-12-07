@@ -1,8 +1,177 @@
 {
-  "updated_at": "2026-12-08 04:14:50",
+  "updated_at": "2026-12-08 04:39:53",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-08 04:38",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "沙特首都利雅得传出爆炸声",
+      "summary": "当地时间7日晚，沙特首都利雅得传出爆炸声。此前，当地居民收到经由手机程序发布的防空警报。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-08 04:34",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "民调显示，民众对特朗普经济施政的认可度由 11 月的 25% 升至 27%。",
+      "summary": "民调显示，民众对特朗普经济施政的认可度由 11 月的 25% 升至 27%。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-08 04:34",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "民调：特朗普支持率稳定在 32%，连续第五次该调查维持这一水平。",
+      "summary": "民调：特朗普支持率稳定在 32%，连续第五次该调查维持这一水平。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-08 04:32",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "联合国机构：也门粮食危机加剧 8月初以来近40万人流离失所",
+      "summary": "当地时间12月7日，联合国人道主义事务协调厅发布警告称，也门粮食安全形势持续恶化。世界粮食计划署数据显示，政府控制区粮食消费状况已连续第七个月恶化，10月近四分之三家庭无法满足最低食品需求。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "消费/家电"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-08 04:31",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "沙特民防部门就利雅得地区潜在危险发布警报。",
+      "summary": "沙特民防部门就利雅得地区潜在危险发布警报。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-08 04:27",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗外长阿拉格齐：伊朗的信息很明确，我们不想要战争。在谈判中途两次遭到攻击后，我们希望达成一项确...",
+      "summary": "伊朗外长阿拉格齐：伊朗的信息很明确，我们不想要战争。在谈判中途两次遭到攻击后，我们希望达成一项确保真正和平的协议。我们也比以往任何时候都更准备好强硬反击。桌上已有一份方案，公平且合理。是时候作出决定了。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-08 04:21",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "挪威议会批准预算报告，在最后一刻避免危机。",
+      "summary": "挪威议会批准预算报告，在最后一刻避免危机。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-08 04:20",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "加拿大总理卡尼表示，加拿大对与巴西达成双边贸易协议或与南方共同市场达成协议都有兴趣。",
+      "summary": "加拿大总理卡尼表示，加拿大对与巴西达成双边贸易协议或与南方共同市场达成协议都有兴趣。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-08 04:19",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：特朗普政府批准实施面向联邦雇员的保密协议（NDA）。",
+      "summary": "市场消息：特朗普政府批准实施面向联邦雇员的保密协议（NDA）。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-08 04:17",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "加拿大总理卡尼表示，可能需要采取更多措施来支持国内汽车产业。",
+      "summary": "加拿大总理卡尼表示，可能需要采取更多措施来支持国内汽车产业。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-08 04:17",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "特朗普：肯尼迪中心建设即将启动。",
+      "summary": "特朗普：肯尼迪中心建设即将启动。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-08 04:16",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "摩根大通宣布旗下 ETF 现金分红方案。",
+      "summary": "摩根大通宣布旗下 ETF 现金分红方案。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-08 04:15",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "bullish",
+      "title": "欧洲议会经济与货币事务委员会投票支持德科斯出任欧洲央行行长",
+      "summary": "当地时间12月7日，欧洲议会经济与货币事务委员会发表声明称，该委员会当天投票支持现任国际清算银行总经理、西班牙央行前行长巴勃罗·埃尔南德斯·德科斯出任下一任欧洲中央银行行长。根据声明内容，委员会当天以41票赞成、1票反对、4票弃权的投票结果，支持欧盟理事会关于任命德科斯的提议。该提议将提交欧洲议会12月全体会议进行投票表决。德科斯1971年出生于西班牙首都马",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n14",
       "time": "2026-12-08 04:14",
       "region": "international",
       "importance": "normal",
@@ -15,7 +184,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n15",
       "time": "2026-12-08 04:13",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +197,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n16",
       "time": "2026-12-08 04:09",
       "region": "international",
       "importance": "high",
@@ -41,7 +210,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n17",
       "time": "2026-12-08 04:08",
       "region": "domestic",
       "importance": "normal",
@@ -54,7 +223,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n18",
       "time": "2026-12-08 04:08",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +236,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n19",
       "time": "2026-12-08 04:07",
       "region": "domestic",
       "importance": "normal",
@@ -80,7 +249,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n20",
       "time": "2026-12-08 04:06",
       "region": "domestic",
       "importance": "high",
@@ -93,7 +262,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n21",
       "time": "2026-12-08 04:01",
       "region": "international",
       "importance": "high",
@@ -106,7 +275,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n22",
       "time": "2026-12-08 04:01",
       "region": "international",
       "importance": "high",
@@ -119,7 +288,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n23",
       "time": "2026-12-08 04:00",
       "region": "international",
       "importance": "high",
@@ -132,7 +301,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n24",
       "time": "2026-12-08 04:00",
       "region": "international",
       "importance": "normal",
@@ -146,33 +315,7 @@
       ]
     },
     {
-      "id": "n12",
-      "time": "2026-12-08 03:59",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "伊朗外交部：周一，伊朗外长阿拉格齐与俄罗斯外长拉夫罗夫通电话，双方就双边关系和国际形势交换意见。",
-      "summary": "伊朗外交部：周一，伊朗外长阿拉格齐与俄罗斯外长拉夫罗夫通电话，双方就双边关系和国际形势交换意见。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-08 03:58",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "伊朗称三艘油轮在霍尔木兹海峡附近触雷起火",
-      "summary": "当地时间7日晚，伊朗伊斯兰革命卫队海军表示，过去一小时内，有三艘油轮在霍尔木兹海峡海域触雷爆炸并起火。据了解，其中一艘油轮在霍尔木兹海峡以东触雷，另外两艘则在霍尔木兹海峡盖奈姆岛以西海域触雷。伊朗伊斯兰革命卫队海军称， 这三艘油轮当时正试图在美军战斗机的空中掩护下，经由一条“非法且未经授权”的南部航线穿越霍尔木兹海峡。（央视新闻）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n14",
+      "id": "n25",
       "time": "2026-12-08 03:58",
       "region": "international",
       "importance": "normal",
@@ -182,152 +325,6 @@
       "source": "新浪财经",
       "sectors": [
         "华为算力"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-08 03:50",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "布伦特原油期货结算价为每桶89.89美元，下跌1.74美元，跌幅1.9%。",
-      "summary": "布伦特原油期货结算价为每桶89.89美元，下跌1.74美元，跌幅1.9%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-08 03:49",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "诺华加拿大公司与泛加拿大药品联盟达成协议，推动瑞博西尼片（PRKISQALI®）面向符合条件的早...",
-      "summary": "诺华加拿大公司与泛加拿大药品联盟达成协议，推动瑞博西尼片（PRKISQALI®）面向符合条件的早期乳腺癌患者纳入公共医保报销范围。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-08 03:48",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "巴西基准股指Bovespa下跌超过1%。",
-      "summary": "巴西基准股指Bovespa下跌超过1%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-08 03:45",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "惠誉表示，财务韧性支撑美国地方政府中性展望。",
-      "summary": "惠誉表示，财务韧性支撑美国地方政府中性展望。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-08 03:40",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "泽连斯基称英国将再向乌提供“风暴阴影”巡航导弹",
-      "summary": "乌克兰总统泽连斯基7日晚在社交媒体发文称，当天他在英国伦敦与英国首相伯纳姆举行会晤，英国决定再向乌方提供一批“风暴阴影”巡航导弹。泽连斯基称，双方还讨论了冬季援助方案、前线局势以及旨在结束战争的外交工作。他强调，在和平谈判桌上，乌方需要一个强大的欧洲。加强乌防空能力，并对俄施压才是推动和平进程、发挥外交作用的最佳途径。泽连斯基说，他与伯纳姆详细讨论了对俄施压",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-08 03:33",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "WTI原油日内跌2%，现报81.48美元/桶。",
-      "summary": "WTI原油日内跌2%，现报81.48美元/桶。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-08 03:31",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "WTI 1月原油期货收报81.59美元/桶。NYMEX 1月天然气期货收报3.4770美元/百万...",
-      "summary": "WTI 1月原油期货收报81.59美元/桶。NYMEX 1月天然气期货收报3.4770美元/百万英热单位。NYMEX 1月汽油期货收报2.4385美元/加仑，NYMEX 1月取暖油期货收报3.3659美元/加仑。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-08 03:22",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "巴西财政部长杜里甘：我们将对免税证券征收相当于5%所得税的IOF税。",
-      "summary": "巴西财政部长杜里甘：我们将对免税证券征收相当于5%所得税的IOF税。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-08 03:22",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "巴西财政部长杜里甘：我们一直在说，市场上免税证券存在监管扭曲，这影响了财政部的债务展期。",
-      "summary": "巴西财政部长杜里甘：我们一直在说，市场上免税证券存在监管扭曲，这影响了财政部的债务展期。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-08 03:16",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "bullish",
-      "title": "尼日利亚第三季度航空燃油出口收入翻倍有余",
-      "summary": "官方数据显示，受今年实现满负荷生产的丹格特炼油厂（Dangote petroleum refinery）推动，尼日利亚第三季度航空燃油出口收入较2025年同期翻倍有余，达到2.62万亿奈拉（约合 19.3 亿美元）。得益于美伊战争导致的中东油气供应受阻，这座非洲最大的炼油厂从中受益。尼日利亚国家统计局（National Bureau of Statistic",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-08 03:15",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "巴西候任财政部长特拉布科：不应将这些措施视为万灵药。在巴西总统卢拉的指导下，总能采取其他措施。我...",
-      "summary": "巴西候任财政部长特拉布科：不应将这些措施视为万灵药。在巴西总统卢拉的指导下，总能采取其他措施。我们相信未来几年将能够实现稳定且成本更低的债务。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
       ]
     }
   ]

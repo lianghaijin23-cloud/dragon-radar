@@ -60,193 +60,61 @@
   ],
   "hot_sectors": [
     {
-      "code": "BK1568",
-      "name": "人力资源服务",
-      "board_kind": "industry",
-      "pct_chg": 6.58,
-      "lead_name": "科锐国际",
-      "lead_code": "300662",
-      "tag": "领涨·科锐国际"
+      "name": "家具行业",
+      "pct_chg": 4.03,
+      "tag": "领涨·友邦吊顶"
     },
     {
-      "code": "BK1575",
-      "name": "白酒Ⅲ",
-      "board_kind": "industry",
-      "pct_chg": 4.22,
-      "lead_name": "金徽酒",
-      "lead_code": "603919",
-      "tag": "领涨·金徽酒"
+      "name": "酿酒行业",
+      "pct_chg": 2.59,
+      "tag": "领涨·古越龙山"
     },
     {
-      "code": "BK1277",
-      "name": "白酒Ⅱ",
-      "board_kind": "industry",
-      "pct_chg": 4.22,
-      "lead_name": "金徽酒",
-      "lead_code": "603919",
-      "tag": "领涨·金徽酒"
-    },
-    {
-      "code": "BK1499",
-      "name": "医美服务",
-      "board_kind": "industry",
-      "pct_chg": 4.09,
-      "lead_name": "朗姿股份",
-      "lead_code": "002612",
-      "tag": "领涨·朗姿股份"
-    },
-    {
-      "code": "BK1559",
-      "name": "餐饮",
-      "board_kind": "industry",
-      "pct_chg": 3.79,
-      "lead_name": "西安饮食",
-      "lead_code": "000721",
+      "name": "酒店旅游",
+      "pct_chg": 2.14,
       "tag": "领涨·西安饮食"
+    },
+    {
+      "name": "食品行业",
+      "pct_chg": 2.09,
+      "tag": "领涨·百润股份"
+    },
+    {
+      "name": "商业百货",
+      "pct_chg": 1.4,
+      "tag": "领涨·中央商场"
     }
   ],
   "cold_sectors": [
     {
-      "code": "BK1556",
-      "name": "教育运营及其他",
-      "board_kind": "industry",
-      "pct_chg": -8.51,
-      "lead_name": "ST豆神",
-      "lead_code": "300010",
+      "name": "飞机制造",
+      "pct_chg": -5.14,
       "tag": "领跌"
     },
     {
-      "code": "BK1296",
-      "name": "视频媒体",
-      "board_kind": "industry",
-      "pct_chg": -7.36,
-      "lead_name": "芒果超媒",
-      "lead_code": "300413",
+      "name": "纺织机械",
+      "pct_chg": -4.84,
       "tag": "领跌"
     },
     {
-      "code": "BK1334",
-      "name": "光学元件",
-      "board_kind": "industry",
-      "pct_chg": -6.19,
-      "lead_name": "光智科技",
-      "lead_code": "300489",
+      "name": "次新股",
+      "pct_chg": -3.82,
       "tag": "领跌"
     },
     {
-      "code": "BK1427",
-      "name": "民爆制品",
-      "board_kind": "industry",
-      "pct_chg": -6.12,
-      "lead_name": "广东宏大",
-      "lead_code": "002683",
+      "name": "开发区",
+      "pct_chg": -3.38,
       "tag": "领跌"
     },
     {
-      "code": "BK1039",
-      "name": "电子化学品Ⅱ",
-      "board_kind": "industry",
-      "pct_chg": -5.39,
-      "lead_name": "濮阳惠成",
-      "lead_code": "300481",
+      "name": "电子器件",
+      "pct_chg": -3.36,
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [
-      {
-        "code": "BK0477",
-        "name": "酿酒概念",
-        "board_kind": "concept",
-        "pct_chg": 3.6,
-        "lead_name": "会稽山",
-        "lead_code": "601579",
-        "tag": "领涨·会稽山"
-      },
-      {
-        "code": "BK0896",
-        "name": "白酒",
-        "board_kind": "concept",
-        "pct_chg": 2.48,
-        "lead_name": "会稽山",
-        "lead_code": "601579",
-        "tag": "领涨·会稽山"
-      },
-      {
-        "code": "BK1711",
-        "name": "消费风格",
-        "board_kind": "concept",
-        "pct_chg": 2.29,
-        "lead_name": "百润股份",
-        "lead_code": "002568",
-        "tag": "领涨·百润股份"
-      },
-      {
-        "code": "BK1675",
-        "name": "历史新高",
-        "board_kind": "concept",
-        "pct_chg": 2.23,
-        "lead_name": "北特科技",
-        "lead_code": "603009",
-        "tag": "领涨·北特科技"
-      },
-      {
-        "code": "BK1026",
-        "name": "调味品概念",
-        "board_kind": "concept",
-        "pct_chg": 2.22,
-        "lead_name": "华宝股份",
-        "lead_code": "300741",
-        "tag": "领涨·华宝股份"
-      }
-    ],
-    "cold": [
-      {
-        "code": "BK0884",
-        "name": "光刻机",
-        "board_kind": "concept",
-        "pct_chg": -6.35,
-        "lead_name": "中科飞测",
-        "lead_code": "688361",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK0480",
-        "name": "航天航空",
-        "board_kind": "concept",
-        "pct_chg": -4.79,
-        "lead_name": "立航科技",
-        "lead_code": "603261",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK0994",
-        "name": "空间站概念",
-        "board_kind": "concept",
-        "pct_chg": -4.7,
-        "lead_name": "热威股份",
-        "lead_code": "603075",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1753",
-        "name": "光刻胶",
-        "board_kind": "concept",
-        "pct_chg": -4.6,
-        "lead_name": "华软科技",
-        "lead_code": "002453",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK0901",
-        "name": "3D摄像头",
-        "board_kind": "concept",
-        "pct_chg": -4.59,
-        "lead_name": "欧菲光",
-        "lead_code": "002456",
-        "tag": "领跌"
-      }
-    ]
+    "hot": [],
+    "cold": []
   },
   "promotion_tiers": {
     "1to2": {

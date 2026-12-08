@@ -1,8 +1,177 @@
 {
-  "updated_at": "2026-12-09 03:05:35",
+  "updated_at": "2026-12-09 03:27:07",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-09 03:24",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "贝莱德首席财务官：公司无需“完美市场”即可实现溢价有机基础费用增长。",
+      "summary": "贝莱德首席财务官：公司无需“完美市场”即可实现溢价有机基础费用增长。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-09 03:23",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国白宫通讯联络办公室主任史蒂文·张：已决定新年初离开白宫，进入私营部门，专注外部项目。",
+      "summary": "美国白宫通讯联络办公室主任史蒂文·张：已决定新年初离开白宫，进入私营部门，专注外部项目。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-09 03:20",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "加拿大银行在现金管理债券回购操作中购回10亿加元债券。",
+      "summary": "加拿大银行在现金管理债券回购操作中购回10亿加元债券。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-09 03:20",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "黎总统签署法令将涉真主党爆炸物案移交司法委员会",
+      "summary": "黎巴嫩总统奥恩8日签署法令，决定将涉及黎真主党的爆炸物运输案移交司法委员会审理。面对真主党支持者持续举行的抗议活动，奥恩表示不会撤回该决定。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-09 03:18",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bearish",
+      "title": "花旗集团将甲骨文目标价从每股330.00美元下调至270.00美元，维持对甲骨文的买入评级。",
+      "summary": "花旗集团将甲骨文目标价从每股330.00美元下调至270.00美元，维持对甲骨文的买入评级。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-09 03:17",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗与埃及两国外长举行电话会谈。",
+      "summary": "伊朗与埃及两国外长举行电话会谈。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-09 03:17",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗与埃及两国外长举行电话会谈",
+      "summary": "伊朗外长阿拉格齐与埃及外长巴德尔·阿卜杜勒阿提周二举行电话会谈。双方讨论了中东局势发展，包括被占领巴勒斯坦领土和黎巴嫩的情况，以及通过外交、磋商和交换意见缓解地区紧张局势的途径。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-09 03:16",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "德国总理默茨：仍认为德国需要加快经济改革。",
+      "summary": "德国总理默茨：仍认为德国需要加快经济改革。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-09 03:14",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "激进投资者Ananym敦促Sotera Health进行更多股票回购。",
+      "summary": "激进投资者Ananym敦促Sotera Health进行更多股票回购。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-09 03:12",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "特朗普将在佛罗里达停留23天，创下其总统任期在该州最长连续驻留纪录",
+      "summary": "据美国政府官员透露，特朗普将于周六离开白宫，前往其私人俱乐部海湖庄园，计划三周多之后才返回华盛顿。此次23天的佛罗里达之行，将是他就任总统以来在该州连续停留时间最长的一次。下周初，特朗普将在迈阿密地区他名下的高尔夫度假村主持为期两天的G20领导人峰会。他计划安排各国领导人驱车约70英里前往棕榈滩，赴海湖庄园出席晚宴。美国政府官员表示，总统预计要到次年1月初才",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-09 03:10",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "德国总理默茨：德国“拥有稳定的民主制度”。",
+      "summary": "德国总理默茨：德国“拥有稳定的民主制度”。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-09 03:08",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "声明显示：匈牙利帕克斯核电站因4号反应堆意外维修，将输出功率降低160兆瓦。",
+      "summary": "声明显示：匈牙利帕克斯核电站因4号反应堆意外维修，将输出功率降低160兆瓦。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-09 03:06",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国国会预算办公室（CBO）估算，美国11月预算赤字为1840亿美元。",
+      "summary": "美国国会预算办公室（CBO）估算，美国11月预算赤字为1840亿美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n14",
       "time": "2026-12-09 03:03",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +184,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n15",
       "time": "2026-12-09 03:03",
       "region": "international",
       "importance": "normal",
@@ -28,7 +197,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n16",
       "time": "2026-12-09 03:02",
       "region": "international",
       "importance": "normal",
@@ -41,7 +210,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n17",
       "time": "2026-12-09 03:01",
       "region": "international",
       "importance": "normal",
@@ -54,7 +223,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n18",
       "time": "2026-12-09 03:00",
       "region": "domestic",
       "importance": "normal",
@@ -67,20 +236,7 @@
       ]
     },
     {
-      "id": "n6",
-      "time": "2026-12-09 02:57",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "谷歌公司向Google Meet的Notes、Transcripts新增17种语言。",
-      "summary": "谷歌公司向Google Meet的Notes、Transcripts新增17种语言。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n7",
+      "id": "n19",
       "time": "2026-12-09 02:53",
       "region": "international",
       "importance": "high",
@@ -93,20 +249,7 @@
       ]
     },
     {
-      "id": "n8",
-      "time": "2026-12-09 02:48",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国副总统万斯将在G20峰会前向商界领袖发表讲话。",
-      "summary": "美国副总统万斯将在G20峰会前向商界领袖发表讲话。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n9",
+      "id": "n20",
       "time": "2026-12-09 02:44",
       "region": "international",
       "importance": "high",
@@ -119,7 +262,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n21",
       "time": "2026-12-09 02:38",
       "region": "domestic",
       "importance": "normal",
@@ -132,7 +275,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n22",
       "time": "2026-12-09 02:38",
       "region": "international",
       "importance": "high",
@@ -145,7 +288,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n23",
       "time": "2026-12-09 02:37",
       "region": "domestic",
       "importance": "normal",
@@ -158,7 +301,7 @@
       ]
     },
     {
-      "id": "n13",
+      "id": "n24",
       "time": "2026-12-09 02:34",
       "region": "domestic",
       "importance": "high",
@@ -171,34 +314,7 @@
       ]
     },
     {
-      "id": "n14",
-      "time": "2026-12-09 02:30",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "上期所原油期货夜盘收涨0.07%，报577.80元人民币/桶。沪金夜盘收涨0.09%，沪银收涨0...",
-      "summary": "上期所原油期货夜盘收涨0.07%，报577.80元人民币/桶。沪金夜盘收涨0.09%，沪银收涨0.24%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-09 02:27",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "美国众议院共和党公布临时拨款方案 未纳入民主党要求的伊朗战争限制",
-      "summary": "美国众议院共和党人周二公布一项临时拨款方案，以避免迫在眉睫的政府停摆，但方案未纳入民主党议员关于限制对伊军事行动的条款。目前尚不清楚参议院民主党人是否会支持这项支出方案，不过一些重要民主党人已表示，他们迫切希望避免在假日季节发生政府停摆。民主党参议员Tim Kaine表示，截至周二上午，民主党议员仍在直接与白宫谈判，讨论对伊朗战争施加限制。一个关键问题是，这",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
+      "id": "n25",
       "time": "2026-12-09 02:16",
       "region": "international",
       "importance": "high",
@@ -208,123 +324,6 @@
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-09 02:14",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "市场消息： lululemon 将退出鞋类业务，实施战略调整。",
-      "summary": "市场消息： lululemon 将退出鞋类业务，实施战略调整。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-09 02:11",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "World Labs：Atlas 3D世界模型技术细节对外披露，模型即将开源",
-      "summary": "World Labs创始人李飞飞： 我们倾尽全力打造出 Atlas——World Labs 这款用于生成与重建 3D 世界的世界模型。如今，我们十分兴奋地向所有人公开 Atlas 的深度技术细节！ 更令人振奋的是，我们宣布 Atlas 很快将会开源。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-09 02:09",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "也门胡塞武装威胁袭击沙特利雅得王国中心大厦",
-      "summary": "也门胡塞武装8日威胁袭击沙特首都利雅得的地标建筑王国中心大厦。胡塞武装军事发言人叶海亚·萨雷亚当天通过该组织控制的马西拉电视台发表声明，警告相关人员撤离王国中心大厦，并称该建筑已成为胡塞武装的“合法打击目标”。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-09 02:02",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财政部拍卖390亿美元10年期国债，得标利率4.977%（11月10日报5.02%），投标倍...",
-      "summary": "美国财政部拍卖390亿美元10年期国债，得标利率4.977%（11月10日报5.02%），投标倍数2.64（前次为2.46）。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-09 02:01",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Anthropic：扩大对Opus 5.5、Fable 5.2和Mythos 5.2的安全防护措...",
-      "summary": "Anthropic：扩大对Opus 5.5、Fable 5.2和Mythos 5.2的安全防护措施。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-09 02:00",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "北约秘书长吕特就俄罗斯巡航导弹坠入波兰一事表示，目前尚不清楚是否为蓄意行为，相关评估仍在进行中。",
-      "summary": "北约秘书长吕特就俄罗斯巡航导弹坠入波兰一事表示，目前尚不清楚是否为蓄意行为，相关评估仍在进行中。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-09 02:00",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "北约秘书长吕特：俄罗斯提出的将北约边界回退至1997年的方案“不可接受”。",
-      "summary": "北约秘书长吕特：俄罗斯提出的将北约边界回退至1997年的方案“不可接受”。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-09 01:53",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "伊朗称两艘油轮在霍尔木兹海峡以东发生爆炸",
-      "summary": "伊朗伊斯兰革命卫队海军当地时间12月8日晚表示，在过去几个小时内，两艘油轮在霍尔木兹海峡以东海域触雷并发生爆炸和起火。这两艘油轮在美军战机的空中掩护和保护下，试图经由霍尔木兹海峡内一条未经授权的南部航线航行，途中触碰了水雷。目前船只被迫停航，滞留在该海域。伊朗伊斯兰革命卫队海军警告称，即便有外国军队提供保护，也不意味着船只可以无视伊朗警告。无论是军事护航，还",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-09 01:51",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "消费者情报研究公司对亚马逊购物者就人工智能展开调查，亚马逊购物者更倾向于使用ChatGPT和Ge...",
-      "summary": "消费者情报研究公司对亚马逊购物者就人工智能展开调查，亚马逊购物者更倾向于使用ChatGPT和Gemini获取AI帮助，而非Alexa。",
-      "source": "新浪财经",
-      "sectors": [
-        "消费/家电"
       ]
     }
   ]

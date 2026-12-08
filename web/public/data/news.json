@@ -1,8 +1,229 @@
 {
-  "updated_at": "2026-12-09 05:25:15",
+  "updated_at": "2026-12-09 05:58:42",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-09 05:58",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon首席执行官：削减SKU（库存）工作将于2027年春季启动。",
+      "summary": "Lululemon首席执行官：削减SKU（库存）工作将于2027年春季启动。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-09 05:56",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon首席财务官：将于3月公布三年期框架。",
+      "summary": "Lululemon首席财务官：将于3月公布三年期框架。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-09 05:53",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon首席财务官：预计2027年将是重置之年，增长将在之后到来。",
+      "summary": "Lululemon首席财务官：预计2027年将是重置之年，增长将在之后到来。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-09 05:51",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon首席财务官：2026财年中国地区营收预计将增长13%至15%。",
+      "summary": "Lululemon首席财务官：2026财年中国地区营收预计将增长13%至15%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-09 05:50",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon首席财务官：对于2026财年，预计北美市场营收将下滑10%出头，其中美国和加拿...",
+      "summary": "Lululemon首席财务官：对于2026财年，预计北美市场营收将下滑10%出头，其中美国和加拿大均处于该区间。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-09 05:48",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon首席财务官：预计第四季度中国市场营收将增长10%出头，其他地区持平。",
+      "summary": "Lululemon首席财务官：预计第四季度中国市场营收将增长10%出头，其他地区持平。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-09 05:47",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon首席财务官：预计第四季度北美市场营收将下降20%出头，其中美国和加拿大均处于该...",
+      "summary": "Lululemon首席财务官：预计第四季度北美市场营收将下降20%出头，其中美国和加拿大均处于该降幅区间。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-09 05:47",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "摩根大通宣布每股季度股息为1.65美元。",
+      "summary": "摩根大通宣布每股季度股息为1.65美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-09 05:46",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "沙特主权基金旗下Savvy Games和游戏公司EA（艺电）即将合并。交易完成后，艺电本身的公司...",
+      "summary": "沙特主权基金旗下Savvy Games和游戏公司EA（艺电）即将合并。交易完成后，艺电本身的公司治理架构不变。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-09 05:45",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon首席财务官：受紧身裤拖累，女式下装持续承压。",
+      "summary": "Lululemon首席财务官：受紧身裤拖累，女式下装持续承压。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-09 05:44",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Meta Platforms董事会自2026年12月3日起撤销对安德鲁·博斯沃思的高级管理人员认...",
+      "summary": "Meta Platforms董事会自2026年12月3日起撤销对安德鲁·博斯沃思的高级管理人员认定，博斯沃思继续担任Meta Platforms首席技术官。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-09 05:43",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon首席财务官：紧身裤业务趋势进一步恶化。",
+      "summary": "Lululemon首席财务官：紧身裤业务趋势进一步恶化。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-09 05:41",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "GameStop：第三季度净销售额为7.46亿美元，同比下降9.1%。",
+      "summary": "GameStop：第三季度净销售额为7.46亿美元，同比下降9.1%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-09 05:41",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Lululemon 首席财务官：黑色星期五前后美国市场表现偏弱。",
+      "summary": "Lululemon 首席财务官：黑色星期五前后美国市场表现偏弱。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-09 05:38",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国石油协会（API）数据显示，上周，美国API原油库存 +223.1万桶，之前一周 -119....",
+      "summary": "美国石油协会（API）数据显示，上周，美国API原油库存 +223.1万桶，之前一周 -119.1万桶。",
+      "source": "新浪财经",
+      "sectors": [
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-09 05:38",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "北约秘书长吕特：（就美国总统特朗普威胁从欧洲撤军一事）在我任期内，我深知预算谈判的艰难以及达成协...",
+      "summary": "北约秘书长吕特：（就美国总统特朗普威胁从欧洲撤军一事）在我任期内，我深知预算谈判的艰难以及达成协议的艰辛。但我也了解本届美国政府、这位总统及其团队，他们为北约和乌克兰所做的一切令人惊叹，非常了不起。因此，我对本届美国政府充满信心。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-09 05:35",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "纽约期金失守3780美元/盎司，日内跌0.14%。",
+      "summary": "纽约期金失守3780美元/盎司，日内跌0.14%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n18",
       "time": "2026-12-09 05:23",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +236,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n19",
       "time": "2026-12-09 05:16",
       "region": "international",
       "importance": "normal",
@@ -28,7 +249,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n20",
       "time": "2026-12-09 05:13",
       "region": "international",
       "importance": "normal",
@@ -41,7 +262,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n21",
       "time": "2026-12-09 05:11",
       "region": "domestic",
       "importance": "normal",
@@ -54,7 +275,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n22",
       "time": "2026-12-09 05:08",
       "region": "international",
       "importance": "normal",
@@ -67,7 +288,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n23",
       "time": "2026-12-09 05:07",
       "region": "international",
       "importance": "high",
@@ -80,33 +301,7 @@
       ]
     },
     {
-      "id": "n7",
-      "time": "2026-12-09 05:07",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "Lululemon：12月2日，董事会批准将公司股票回购计划增加10亿美元。",
-      "summary": "Lululemon：12月2日，董事会批准将公司股票回购计划增加10亿美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n8",
-      "time": "2026-12-09 05:07",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bearish",
-      "title": "lululemon下调财年每股收益指引",
-      "summary": "lululemon 预计本财年每股收益为9.34至9.59美元，此前指引为9.48至9.73美元，市场一致预期9.36美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n9",
+      "id": "n24",
       "time": "2026-12-09 05:04",
       "region": "domestic",
       "importance": "normal",
@@ -119,208 +314,13 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n25",
       "time": "2026-12-09 05:03",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
       "title": "超微电脑盘后股价上涨4%。",
       "summary": "超微电脑盘后股价上涨4%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-09 05:03",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "超微电脑：未被指控有任何不当行为，且从未成为此次调查的目标。",
-      "summary": "超微电脑：未被指控有任何不当行为，且从未成为此次调查的目标。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-09 05:02",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "超微电脑：独立调查发现超微电脑合规人员秉持诚信行事。",
-      "summary": "超微电脑：独立调查发现超微电脑合规人员秉持诚信行事。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-09 05:02",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "超微电脑：未向受限方或受限地区出售受出口管制的产品。",
-      "summary": "超微电脑：未向受限方或受限地区出售受出口管制的产品。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-09 05:02",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "乌克兰首都基辅传出爆炸声。",
-      "summary": "乌克兰首都基辅传出爆炸声。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-09 05:02",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "超微电脑：继续配合美国政府调查；致力于维护国家安全。",
-      "summary": "超微电脑：继续配合美国政府调查；致力于维护国家安全。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-09 05:01",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "Charter Communications股价上涨11%，创2024年以来单日最大涨幅。",
-      "summary": "Charter Communications股价上涨11%，创2024年以来单日最大涨幅。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-09 05:01",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "康卡斯特股价收盘上涨8.6%，创2023年以来最大单日涨幅。",
-      "summary": "康卡斯特股价收盘上涨8.6%，创2023年以来最大单日涨幅。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-09 05:00",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美股收盘：三大股指集体收涨",
-      "summary": "道指涨0.63%，标普500指数涨0.48%，纳指涨0.84%。特许通讯涨11.48%，APP AppLovin涨11.40%，飞塔信息涨9.60%，康卡斯特涨8.55%。“七姐妹”方面：微软涨3.99%，亚马逊涨1.63%，Meta Platforms涨1.54%，苹果涨1.31%，英伟达跌0.77%，特斯拉跌0.93%，谷歌跌1.38%。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-09 05:00",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财政部：截至12月7日，美国政府距离41.1万亿美元的借款上限还有4783亿美元。",
-      "summary": "美国财政部：截至12月7日，美国政府距离41.1万亿美元的借款上限还有4783亿美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-09 05:00",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "特朗普：胡德堡军事基地枪击案凶手被认定实施恐怖主义行为",
-      "summary": "当地时间12月8日，美国总统特朗普在其社交媒体平台“真实社交”上发文表示，出于多方面原因，并应众多人士的要求，他正式宣布将得克萨斯州胡德堡军事基地枪击案凶手尼达尔·哈桑实施的暴力袭击认定为恐怖主义行为。特朗普表示，即日起，该事件的死亡人数将被认定为14人，其中包括一名遇难者腹中尚未出生的孩子。（央视新闻）",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-09 04:55",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "SpaceX股价跌破IPO发行价，千亿级股份迎来解禁",
-      "summary": "周二，总价值超1040亿美元的SpaceX股份迎来解禁。该股6月12日在纳斯达克挂牌，发行价150美元，当前股价下跌13%，每股较上市时下跌21.60美元。公司市值从1.96万亿美元回落至1.82万亿美元，降幅约7%。二者出现偏差，源于公司增发新股，对现有普通股股东造成股权稀释。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-09 04:49",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "沙特领导的联军：防空系统拦截并摧毁了胡塞武装向南部发射的两架无人机。",
-      "summary": "沙特领导的联军：防空系统拦截并摧毁了胡塞武装向南部发射的两架无人机。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-09 04:48",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "bearish",
-      "title": "美国针对伊朗实施新制裁",
-      "summary": "美国财政部外国资产控制办公室8日宣布对一个全球非法运输协助网络实施制裁，目标包括与伊朗相关网络有关联的个人、实体和船只。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-09 04:35",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "伊朗称三艘油轮在霍尔木兹海峡触雷起火",
-      "summary": "伊朗伊斯兰革命卫队海军和伊朗海军8日分别发表声明说，有三艘“违规”油轮在霍尔木兹海峡东部海域触雷起火。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-09 04:32",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "比尔·盖茨在国会地铁内向伯尼·桑德斯参议员致意。",
-      "summary": "比尔·盖茨在国会地铁内向伯尼·桑德斯参议员致意。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"

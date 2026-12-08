@@ -1,64 +1,23 @@
 {
-  "trade_date": "2026-12-08",
+  "trade_date": "2026-12-09",
   "phase": "普涨高潮",
   "phase_level": "hot",
-  "position_advice": "接力与昨板溢价改善，继续验证主线和开盘承接",
-  "index_axis": "强",
+  "position_advice": "控制风险预算，等待接力和核心承接确认",
+  "index_axis": "未知",
   "sentiment_axis": "强",
-  "quadrant": "双强共振",
+  "quadrant": "未知",
   "temp_state": "高温加速",
   "risk_gate": {
-    "posture": "进攻",
-    "headline": "接力与昨板溢价改善，继续验证主线和开盘承接",
+    "posture": "试探",
+    "headline": "控制风险预算，等待接力和核心承接确认",
     "triggers": []
   },
   "weight_support_alert": null,
-  "indices": [
-    {
-      "code": "000001",
-      "name": "上证指数",
-      "close": 3639.59,
-      "pct_chg": 1.08,
-      "chg": 38.97,
-      "turnover_yi": 7431.42
-    },
-    {
-      "code": "399001",
-      "name": "深证成指",
-      "close": 10768.18,
-      "pct_chg": 1.59,
-      "chg": 168.94,
-      "turnover_yi": 8145.99
-    },
-    {
-      "code": "399006",
-      "name": "创业板指",
-      "close": 2335.84,
-      "pct_chg": 1.51,
-      "chg": 34.77,
-      "turnover_yi": 3613.19
-    },
-    {
-      "code": "000688",
-      "name": "科创50",
-      "close": 1366.16,
-      "pct_chg": 2.84,
-      "chg": 37.79,
-      "turnover_yi": 1017.87
-    },
-    {
-      "code": "899050",
-      "name": "北证50",
-      "close": 825.7,
-      "pct_chg": 3.75,
-      "chg": 29.88,
-      "turnover_yi": 110.06
-    }
-  ],
+  "indices": [],
   "turnover": {
-    "total_yi": 15577.41,
-    "delta_yi": -165.79,
-    "prev_yi": 15743.2
+    "total_yi": 0.0,
+    "delta_yi": -15577.41,
+    "prev_yi": 15577.41
   },
   "breadth": {
     "up": 4950,
@@ -77,7 +36,7 @@
       "price": 1.448,
       "pct_chg": 3.35,
       "turnover_yi": 104.91,
-      "role": "硬科技风向标 · 放量走强，风险偏好回升"
+      "role": "硬科技风向标 · 逆势微红，承接尚可"
     },
     {
       "code": "510300",
@@ -310,12 +269,12 @@
   },
   "prev_zt_perf": {
     "sample_count": 51,
-    "coverage": 1.0,
-    "red_rate": 0.765,
-    "avg_pct_chg": 3.51,
-    "first_board_avg_pct": 3.09,
-    "multi_board_avg_pct": 5.21,
-    "big_loss_count": 1,
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
     "limit_down_count": 0
   },
   "limit_down_breakdown": {

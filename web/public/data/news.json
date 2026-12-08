@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-08 22:50:11",
+  "updated_at": "2026-12-09 01:05:21",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-08 22:50",
+      "time": "2026-12-09 01:02",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国财长贝森特：伊朗前亲信正在向美国提供银行账户数据。",
-      "summary": "美国财长贝森特：伊朗前亲信正在向美国提供银行账户数据。",
+      "title": "谷歌：图像模型Nano Banana 3正在全球范围内在谷歌搜索中推出。",
+      "summary": "谷歌：图像模型Nano Banana 3正在全球范围内在谷歌搜索中推出。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -16,259 +16,259 @@
     },
     {
       "id": "n2",
-      "time": "2026-12-08 22:48",
-      "region": "domestic",
+      "time": "2026-12-09 01:01",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "航发动力：董事会通过子公司向关联方转让不超2630万股",
-      "summary": "航发动力公告，公司第十一届董事会第十九次会议审议通过子公司中国航发南方工业有限公司拟转让所持部分权益资产暨关联交易的议案。中国航发南方工业有限公司拟转让其持有的中国航发动力控制股份有限公司股份不超过2630万股，受让方为公司关联方中国航发资产管理有限公司，本次交易构成关联交易。表决结果赞成4票、反对0票、弃权0票、回避6票。",
+      "title": "嘉信理财将上线特朗普账户（530A）划转服务，面向为下一代储蓄的家庭。",
+      "summary": "嘉信理财将上线特朗普账户（530A）划转服务，面向为下一代储蓄的家庭。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-08 22:47",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-09 01:00",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国放开退休资金配置另类资产门槛 有望为私募带来增量资金",
-      "summary": "特朗普政府公布最终规则，方便美国退休人员配置高成本非流动资产。 美国劳工部周二出台该规则，降低退休计划配置另类资产所面临的法律风险。 规模达20万亿美元的私募资本行业巨头多年来持续游说华盛顿，希望降低退休计划投资私募资产的门槛，使其不必担心因可能违反受托人信义义务而遭到起诉。 正当许多大型机构投资者缩减私募股权策略持仓之际，该行业认为，这类退休计划能够为旗下",
+      "title": "夜盘期货收盘",
+      "summary": "国际铜夜盘收跌0.57%，沪铜收跌0.44%，沪铝收涨0.18%，沪锌收跌0.55%，沪铅收涨0.06%，沪镍收跌0.82%，沪锡收涨0.62%。氧化铝夜盘收涨0.15%，铝合金收跌0.28%。不锈钢夜盘收跌0.44%。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n4",
-      "time": "2026-12-08 22:47",
-      "region": "international",
+      "time": "2026-12-09 00:59",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "圭亚那能源部长：到2030年，我国黄金产量将翻一番。",
-      "summary": "圭亚那能源部长：到2030年，我国黄金产量将翻一番。",
+      "title": "圭亚那能源部长：政府将在征集下一轮区块竞标前完成地震数据采集工作，下一轮竞标可能于2027年启动...",
+      "summary": "圭亚那能源部长：政府将在征集下一轮区块竞标前完成地震数据采集工作，下一轮竞标可能于2027年启动。",
       "source": "新浪财经",
       "sectors": [
-        "贵金属/原油"
+        "A股综合"
       ]
     },
     {
       "id": "n5",
-      "time": "2026-12-08 22:46",
-      "region": "international",
+      "time": "2026-12-09 00:57",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国财长贝森特认为，现在是加大对伊朗施压力度的绝佳机会。",
-      "summary": "美国财长贝森特认为，现在是加大对伊朗施压力度的绝佳机会。",
+      "title": "以色列看守政府总理内塔尼亚胡：事情尚未结束，现在行动也为时未晚。",
+      "summary": "以色列看守政府总理内塔尼亚胡：事情尚未结束，现在行动也为时未晚。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-08 22:46",
-      "region": "international",
+      "time": "2026-12-09 00:56",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国财长贝森特：伊朗储存无法运出石油的能力正在耗尽。",
-      "summary": "美国财长贝森特：伊朗储存无法运出石油的能力正在耗尽。",
+      "title": "以色列看守政府总理内塔尼亚胡： 事情还没有结束。我们仍然能够阻止本届政府，无论如何，我会留下来。...",
+      "summary": "以色列看守政府总理内塔尼亚胡： 事情还没有结束。我们仍然能够阻止本届政府，无论如何，我会留下来。不要被误导。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n7",
-      "time": "2026-12-08 22:45",
-      "region": "international",
+      "time": "2026-12-09 00:51",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国财长贝森特表示，美国限制伊朗的力度前所未有。",
-      "summary": "美国财长贝森特表示，美国限制伊朗的力度前所未有。",
+      "title": "思科股价上涨7.6%，创8月以来新高。",
+      "summary": "思科股价上涨7.6%，创8月以来新高。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n8",
-      "time": "2026-12-08 22:45",
-      "region": "international",
+      "time": "2026-12-09 00:49",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国财长贝森特表示，正与土耳其、欧洲及其他方面就伊朗问题进行协调。",
-      "summary": "美国财长贝森特表示，正与土耳其、欧洲及其他方面就伊朗问题进行协调。",
+      "title": "沙特民防部门表示，吉赞地区的危险已解除。",
+      "summary": "沙特民防部门表示，吉赞地区的危险已解除。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n9",
-      "time": "2026-12-08 22:44",
+      "time": "2026-12-09 00:45",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗称一油轮在霍尔木兹海峡以东区域起火",
+      "summary": "当地时间8日晚，伊朗军队海军表示，几小时前，一艘油轮在未获授权的情况下进入了霍尔木兹海峡以东的限制区域。该油轮在触雷后起火，目前已丧失航行能力。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-09 00:45",
       "region": "international",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "美国银行全球研究将芝加哥期权交易所全球市场公司的目标价从350美元上调至402美元。将芝商所的目...",
-      "summary": "美国银行全球研究将芝加哥期权交易所全球市场公司的目标价从350美元上调至402美元。将芝商所的目标价从227美元上调至240美元。",
+      "sentiment": "neutral",
+      "title": "摩根大通急跌至盘中低点 大型银行股普遍下挫",
+      "summary": "摩根大通股价周二午盘迅速跌至盘中低点，带动美国大型银行股走低。摩根大通股价在纽约一度下跌3%，触及305.38美元的低点。该股今年以来累计下跌4.6%，同期标普500指数上涨5.3%。KBW银行指数一度下跌1.2%，连续第四个交易日走低，指数24只成分股几乎全线下跌。受AI支出、业务中断及经济增长等方面的担忧拖累，近几周，银行股与整体市场一道大幅下跌。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
       ]
     },
     {
-      "id": "n10",
-      "time": "2026-12-08 22:43",
-      "region": "international",
+      "id": "n11",
+      "time": "2026-12-09 00:38",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国财长贝森特：如果伊朗发动攻击，将遭到“毁灭性回应”。",
-      "summary": "美国财长贝森特：如果伊朗发动攻击，将遭到“毁灭性回应”。",
+      "title": "超微电脑股价跌幅迅速扩大至10%。",
+      "summary": "超微电脑股价跌幅迅速扩大至10%。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-08 22:42",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "bearish",
-      "title": "美国财长贝森特表示，未来100天对伊朗的制裁将带来“清算”。",
-      "summary": "美国财长贝森特表示，未来100天对伊朗的制裁将带来“清算”。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n12",
-      "time": "2026-12-08 22:42",
-      "region": "international",
+      "time": "2026-12-09 00:34",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国财长贝森特：对伊朗经济施压行动的下一阶段将在公众视野之外展开。",
-      "summary": "美国财长贝森特：对伊朗经济施压行动的下一阶段将在公众视野之外展开。",
+      "title": "沙特民防部门发布预警，称吉赞地区存在潜在危险。",
+      "summary": "沙特民防部门发布预警，称吉赞地区存在潜在危险。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n13",
-      "time": "2026-12-08 22:42",
+      "time": "2026-12-09 00:32",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "美国食品药品监督管理局（FDA）向7家私营公司发出警告信，原因是这些公司对复方司美格鲁肽和替尔泊...",
-      "summary": "美国食品药品监督管理局（FDA）向7家私营公司发出警告信，原因是这些公司对复方司美格鲁肽和替尔泊肽产品作出虚假或误导性声称。",
+      "title": "美国财政部拍卖六周期国债，得标利率4.13%，投标倍数2.78。",
+      "summary": "美国财政部拍卖六周期国债，得标利率4.13%，投标倍数2.78。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n14",
-      "time": "2026-12-08 22:41",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-09 00:31",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国财政部长贝森特：我们已经向世界证明，没有伊朗石油也能生存。",
-      "summary": "美国财政部长贝森特：我们已经向世界证明，没有伊朗石油也能生存。",
+      "title": "英国股市结束此前连续多日创收盘历史新高的趋势",
+      "summary": "德国DAX 30指数初步收跌0.33%，报25715.13点。法国股指初步收跌0.39%，意大利股指初步收跌0.26%、银行指数涨0.27%。英国股指初步收跌0.3%，结束此前连续多日创收盘历史新高的趋势。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n15",
-      "time": "2026-12-08 22:40",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "bullish",
-      "title": "2030年动力电池退役量将破百万吨",
-      "summary": "近日，商务部等九部门出台推进再生资源回收体系建设意见，明确推动新能源汽车“车电一体报废”回收拆解，研究制定动力电池数字身份证管理制度。工信部也就《新能源汽车动力电池数字身份证管理暂行规定》公开征求意见。监管收紧之下，过去长期流向灰色环节的退役电池，正加速进入正规企业。目前动力电池正加速进入集中退役期，据机构测算，今年我国动力电池退役量将超过40万吨，到203",
-      "source": "新浪财经",
-      "sectors": [
-        "新能源/光伏"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-08 22:39",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Charter Communications股价上涨9.8%，创7个月新高。",
-      "summary": "Charter Communications股价上涨9.8%，创7个月新高。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-08 22:35",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄罗斯方面表示，已打击扎波罗热第聂伯河水电站大坝公路。",
-      "summary": "俄罗斯方面表示，已打击扎波罗热第聂伯河水电站大坝公路。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-08 22:35",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "圭亚那能源部长：2027年将加大打击非法采金活动的力度。",
-      "summary": "圭亚那能源部长：2027年将加大打击非法采金活动的力度。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-08 22:35",
+      "time": "2026-12-09 00:31",
       "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "Micro Systemation旗下MSAB获得美国国防机构一份价值2080万瑞典克朗的重大合...",
-      "summary": "Micro Systemation旗下MSAB获得美国国防机构一份价值2080万瑞典克朗的重大合同。",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "美国天然气期货延续涨势，受液化天然气出口量接近历史高位及需求预期上调推动，价格上涨5%。",
+      "summary": "美国天然气期货延续涨势，受液化天然气出口量接近历史高位及需求预期上调推动，价格上涨5%。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n20",
-      "time": "2026-12-08 22:34",
-      "region": "domestic",
+      "id": "n16",
+      "time": "2026-12-09 00:30",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "ADNOC Distribution将探索航空液体、食品级润滑油以及常规和可持续制冷油领域的机遇...",
-      "summary": "ADNOC Distribution将探索航空液体、食品级润滑油以及常规和可持续制冷油领域的机遇。",
+      "title": "欧洲STOXX 600指数初步收跌0.33%，报652.86点。欧元区STOXX 50指数初步收...",
+      "summary": "欧洲STOXX 600指数初步收跌0.33%，报652.86点。欧元区STOXX 50指数初步收跌0.31%，报6169.05点，整体高开低走，尾盘转跌。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-09 00:22",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国天然气期货涨超5.00%，现报3.652美元/百万英热。",
+      "summary": "美国天然气期货涨超5.00%，现报3.652美元/百万英热。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-09 00:21",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "交易员不再百分百押注欧洲央行到 2027 年底会累计加息 50 个基点。",
+      "summary": "交易员不再百分百押注欧洲央行到 2027 年底会累计加息 50 个基点。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n19",
+      "time": "2026-12-09 00:17",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "高盛认为AI是标普500盈利的重要推手：如果AI行情持续降温，冷门标的或许是更好选择",
+      "summary": "高盛预测标普500指数未来12个月涨幅将超20%，但这一目标离不开人工智能（AI）承担主要拉动作用。高盛股票分析师在研报中估算，AI相关投入 “大约贡献了当前标普500盈利增量的一半”。这一判断和其他分析师观点一致——不少机构预计明年标普500盈利增长的40%–50%将来自AI企业，主力是英伟达、博通、美光这类芯片厂商。 高盛策略师对2027年维持 “适度偏",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n20",
+      "time": "2026-12-09 00:16",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：日本计划允许企业，在将出售业务所得用于新收购或投资的前提下，递延缴纳该笔出售收益对应的...",
+      "summary": "市场消息：日本计划允许企业，在将出售业务所得用于新收购或投资的前提下，递延缴纳该笔出售收益对应的八成税款。   该项措施预计于 2027 财年落地，是为期三年的临时安排。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
       ]
     },
     {
       "id": "n21",
-      "time": "2026-12-08 22:34",
+      "time": "2026-12-09 00:06",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "ADNOC Distribution表示，相关公司将探索先进润滑油及特种流体解决方案的开发与商业...",
-      "summary": "ADNOC Distribution表示，相关公司将探索先进润滑油及特种流体解决方案的开发与商业化。",
+      "title": "伊朗海军称，一艘油轮在霍尔木兹海峡以东“未经授权”的航线上触雷起火。",
+      "summary": "伊朗海军称，一艘油轮在霍尔木兹海峡以东“未经授权”的航线上触雷起火。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -276,25 +276,25 @@
     },
     {
       "id": "n22",
-      "time": "2026-12-08 22:34",
+      "time": "2026-12-09 00:05",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "南非黄金生产商Gold Fields撤回了此前提出的收购澳大利亚黄金矿业公司Northern S...",
-      "summary": "南非黄金生产商Gold Fields撤回了此前提出的收购澳大利亚黄金矿业公司Northern Star的改进版报价。",
+      "title": "Meta Platforms：Muse Ember 1.1今日在Muse Code及Meta公司...",
+      "summary": "Meta Platforms：Muse Ember 1.1今日在Muse Code及Meta公司模型API上线，型号为Muse-Ember-1.1。Muse Ember 1.1定价为每百万输入词元0.07美元，每百万输出词元0.35美元。",
       "source": "新浪财经",
       "sectors": [
-        "贵金属/原油"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n23",
-      "time": "2026-12-08 22:32",
+      "time": "2026-12-09 00:03",
       "region": "domestic",
-      "importance": "high",
-      "sentiment": "bullish",
-      "title": "阿布扎比国家石油公司分销公司（ADNOC Distribution）与朗盛（LANXESS）合作...",
-      "summary": "阿布扎比国家石油公司分销公司（ADNOC Distribution）与朗盛（LANXESS）合作，加速ADNOC Voyager在航空、数据中心和特种应用领域的扩张。",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Meta Platforms：模型Muse Ember现在更擅长处理商业任务。Muse Embe...",
+      "summary": "Meta Platforms：模型Muse Ember现在更擅长处理商业任务。Muse Ember 1.1对长提示词不收取额外费用。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -302,12 +302,12 @@
     },
     {
       "id": "n24",
-      "time": "2026-12-08 22:32",
+      "time": "2026-12-09 00:02",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "SailPoint股价上涨8%，此前公司公布第三季度业绩。",
-      "summary": "SailPoint股价上涨8%，此前公司公布第三季度业绩。",
+      "title": "波音公司11月份交付45架飞机，创最近一年最低。",
+      "summary": "波音公司11月份交付45架飞机，创最近一年最低。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -315,15 +315,15 @@
     },
     {
       "id": "n25",
-      "time": "2026-12-08 22:32",
+      "time": "2026-12-08 23:56",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "英伟达股价上涨0.5%，此前四个交易日累计下跌16.5%。",
-      "summary": "英伟达股价上涨0.5%，此前四个交易日累计下跌16.5%。",
+      "title": "俄外交部强烈抗议日本计划在北海道部署导弹",
+      "summary": "俄罗斯外交部网站8日发布通报说，日本计划今年年底前在北海道上富良野驻屯地长期部署配备高超音速弹头的导弹系统，俄方7日就此向日本驻俄罗斯大使馆提出强烈抗议。通报说，在距“俄罗斯领土”库纳希尔岛（日本称国后岛）约200公里处部署上述武器绝对不可接受，这将对俄国家安全构成直接威胁，对东北亚和平稳定产生极为负面的影响。（新华社）",
       "source": "新浪财经",
       "sectors": [
-        "半导体/AI芯片"
+        "海外宏观"
       ]
     }
   ]

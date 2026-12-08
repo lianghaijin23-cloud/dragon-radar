@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T01:06:18+08:00",
+  "updated_at": "2026-12-09T03:06:32+08:00",
   "trade_date": "2026-12-09",
   "mode": "post_market",
   "source": "multi_source_live",
@@ -7,6 +7,7 @@
   "data_quality": {
     "status": "partial",
     "missing_modules": [
+      "market",
       "prev_zt_quotes",
       "index_quote_cross_check",
       "core_quote_cross_check"
@@ -14,8 +15,8 @@
     "anomalies": []
   },
   "sources_used": {
-    "indices": "none",
-    "sectors": "em_sectors",
+    "indices": "cached_fallback",
+    "sectors": "cached_fallback",
     "klines": "tencent",
     "intraday": "tencent",
     "news": "sina_zhibo",
@@ -23,6 +24,7 @@
   },
   "warnings": [
     "指数行情(akshare备用源)获取失败: indices_em failed after 2 attempts: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
-    "昨日成交额对比获取失败: sh_hist failed after 2 attempts: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。"
+    "全市场涨跌家数(东财)限流，成交额改用沪深指数汇总: a_spot_em failed after 2 attempts: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+    "market.json 实时拉取失败，保留上次成功数据"
   ]
 }

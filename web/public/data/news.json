@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-09 03:27:07",
+  "updated_at": "2026-12-09 05:25:15",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-09 03:24",
+      "time": "2026-12-09 05:23",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "贝莱德首席财务官：公司无需“完美市场”即可实现溢价有机基础费用增长。",
-      "summary": "贝莱德首席财务官：公司无需“完美市场”即可实现溢价有机基础费用增长。",
+      "title": "ServiceNow预计将于2027年第一季度推出后量子密码产品。",
+      "summary": "ServiceNow预计将于2027年第一季度推出后量子密码产品。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -16,12 +16,12 @@
     },
     {
       "id": "n2",
-      "time": "2026-12-09 03:23",
+      "time": "2026-12-09 05:16",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国白宫通讯联络办公室主任史蒂文·张：已决定新年初离开白宫，进入私营部门，专注外部项目。",
-      "summary": "美国白宫通讯联络办公室主任史蒂文·张：已决定新年初离开白宫，进入私营部门，专注外部项目。",
+      "title": "超微电脑回应美国司法部新起诉书 称未被指控有任何不当行为",
+      "summary": "超微电脑表示，该公司未被指控存在任何不当行为，也从未成为美国司法部针对前关联人员调查的对象。司法部修订后的起诉书涉及2026年3月对三名超微电脑前关联人员提出的指控。超微电脑称没有向受限制方销售受出口管制的产品，继续自愿配合美国政府对此事的调查。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -29,25 +29,25 @@
     },
     {
       "id": "n3",
-      "time": "2026-12-09 03:20",
-      "region": "domestic",
+      "time": "2026-12-09 05:13",
+      "region": "international",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "加拿大银行在现金管理债券回购操作中购回10亿加元债券。",
-      "summary": "加拿大银行在现金管理债券回购操作中购回10亿加元债券。",
+      "sentiment": "neutral",
+      "title": "新思科技Q4营收盈利同比大增，下季指引高于预期",
+      "summary": "新思科技第四季度营收同比增长16%，至26.1亿美元；调整后每股收益4.42美元，上年同期为2.90美元。新思科技预计第一季度调整后每股收益5.24至5.30美元（市场预期4.47美元），营收28.3亿至28.8亿美元（市场预期26.4亿美元），均高于市场预期。公司维持2027年调整后每股收益指引19.04至19.12美元（市场预期18.80美元），营收11",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n4",
-      "time": "2026-12-09 03:20",
+      "time": "2026-12-09 05:11",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "黎总统签署法令将涉真主党爆炸物案移交司法委员会",
-      "summary": "黎巴嫩总统奥恩8日签署法令，决定将涉及黎真主党的爆炸物运输案移交司法委员会审理。面对真主党支持者持续举行的抗议活动，奥恩表示不会撤回该决定。（新华社）",
+      "sentiment": "neutral",
+      "title": "沙特领导的联军：防空系统拦截并摧毁了也门胡塞武装向利雅得地区发射的两枚巡航导弹。",
+      "summary": "沙特领导的联军：防空系统拦截并摧毁了也门胡塞武装向利雅得地区发射的两枚巡航导弹。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -55,12 +55,12 @@
     },
     {
       "id": "n5",
-      "time": "2026-12-09 03:18",
+      "time": "2026-12-09 05:08",
       "region": "international",
       "importance": "normal",
-      "sentiment": "bearish",
-      "title": "花旗集团将甲骨文目标价从每股330.00美元下调至270.00美元，维持对甲骨文的买入评级。",
-      "summary": "花旗集团将甲骨文目标价从每股330.00美元下调至270.00美元，维持对甲骨文的买入评级。",
+      "sentiment": "neutral",
+      "title": "Lululemon：第四季度鞋类业务退出成本约为3000万至3500万美元。",
+      "summary": "Lululemon：第四季度鞋类业务退出成本约为3000万至3500万美元。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -68,51 +68,51 @@
     },
     {
       "id": "n6",
-      "time": "2026-12-09 03:17",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-09 05:07",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "伊朗与埃及两国外长举行电话会谈。",
-      "summary": "伊朗与埃及两国外长举行电话会谈。",
+      "title": "Lululemon第三季度收到 IEEPA 关税退款 8550 万美元及利息 380 万美元。",
+      "summary": "Lululemon第三季度收到 IEEPA 关税退款 8550 万美元及利息 380 万美元。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n7",
-      "time": "2026-12-09 03:17",
+      "time": "2026-12-09 05:07",
       "region": "international",
       "importance": "normal",
-      "sentiment": "neutral",
-      "title": "伊朗与埃及两国外长举行电话会谈",
-      "summary": "伊朗外长阿拉格齐与埃及外长巴德尔·阿卜杜勒阿提周二举行电话会谈。双方讨论了中东局势发展，包括被占领巴勒斯坦领土和黎巴嫩的情况，以及通过外交、磋商和交换意见缓解地区紧张局势的途径。",
+      "sentiment": "bullish",
+      "title": "Lululemon：12月2日，董事会批准将公司股票回购计划增加10亿美元。",
+      "summary": "Lululemon：12月2日，董事会批准将公司股票回购计划增加10亿美元。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n8",
-      "time": "2026-12-09 03:16",
-      "region": "domestic",
+      "time": "2026-12-09 05:07",
+      "region": "international",
       "importance": "normal",
-      "sentiment": "neutral",
-      "title": "德国总理默茨：仍认为德国需要加快经济改革。",
-      "summary": "德国总理默茨：仍认为德国需要加快经济改革。",
+      "sentiment": "bearish",
+      "title": "lululemon下调财年每股收益指引",
+      "summary": "lululemon 预计本财年每股收益为9.34至9.59美元，此前指引为9.48至9.73美元，市场一致预期9.36美元。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n9",
-      "time": "2026-12-09 03:14",
+      "time": "2026-12-09 05:04",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "激进投资者Ananym敦促Sotera Health进行更多股票回购。",
-      "summary": "激进投资者Ananym敦促Sotera Health进行更多股票回购。",
+      "sentiment": "neutral",
+      "title": "超微电脑：致力于完全遵守适用的出口管制法律。",
+      "summary": "超微电脑：致力于完全遵守适用的出口管制法律。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -120,25 +120,25 @@
     },
     {
       "id": "n10",
-      "time": "2026-12-09 03:12",
-      "region": "international",
+      "time": "2026-12-09 05:03",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "特朗普将在佛罗里达停留23天，创下其总统任期在该州最长连续驻留纪录",
-      "summary": "据美国政府官员透露，特朗普将于周六离开白宫，前往其私人俱乐部海湖庄园，计划三周多之后才返回华盛顿。此次23天的佛罗里达之行，将是他就任总统以来在该州连续停留时间最长的一次。下周初，特朗普将在迈阿密地区他名下的高尔夫度假村主持为期两天的G20领导人峰会。他计划安排各国领导人驱车约70英里前往棕榈滩，赴海湖庄园出席晚宴。美国政府官员表示，总统预计要到次年1月初才",
+      "title": "超微电脑盘后股价上涨4%。",
+      "summary": "超微电脑盘后股价上涨4%。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n11",
-      "time": "2026-12-09 03:10",
+      "time": "2026-12-09 05:03",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "德国总理默茨：德国“拥有稳定的民主制度”。",
-      "summary": "德国总理默茨：德国“拥有稳定的民主制度”。",
+      "title": "超微电脑：未被指控有任何不当行为，且从未成为此次调查的目标。",
+      "summary": "超微电脑：未被指控有任何不当行为，且从未成为此次调查的目标。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -146,12 +146,12 @@
     },
     {
       "id": "n12",
-      "time": "2026-12-09 03:08",
+      "time": "2026-12-09 05:02",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "声明显示：匈牙利帕克斯核电站因4号反应堆意外维修，将输出功率降低160兆瓦。",
-      "summary": "声明显示：匈牙利帕克斯核电站因4号反应堆意外维修，将输出功率降低160兆瓦。",
+      "title": "超微电脑：独立调查发现超微电脑合规人员秉持诚信行事。",
+      "summary": "超微电脑：独立调查发现超微电脑合规人员秉持诚信行事。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -159,25 +159,25 @@
     },
     {
       "id": "n13",
-      "time": "2026-12-09 03:06",
-      "region": "international",
+      "time": "2026-12-09 05:02",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国国会预算办公室（CBO）估算，美国11月预算赤字为1840亿美元。",
-      "summary": "美国国会预算办公室（CBO）估算，美国11月预算赤字为1840亿美元。",
+      "title": "超微电脑：未向受限方或受限地区出售受出口管制的产品。",
+      "summary": "超微电脑：未向受限方或受限地区出售受出口管制的产品。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n14",
-      "time": "2026-12-09 03:03",
+      "time": "2026-12-09 05:02",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "加拿大监管机构将加快制定银行业加密标准。",
-      "summary": "加拿大监管机构将加快制定银行业加密标准。",
+      "title": "乌克兰首都基辅传出爆炸声。",
+      "summary": "乌克兰首都基辅传出爆炸声。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -185,12 +185,12 @@
     },
     {
       "id": "n15",
-      "time": "2026-12-09 03:03",
+      "time": "2026-12-09 05:02",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国纽约警方每日增派100名警员加强地铁安保",
-      "summary": "据美国方面当地时间12月8日消息，自中国公民梁杰财日前在纽约布鲁克林一地铁站遇袭身亡事件发生以来，纽约市警察局每天向地铁系统额外部署了100名警员，以加强安全保障。与此同时，美国国民警卫队也扩大了在纽约地铁系统的巡逻范围，在35个地铁站加强巡逻。",
+      "title": "超微电脑：继续配合美国政府调查；致力于维护国家安全。",
+      "summary": "超微电脑：继续配合美国政府调查；致力于维护国家安全。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -198,116 +198,116 @@
     },
     {
       "id": "n16",
-      "time": "2026-12-09 03:02",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国总统特朗普将在佛罗里达州停留23天。",
-      "summary": "美国总统特朗普将在佛罗里达州停留23天。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-09 03:01",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国平等就业机会委员会废除长期存在的非故意招聘歧视指导文件。",
-      "summary": "美国平等就业机会委员会废除长期存在的非故意招聘歧视指导文件。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-09 03:00",
+      "time": "2026-12-09 05:01",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "neutral",
-      "title": "恒指期货夜盘收跌0.21%，报22510.80点，低水41.98点。",
-      "summary": "恒指期货夜盘收跌0.21%，报22510.80点，低水41.98点。",
+      "sentiment": "bullish",
+      "title": "Charter Communications股价上涨11%，创2024年以来单日最大涨幅。",
+      "summary": "Charter Communications股价上涨11%，创2024年以来单日最大涨幅。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n19",
-      "time": "2026-12-09 02:53",
+      "id": "n17",
+      "time": "2026-12-09 05:01",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "康卡斯特股价收盘上涨8.6%，创2023年以来最大单日涨幅。",
+      "summary": "康卡斯特股价收盘上涨8.6%，创2023年以来最大单日涨幅。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-09 05:00",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "英伟达表示正与美国政府及执法部门合作。",
-      "summary": "英伟达表示正与美国政府及执法部门合作。",
+      "title": "美股收盘：三大股指集体收涨",
+      "summary": "道指涨0.63%，标普500指数涨0.48%，纳指涨0.84%。特许通讯涨11.48%，APP AppLovin涨11.40%，飞塔信息涨9.60%，康卡斯特涨8.55%。“七姐妹”方面：微软涨3.99%，亚马逊涨1.63%，Meta Platforms涨1.54%，苹果涨1.31%，英伟达跌0.77%，特斯拉跌0.93%，谷歌跌1.38%。",
       "source": "新浪财经",
       "sectors": [
         "半导体/AI芯片"
       ]
     },
     {
-      "id": "n20",
-      "time": "2026-12-09 02:44",
+      "id": "n19",
+      "time": "2026-12-09 05:00",
       "region": "international",
       "importance": "high",
-      "sentiment": "bullish",
-      "title": "SOFR期权头寸押注2027年底前美联储多次降息",
-      "summary": "在担保隔夜融资利率（SOFR）期权市场，周二迄今最引人注目的交易是一笔大额买单。该交易通过买入2027年12月到期的看涨期权价差来押注上行保护，其目标是美联储在明年年底前将利率降至2.5%左右。一位美国交易员表示，当日内共买入50,000手2027年12月到期的SOFR 96.50⁄97.50 看涨期权价差，同时卖出2027年12月94.75⁄94.50看跌",
+      "sentiment": "neutral",
+      "title": "美国财政部：截至12月7日，美国政府距离41.1万亿美元的借款上限还有4783亿美元。",
+      "summary": "美国财政部：截至12月7日，美国政府距离41.1万亿美元的借款上限还有4783亿美元。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
       ]
     },
     {
-      "id": "n21",
-      "time": "2026-12-09 02:38",
-      "region": "domestic",
+      "id": "n20",
+      "time": "2026-12-09 05:00",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "也门首都萨那多地发生剧烈爆炸 疑似遭密集空袭",
-      "summary": "当地时间8日晚，也门首都萨那多地发生剧烈爆炸，市区有明显震感。据悉，当地遭到疑似来自沙特主导多国联军的密集空袭。（央视）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-09 02:38",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国国务院：美国国务卿鲁比奥与罗马尼亚外交部长进行了通话。",
-      "summary": "美国国务院：美国国务卿鲁比奥与罗马尼亚外交部长进行了通话。",
+      "title": "特朗普：胡德堡军事基地枪击案凶手被认定实施恐怖主义行为",
+      "summary": "当地时间12月8日，美国总统特朗普在其社交媒体平台“真实社交”上发文表示，出于多方面原因，并应众多人士的要求，他正式宣布将得克萨斯州胡德堡军事基地枪击案凶手尼达尔·哈桑实施的暴力袭击认定为恐怖主义行为。特朗普表示，即日起，该事件的死亡人数将被认定为14人，其中包括一名遇难者腹中尚未出生的孩子。（央视新闻）",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n23",
-      "time": "2026-12-09 02:37",
+      "id": "n21",
+      "time": "2026-12-09 04:55",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "SpaceX股价跌破IPO发行价，千亿级股份迎来解禁",
+      "summary": "周二，总价值超1040亿美元的SpaceX股份迎来解禁。该股6月12日在纳斯达克挂牌，发行价150美元，当前股价下跌13%，每股较上市时下跌21.60美元。公司市值从1.96万亿美元回落至1.82万亿美元，降幅约7%。二者出现偏差，源于公司增发新股，对现有普通股股东造成股权稀释。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n22",
+      "time": "2026-12-09 04:49",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "“大空头”迈克尔·伯里：建仓买入Sallie Mae股票，还建立Intuit的多头仓位。",
-      "summary": "“大空头”迈克尔·伯里：建仓买入Sallie Mae股票，还建立Intuit的多头仓位。",
+      "title": "沙特领导的联军：防空系统拦截并摧毁了胡塞武装向南部发射的两架无人机。",
+      "summary": "沙特领导的联军：防空系统拦截并摧毁了胡塞武装向南部发射的两架无人机。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n24",
-      "time": "2026-12-09 02:34",
-      "region": "domestic",
+      "id": "n23",
+      "time": "2026-12-09 04:48",
+      "region": "international",
       "importance": "high",
+      "sentiment": "bearish",
+      "title": "美国针对伊朗实施新制裁",
+      "summary": "美国财政部外国资产控制办公室8日宣布对一个全球非法运输协助网络实施制裁，目标包括与伊朗相关网络有关联的个人、实体和船只。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n24",
+      "time": "2026-12-09 04:35",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "“大空头”迈克尔·伯里：我做空Palo Alto Networks和CrowdStrike的股票...",
-      "summary": "“大空头”迈克尔·伯里：我做空Palo Alto Networks和CrowdStrike的股票。",
+      "title": "伊朗称三艘油轮在霍尔木兹海峡触雷起火",
+      "summary": "伊朗伊斯兰革命卫队海军和伊朗海军8日分别发表声明说，有三艘“违规”油轮在霍尔木兹海峡东部海域触雷起火。（新华社）",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -315,15 +315,15 @@
     },
     {
       "id": "n25",
-      "time": "2026-12-09 02:16",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "bullish",
-      "title": "周二（12月8日），美联储隔夜逆回购协议（RRP）使用规模为4.81亿美元（交易对手8家），上个...",
-      "summary": "周二（12月8日），美联储隔夜逆回购协议（RRP）使用规模为4.81亿美元（交易对手8家），上个交易日报6.86亿美元。",
+      "time": "2026-12-09 04:32",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "比尔·盖茨在国会地铁内向伯尼·桑德斯参议员致意。",
+      "summary": "比尔·盖茨在国会地铁内向伯尼·桑德斯参议员致意。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     }
   ]

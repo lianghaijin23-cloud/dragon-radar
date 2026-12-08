@@ -143,10 +143,148 @@
       "tag": "领涨·航天电子"
     }
   ],
-  "cold_sectors": [],
+  "cold_sectors": [
+    {
+      "code": "BK1503",
+      "name": "果蔬加工",
+      "board_kind": "industry",
+      "pct_chg": -2.0,
+      "lead_name": "安德利",
+      "lead_code": "605198",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1611",
+      "name": "国有大型银行Ⅲ",
+      "board_kind": "industry",
+      "pct_chg": -1.85,
+      "lead_name": "中国银行",
+      "lead_code": "601988",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1277",
+      "name": "白酒Ⅱ",
+      "board_kind": "industry",
+      "pct_chg": -0.63,
+      "lead_name": "金徽酒",
+      "lead_code": "603919",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1575",
+      "name": "白酒Ⅲ",
+      "board_kind": "industry",
+      "pct_chg": -0.63,
+      "lead_name": "金徽酒",
+      "lead_code": "603919",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1610",
+      "name": "股份制银行Ⅲ",
+      "board_kind": "industry",
+      "pct_chg": -0.53,
+      "lead_name": "浙商银行",
+      "lead_code": "601916",
+      "tag": "领跌"
+    }
+  ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1074",
+        "name": "托育服务",
+        "board_kind": "concept",
+        "pct_chg": 6.32,
+        "lead_name": "鸿合科技",
+        "lead_code": "002955",
+        "tag": "领涨·鸿合科技"
+      },
+      {
+        "code": "BK1099",
+        "name": "轮毂电机",
+        "board_kind": "concept",
+        "pct_chg": 6.26,
+        "lead_name": "圣龙股份",
+        "lead_code": "603178",
+        "tag": "领涨·圣龙股份"
+      },
+      {
+        "code": "BK0855",
+        "name": "纳米银",
+        "board_kind": "concept",
+        "pct_chg": 6.09,
+        "lead_name": "欧菲光",
+        "lead_code": "002456",
+        "tag": "领涨·欧菲光"
+      },
+      {
+        "code": "BK0480",
+        "name": "航天航空",
+        "board_kind": "concept",
+        "pct_chg": 5.85,
+        "lead_name": "航发科技",
+        "lead_code": "600391",
+        "tag": "领涨·航发科技"
+      },
+      {
+        "code": "BK0814",
+        "name": "大飞机",
+        "board_kind": "concept",
+        "pct_chg": 5.3,
+        "lead_name": "航发科技",
+        "lead_code": "600391",
+        "tag": "领涨·航发科技"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK1716",
+        "name": "反转股",
+        "board_kind": "concept",
+        "pct_chg": -0.64,
+        "lead_name": "华立股份",
+        "lead_code": "603038",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0718",
+        "name": "证金持股",
+        "board_kind": "concept",
+        "pct_chg": -0.3,
+        "lead_name": "南山铝业",
+        "lead_code": "600219",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1717",
+        "name": "题材股",
+        "board_kind": "concept",
+        "pct_chg": 0.14,
+        "lead_name": "长虹美菱",
+        "lead_code": "000521",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1662",
+        "name": "权重股",
+        "board_kind": "concept",
+        "pct_chg": 0.3,
+        "lead_name": "摩尔线程-U",
+        "lead_code": "688795",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0999",
+        "name": "茅指数",
+        "board_kind": "concept",
+        "pct_chg": 0.41,
+        "lead_name": "科沃斯",
+        "lead_code": "603486",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {

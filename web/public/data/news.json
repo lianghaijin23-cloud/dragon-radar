@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-08 21:39:41",
+  "updated_at": "2026-12-08 22:50:11",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-08 21:39",
-      "region": "domestic",
+      "time": "2026-12-08 22:50",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "新紫光集团旗下新华三与浩鲸科技达成战略合作",
-      "summary": "12月3日，新紫光集团旗下新华三与浩鲸科技在江苏南京举行战略合作签约仪式。根据协议，双方将协同推进智算领域深度合作，组建“智算战略合作工作组”，合力推进智算项目落地。",
+      "title": "美国财长贝森特：伊朗前亲信正在向美国提供银行账户数据。",
+      "summary": "美国财长贝森特：伊朗前亲信正在向美国提供银行账户数据。",
       "source": "新浪财经",
       "sectors": [
-        "华为算力"
+        "海外宏观"
       ]
     },
     {
       "id": "n2",
-      "time": "2026-12-08 21:38",
+      "time": "2026-12-08 22:48",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Ark Capital将为Eightco提供战略咨询服务。",
-      "summary": "Ark Capital将为Eightco提供战略咨询服务。",
+      "title": "航发动力：董事会通过子公司向关联方转让不超2630万股",
+      "summary": "航发动力公告，公司第十一届董事会第十九次会议审议通过子公司中国航发南方工业有限公司拟转让所持部分权益资产暨关联交易的议案。中国航发南方工业有限公司拟转让其持有的中国航发动力控制股份有限公司股份不超过2630万股，受让方为公司关联方中国航发资产管理有限公司，本次交易构成关联交易。表决结果赞成4票、反对0票、弃权0票、回避6票。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -29,155 +29,155 @@
     },
     {
       "id": "n3",
-      "time": "2026-12-08 21:38",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-08 22:47",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "维谛技术扩大阿联酋电力制造产能，以满足日益增长的人工智能和数字基础设施需求。",
-      "summary": "维谛技术扩大阿联酋电力制造产能，以满足日益增长的人工智能和数字基础设施需求。",
+      "title": "美国放开退休资金配置另类资产门槛 有望为私募带来增量资金",
+      "summary": "特朗普政府公布最终规则，方便美国退休人员配置高成本非流动资产。 美国劳工部周二出台该规则，降低退休计划配置另类资产所面临的法律风险。 规模达20万亿美元的私募资本行业巨头多年来持续游说华盛顿，希望降低退休计划投资私募资产的门槛，使其不必担心因可能违反受托人信义义务而遭到起诉。 正当许多大型机构投资者缩减私募股权策略持仓之际，该行业认为，这类退休计划能够为旗下",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n4",
-      "time": "2026-12-08 21:38",
+      "time": "2026-12-08 22:47",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Eightco Holdings Inc：截至2026年12月7日，Eightco的资金储备构成...",
-      "summary": "Eightco Holdings Inc：截至2026年12月7日，Eightco的资金储备构成包括16,278枚ETH、近3.02亿枚WLD代币以及1.16亿美元现金/USDC。",
+      "title": "圭亚那能源部长：到2030年，我国黄金产量将翻一番。",
+      "summary": "圭亚那能源部长：到2030年，我国黄金产量将翻一番。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "贵金属/原油"
       ]
     },
     {
       "id": "n5",
-      "time": "2026-12-08 21:37",
-      "region": "domestic",
+      "time": "2026-12-08 22:46",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "高盛旗下GQG Partners基金卖出4.44亿股Adani Power股票。",
-      "summary": "高盛旗下GQG Partners基金卖出4.44亿股Adani Power股票。",
+      "title": "美国财长贝森特认为，现在是加大对伊朗施压力度的绝佳机会。",
+      "summary": "美国财长贝森特认为，现在是加大对伊朗施压力度的绝佳机会。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-08 21:37",
-      "region": "domestic",
+      "time": "2026-12-08 22:46",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "方舟投资旗下机构扩大与Eightco的战略合作。",
-      "summary": "方舟投资旗下机构扩大与Eightco的战略合作。",
+      "title": "美国财长贝森特：伊朗储存无法运出石油的能力正在耗尽。",
+      "summary": "美国财长贝森特：伊朗储存无法运出石油的能力正在耗尽。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n7",
-      "time": "2026-12-08 21:37",
+      "time": "2026-12-08 22:45",
       "region": "international",
       "importance": "normal",
-      "sentiment": "bearish",
-      "title": "奥本海默将Coinbase Global的目标价从207美元下调至136美元。",
-      "summary": "奥本海默将Coinbase Global的目标价从207美元下调至136美元。",
+      "sentiment": "neutral",
+      "title": "美国财长贝森特表示，美国限制伊朗的力度前所未有。",
+      "summary": "美国财长贝森特表示，美国限制伊朗的力度前所未有。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "海外宏观"
       ]
     },
     {
       "id": "n8",
-      "time": "2026-12-08 21:37",
+      "time": "2026-12-08 22:45",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "2026年全球保险损失或达1480亿美元",
-      "summary": "保险业数据显示，巨灾因素通常推高险企综合成本率1.5至5个百分点。今年，强厄尔尼诺事件强度罕见，预计持续至2027年初，全球极端天气频率全面提升。瑞士再保险集团旗下研究机构测算，2026年全球自然灾害保险损失将达1480亿美元，峰值情景下可能高达3200亿美元。但中国太保给出了一组不同的数据。记者从中国太保2026年资本市场开放日上获悉，尽管今年自然灾害事件",
+      "title": "美国财长贝森特表示，正与土耳其、欧洲及其他方面就伊朗问题进行协调。",
+      "summary": "美国财长贝森特表示，正与土耳其、欧洲及其他方面就伊朗问题进行协调。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "海外宏观"
       ]
     },
     {
       "id": "n9",
-      "time": "2026-12-08 21:36",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "扬州发布住房销售细则",
-      "summary": "今天，扬州市住房和城乡建设局扬州市自然资源和规划局和国家金融监督管理总局扬州监管分局关于贯彻落实《关于完善商品住房销售制度的通知》的实施意见正式发布。实行现房销售的，房地产开发企业应按照有关要求，完成项目竣工验收备案等事项，将现房销售方案、具备交付条件有关证明报住建部门备案。鼓励房地产开发企业在完成房屋首次登记后，申请现房销售。房地产开发企业应按现房销售方案",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n10",
-      "time": "2026-12-08 21:35",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "北京经开区未来两年将建成投用约8000套保障住房",
-      "summary": "记者12月8日从北京经济技术开发区（简称“北京经开区”，又称“北京亦庄”）获悉，未来五年，北京经开区将紧扣产城融合主线，聚焦调结构、扩路径、提品质三大方向，通过优化供给结构、健全“保障+市场”住房供应体系、深化人才服务、推进住房高质量发展、提升住房治理效能等五项举措推动住房市场与住房保障体系协同共进。北京经开区开发建设局局长翟乾表示，经开区现有各类保障房约3",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-08 21:35",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "湖北二手商品交易规模2025年达134.9亿元",
-      "summary": "湖北省商务厅副厅长李建峰在湖北省政府新闻办发布会上介绍，2025年湖北二手商品交易规模134.9亿元，同比增长15.9%；2026年上半年为65.7亿元，同比增长11.3%。湖北现有线下二手商品市场243家，其中二手车交易市场177家，占市场总数的72.8%。闲鱼、京东、转转三家平台2025年在湖北实现销售75.8亿元，同比增长35.8%。（中国新闻网）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-08 21:33",
+      "time": "2026-12-08 22:44",
       "region": "international",
       "importance": "normal",
-      "sentiment": "neutral",
-      "title": "法拉第未来：FFR首次获得美国独立股票研究机构Litchfield Hills Research...",
-      "summary": "法拉第未来：FFR首次获得美国独立股票研究机构Litchfield Hills Research LLC评级，给予“买入”评级，目标4美元/股。",
+      "sentiment": "bullish",
+      "title": "美国银行全球研究将芝加哥期权交易所全球市场公司的目标价从350美元上调至402美元。将芝商所的目...",
+      "summary": "美国银行全球研究将芝加哥期权交易所全球市场公司的目标价从350美元上调至402美元。将芝商所的目标价从227美元上调至240美元。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
       ]
     },
     {
-      "id": "n13",
-      "time": "2026-12-08 21:32",
-      "region": "domestic",
+      "id": "n10",
+      "time": "2026-12-08 22:43",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "报告：eVTOL将在5年内实现规模化运营是主流预期",
-      "summary": "12月8日，在第十六届中国国际航空航天博览会（简称“中国航展”）上，天翎科联合中国航空学会、陕直股份、东部通航、多维思博共同发布《从飞行可能，到出行可行》载人eVTOL市场接受度白皮书。白皮书显示，大部分受访用户将eVTOL联想为“下一代主流交通工具”；“合规即可信”是各客群的普遍态度，旋翼安全与噪声是首要关切。价格认知锚定高铁一等座与民航高端舱位，eVTO",
+      "title": "美国财长贝森特：如果伊朗发动攻击，将遭到“毁灭性回应”。",
+      "summary": "美国财长贝森特：如果伊朗发动攻击，将遭到“毁灭性回应”。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-08 22:42",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "bearish",
+      "title": "美国财长贝森特表示，未来100天对伊朗的制裁将带来“清算”。",
+      "summary": "美国财长贝森特表示，未来100天对伊朗的制裁将带来“清算”。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-08 22:42",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国财长贝森特：对伊朗经济施压行动的下一阶段将在公众视野之外展开。",
+      "summary": "美国财长贝森特：对伊朗经济施压行动的下一阶段将在公众视野之外展开。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-08 22:42",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国食品药品监督管理局（FDA）向7家私营公司发出警告信，原因是这些公司对复方司美格鲁肽和替尔泊...",
+      "summary": "美国食品药品监督管理局（FDA）向7家私营公司发出警告信，原因是这些公司对复方司美格鲁肽和替尔泊肽产品作出虚假或误导性声称。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
       ]
     },
     {
       "id": "n14",
-      "time": "2026-12-08 21:32",
+      "time": "2026-12-08 22:41",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "美国国债收益率在数据公布后回吐涨幅；10年期国债收益率最新持平于5%。",
-      "summary": "美国国债收益率在数据公布后回吐涨幅；10年期国债收益率最新持平于5%。",
+      "title": "美国财政部长贝森特：我们已经向世界证明，没有伊朗石油也能生存。",
+      "summary": "美国财政部长贝森特：我们已经向世界证明，没有伊朗石油也能生存。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -185,25 +185,25 @@
     },
     {
       "id": "n15",
-      "time": "2026-12-08 21:31",
+      "time": "2026-12-08 22:40",
       "region": "domestic",
       "importance": "high",
-      "sentiment": "neutral",
-      "title": "Capstone Energy+完成对Horizon Power Systems的收购。",
-      "summary": "Capstone Energy+完成对Horizon Power Systems的收购。",
+      "sentiment": "bullish",
+      "title": "2030年动力电池退役量将破百万吨",
+      "summary": "近日，商务部等九部门出台推进再生资源回收体系建设意见，明确推动新能源汽车“车电一体报废”回收拆解，研究制定动力电池数字身份证管理制度。工信部也就《新能源汽车动力电池数字身份证管理暂行规定》公开征求意见。监管收紧之下，过去长期流向灰色环节的退役电池，正加速进入正规企业。目前动力电池正加速进入集中退役期，据机构测算，今年我国动力电池退役量将超过40万吨，到203",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "新能源/光伏"
       ]
     },
     {
       "id": "n16",
-      "time": "2026-12-08 21:31",
+      "time": "2026-12-08 22:39",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "纽约联储隔夜回购操作未收到任何投标。",
-      "summary": "纽约联储隔夜回购操作未收到任何投标。",
+      "sentiment": "neutral",
+      "title": "Charter Communications股价上涨9.8%，创7个月新高。",
+      "summary": "Charter Communications股价上涨9.8%，创7个月新高。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -211,25 +211,25 @@
     },
     {
       "id": "n17",
-      "time": "2026-12-08 21:31",
+      "time": "2026-12-08 22:35",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "华中数控：华数Ⅲ型机器人控制系统系公司自主研发",
-      "summary": "有投资者在互动平台向华中数控（300161.SZ）提问，公司半年报说自主研发的华数Ⅲ型控制系统突破动力学模型建模及参数精确辨识难题，解决了国产机器人“无脑”卡脖子问题，请问这套机器人大脑系统是公司自研的还是对外采购的？12月8日，公司回答表示，尊敬的投资者您好，华数Ⅲ型机器人控制系统系公司自主研发。",
+      "sentiment": "neutral",
+      "title": "俄罗斯方面表示，已打击扎波罗热第聂伯河水电站大坝公路。",
+      "summary": "俄罗斯方面表示，已打击扎波罗热第聂伯河水电站大坝公路。",
       "source": "新浪财经",
       "sectors": [
-        "机器人"
+        "A股综合"
       ]
     },
     {
       "id": "n18",
-      "time": "2026-12-08 21:30",
+      "time": "2026-12-08 22:35",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "bearish",
-      "title": "恒玄科技：Run Yuan I和II权益变动触及5%刻度",
-      "summary": "恒玄科技公告，公司持股5%以上股东Run Yuan I和Run Yuan II此前披露减持计划，2026年10月29日至12月8日通过大宗交易和集中竞价合计出售公司股份226.48万股，占公司总股本的0.96%，合计持股由14153058股减少至11888235股，持股比例由5.97%减少至5.00%，权益变动触及5%刻度；截至公告披露日，本次减持计划尚未实",
+      "sentiment": "neutral",
+      "title": "圭亚那能源部长：2027年将加大打击非法采金活动的力度。",
+      "summary": "圭亚那能源部长：2027年将加大打击非法采金活动的力度。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -237,25 +237,25 @@
     },
     {
       "id": "n19",
-      "time": "2026-12-08 21:30",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-08 22:35",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "Fiserv为沃尔玛客户推出实时银行支付服务。",
-      "summary": "Fiserv为沃尔玛客户推出实时银行支付服务。",
+      "title": "Micro Systemation旗下MSAB获得美国国防机构一份价值2080万瑞典克朗的重大合...",
+      "summary": "Micro Systemation旗下MSAB获得美国国防机构一份价值2080万瑞典克朗的重大合同。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n20",
-      "time": "2026-12-08 21:30",
+      "time": "2026-12-08 22:34",
       "region": "domestic",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "乙二醇连续主力合约日内跌2%，现报5134.00元。",
-      "summary": "乙二醇连续主力合约日内跌2%，现报5134.00元。",
+      "title": "ADNOC Distribution将探索航空液体、食品级润滑油以及常规和可持续制冷油领域的机遇...",
+      "summary": "ADNOC Distribution将探索航空液体、食品级润滑油以及常规和可持续制冷油领域的机遇。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -263,70 +263,67 @@
     },
     {
       "id": "n21",
-      "time": "2026-12-08 21:30",
-      "region": "international",
-      "importance": "normal",
+      "time": "2026-12-08 22:34",
+      "region": "domestic",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "美国10月商品和服务贸易逆差扩大15%至1203亿美元 创年内高位",
-      "summary": "美国商务部经济分析局（BEA）公布数据显示，美国10月商品和服务贸易逆差为1203亿美元，较修正后的9月1045亿美元扩大15%；出口3314亿美元，环比增长2.8%；进口4516亿美元，环比增长5.8%。其中，商品贸易逆差扩大146亿美元至1503亿美元，服务贸易顺差减少12亿美元至300亿美元。进口增长主要来自资本品，10月资本品进口增加145亿美元，其",
+      "title": "ADNOC Distribution表示，相关公司将探索先进润滑油及特种流体解决方案的开发与商业...",
+      "summary": "ADNOC Distribution表示，相关公司将探索先进润滑油及特种流体解决方案的开发与商业化。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n22",
-      "time": "2026-12-08 21:29",
+      "time": "2026-12-08 22:34",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "现货黄金失守3760美元/盎司，日内跌0.56%。",
-      "summary": "现货黄金失守3760美元/盎司，日内跌0.56%。",
+      "title": "南非黄金生产商Gold Fields撤回了此前提出的收购澳大利亚黄金矿业公司Northern S...",
+      "summary": "南非黄金生产商Gold Fields撤回了此前提出的收购澳大利亚黄金矿业公司Northern Star的改进版报价。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率",
         "贵金属/原油"
       ]
     },
     {
       "id": "n23",
-      "time": "2026-12-08 21:28",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国投资者仍在为SK海力士ADR支付过高溢价",
-      "summary": "在美国买入SK海力士ADR的投资者，相比韩国和欧洲投资者仍在为这些股票支付过高价格。这家韩国存储芯片商的美国ADR较德国上市的GDR和首尔上市股票溢价31%。自7月ADR开始交易以来，这一额外溢价持续上升，11月16日一度达到约50%的高点，随后回落。Trium Capital的研究显示，此类价格错位极为罕见且往往会迅速收敛，UMC、HDFC Bank和台积",
+      "time": "2026-12-08 22:32",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "bullish",
+      "title": "阿布扎比国家石油公司分销公司（ADNOC Distribution）与朗盛（LANXESS）合作...",
+      "summary": "阿布扎比国家石油公司分销公司（ADNOC Distribution）与朗盛（LANXESS）合作，加速ADNOC Voyager在航空、数据中心和特种应用领域的扩张。",
       "source": "新浪财经",
       "sectors": [
-        "半导体/AI芯片"
+        "A股综合"
       ]
     },
     {
       "id": "n24",
-      "time": "2026-12-08 21:27",
-      "region": "international",
+      "time": "2026-12-08 22:32",
+      "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "世界黄金协会：欧洲黄金ETF 11月净流出7.09亿美元 德国则连续第五个月净流入",
-      "summary": "世界黄金协会报告称，  欧洲黄金ETF 11月净流出7.09亿美元，终结了连续四个月的净流入态势。此前连续四个月显著增持黄金ETF的法国，在金价走弱冲击情绪后成为欧洲资金流出主力；英国小幅流出，主要集中在汇率对冲型产品；德国则实现连续第五个月净流入，背后或与财政担忧有关——德国2027年预算案于11月下旬在众议院获得通过，新增债务规模接近历史高位。 欧洲地区",
+      "sentiment": "neutral",
+      "title": "SailPoint股价上涨8%，此前公司公布第三季度业绩。",
+      "summary": "SailPoint股价上涨8%，此前公司公布第三季度业绩。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
+        "A股综合"
       ]
     },
     {
       "id": "n25",
-      "time": "2026-12-08 21:26",
+      "time": "2026-12-08 22:32",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "世界黄金协会：北美黄金ETF基金11月持续资金流出，流出规模11亿美元",
-      "summary": "世界黄金协会报告称，北美黄金ETF基金11月持续资金流出，流出规模11亿美元。通胀数据比预期更顽固、经济数据强劲，叠加美联储官员偏鹰表态，使得投资者押注利率将维持高位，推高美债收益率与美元。金价承压，跌破关键关口。 不过该地区黄金ETF11月资金流向呈现明显的两段式特征：11月1日至17日，即便金价走弱、甚至跌破重要的4000美元/盎司关口，本土投资者仍在进",
+      "title": "英伟达股价上涨0.5%，此前四个交易日累计下跌16.5%。",
+      "summary": "英伟达股价上涨0.5%，此前四个交易日累计下跌16.5%。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
+        "半导体/AI芯片"
       ]
     }
   ]

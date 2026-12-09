@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-10 01:14:00",
+  "updated_at": "2026-12-10 03:19:25",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-10 01:13",
-      "region": "domestic",
+      "time": "2026-12-10 03:18",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "葛兰素史克下跌2%。",
-      "summary": "葛兰素史克下跌2%。",
+      "title": "美股三大指数均跌超1%",
+      "summary": "道指跌1.03%，现报50213.949点；纳指跌1.01%，现报23782.716点；标普500指数跌1.03%，现报7182.470点。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n2",
-      "time": "2026-12-10 01:12",
+      "time": "2026-12-10 03:18",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国空军参谋长表示，作为金穹计划的一部分，美国计划于2027年进行天基导弹拦截器测试，前提是资金...",
-      "summary": "美国空军参谋长表示，作为金穹计划的一部分，美国计划于2027年进行天基导弹拦截器测试，前提是资金到位。",
+      "title": "标普500指数跌1.05%，现报7181.220点；道指跌1.05%，现报50206.531点；...",
+      "summary": "标普500指数跌1.05%，现报7181.220点；道指跌1.05%，现报50206.531点；纳指跌0.96%，现报23795.755点。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -29,129 +29,77 @@
     },
     {
       "id": "n3",
-      "time": "2026-12-10 01:09",
-      "region": "domestic",
+      "time": "2026-12-10 03:18",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "法国议员提交法案，拟对使用加密混币器与隐私币处以最高五年监禁。",
-      "summary": "法国议员提交法案，拟对使用加密混币器与隐私币处以最高五年监禁。",
+      "title": "纳指跌1.00%，现报23785.321点；道指跌1.01%，现报50225.449点；标普50...",
+      "summary": "纳指跌1.00%，现报23785.321点；道指跌1.01%，现报50225.449点；标普500指数跌1.00%，现报7184.810点。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n4",
-      "time": "2026-12-10 01:08",
-      "region": "domestic",
+      "time": "2026-12-10 03:18",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "俄罗斯塔甘罗格遭袭，八人死亡。",
-      "summary": "俄罗斯塔甘罗格遭袭，八人死亡。",
+      "title": "标普500指数期货跌1.00%，现报7188.750点；道琼斯指数期货跌1.03%，现报5025...",
+      "summary": "标普500指数期货跌1.00%，现报7188.750点；道琼斯指数期货跌1.03%，现报50253.780点；纳斯达克指数期货跌0.67%，现报26533.268点。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n5",
-      "time": "2026-12-10 01:07",
-      "region": "domestic",
+      "time": "2026-12-10 03:18",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "法国总统府爱丽舍宫表示，马克龙与泽连斯基的会晤还将聚焦于加强乌克兰的防空能力。",
-      "summary": "法国总统府爱丽舍宫表示，马克龙与泽连斯基的会晤还将聚焦于加强乌克兰的防空能力。",
+      "title": "道指跌1.01%，现报50225.449点；纳指跌0.94%，现报23799.941点；标普50...",
+      "summary": "道指跌1.01%，现报50225.449点；纳指跌0.94%，现报23799.941点；标普500指数跌1.00%，现报7184.810点。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-10 01:06",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "爱丽舍宫：马克龙将在与泽连斯基会晤期间重申法国对乌克兰的支持。",
-      "summary": "爱丽舍宫：马克龙将在与泽连斯基会晤期间重申法国对乌克兰的支持。",
+      "time": "2026-12-10 03:17",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美联储如预期所料升息25基点 点阵图预示明年还将加息两次",
+      "summary": "美联储周三利率决议的要点一览：",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n7",
-      "time": "2026-12-10 01:06",
-      "region": "domestic",
+      "time": "2026-12-10 03:17",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Claude现已全面推出安全中心功能。",
-      "summary": "Claude现已全面推出安全中心功能。",
+      "title": "道琼斯指数期货跌1.00%，现报50269.550点；标普500指数期货跌0.96%，现报719...",
+      "summary": "道琼斯指数期货跌1.00%，现报50269.550点；标普500指数期货跌0.96%，现报7192.000点；纳斯达克指数期货跌0.62%，现报26546.395点。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n8",
-      "time": "2026-12-10 01:05",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "马克龙将于周四接待泽连斯基。",
-      "summary": "马克龙将于周四接待泽连斯基。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n9",
-      "time": "2026-12-10 01:05",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Perplexity：Teammates的多人协作功能将在未来几周陆续扩大开放范围。",
-      "summary": "Perplexity：Teammates的多人协作功能将在未来几周陆续扩大开放范围。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n10",
-      "time": "2026-12-10 01:05",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Perplexity：企业管理员可为所在组织开通 Teammates 功能。",
-      "summary": "Perplexity：企业管理员可为所在组织开通 Teammates 功能。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-10 01:00",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "夜盘期货收盘",
-      "summary": "国际铜夜盘收涨0.76%，沪铜收涨0.53%，沪铝收跌0.27%，沪锌收涨1.35%，沪铅收涨1.46%，沪镍收涨0.60%，沪锡收涨1.55%。氧化铝夜盘收涨0.73%，铝合金收涨0.03%。不锈钢夜盘收涨0.48%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-10 00:56",
+      "time": "2026-12-10 03:17",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "布伦特原油日内跌1%，现报89.82美元/桶。",
-      "summary": "布伦特原油日内跌1%，现报89.82美元/桶。",
+      "title": "现货黄金失守3720美元/盎司，日内跌1.04%。",
+      "summary": "现货黄金失守3720美元/盎司，日内跌1.04%。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率",
@@ -159,26 +107,78 @@
       ]
     },
     {
-      "id": "n13",
-      "time": "2026-12-10 00:56",
+      "id": "n9",
+      "time": "2026-12-10 03:16",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "巴菲特长子霍华德·巴菲特将重新加入可口可乐董事会。",
+      "summary": "巴菲特长子霍华德·巴菲特将重新加入可口可乐董事会。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-10 03:16",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "谷歌：广告政策将禁止在犹他州投放预测市场广告，自2026年12月起生效。",
-      "summary": "谷歌：广告政策将禁止在犹他州投放预测市场广告，自2026年12月起生效。",
+      "title": "在岸人民币兑美元（CNY）北京时间03:00收报6.6751元，较周二夜盘收盘跌25点。成交量4...",
+      "summary": "在岸人民币兑美元（CNY）北京时间03:00收报6.6751元，较周二夜盘收盘跌25点。成交量489.27亿美元。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-10 03:13",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "原美联储副主席、太平洋投资管理公司（PIMCO，品浩）全球经济顾问克拉里达Clarida：FOM...",
+      "summary": "原美联储副主席、太平洋投资管理公司（PIMCO，品浩）全球经济顾问克拉里达Clarida：FOMC在抗击美国通胀方面相当团结。为了实现目标，美联储将需要让名义开支的增速放慢。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-10 03:12",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "摩根大通全球固收主管米歇尔：美联储认为没有必要将联邦基金利率提高到5%以上。",
+      "summary": "摩根大通全球固收主管米歇尔：美联储认为没有必要将联邦基金利率提高到5%以上。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-10 03:12",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "钯金期货日内跌2%，现报915.04美元/盎司。",
+      "summary": "钯金期货日内跌2%，现报915.04美元/盎司。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
       ]
     },
     {
       "id": "n14",
-      "time": "2026-12-10 00:51",
+      "time": "2026-12-10 03:11",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "伊朗外长阿拉格齐与库尔德斯坦地区政府主席马苏德·巴尔扎尼举行会晤并进行会谈。",
-      "summary": "伊朗外长阿拉格齐与库尔德斯坦地区政府主席马苏德·巴尔扎尼举行会晤并进行会谈。",
+      "title": "摩根大通全球固收主管米歇尔：预计明年还将加息两到三次。明年2.7%的通胀预期“相当糟糕”。管道内...",
+      "summary": "摩根大通全球固收主管米歇尔：预计明年还将加息两到三次。明年2.7%的通胀预期“相当糟糕”。管道内存在价格压力。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -186,146 +186,145 @@
     },
     {
       "id": "n15",
-      "time": "2026-12-10 00:51",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国联邦通信委员会（FCC）委员卡尔：计划继续将外国进口产品列入国家安全禁止清单。",
-      "summary": "美国联邦通信委员会（FCC）委员卡尔：计划继续将外国进口产品列入国家安全禁止清单。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-10 00:51",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "欧盟与印度自由贸易协定定于12月16日签署。",
-      "summary": "欧盟与印度自由贸易协定定于12月16日签署。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-10 00:50",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国最高法院正在审议特朗普的第三国驱逐政策。",
-      "summary": "美国最高法院正在审议特朗普的第三国驱逐政策。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-10 00:49",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国最高法院结束关于驱逐出境案件的辩论。",
-      "summary": "美国最高法院结束关于驱逐出境案件的辩论。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-10 00:48",
+      "time": "2026-12-10 03:11",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "德国央行行长称欧元区通胀可能在明年第一季度见顶",
-      "summary": "欧洲央行管理委员会委员Joachim Nagel表示，欧元区消费者价格涨幅可能在明年初见顶。这位德国央行行长表示：“欧元区通胀率可能在2027年第一季度达到峰值，随后逐步下降。”他再次强调，欧洲央行很可能在12月加息。",
+      "title": "市场已完全消化美联储在明年4月前再加息两次的预期。",
+      "summary": "市场已完全消化美联储在明年4月前再加息两次的预期。",
       "source": "新浪财经",
       "sectors": [
-        "消费/家电",
         "宏观/汇率"
       ]
     },
     {
-      "id": "n20",
-      "time": "2026-12-10 00:47",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "埃尼集团：首席执行官告知阿尔及利亚总统，集团正在考虑海上潜力。",
-      "summary": "埃尼集团：首席执行官告知阿尔及利亚总统，集团正在考虑海上潜力。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-10 00:46",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "欧盟各国政府支持爱尔兰关于汽车二氧化碳排放和“欧洲制造”规则的妥协方案。",
-      "summary": "欧盟各国政府支持爱尔兰关于汽车二氧化碳排放和“欧洲制造”规则的妥协方案。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-10 00:45",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "欧盟理事会：授权签署欧盟-印度自由贸易协定。",
-      "summary": "欧盟理事会：授权签署欧盟-印度自由贸易协定。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-10 00:43",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "惠誉：超大规模企业核心业务或信用状况的恶化可能同时影响一系列与人工智能相关的信用。",
-      "summary": "惠誉：超大规模企业核心业务或信用状况的恶化可能同时影响一系列与人工智能相关的信用。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-10 00:42",
+      "id": "n16",
+      "time": "2026-12-10 03:10",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "bullish",
-      "title": "惠誉：若人工智能融资从由超大规模企业现金流支持的融资转向基于数据中心或GPU残值假设的融资，风险...",
-      "summary": "惠誉：若人工智能融资从由超大规模企业现金流支持的融资转向基于数据中心或GPU残值假设的融资，风险将会上升。",
+      "title": "沙特中央银行将逆回购利率上调25个基点，将回购利率上调25个基点。",
+      "summary": "沙特中央银行将逆回购利率上调25个基点，将回购利率上调25个基点。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-10 03:09",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "bullish",
+      "title": "卡塔尔央行将存款利率上调25个基点，将贷款利率上调25个基点，将回购利率上调25个基点。",
+      "summary": "卡塔尔央行将存款利率上调25个基点，将贷款利率上调25个基点，将回购利率上调25个基点。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-10 03:09",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美联储传声筒：点阵图比市场预期更偏鹰派 美联储官员准备打一场更持久的抗通胀之战",
+      "summary": "“美联储传声筒”Nick Timiraos：美联储官员周三加息，并暗示明年可能进一步加息，释放出准备打一场更持久抗通胀之战的信号。就在几天前，特朗普曾私下向美联储理事施压，要求降低利率。此次决议将利率上调25个基点，至4%至4.25%的区间，这是美联储三个月内第二次加息。FOMC全票通过了这一决定。点阵图比市场预期更偏鹰派：多数官员预计，2027年还将进一步",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n19",
+      "time": "2026-12-10 03:07",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "英伟达发言人：威胁行为者所披露的公司信息大部分为第三方供应商环境中的技术信息。",
+      "summary": "英伟达发言人：威胁行为者所披露的公司信息大部分为第三方供应商环境中的技术信息。",
       "source": "新浪财经",
       "sectors": [
         "半导体/AI芯片"
       ]
     },
     {
-      "id": "n25",
-      "time": "2026-12-10 00:39",
+      "id": "n20",
+      "time": "2026-12-10 03:07",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "美国联邦通信委员会（FCC）主席：后续将有更多太空数据中心获批。",
-      "summary": "美国联邦通信委员会（FCC）主席：后续将有更多太空数据中心获批。",
+      "title": "英伟达发言人：目前没有迹象表明威胁行为者掌握了英伟达的客户或员工数据。",
+      "summary": "英伟达发言人：目前没有迹象表明威胁行为者掌握了英伟达的客户或员工数据。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n21",
+      "time": "2026-12-10 03:06",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "鲁比奥：加拿大在海地问题上已加大行动力度。",
+      "summary": "鲁比奥：加拿大在海地问题上已加大行动力度。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n22",
+      "time": "2026-12-10 03:06",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美国国债收益率在美联储政策声明后收窄跌幅；10年期美债收益率最新下跌2.1个基点，报4.99%。",
+      "summary": "美国国债收益率在美联储政策声明后收窄跌幅；10年期美债收益率最新下跌2.1个基点，报4.99%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n23",
+      "time": "2026-12-10 03:06",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "市场维持对美联储2027年再加息两次的押注。",
+      "summary": "市场维持对美联储2027年再加息两次的押注。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n24",
+      "time": "2026-12-10 03:06",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美联储经济预期概要（SEP）：预计2027年美国核心PCE通胀率为2.7%（9月份预计为2.5%...",
+      "summary": "美联储经济预期概要（SEP）：预计2027年美国核心PCE通胀率为2.7%（9月份预计为2.5%），预计2028年为2.3%（前次预计为2.2%），预计2029年为2%（前次预计为2.0%）。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n25",
+      "time": "2026-12-10 03:06",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美联储经济预期概要（SEP）：预计2027年美国失业率为4.2%（9月份预计为4.1%），预计2...",
+      "summary": "美联储经济预期概要（SEP）：预计2027年美国失业率为4.2%（9月份预计为4.1%），预计2028年为4.2%（前次预计为4.1%），预计2029年为4.2%（前次预计为4.1%），预计长期为4.2%（前次预计为4.2%）。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
       ]
     }
   ]

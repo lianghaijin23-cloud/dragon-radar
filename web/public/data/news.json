@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-09 23:22:40",
+  "updated_at": "2026-12-10 01:14:00",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-09 23:22",
+      "time": "2026-12-10 01:13",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "摩根大通首席财务官：预计第四季度投行费用同比增长10%出头。",
-      "summary": "摩根大通首席财务官：预计第四季度投行费用同比增长10%出头。",
+      "title": "葛兰素史克下跌2%。",
+      "summary": "葛兰素史克下跌2%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -16,25 +16,25 @@
     },
     {
       "id": "n2",
-      "time": "2026-12-09 23:21",
-      "region": "domestic",
+      "time": "2026-12-10 01:12",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "摩根大通首席财务官：预计第四季度交易收入将增长“高个位数”百分比。",
-      "summary": "摩根大通首席财务官：预计第四季度交易收入将增长“高个位数”百分比。",
+      "title": "美国空军参谋长表示，作为金穹计划的一部分，美国计划于2027年进行天基导弹拦截器测试，前提是资金...",
+      "summary": "美国空军参谋长表示，作为金穹计划的一部分，美国计划于2027年进行天基导弹拦截器测试，前提是资金到位。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-09 23:21",
+      "time": "2026-12-10 01:09",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "摩根大通首席财务官：摩根大通投行业务费用第四季度同比小幅上升。",
-      "summary": "摩根大通首席财务官：摩根大通投行业务费用第四季度同比小幅上升。",
+      "title": "法国议员提交法案，拟对使用加密混币器与隐私币处以最高五年监禁。",
+      "summary": "法国议员提交法案，拟对使用加密混币器与隐私币处以最高五年监禁。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -42,38 +42,38 @@
     },
     {
       "id": "n4",
-      "time": "2026-12-09 23:21",
-      "region": "international",
+      "time": "2026-12-10 01:08",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "俄罗斯法院将日本记者今井优纪的审前羁押期限延长至3月13日。",
-      "summary": "俄罗斯法院将日本记者今井优纪的审前羁押期限延长至3月13日。",
+      "title": "俄罗斯塔甘罗格遭袭，八人死亡。",
+      "summary": "俄罗斯塔甘罗格遭袭，八人死亡。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n5",
-      "time": "2026-12-09 23:20",
-      "region": "international",
+      "time": "2026-12-10 01:07",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "芝加哥期权交易所：韩国市场已经成为一个非常成功的案例。",
-      "summary": "芝加哥期权交易所：韩国市场已经成为一个非常成功的案例。",
+      "title": "法国总统府爱丽舍宫表示，马克龙与泽连斯基的会晤还将聚焦于加强乌克兰的防空能力。",
+      "summary": "法国总统府爱丽舍宫表示，马克龙与泽连斯基的会晤还将聚焦于加强乌克兰的防空能力。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-09 23:19",
+      "time": "2026-12-10 01:06",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "neutral",
-      "title": "印尼总统出席中印尼合建的电动汽车电池工厂投产仪式",
-      "summary": "印度尼西亚总统普拉博沃12月9日在西爪哇省卡拉旺产业园区出席中印尼企业合建的电动汽车电池工厂投产仪式。他说，工厂投产将推动印尼加快实现经济自主与能源独立。（新华社）",
+      "sentiment": "bullish",
+      "title": "爱丽舍宫：马克龙将在与泽连斯基会晤期间重申法国对乌克兰的支持。",
+      "summary": "爱丽舍宫：马克龙将在与泽连斯基会晤期间重申法国对乌克兰的支持。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -81,12 +81,12 @@
     },
     {
       "id": "n7",
-      "time": "2026-12-09 23:18",
+      "time": "2026-12-10 01:06",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "Chewy股价飙升22%，创下2024年6月以来最大单日涨幅。",
-      "summary": "Chewy股价飙升22%，创下2024年6月以来最大单日涨幅。",
+      "sentiment": "neutral",
+      "title": "Claude现已全面推出安全中心功能。",
+      "summary": "Claude现已全面推出安全中心功能。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -94,38 +94,38 @@
     },
     {
       "id": "n8",
-      "time": "2026-12-09 23:18",
-      "region": "international",
+      "time": "2026-12-10 01:05",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "惠誉：预计2027年美国住宅建筑商将面临进一步的利润率压力。",
-      "summary": "惠誉：预计2027年美国住宅建筑商将面临进一步的利润率压力。",
+      "title": "马克龙将于周四接待泽连斯基。",
+      "summary": "马克龙将于周四接待泽连斯基。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n9",
-      "time": "2026-12-09 23:17",
-      "region": "international",
+      "time": "2026-12-10 01:05",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "惠誉关于美国住宅建筑商：预计2027年新屋销售将连续第三年下降。",
-      "summary": "惠誉关于美国住宅建筑商：预计2027年新屋销售将连续第三年下降。",
+      "title": "Perplexity：Teammates的多人协作功能将在未来几周陆续扩大开放范围。",
+      "summary": "Perplexity：Teammates的多人协作功能将在未来几周陆续扩大开放范围。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n10",
-      "time": "2026-12-09 23:16",
+      "time": "2026-12-10 01:05",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "摩根大通首席财务官：愿意让出不看好交易的份额。",
-      "summary": "摩根大通首席财务官：愿意让出不看好交易的份额。",
+      "title": "Perplexity：企业管理员可为所在组织开通 Teammates 功能。",
+      "summary": "Perplexity：企业管理员可为所在组织开通 Teammates 功能。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -133,12 +133,12 @@
     },
     {
       "id": "n11",
-      "time": "2026-12-09 23:16",
+      "time": "2026-12-10 01:00",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "摩根大通首席财务官：摩根大通在人工智能融资领域“不追求市场份额”。",
-      "summary": "摩根大通首席财务官：摩根大通在人工智能融资领域“不追求市场份额”。",
+      "title": "夜盘期货收盘",
+      "summary": "国际铜夜盘收涨0.76%，沪铜收涨0.53%，沪铝收跌0.27%，沪锌收涨1.35%，沪铅收涨1.46%，沪镍收涨0.60%，沪锡收涨1.55%。氧化铝夜盘收涨0.73%，铝合金收涨0.03%。不锈钢夜盘收涨0.48%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -146,155 +146,12 @@
     },
     {
       "id": "n12",
-      "time": "2026-12-09 23:15",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "摩根大通首席财务官谈人工智能融资：非常积极参与其中，面向合适的客户并在合适的情况下，但不会执着于...",
-      "summary": "摩根大通首席财务官谈人工智能融资：非常积极参与其中，面向合适的客户并在合适的情况下，但不会执着于追逐市场份额。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-09 23:14",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "英国竞争与市场管理局：担忧Meta正在阻止英国消费者在快速增长的市场中拥有真正选择权。",
-      "summary": "英国竞争与市场管理局：担忧Meta正在阻止英国消费者在快速增长的市场中拥有真正选择权。",
-      "source": "新浪财经",
-      "sectors": [
-        "消费/家电"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-09 23:14",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "英国竞争与市场管理局启动调查，以评估Meta是否阻止竞争对手的人工智能代理通过WhatsApp使...",
-      "summary": "英国竞争与市场管理局启动调查，以评估Meta是否阻止竞争对手的人工智能代理通过WhatsApp使用。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-09 23:14",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "英国竞争与市场管理局：还告知Meta，其有意在调查期间采取临时措施，以防止Meta限制第三方人工...",
-      "summary": "英国竞争与市场管理局：还告知Meta，其有意在调查期间采取临时措施，以防止Meta限制第三方人工智能助手和代理对WhatsApp的访问。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-09 23:13",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "英国竞争与市场管理局：正在调查Meta是否通过禁止第三方人工智能助手和代理在Meta的Whats...",
-      "summary": "英国竞争与市场管理局：正在调查Meta是否通过禁止第三方人工智能助手和代理在Meta的WhatsApp平台上使用，从而违反1998年《竞争法》第二章的禁令，滥用其支配地位。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-09 23:13",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "芝加哥期权交易所CEO：事件合约业务对公司至关重要。",
-      "summary": "芝加哥期权交易所CEO：事件合约业务对公司至关重要。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-09 23:12",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国10月批发库存环比增长1% 超过所有经济学家预期值",
-      "summary": "美国人口普查局数据显示，10月批发库存升至1.024523万亿美元，前一个月为1.01473万亿美元。调查的14位经济学家预估中值为增长0.9%，预估区间为增长0.3%至0.9%。10月不含石油的批发库存增长0.9%。10月批发销售增长1.1%。10月不含汽车的批发销售增长1.2%。10月库存/销售比为1.21，前一个月同样为1.21。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-09 23:12",
+      "time": "2026-12-10 00:56",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "墨西哥总统：是否在G20与特朗普会面取决于能否达成贸易协议。",
-      "summary": "墨西哥总统：是否在G20与特朗普会面取决于能否达成贸易协议。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-09 23:12",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "现货白银日内涨3%，现报46.48美元/盎司。",
-      "summary": "现货白银日内涨3%，现报46.48美元/盎司。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-09 23:12",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "纽约期金突破3840美元/盎司，日内涨1.13%。",
-      "summary": "纽约期金突破3840美元/盎司，日内涨1.13%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-09 23:12",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "LME伦铜日内涨超2.00%，现报12415.000美元/吨。",
-      "summary": "LME伦铜日内涨超2.00%，现报12415.000美元/吨。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-09 23:11",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "现货黄金突破3810美元/盎司，日内涨1.37%。",
-      "summary": "现货黄金突破3810美元/盎司，日内涨1.37%。",
+      "title": "布伦特原油日内跌1%，现报89.82美元/桶。",
+      "summary": "布伦特原油日内跌1%，现报89.82美元/桶。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率",
@@ -302,26 +159,170 @@
       ]
     },
     {
-      "id": "n24",
-      "time": "2026-12-09 23:10",
+      "id": "n13",
+      "time": "2026-12-10 00:56",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国最高法院审理特朗普将移民送往他国的举措是否合法的案件。",
-      "summary": "美国最高法院审理特朗普将移民送往他国的举措是否合法的案件。",
+      "title": "谷歌：广告政策将禁止在犹他州投放预测市场广告，自2026年12月起生效。",
+      "summary": "谷歌：广告政策将禁止在犹他州投放预测市场广告，自2026年12月起生效。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n25",
-      "time": "2026-12-09 23:07",
+      "id": "n14",
+      "time": "2026-12-10 00:51",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗外长阿拉格齐与库尔德斯坦地区政府主席马苏德·巴尔扎尼举行会晤并进行会谈。",
+      "summary": "伊朗外长阿拉格齐与库尔德斯坦地区政府主席马苏德·巴尔扎尼举行会晤并进行会谈。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-10 00:51",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国联邦通信委员会（FCC）委员卡尔：计划继续将外国进口产品列入国家安全禁止清单。",
+      "summary": "美国联邦通信委员会（FCC）委员卡尔：计划继续将外国进口产品列入国家安全禁止清单。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-10 00:51",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "欧盟与印度自由贸易协定定于12月16日签署。",
+      "summary": "欧盟与印度自由贸易协定定于12月16日签署。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-10 00:50",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国最高法院正在审议特朗普的第三国驱逐政策。",
+      "summary": "美国最高法院正在审议特朗普的第三国驱逐政策。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-10 00:49",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国最高法院结束关于驱逐出境案件的辩论。",
+      "summary": "美国最高法院结束关于驱逐出境案件的辩论。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n19",
+      "time": "2026-12-10 00:48",
       "region": "international",
       "importance": "high",
-      "sentiment": "bearish",
-      "title": "美国财政部对几名墨西哥人实施制裁。",
-      "summary": "美国财政部对几名墨西哥人实施制裁。",
+      "sentiment": "neutral",
+      "title": "德国央行行长称欧元区通胀可能在明年第一季度见顶",
+      "summary": "欧洲央行管理委员会委员Joachim Nagel表示，欧元区消费者价格涨幅可能在明年初见顶。这位德国央行行长表示：“欧元区通胀率可能在2027年第一季度达到峰值，随后逐步下降。”他再次强调，欧洲央行很可能在12月加息。",
+      "source": "新浪财经",
+      "sectors": [
+        "消费/家电",
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n20",
+      "time": "2026-12-10 00:47",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "埃尼集团：首席执行官告知阿尔及利亚总统，集团正在考虑海上潜力。",
+      "summary": "埃尼集团：首席执行官告知阿尔及利亚总统，集团正在考虑海上潜力。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n21",
+      "time": "2026-12-10 00:46",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "欧盟各国政府支持爱尔兰关于汽车二氧化碳排放和“欧洲制造”规则的妥协方案。",
+      "summary": "欧盟各国政府支持爱尔兰关于汽车二氧化碳排放和“欧洲制造”规则的妥协方案。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n22",
+      "time": "2026-12-10 00:45",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "欧盟理事会：授权签署欧盟-印度自由贸易协定。",
+      "summary": "欧盟理事会：授权签署欧盟-印度自由贸易协定。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n23",
+      "time": "2026-12-10 00:43",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "惠誉：超大规模企业核心业务或信用状况的恶化可能同时影响一系列与人工智能相关的信用。",
+      "summary": "惠誉：超大规模企业核心业务或信用状况的恶化可能同时影响一系列与人工智能相关的信用。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n24",
+      "time": "2026-12-10 00:42",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "惠誉：若人工智能融资从由超大规模企业现金流支持的融资转向基于数据中心或GPU残值假设的融资，风险...",
+      "summary": "惠誉：若人工智能融资从由超大规模企业现金流支持的融资转向基于数据中心或GPU残值假设的融资，风险将会上升。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n25",
+      "time": "2026-12-10 00:39",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国联邦通信委员会（FCC）主席：后续将有更多太空数据中心获批。",
+      "summary": "美国联邦通信委员会（FCC）主席：后续将有更多太空数据中心获批。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"

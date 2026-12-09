@@ -1,9 +1,9 @@
 {
-  "trade_date": "2026-12-09",
+  "trade_date": "2026-12-10",
   "phase": "冰点强分歧",
   "phase_level": "cold",
   "position_advice": "控制风险预算，等待接力和核心承接确认",
-  "index_axis": "震荡",
+  "index_axis": "未知",
   "sentiment_axis": "分歧",
   "quadrant": "未知",
   "temp_state": "低温试探",
@@ -13,52 +13,11 @@
     "triggers": []
   },
   "weight_support_alert": null,
-  "indices": [
-    {
-      "code": "000001",
-      "name": "上证指数",
-      "close": 3635.07,
-      "pct_chg": -0.12,
-      "chg": -4.52,
-      "turnover_yi": 6859.17
-    },
-    {
-      "code": "399001",
-      "name": "深证成指",
-      "close": 10667.45,
-      "pct_chg": -0.94,
-      "chg": -100.73,
-      "turnover_yi": 7359.05
-    },
-    {
-      "code": "399006",
-      "name": "创业板指",
-      "close": 2304.29,
-      "pct_chg": -1.35,
-      "chg": -31.55,
-      "turnover_yi": 3209.7
-    },
-    {
-      "code": "000688",
-      "name": "科创50",
-      "close": 1381.0,
-      "pct_chg": 1.09,
-      "chg": 14.84,
-      "turnover_yi": 997.5
-    },
-    {
-      "code": "899050",
-      "name": "北证50",
-      "close": 815.79,
-      "pct_chg": -1.2,
-      "chg": -9.91,
-      "turnover_yi": 95.23
-    }
-  ],
+  "indices": [],
   "turnover": {
-    "total_yi": 14218.22,
-    "delta_yi": -1359.19,
-    "prev_yi": 15577.41
+    "total_yi": 0.0,
+    "delta_yi": -14218.22,
+    "prev_yi": 14218.22
   },
   "breadth": {
     "up": 1009,
@@ -77,7 +36,7 @@
       "price": 1.463,
       "pct_chg": 1.04,
       "turnover_yi": 90.85,
-      "role": "硬科技风向标 · 放量走强，风险偏好回升"
+      "role": "硬科技风向标 · 逆势微红，承接尚可"
     },
     {
       "code": "510300",
@@ -191,8 +150,100 @@
     }
   ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1131",
+        "name": "同步磁阻电机",
+        "board_kind": "concept",
+        "pct_chg": 2.68,
+        "lead_name": "伟创电气",
+        "lead_code": "688698",
+        "tag": "领涨·伟创电气"
+      },
+      {
+        "code": "BK0885",
+        "name": "VPN",
+        "board_kind": "concept",
+        "pct_chg": 2.32,
+        "lead_name": "电科网安",
+        "lead_code": "002268",
+        "tag": "领涨·电科网安"
+      },
+      {
+        "code": "BK1119",
+        "name": "PLC概念",
+        "board_kind": "concept",
+        "pct_chg": 2.26,
+        "lead_name": "伟创电气",
+        "lead_code": "688698",
+        "tag": "领涨·伟创电气"
+      },
+      {
+        "code": "BK1075",
+        "name": "电子身份证",
+        "board_kind": "concept",
+        "pct_chg": 2.0,
+        "lead_name": "飞天诚信",
+        "lead_code": "300386",
+        "tag": "领涨·飞天诚信"
+      },
+      {
+        "code": "BK1099",
+        "name": "轮毂电机",
+        "board_kind": "concept",
+        "pct_chg": 1.49,
+        "lead_name": "兆丰股份",
+        "lead_code": "300695",
+        "tag": "领涨·兆丰股份"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK0933",
+        "name": "退税商店",
+        "board_kind": "concept",
+        "pct_chg": -3.36,
+        "lead_name": "翠微股份",
+        "lead_code": "603123",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0892",
+        "name": "乳业",
+        "board_kind": "concept",
+        "pct_chg": -3.2,
+        "lead_name": "洽洽食品",
+        "lead_code": "002557",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1776",
+        "name": "黑龙江自贸区",
+        "board_kind": "concept",
+        "pct_chg": -2.7,
+        "lead_name": "京蓝科技",
+        "lead_code": "000711",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0954",
+        "name": "盲盒经济",
+        "board_kind": "concept",
+        "pct_chg": -2.52,
+        "lead_name": "潮宏基",
+        "lead_code": "002345",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0825",
+        "name": "新零售",
+        "board_kind": "concept",
+        "pct_chg": -2.51,
+        "lead_name": "ST加加",
+        "lead_code": "002650",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {
@@ -218,12 +269,12 @@
   },
   "prev_zt_perf": {
     "sample_count": 108,
-    "coverage": 1.0,
-    "red_rate": 0.444,
-    "avg_pct_chg": 0.87,
-    "first_board_avg_pct": 0.36,
-    "multi_board_avg_pct": 4.58,
-    "big_loss_count": 12,
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
     "limit_down_count": 0
   },
   "limit_down_breakdown": {

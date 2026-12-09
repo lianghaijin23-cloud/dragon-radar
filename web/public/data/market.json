@@ -102,10 +102,148 @@
       "tag": "领涨·华天酒店"
     }
   ],
-  "cold_sectors": [],
+  "cold_sectors": [
+    {
+      "code": "BK1552",
+      "name": "超市",
+      "board_kind": "industry",
+      "pct_chg": -4.69,
+      "lead_name": "红旗连锁",
+      "lead_code": "002697",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1556",
+      "name": "教育运营及其他",
+      "board_kind": "industry",
+      "pct_chg": -4.49,
+      "lead_name": "ST豆神",
+      "lead_code": "300010",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1551",
+      "name": "百货",
+      "board_kind": "industry",
+      "pct_chg": -4.39,
+      "lead_name": "友阿股份",
+      "lead_code": "002277",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1585",
+      "name": "乳品",
+      "board_kind": "industry",
+      "pct_chg": -3.86,
+      "lead_name": "一鸣食品",
+      "lead_code": "605179",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1509",
+      "name": "水产饲料",
+      "board_kind": "industry",
+      "pct_chg": -3.78,
+      "lead_name": "海大集团",
+      "lead_code": "002311",
+      "tag": "领跌"
+    }
+  ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1131",
+        "name": "同步磁阻电机",
+        "board_kind": "concept",
+        "pct_chg": 2.68,
+        "lead_name": "伟创电气",
+        "lead_code": "688698",
+        "tag": "领涨·伟创电气"
+      },
+      {
+        "code": "BK0885",
+        "name": "VPN",
+        "board_kind": "concept",
+        "pct_chg": 2.32,
+        "lead_name": "电科网安",
+        "lead_code": "002268",
+        "tag": "领涨·电科网安"
+      },
+      {
+        "code": "BK1119",
+        "name": "PLC概念",
+        "board_kind": "concept",
+        "pct_chg": 2.26,
+        "lead_name": "伟创电气",
+        "lead_code": "688698",
+        "tag": "领涨·伟创电气"
+      },
+      {
+        "code": "BK1075",
+        "name": "电子身份证",
+        "board_kind": "concept",
+        "pct_chg": 2.0,
+        "lead_name": "飞天诚信",
+        "lead_code": "300386",
+        "tag": "领涨·飞天诚信"
+      },
+      {
+        "code": "BK1099",
+        "name": "轮毂电机",
+        "board_kind": "concept",
+        "pct_chg": 1.49,
+        "lead_name": "兆丰股份",
+        "lead_code": "300695",
+        "tag": "领涨·兆丰股份"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK0933",
+        "name": "退税商店",
+        "board_kind": "concept",
+        "pct_chg": -3.36,
+        "lead_name": "翠微股份",
+        "lead_code": "603123",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0892",
+        "name": "乳业",
+        "board_kind": "concept",
+        "pct_chg": -3.2,
+        "lead_name": "洽洽食品",
+        "lead_code": "002557",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1776",
+        "name": "黑龙江自贸区",
+        "board_kind": "concept",
+        "pct_chg": -2.7,
+        "lead_name": "京蓝科技",
+        "lead_code": "000711",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0954",
+        "name": "盲盒经济",
+        "board_kind": "concept",
+        "pct_chg": -2.52,
+        "lead_name": "潮宏基",
+        "lead_code": "002345",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0825",
+        "name": "新零售",
+        "board_kind": "concept",
+        "pct_chg": -2.51,
+        "lead_name": "ST加加",
+        "lead_code": "002650",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {

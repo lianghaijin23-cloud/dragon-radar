@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11 02:47:32",
+  "updated_at": "2026-12-11 05:15:21",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-11 02:47",
+      "time": "2026-12-11 05:15",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Anthropic股价跌幅扩大至2%，创下盘中新低。",
-      "summary": "Anthropic股价跌幅扩大至2%，创下盘中新低。",
+      "title": "富时A50期指连续夜盘收跌0.81%，报12565点。",
+      "summary": "富时A50期指连续夜盘收跌0.81%，报12565点。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -16,208 +16,25 @@
     },
     {
       "id": "n2",
-      "time": "2026-12-11 02:44",
+      "time": "2026-12-11 05:15",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "莫迪表示，欧盟-印度自由贸易协定将带来新的机遇。",
-      "summary": "莫迪表示，欧盟-印度自由贸易协定将带来新的机遇。",
+      "title": "开市客公司第一季度总营收757.7亿美元，预估749.2亿美元。",
+      "summary": "开市客公司第一季度总营收757.7亿美元，预估749.2亿美元。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-11 02:43",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "瓦莱罗能源公司位于加利福尼亚州威尔明顿的炼油厂报告发生非计划火炬燃烧事件。",
-      "summary": "瓦莱罗能源公司位于加利福尼亚州威尔明顿的炼油厂报告发生非计划火炬燃烧事件。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n4",
-      "time": "2026-12-11 02:42",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "印度总理莫迪认为捷克与印度关系将开启“新篇章”。",
-      "summary": "印度总理莫迪认为捷克与印度关系将开启“新篇章”。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n5",
-      "time": "2026-12-11 02:41",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "花旗：对铝仍持普遍看空态度，因需求状况没有显示出持续改善的迹象。",
-      "summary": "花旗：对铝仍持普遍看空态度，因需求状况没有显示出持续改善的迹象。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n6",
-      "time": "2026-12-11 02:41",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "工会称，加拿大波特航空的飞行员看到了可能避免罢工的进展。",
-      "summary": "工会称，加拿大波特航空的飞行员看到了可能避免罢工的进展。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n7",
-      "time": "2026-12-11 02:41",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "英伟达盘中跌超5% 几乎回吐黄仁勋复职以来全部涨幅",
-      "summary": "英伟达周四盘中跌超5%，几乎抹去CEO黄仁勋上月复职以来的全部涨幅，股价跌至约125美元，势创11月20日以来最低收盘水平。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片",
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n8",
-      "time": "2026-12-11 02:40",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "西南航空：公司与卡车司机工会就延长航空公司物资专员现行合同达成初步协议。",
-      "summary": "西南航空：公司与卡车司机工会就延长航空公司物资专员现行合同达成初步协议。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n9",
-      "time": "2026-12-11 02:40",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美西南航空与国际卡车司机兄弟会就物料专员达成初步协议。",
-      "summary": "美西南航空与国际卡车司机兄弟会就物料专员达成初步协议。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n10",
-      "time": "2026-12-11 02:39",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "欧洲央行行长拉加德表示，在今年的最后一次欧元集团会议上与各国财长进行了良好讨论，讨论了国际货币基...",
-      "summary": "欧洲央行行长拉加德表示，在今年的最后一次欧元集团会议上与各国财长进行了良好讨论，讨论了国际货币基金组织对欧元区政策的阶段性评估，并展望了2027年。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-11 02:37",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "花旗：对铝价中期展望仍持谨慎态度，以印尼为首的供应增长预示到2027年市场供需将趋于宽松。",
-      "summary": "花旗：对铝价中期展望仍持谨慎态度，以印尼为首的供应增长预示到2027年市场供需将趋于宽松。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-11 02:37",
+      "time": "2026-12-11 05:14",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "花旗预计，铝价在0至3个月内为每吨2800美元，6至12个月内为每吨2500美元。",
-      "summary": "花旗预计，铝价在0至3个月内为每吨2800美元，6至12个月内为每吨2500美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-11 02:35",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "纳斯达克100指数跌幅扩大至3%，标普500指数下跌2.7%。",
-      "summary": "纳斯达克100指数跌幅扩大至3%，标普500指数下跌2.7%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-11 02:34",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "黄仁勋在前往听证会的路上没有接受记者采访。",
-      "summary": "黄仁勋在前往听证会的路上没有接受记者采访。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-11 02:32",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国第三季度家庭净资产从纪录高位回落 股票资产价值缩水",
-      "summary": "在利率上升、股票资产价值回落之际，美国第三季度家庭净资产从纪录高位回落。美联储周四公布的报告显示，第三季度美国家庭净资产环比减少1.3万亿美元，至196.3万亿美元。这是2025年初以来首次下降，也是四年来最大降幅。截至9月底的三个月，家庭直接和间接持有的股票资产价值减少1万亿美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-11 02:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "费城半导体指数日内跌4%",
-      "summary": "费城半导体指数日内跌4.01%，现报8858.47点。英伟达跌5.45%，博通涨2.20%，美光跌2.09%，英特尔跌6.82%，AMD跌5.94%，高通跌4.47%，台积电跌4.60%，阿斯麦跌3.82%。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-11 02:30",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "上期所原油期货夜盘收跌0.07%，报580.30元人民币/桶。沪金夜盘收跌1.52%，沪银收跌4...",
-      "summary": "上期所原油期货夜盘收跌0.07%，报580.30元人民币/桶。沪金夜盘收跌1.52%，沪银收跌4.18%。",
+      "title": "现货黄金失守3690美元/盎司，日内跌3.73%。",
+      "summary": "现货黄金失守3690美元/盎司，日内跌3.73%。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率",
@@ -225,39 +42,221 @@
       ]
     },
     {
-      "id": "n18",
-      "time": "2026-12-11 02:29",
-      "region": "international",
+      "id": "n4",
+      "time": "2026-12-11 05:11",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "欧元集团主席皮埃拉卡基斯：通胀在地缘政治因素推动下上升。",
-      "summary": "欧元集团主席皮埃拉卡基斯：通胀在地缘政治因素推动下上升。",
+      "title": "伊朗称在霍尔木兹海峡击落美军无人机",
+      "summary": "伊朗防空部队当地时间11日凌晨称利用电子战系统，拦截并击落了一架美军MQM-170无人机。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-11 05:11",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "市场消息：美国劳工部推进改革，上调 H‑1B 签证对应的最低工资要求。",
+      "summary": "市场消息：美国劳工部推进改革，上调 H‑1B 签证对应的最低工资要求。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-11 05:07",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "彭博美元指数创下今年最大单日涨幅。",
+      "summary": "彭博美元指数创下今年最大单日涨幅。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-11 05:01",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "卡特彼勒收跌7.8%，创10月29日以来最差单日表现。",
+      "summary": "卡特彼勒收跌7.8%，创10月29日以来最差单日表现。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-11 05:01",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "KBW银行指数较纪录高位下跌21%，进入熊市。",
+      "summary": "KBW银行指数较纪录高位下跌21%，进入熊市。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-11 05:01",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "纽约期银日内跌5%，现报43.59美元/盎司。",
+      "summary": "纽约期银日内跌5%，现报43.59美元/盎司。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-11 05:00",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美股收盘：三大股指集体收跌",
+      "summary": "道指跌3.13%，标普500指数跌2.91%，纳指跌3.01%。Ciena科技跌11.64%，联合租赁跌10.27%，NBIS跌9.91%，应用材料跌8.88%，信安金融跌8.71%，闪迪跌8.54%。“七姐妹”方面：Meta Platforms跌0.25%，特斯拉跌0.38%，亚马逊跌2.91%，苹果跌3.01%，微软跌3.49%，谷歌跌3.64%，英伟达",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-11 05:00",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美国财政部：截至12月9日，美国政府距离41.1万亿美元的借款上限还有5166亿美元。",
+      "summary": "美国财政部：截至12月9日，美国政府距离41.1万亿美元的借款上限还有5166亿美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-11 05:00",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "纳斯达克中国金龙指数收跌0.16%",
+      "summary": "JDZG跌12.97%，DCX跌8.52%，海川证券跌8.33%，世纪互联跌8.02%，高途跌7.89%。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-11 04:57",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗表示，访问以色列港口的船只将在霍尔木兹海峡面临为期两年的禁令。",
+      "summary": "伊朗表示，访问以色列港口的船只将在霍尔木兹海峡面临为期两年的禁令。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-11 04:57",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "纳指跌3.00%，现报23340.869点；道指跌3.08%，现报49172.801点；标普50...",
+      "summary": "纳指跌3.00%，现报23340.869点；道指跌3.08%，现报49172.801点；标普500指数跌2.86%，现报7050.200点。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-11 04:51",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "现货白银日内跌7%，现报43.67美元/盎司。",
+      "summary": "现货白银日内跌7%，现报43.67美元/盎司。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-11 04:50",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国商务部长卢特尼克：期待下周与参议院的对话。",
+      "summary": "美国商务部长卢特尼克：期待下周与参议院的对话。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-11 04:49",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "日本正式在北海道部署远程导弹",
+      "summary": "据日本共同社报道，日本防卫省11日起正式将“25式高速滑翔弹”部署在北海道上富良野驻屯地。当地成为日本国内第二处部署该型远程导弹的地点。据悉，该型导弹为陆基发射型导弹，射程可达数百公里，能以超音速飞行，难以被拦截。日本防卫省此前称，该型导弹可用于紧急情况下攻击敌方基地等目标，行使所谓“反击能力”。共同社披露，日本还在推进相关改进工作，拟将其射程延长至约200",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-11 04:49",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国商务部长卢特尼克：今年最终用途核查增加了40%。（芯片出口管制）",
+      "summary": "美国商务部长卢特尼克：今年最终用途核查增加了40%。（芯片出口管制）",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n19",
-      "time": "2026-12-11 02:28",
-      "region": "international",
+      "time": "2026-12-11 04:47",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "黄仁勋抵达美国众议院，准备参加闭门听证会。",
-      "summary": "黄仁勋抵达美国众议院，准备参加闭门听证会。",
+      "title": "市场消息：爱迪生国际董事会确定由史蒂文・鲍威尔担任下一任首席执行官。",
+      "summary": "市场消息：爱迪生国际董事会确定由史蒂文・鲍威尔担任下一任首席执行官。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n20",
-      "time": "2026-12-11 02:27",
+      "time": "2026-12-11 04:42",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Anthropic股价转跌，下跌0.5%。",
-      "summary": "Anthropic股价转跌，下跌0.5%。",
+      "title": "以色列新任总理艾森科特的五大核心施政主张",
+      "summary": "当地时间12月10日，以色列议会通过对新政府的信任投票，前国防军总参谋长加迪·艾森科特接替内塔尼亚胡，成为以色列第15任总理。根据以色列第38届政府施政纲领及艾森科特12月10日在议会发表的演讲，新政府将围绕国家安全、外交、国内治理、社会及经济五大领域推进改革。在国家安全方面，将继续遏制伊朗核计划、瓦解哈马斯的军事及治理能力，并通过外交谈判将军事优势转化为长",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -265,25 +264,25 @@
     },
     {
       "id": "n21",
-      "time": "2026-12-11 02:26",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-11 04:41",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "智利国家铜业委员会（Cochilco）：10月份，智利科亚瓦西铜矿的铜产量增长3.4%，达到3....",
-      "summary": "智利国家铜业委员会（Cochilco）：10月份，智利科亚瓦西铜矿的铜产量增长3.4%，达到3.62万吨。",
+      "title": "尽管美联储理事库克拒绝出席 白宫仍将于周一举行听证会",
+      "summary": "尽管美联储理事丽莎·库克拒绝参加，白宫仍将于周一就针对她的未经证实的抵押贷款欺诈指控举行听证会。“预计周一将举行听证会 —— 这将是一场完全公正的听证会，”白宫国家经济委员会主任凯文·哈塞特周四接受采访时表示。“我们正要求司法部提供与此案有关的所有信息。”哈塞特表示，他和小组另外两名成员 —— 劳工部长Keith Sonderling以及平等就业机会委员会主",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n22",
-      "time": "2026-12-11 02:25",
+      "time": "2026-12-11 04:37",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "智利国家铜业委员会（Cochilco）数据显示，10月份智利埃斯康迪达铜矿产量同比下降16.4%...",
-      "summary": "智利国家铜业委员会（Cochilco）数据显示，10月份智利埃斯康迪达铜矿产量同比下降16.4%，至10.08万吨。",
+      "title": "以色列新一届政府宣誓就职 埃森科特出任总理",
+      "summary": "当地时间10日晚，以色列第38届政府宣誓就职，正直党主席埃森科特出任第15任以色列总理。当晚，以色列议会以58票赞成、50票反对的投票结果通过了埃森科特提出的新政府组建方案，埃森科特和新政府部长随后宣誓就职。以色列新一届政府主要由正直党、“拥有未来”党、民主党、“以色列是我们的家园”党和圣经犹太教联盟等政党组成。根据新政府组建方案，埃森科特兼任内政部长和宗教",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -291,41 +290,41 @@
     },
     {
       "id": "n23",
-      "time": "2026-12-11 02:25",
+      "time": "2026-12-11 04:34",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美国投资公司协会（ICI）：美国货币市场资产8.09万亿美元，创历史新高。",
+      "summary": "美国投资公司协会（ICI）：美国货币市场资产8.09万亿美元，创历史新高。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n24",
+      "time": "2026-12-11 04:21",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "智利国家铜业委员会（Cochilco）数据显示，智利国家铜业公司（Codelco）10月铜产量同...",
-      "summary": "智利国家铜业委员会（Cochilco）数据显示，智利国家铜业公司（Codelco）10月铜产量同比下降5.1%，至105,300吨。",
+      "title": "Anthropic首席执行官阿莫代伊：事情并不像找出并修复一个漏洞那么简单。",
+      "summary": "Anthropic首席执行官阿莫代伊：事情并不像找出并修复一个漏洞那么简单。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n24",
-      "time": "2026-12-11 02:25",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "据美国西北河流预报中心（NWRFC）表示，美国西北河流径流量最高达75%。",
-      "summary": "据美国西北河流预报中心（NWRFC）表示，美国西北河流径流量最高达75%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
       "id": "n25",
-      "time": "2026-12-11 02:22",
-      "region": "international",
+      "time": "2026-12-11 04:19",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "OpenAI：3000万次查询的耗水量相当于一场淋浴",
-      "summary": "OpenAI在一项详细阐述其人工智能（AI）工具环境与能源影响最新估算的研究中表示，3000万次中位数ChatGPT查询在数据中心的耗水量与单次淋浴大致相当。根据周三发布的这份报告，处理51次中位数查询所需的电力等同于微波炉运行1分钟；而处理10亿次简单与复杂请求的混合组合，其耗电量不到美国家庭在普通一天内看电视所需能源的3%。",
+      "title": "Anthropic首席执行官阿莫代伊：必须认真对待安全防范措施。",
+      "summary": "Anthropic首席执行官阿莫代伊：必须认真对待安全防范措施。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     }
   ]

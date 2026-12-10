@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T06:16:20+08:00",
+  "updated_at": "2026-12-10T08:08:58+08:00",
   "trade_date": "2026-12-10",
   "mode": "post_market",
   "source": "multi_source_live",
@@ -15,7 +15,7 @@
   },
   "sources_used": {
     "indices": "none",
-    "sectors": "sina",
+    "sectors": "em_sectors",
     "klines": "tencent",
     "intraday": "tencent",
     "news": "sina_zhibo",

@@ -1,5 +1,5 @@
 {
-  "trade_date": "2026-12-10",
+  "trade_date": "2026-12-11",
   "max_boards": 4,
   "total_limit_up": 59,
   "ladders": [
@@ -17,7 +17,7 @@
           "sector": "非白酒",
           "first_seal_time": "14:47:41",
           "open_count": 0,
-          "abnormal_10d_pct": 51.3,
+          "abnormal_10d_pct": 42.0,
           "abnormal_risk": "warning",
           "risk_note": "高位临近异动红线，注意公告排雷",
           "concepts": [
@@ -34,10 +34,10 @@
           "roles": [
             "情绪龙头"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 35.0,
-          "abnormal_30d_headroom": 165.0,
-          "abnormal_10d_headroom": 48.7
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 58.0
         },
         {
           "code": "000721",
@@ -49,7 +49,7 @@
           "sector": "酒店餐饮",
           "first_seal_time": "09:31:12",
           "open_count": 0,
-          "abnormal_10d_pct": 58.3,
+          "abnormal_10d_pct": 42.0,
           "abnormal_risk": "warning",
           "risk_note": "高位临近异动红线，注意公告排雷",
           "concepts": [
@@ -66,10 +66,10 @@
           "roles": [
             "情绪龙头"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 40.8,
-          "abnormal_30d_headroom": 159.2,
-          "abnormal_10d_headroom": 41.7
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 58.0
         }
       ]
     },
@@ -87,7 +87,7 @@
           "sector": "通信服务",
           "first_seal_time": "10:03:51",
           "open_count": 0,
-          "abnormal_10d_pct": 43.1,
+          "abnormal_10d_pct": 31.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -104,10 +104,10 @@
           "roles": [
             "跟风"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 24.3,
-          "abnormal_30d_headroom": 175.7,
-          "abnormal_10d_headroom": 56.9
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 68.5
         },
         {
           "code": "603360",
@@ -119,7 +119,7 @@
           "sector": "农化制品",
           "first_seal_time": "10:51:32",
           "open_count": 14,
-          "abnormal_10d_pct": 11.0,
+          "abnormal_10d_pct": 31.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -136,10 +136,10 @@
           "roles": [
             "跟风"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 23.3,
-          "abnormal_30d_headroom": 176.7,
-          "abnormal_10d_headroom": 89.0
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 68.5
         },
         {
           "code": "603316",
@@ -151,7 +151,7 @@
           "sector": "半导体",
           "first_seal_time": "09:30:10",
           "open_count": 2,
-          "abnormal_10d_pct": 46.6,
+          "abnormal_10d_pct": 31.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -168,10 +168,10 @@
           "roles": [
             "板块龙头"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 7.3,
-          "abnormal_30d_headroom": 192.7,
-          "abnormal_10d_headroom": 53.4
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 68.5
         },
         {
           "code": "002786",
@@ -183,7 +183,7 @@
           "sector": "专用设备",
           "first_seal_time": "09:25:00",
           "open_count": 0,
-          "abnormal_10d_pct": 38.0,
+          "abnormal_10d_pct": 31.5,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -200,10 +200,10 @@
           "roles": [
             "跟风"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 21.9,
-          "abnormal_30d_headroom": 178.1,
-          "abnormal_10d_headroom": 62.0
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 68.5
         }
       ]
     },
@@ -221,7 +221,7 @@
           "sector": "通信设备",
           "first_seal_time": "09:30:33",
           "open_count": 0,
-          "abnormal_10d_pct": 49.2,
+          "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -238,10 +238,10 @@
           "roles": [
             "跟风"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 25.6,
-          "abnormal_30d_headroom": 174.4,
-          "abnormal_10d_headroom": 50.8
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 79.0
         },
         {
           "code": "000888",
@@ -253,7 +253,7 @@
           "sector": "旅游及景",
           "first_seal_time": "09:32:15",
           "open_count": 0,
-          "abnormal_10d_pct": 23.0,
+          "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -270,10 +270,10 @@
           "roles": [
             "跟风"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 34.2,
-          "abnormal_30d_headroom": 165.8,
-          "abnormal_10d_headroom": 77.0
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 79.0
         },
         {
           "code": "603203",
@@ -285,7 +285,7 @@
           "sector": "自动化设",
           "first_seal_time": "09:30:14",
           "open_count": 2,
-          "abnormal_10d_pct": 33.6,
+          "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -302,10 +302,10 @@
           "roles": [
             "板块龙头"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 31.2,
-          "abnormal_30d_headroom": 168.8,
-          "abnormal_10d_headroom": 66.4
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 79.0
         },
         {
           "code": "600749",
@@ -317,7 +317,7 @@
           "sector": "旅游及景",
           "first_seal_time": "09:52:13",
           "open_count": 1,
-          "abnormal_10d_pct": 28.8,
+          "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -334,10 +334,10 @@
           "roles": [
             "跟风"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 15.7,
-          "abnormal_30d_headroom": 184.3,
-          "abnormal_10d_headroom": 71.2
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 79.0
         },
         {
           "code": "603357",
@@ -349,7 +349,7 @@
           "sector": "工程咨询",
           "first_seal_time": "11:24:29",
           "open_count": 0,
-          "abnormal_10d_pct": 30.2,
+          "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -366,10 +366,10 @@
           "roles": [
             "跟风"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 3.5,
-          "abnormal_30d_headroom": 196.5,
-          "abnormal_10d_headroom": 69.8
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 79.0
         },
         {
           "code": "605366",
@@ -381,7 +381,7 @@
           "sector": "化学制品",
           "first_seal_time": "09:30:29",
           "open_count": 0,
-          "abnormal_10d_pct": 38.8,
+          "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -398,10 +398,10 @@
           "roles": [
             "跟风"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": 7.3,
-          "abnormal_30d_headroom": 192.7,
-          "abnormal_10d_headroom": 61.2
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 79.0
         },
         {
           "code": "603370",
@@ -413,7 +413,7 @@
           "sector": "电机Ⅱ",
           "first_seal_time": "09:30:02",
           "open_count": 0,
-          "abnormal_10d_pct": 35.2,
+          "abnormal_10d_pct": 21.0,
           "abnormal_risk": "safe",
           "risk_note": "",
           "concepts": [
@@ -430,10 +430,10 @@
           "roles": [
             "板块龙头"
           ],
-          "abnormal_basis": "kline_real",
-          "abnormal_30d_pct": -5.1,
-          "abnormal_30d_headroom": 205.1,
-          "abnormal_10d_headroom": 64.8
+          "abnormal_basis": "board_approx",
+          "abnormal_30d_pct": null,
+          "abnormal_30d_headroom": null,
+          "abnormal_10d_headroom": 79.0
         }
       ]
     },
@@ -1785,13 +1785,13 @@
   },
   "prev_zt_perf": {
     "sample_count": 53,
-    "coverage": 1.0,
-    "red_rate": 0.623,
-    "avg_pct_chg": 2.82,
-    "first_board_avg_pct": 2.89,
-    "multi_board_avg_pct": 2.65,
-    "big_loss_count": 2,
-    "limit_down_count": 1
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
+    "limit_down_count": 0
   },
   "broken_watch": [
     {
@@ -1820,12 +1820,12 @@
       "roles": [
         "容量中军"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 69.3,
-      "abnormal_30d_headroom": 130.7,
-      "abnormal_10d_pct": 108.2,
-      "abnormal_10d_headroom": -8.2,
-      "abnormal_risk": "danger"
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 52.5,
+      "abnormal_10d_headroom": 47.5,
+      "abnormal_risk": "warning"
     },
     {
       "code": "000521",
@@ -1852,11 +1852,11 @@
       "roles": [
         "跟风"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 63.5,
-      "abnormal_30d_headroom": 136.5,
-      "abnormal_10d_pct": 32.0,
-      "abnormal_10d_headroom": 68.0,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 42.0,
+      "abnormal_10d_headroom": 58.0,
       "abnormal_risk": "warning"
     },
     {
@@ -1884,11 +1884,11 @@
       "roles": [
         "跟风"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 22.6,
-      "abnormal_30d_headroom": 177.4,
-      "abnormal_10d_pct": 45.5,
-      "abnormal_10d_headroom": 54.5,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 31.5,
+      "abnormal_10d_headroom": 68.5,
       "abnormal_risk": "safe"
     },
     {
@@ -1921,11 +1921,11 @@
       "roles": [
         "容量中军"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 13.6,
-      "abnormal_30d_headroom": 186.4,
-      "abnormal_10d_pct": 32.0,
-      "abnormal_10d_headroom": 68.0,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 21.0,
+      "abnormal_10d_headroom": 79.0,
       "abnormal_risk": "safe"
     },
     {
@@ -1953,11 +1953,11 @@
       "roles": [
         "跟风"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 49.2,
-      "abnormal_30d_headroom": 150.8,
-      "abnormal_10d_pct": 27.4,
-      "abnormal_10d_headroom": 72.6,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 21.0,
+      "abnormal_10d_headroom": 79.0,
       "abnormal_risk": "safe"
     },
     {
@@ -1985,11 +1985,11 @@
       "roles": [
         "跟风"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 60.6,
-      "abnormal_30d_headroom": 139.4,
-      "abnormal_10d_pct": -12.4,
-      "abnormal_10d_headroom": 112.4,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 21.0,
+      "abnormal_10d_headroom": 79.0,
       "abnormal_risk": "safe"
     },
     {
@@ -2017,11 +2017,11 @@
       "roles": [
         "跟风"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 14.8,
-      "abnormal_30d_headroom": 185.2,
-      "abnormal_10d_pct": 30.8,
-      "abnormal_10d_headroom": 69.2,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 21.0,
+      "abnormal_10d_headroom": 79.0,
       "abnormal_risk": "safe"
     },
     {
@@ -2049,11 +2049,11 @@
       "roles": [
         "跟风"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 2.0,
-      "abnormal_30d_headroom": 198.0,
-      "abnormal_10d_pct": 21.9,
-      "abnormal_10d_headroom": 78.1,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 21.0,
+      "abnormal_10d_headroom": 79.0,
       "abnormal_risk": "safe"
     },
     {
@@ -2081,11 +2081,11 @@
       "roles": [
         "跟风"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": -3.5,
-      "abnormal_30d_headroom": 203.5,
-      "abnormal_10d_pct": 25.2,
-      "abnormal_10d_headroom": 74.8,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 21.0,
+      "abnormal_10d_headroom": 79.0,
       "abnormal_risk": "safe"
     },
     {
@@ -2118,11 +2118,11 @@
         "行业龙头",
         "容量中军"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 11.3,
-      "abnormal_30d_headroom": 188.7,
-      "abnormal_10d_pct": 15.4,
-      "abnormal_10d_headroom": 84.6,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 10.5,
+      "abnormal_10d_headroom": 89.5,
       "abnormal_risk": "safe"
     },
     {
@@ -2155,11 +2155,11 @@
       "roles": [
         "容量中军"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 63.2,
-      "abnormal_30d_headroom": 136.8,
-      "abnormal_10d_pct": 45.1,
-      "abnormal_10d_headroom": 54.9,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 10.5,
+      "abnormal_10d_headroom": 89.5,
       "abnormal_risk": "safe"
     },
     {
@@ -2187,11 +2187,11 @@
       "roles": [
         "容量中军"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 28.1,
-      "abnormal_30d_headroom": 171.9,
-      "abnormal_10d_pct": 35.4,
-      "abnormal_10d_headroom": 64.6,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 10.5,
+      "abnormal_10d_headroom": 89.5,
       "abnormal_risk": "safe"
     },
     {
@@ -2223,11 +2223,11 @@
       "roles": [
         "容量中军"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 28.1,
-      "abnormal_30d_headroom": 171.9,
-      "abnormal_10d_pct": 32.8,
-      "abnormal_10d_headroom": 67.2,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 10.5,
+      "abnormal_10d_headroom": 89.5,
       "abnormal_risk": "safe"
     },
     {
@@ -2255,11 +2255,11 @@
       "roles": [
         "容量中军"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 0.8,
-      "abnormal_30d_headroom": 199.2,
-      "abnormal_10d_pct": 26.5,
-      "abnormal_10d_headroom": 73.5,
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 10.5,
+      "abnormal_10d_headroom": 89.5,
       "abnormal_risk": "safe"
     },
     {
@@ -2287,12 +2287,12 @@
       "roles": [
         "容量中军"
       ],
-      "abnormal_basis": "kline_real",
-      "abnormal_30d_pct": 55.8,
-      "abnormal_30d_headroom": 144.2,
-      "abnormal_10d_pct": 90.1,
-      "abnormal_10d_headroom": 9.9,
-      "abnormal_risk": "danger"
+      "abnormal_basis": "board_approx",
+      "abnormal_30d_pct": null,
+      "abnormal_30d_headroom": null,
+      "abnormal_10d_pct": 10.5,
+      "abnormal_10d_headroom": 89.5,
+      "abnormal_risk": "safe"
     }
   ]
 }

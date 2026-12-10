@@ -1,64 +1,23 @@
 {
-  "trade_date": "2026-12-10",
+  "trade_date": "2026-12-11",
   "phase": "修复回暖",
   "phase_level": "warm",
-  "position_advice": "接力与昨板溢价改善，继续验证主线和开盘承接",
-  "index_axis": "强",
+  "position_advice": "控制风险预算，等待接力和核心承接确认",
+  "index_axis": "未知",
   "sentiment_axis": "强",
-  "quadrant": "双强共振",
+  "quadrant": "未知",
   "temp_state": "升温",
   "risk_gate": {
-    "posture": "进攻",
-    "headline": "接力与昨板溢价改善，继续验证主线和开盘承接",
+    "posture": "试探",
+    "headline": "控制风险预算，等待接力和核心承接确认",
     "triggers": []
   },
   "weight_support_alert": null,
-  "indices": [
-    {
-      "code": "000001",
-      "name": "上证指数",
-      "close": 3652.71,
-      "pct_chg": 0.49,
-      "chg": 17.64,
-      "turnover_yi": 8037.81
-    },
-    {
-      "code": "399001",
-      "name": "深证成指",
-      "close": 10795.1,
-      "pct_chg": 1.2,
-      "chg": 127.65,
-      "turnover_yi": 8634.95
-    },
-    {
-      "code": "399006",
-      "name": "创业板指",
-      "close": 2339.31,
-      "pct_chg": 1.52,
-      "chg": 35.02,
-      "turnover_yi": 3968.84
-    },
-    {
-      "code": "000688",
-      "name": "科创50",
-      "close": 1387.14,
-      "pct_chg": 0.44,
-      "chg": 6.14,
-      "turnover_yi": 1329.03
-    },
-    {
-      "code": "899050",
-      "name": "北证50",
-      "close": 823.76,
-      "pct_chg": 0.98,
-      "chg": 7.97,
-      "turnover_yi": 115.03
-    }
-  ],
+  "indices": [],
   "turnover": {
-    "total_yi": 16672.76,
-    "delta_yi": 2454.54,
-    "prev_yi": 14218.22
+    "total_yi": 0.0,
+    "delta_yi": -16672.76,
+    "prev_yi": 16672.76
   },
   "breadth": {
     "up": 4410,
@@ -143,7 +102,53 @@
       "tag": "领涨·云南旅游"
     }
   ],
-  "cold_sectors": [],
+  "cold_sectors": [
+    {
+      "code": "BK1376",
+      "name": "核力发电",
+      "board_kind": "industry",
+      "pct_chg": -1.75,
+      "lead_name": "中国核电",
+      "lead_code": "601985",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1321",
+      "name": "火电设备",
+      "board_kind": "industry",
+      "pct_chg": -1.58,
+      "lead_name": "龙源技术",
+      "lead_code": "300105",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1569",
+      "name": "炼油化工",
+      "board_kind": "industry",
+      "pct_chg": -0.63,
+      "lead_name": "统一股份",
+      "lead_code": "600506",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1587",
+      "name": "电信运营商",
+      "board_kind": "industry",
+      "pct_chg": -0.61,
+      "lead_name": "中国电信",
+      "lead_code": "601728",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1276",
+      "name": "油气开采Ⅱ",
+      "board_kind": "industry",
+      "pct_chg": -0.35,
+      "lead_name": "蓝焰控股",
+      "lead_code": "000968",
+      "tag": "领跌"
+    }
+  ],
   "concept_sectors": {
     "hot": [
       {
@@ -264,13 +269,13 @@
   },
   "prev_zt_perf": {
     "sample_count": 53,
-    "coverage": 1.0,
-    "red_rate": 0.623,
-    "avg_pct_chg": 2.82,
-    "first_board_avg_pct": 2.89,
-    "multi_board_avg_pct": 2.65,
-    "big_loss_count": 2,
-    "limit_down_count": 1
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
+    "limit_down_count": 0
   },
   "limit_down_breakdown": {
     "core_retreat": 1,

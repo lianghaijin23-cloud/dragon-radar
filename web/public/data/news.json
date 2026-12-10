@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11 01:12:32",
+  "updated_at": "2026-12-11 02:47:32",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-11 01:12",
+      "time": "2026-12-11 02:47",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "泛欧交易所宣布，Interparfums和OVH将于12月21日起纳入SBF120指数。",
-      "summary": "泛欧交易所宣布，Interparfums和OVH将于12月21日起纳入SBF120指数。",
+      "title": "Anthropic股价跌幅扩大至2%，创下盘中新低。",
+      "summary": "Anthropic股价跌幅扩大至2%，创下盘中新低。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -16,25 +16,25 @@
     },
     {
       "id": "n2",
-      "time": "2026-12-11 01:11",
-      "region": "domestic",
+      "time": "2026-12-11 02:44",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "摩根大通CEO戴蒙：与立法者讨论网络安全风险。",
-      "summary": "摩根大通CEO戴蒙：与立法者讨论网络安全风险。",
+      "title": "莫迪表示，欧盟-印度自由贸易协定将带来新的机遇。",
+      "summary": "莫迪表示，欧盟-印度自由贸易协定将带来新的机遇。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-11 01:11",
+      "time": "2026-12-11 02:43",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "惠誉确认哥伦比亚评级为“BB”，展望稳定。",
-      "summary": "惠誉确认哥伦比亚评级为“BB”，展望稳定。",
+      "title": "瓦莱罗能源公司位于加利福尼亚州威尔明顿的炼油厂报告发生非计划火炬燃烧事件。",
+      "summary": "瓦莱罗能源公司位于加利福尼亚州威尔明顿的炼油厂报告发生非计划火炬燃烧事件。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -42,38 +42,38 @@
     },
     {
       "id": "n4",
-      "time": "2026-12-11 01:11",
-      "region": "international",
+      "time": "2026-12-11 02:42",
+      "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "谷歌表示，Playground扩展将支持40多种语言。",
-      "summary": "谷歌表示，Playground扩展将支持40多种语言。",
+      "sentiment": "neutral",
+      "title": "印度总理莫迪认为捷克与印度关系将开启“新篇章”。",
+      "summary": "印度总理莫迪认为捷克与印度关系将开启“新篇章”。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n5",
-      "time": "2026-12-11 01:10",
-      "region": "international",
+      "time": "2026-12-11 02:41",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "谷歌表示，从今天起，Playground将扩展至30多个新国家，包括印度、加拿大、阿根廷、瑞士等...",
-      "summary": "谷歌表示，从今天起，Playground将扩展至30多个新国家，包括印度、加拿大、阿根廷、瑞士等。",
+      "title": "花旗：对铝仍持普遍看空态度，因需求状况没有显示出持续改善的迹象。",
+      "summary": "花旗：对铝仍持普遍看空态度，因需求状况没有显示出持续改善的迹象。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-11 01:09",
+      "time": "2026-12-11 02:41",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "法国总统马克龙：法国对俄罗斯继续通过编造借口来逃避责任感到遗憾。",
-      "summary": "法国总统马克龙：法国对俄罗斯继续通过编造借口来逃避责任感到遗憾。",
+      "title": "工会称，加拿大波特航空的飞行员看到了可能避免罢工的进展。",
+      "summary": "工会称，加拿大波特航空的飞行员看到了可能避免罢工的进展。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -81,38 +81,39 @@
     },
     {
       "id": "n7",
-      "time": "2026-12-11 01:09",
+      "time": "2026-12-11 02:41",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "KKR对政府债券的看法已不再那么悲观，对美元的长期前景也持谨慎态度",
-      "summary": "KKR警告称，美国商业房地产和低资质信贷领域的再融资压力将加剧，约1.4万亿美元商业房地产债务将在2027年和2028年到期。与此同时，随着近期收益率上升，KKR对政府债券的看法已不再那么悲观。该公司预计，10年期美国国债收益率将从目前的约5%降至2027年年底的4.75%。KKR青睐高资质、期限较短的公司债，投资者无需承担过高的利率或信用风险即可从中获取收",
+      "title": "英伟达盘中跌超5% 几乎回吐黄仁勋复职以来全部涨幅",
+      "summary": "英伟达周四盘中跌超5%，几乎抹去CEO黄仁勋上月复职以来的全部涨幅，股价跌至约125美元，势创11月20日以来最低收盘水平。",
       "source": "新浪财经",
       "sectors": [
+        "半导体/AI芯片",
         "宏观/汇率"
       ]
     },
     {
       "id": "n8",
-      "time": "2026-12-11 01:09",
-      "region": "international",
+      "time": "2026-12-11 02:40",
+      "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "谷歌：Gemini Transcribe 1 可处理长达 8 小时的批量转录，提供词级时间戳，并...",
-      "summary": "谷歌：Gemini Transcribe 1 可处理长达 8 小时的批量转录，提供词级时间戳，并支持对时长 15 分钟以内的录音识别最多 8 位说话人。",
+      "sentiment": "neutral",
+      "title": "西南航空：公司与卡车司机工会就延长航空公司物资专员现行合同达成初步协议。",
+      "summary": "西南航空：公司与卡车司机工会就延长航空公司物资专员现行合同达成初步协议。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n9",
-      "time": "2026-12-11 01:08",
+      "time": "2026-12-11 02:40",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "法国总统马克龙：我们的集体责任是帮助乌克兰保护自己。",
-      "summary": "法国总统马克龙：我们的集体责任是帮助乌克兰保护自己。",
+      "title": "美西南航空与国际卡车司机兄弟会就物料专员达成初步协议。",
+      "summary": "美西南航空与国际卡车司机兄弟会就物料专员达成初步协议。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -120,38 +121,38 @@
     },
     {
       "id": "n10",
-      "time": "2026-12-11 01:08",
+      "time": "2026-12-11 02:39",
       "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "谷歌：将Universal Commerce Protocol支持的结账功能引入YouTube广...",
-      "summary": "谷歌：将Universal Commerce Protocol支持的结账功能引入YouTube广告及更多电商平台。",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "欧洲央行行长拉加德表示，在今年的最后一次欧元集团会议上与各国财长进行了良好讨论，讨论了国际货币基...",
+      "summary": "欧洲央行行长拉加德表示，在今年的最后一次欧元集团会议上与各国财长进行了良好讨论，讨论了国际货币基金组织对欧元区政策的阶段性评估，并展望了2027年。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n11",
-      "time": "2026-12-11 01:08",
-      "region": "international",
+      "time": "2026-12-11 02:37",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "谷歌：Gemini Transcribe Live 1专为实时流式语音代理和实时电话通话而设计。",
-      "summary": "谷歌：Gemini Transcribe Live 1专为实时流式语音代理和实时电话通话而设计。",
+      "title": "花旗：对铝价中期展望仍持谨慎态度，以印尼为首的供应增长预示到2027年市场供需将趋于宽松。",
+      "summary": "花旗：对铝价中期展望仍持谨慎态度，以印尼为首的供应增长预示到2027年市场供需将趋于宽松。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n12",
-      "time": "2026-12-11 01:07",
+      "time": "2026-12-11 02:37",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "KKR预计标普500指数将在明年年底升至8,200点",
-      "summary": "KKR预计标普500指数将在明年年底升至8,200点，高于周三收盘时的约7,258点。这略低于调查中策略师平均预测的8,318点。这种谨慎乐观的观点反映出KKR预计，在生产率提升和资本支出强劲的支撑下，美国经济仍将保持韧性。但报告指出，随着美联储维持限制性货币政策、企业面临融资成本上升，投资者将面临更具挑战性的环境。",
+      "title": "花旗预计，铝价在0至3个月内为每吨2800美元，6至12个月内为每吨2500美元。",
+      "summary": "花旗预计，铝价在0至3个月内为每吨2800美元，6至12个月内为每吨2500美元。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -159,12 +160,12 @@
     },
     {
       "id": "n13",
-      "time": "2026-12-11 01:07",
+      "time": "2026-12-11 02:35",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "谷歌发布Gemini Transcribe Live 1和Gemini Transcribe 1...",
-      "summary": "谷歌发布Gemini Transcribe Live 1和Gemini Transcribe 1。",
+      "title": "纳斯达克100指数跌幅扩大至3%，标普500指数下跌2.7%。",
+      "summary": "纳斯达克100指数跌幅扩大至3%，标普500指数下跌2.7%。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -172,77 +173,78 @@
     },
     {
       "id": "n14",
-      "time": "2026-12-11 01:06",
-      "region": "international",
+      "time": "2026-12-11 02:34",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "普京欲与美国将北极煤矿改建地下数据中心",
-      "summary": "俄罗斯总统普京表示，俄罗斯北极地区的煤矿应改建为地下数据中心，并向美国科技公司提供参与开发的机会。在美国总统特朗普的特使贾里德·库什纳和史蒂夫·威特科夫与普京的特使基里尔·德米特里耶夫的会谈中，双方提出了共同建设数据中心的构想。此举正值美国试图通过提供商业激励措施，促使普京停止乌克兰战争。在人工智能（AI）热潮中，数据中心的快速建设在美国遭遇了公众的抵制，这",
+      "title": "黄仁勋在前往听证会的路上没有接受记者采访。",
+      "summary": "黄仁勋在前往听证会的路上没有接受记者采访。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n15",
-      "time": "2026-12-11 01:05",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "GoDaddy与Google Gemini合作，将域名搜索功能接入Chatst Credenti...",
-      "summary": "GoDaddy与Google Gemini合作，将域名搜索功能接入Chatst Credentials和SynthID水印，用于CO及合作伙伴。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-11 01:05",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "法国总统马克龙表示，将于12月16日在巴黎举行反导联盟会议。",
-      "summary": "法国总统马克龙表示，将于12月16日在巴黎举行反导联盟会议。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-11 01:05",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "谷歌表示，SynthID检测器现已可检查图像、视频和音频中的C2PA内容凭证及SynthID水印...",
-      "summary": "谷歌表示，SynthID检测器现已可检查图像、视频和音频中的C2PA内容凭证及SynthID水印，面向公司及合作伙伴。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-11 01:04",
+      "time": "2026-12-11 02:32",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "美国第三季度家庭净资产下降1.329万亿美元。",
-      "summary": "美国第三季度家庭净资产下降1.329万亿美元。",
+      "title": "美国第三季度家庭净资产从纪录高位回落 股票资产价值缩水",
+      "summary": "在利率上升、股票资产价值回落之际，美国第三季度家庭净资产从纪录高位回落。美联储周四公布的报告显示，第三季度美国家庭净资产环比减少1.3万亿美元，至196.3万亿美元。这是2025年初以来首次下降，也是四年来最大降幅。截至9月底的三个月，家庭直接和间接持有的股票资产价值减少1万亿美元。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
       ]
     },
     {
-      "id": "n19",
-      "time": "2026-12-11 01:04",
+      "id": "n16",
+      "time": "2026-12-11 02:30",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "费城半导体指数日内跌4%",
+      "summary": "费城半导体指数日内跌4.01%，现报8858.47点。英伟达跌5.45%，博通涨2.20%，美光跌2.09%，英特尔跌6.82%，AMD跌5.94%，高通跌4.47%，台积电跌4.60%，阿斯麦跌3.82%。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-11 02:30",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国农业部：12月美国2026/2027年度大豆产量预期为45.74亿蒲式耳",
-      "summary": "据美国农业部，12月美国2026/2027年度大豆产量预期为45.74亿蒲式耳，11月预期为45.74亿蒲式耳。12月美国2026/2027年度大豆期末库存预期为3亿蒲式耳，市场预期为2.99亿蒲式耳，11月预期为3亿蒲式耳。12月美国2026/2027年度大豆单产预期为53.5蒲式耳/英亩，11月预期为53.3蒲式耳/英亩。",
+      "title": "上期所原油期货夜盘收跌0.07%，报580.30元人民币/桶。沪金夜盘收跌1.52%，沪银收跌4...",
+      "summary": "上期所原油期货夜盘收跌0.07%，报580.30元人民币/桶。沪金夜盘收跌1.52%，沪银收跌4.18%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-11 02:29",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "欧元集团主席皮埃拉卡基斯：通胀在地缘政治因素推动下上升。",
+      "summary": "欧元集团主席皮埃拉卡基斯：通胀在地缘政治因素推动下上升。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n19",
+      "time": "2026-12-11 02:28",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "黄仁勋抵达美国众议院，准备参加闭门听证会。",
+      "summary": "黄仁勋抵达美国众议院，准备参加闭门听证会。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -250,12 +252,12 @@
     },
     {
       "id": "n20",
-      "time": "2026-12-11 01:02",
+      "time": "2026-12-11 02:27",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "洲际交易所棉花期货在USDA发布WASDE报告后扩大涨幅，最新上涨0.8%，报每磅91.89美分...",
-      "summary": "洲际交易所棉花期货在USDA发布WASDE报告后扩大涨幅，最新上涨0.8%，报每磅91.89美分。",
+      "sentiment": "neutral",
+      "title": "Anthropic股价转跌，下跌0.5%。",
+      "summary": "Anthropic股价转跌，下跌0.5%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -263,38 +265,38 @@
     },
     {
       "id": "n21",
-      "time": "2026-12-11 01:02",
-      "region": "international",
+      "time": "2026-12-11 02:26",
+      "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "沙特国家通讯社：沙特阿拉伯与也门签署1.5亿美元燃料援助协议，以支持其发电。",
-      "summary": "沙特国家通讯社：沙特阿拉伯与也门签署1.5亿美元燃料援助协议，以支持其发电。",
+      "sentiment": "neutral",
+      "title": "智利国家铜业委员会（Cochilco）：10月份，智利科亚瓦西铜矿的铜产量增长3.4%，达到3....",
+      "summary": "智利国家铜业委员会（Cochilco）：10月份，智利科亚瓦西铜矿的铜产量增长3.4%，达到3.62万吨。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n22",
-      "time": "2026-12-11 01:02",
-      "region": "international",
+      "time": "2026-12-11 02:25",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "谷歌：Gemini平台新增逾70个已连接应用。",
-      "summary": "谷歌：Gemini平台新增逾70个已连接应用。",
+      "title": "智利国家铜业委员会（Cochilco）数据显示，10月份智利埃斯康迪达铜矿产量同比下降16.4%...",
+      "summary": "智利国家铜业委员会（Cochilco）数据显示，10月份智利埃斯康迪达铜矿产量同比下降16.4%，至10.08万吨。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n23",
-      "time": "2026-12-11 01:01",
+      "time": "2026-12-11 02:25",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "加拿大发行50亿加元2036年到期债券<BOCBOND>，平均收益率3.623%。",
-      "summary": "加拿大发行50亿加元2036年到期债券<BOCBOND>，平均收益率3.623%。",
+      "title": "智利国家铜业委员会（Cochilco）数据显示，智利国家铜业公司（Codelco）10月铜产量同...",
+      "summary": "智利国家铜业委员会（Cochilco）数据显示，智利国家铜业公司（Codelco）10月铜产量同比下降5.1%，至105,300吨。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -302,28 +304,28 @@
     },
     {
       "id": "n24",
-      "time": "2026-12-11 01:00",
-      "region": "domestic",
+      "time": "2026-12-11 02:25",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "ASI与SpaceX达成协议，将把发射数据接入NAS平台。",
-      "summary": "ASI与SpaceX达成协议，将把发射数据接入NAS平台。",
+      "title": "据美国西北河流预报中心（NWRFC）表示，美国西北河流径流量最高达75%。",
+      "summary": "据美国西北河流预报中心（NWRFC）表示，美国西北河流径流量最高达75%。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n25",
-      "time": "2026-12-11 01:00",
-      "region": "domestic",
+      "time": "2026-12-11 02:22",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "世界水资源评估报告：全球玉米期末库存2.81亿吨。",
-      "summary": "世界水资源评估报告：全球玉米期末库存2.81亿吨。",
+      "title": "OpenAI：3000万次查询的耗水量相当于一场淋浴",
+      "summary": "OpenAI在一项详细阐述其人工智能（AI）工具环境与能源影响最新估算的研究中表示，3000万次中位数ChatGPT查询在数据中心的耗水量与单次淋浴大致相当。根据周三发布的这份报告，处理51次中位数查询所需的电力等同于微波炉运行1分钟；而处理10亿次简单与复杂请求的混合组合，其耗电量不到美国家庭在普通一天内看电视所需能源的3%。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     }
   ]

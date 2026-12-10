@@ -1,15 +1,15 @@
 {
   "trade_date": "2026-12-10",
-  "phase": "冰点强分歧",
-  "phase_level": "cold",
-  "position_advice": "控制风险预算，等待接力和核心承接确认",
-  "index_axis": "震荡",
-  "sentiment_axis": "分歧",
-  "quadrant": "未知",
-  "temp_state": "低温试探",
+  "phase": "修复回暖",
+  "phase_level": "warm",
+  "position_advice": "接力与昨板溢价改善，继续验证主线和开盘承接",
+  "index_axis": "强",
+  "sentiment_axis": "强",
+  "quadrant": "双强共振",
+  "temp_state": "升温",
   "risk_gate": {
-    "posture": "试探",
-    "headline": "控制风险预算，等待接力和核心承接确认",
+    "posture": "进攻",
+    "headline": "接力与昨板溢价改善，继续验证主线和开盘承接",
     "triggers": []
   },
   "weight_support_alert": null,
@@ -17,177 +17,263 @@
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3635.18,
-      "pct_chg": 0.0,
-      "chg": 0.11,
-      "turnover_yi": 1233.52
+      "close": 3652.71,
+      "pct_chg": 0.49,
+      "chg": 17.64,
+      "turnover_yi": 8037.81
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 10723.28,
-      "pct_chg": 0.52,
-      "chg": 55.83,
-      "turnover_yi": 1471.45
+      "close": 10795.1,
+      "pct_chg": 1.2,
+      "chg": 127.65,
+      "turnover_yi": 8634.95
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2326.86,
-      "pct_chg": 0.98,
-      "chg": 22.57,
-      "turnover_yi": 624.26
+      "close": 2339.31,
+      "pct_chg": 1.52,
+      "chg": 35.02,
+      "turnover_yi": 3968.84
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1386.77,
-      "pct_chg": 0.42,
-      "chg": 5.77,
-      "turnover_yi": 168.65
+      "close": 1387.14,
+      "pct_chg": 0.44,
+      "chg": 6.14,
+      "turnover_yi": 1329.03
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 818.03,
-      "pct_chg": 0.27,
-      "chg": 2.24,
-      "turnover_yi": 19.06
+      "close": 823.76,
+      "pct_chg": 0.98,
+      "chg": 7.97,
+      "turnover_yi": 115.03
     }
   ],
   "turnover": {
-    "total_yi": 2704.97,
-    "delta_yi": -11513.25,
+    "total_yi": 16672.76,
+    "delta_yi": 2454.54,
     "prev_yi": 14218.22
   },
   "breadth": {
-    "up": 3116,
-    "down": 1751,
-    "flat": 432,
-    "limit_up": 22,
-    "limit_down": 0,
-    "broken_boards": 8,
-    "seal_rate": 73.3,
-    "promotion_rate": 13.2
+    "up": 4410,
+    "down": 760,
+    "flat": 129,
+    "limit_up": 59,
+    "limit_down": 1,
+    "broken_boards": 30,
+    "seal_rate": 66.3,
+    "promotion_rate": 24.5
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.471,
-      "pct_chg": 0.55,
-      "turnover_yi": 13.53,
+      "price": 1.47,
+      "pct_chg": 0.48,
+      "turnover_yi": 142.57,
       "role": "硬科技风向标 · 逆势微红，承接尚可"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.075,
-      "pct_chg": 0.15,
-      "turnover_yi": 2.73,
+      "price": 4.093,
+      "pct_chg": 0.59,
+      "turnover_yi": 34.04,
       "role": "权重大盘锚 · 逆势微红，承接尚可"
     },
     {
       "code": "512800",
       "name": "银行ETF华宝",
-      "price": 0.897,
-      "pct_chg": 0.0,
-      "turnover_yi": 1.36,
+      "price": 0.901,
+      "pct_chg": 0.45,
+      "turnover_yi": 9.18,
       "role": "银行红利权重锚 · 逆势微红，承接尚可"
     }
   ],
   "hot_sectors": [
     {
-      "name": "酒店旅游",
-      "pct_chg": 2.11,
-      "tag": "领涨·西安饮食"
+      "code": "BK1549",
+      "name": "旅游零售Ⅲ",
+      "board_kind": "industry",
+      "pct_chg": 7.98,
+      "lead_name": "珠免集团",
+      "lead_code": "600185",
+      "tag": "领涨·珠免集团"
     },
     {
-      "name": "次新股",
-      "pct_chg": 1.35,
-      "tag": "领涨·臻宝科技"
+      "code": "BK1269",
+      "name": "旅游零售Ⅱ",
+      "board_kind": "industry",
+      "pct_chg": 7.98,
+      "lead_name": "珠免集团",
+      "lead_code": "600185",
+      "tag": "领涨·珠免集团"
     },
     {
-      "name": "酿酒行业",
-      "pct_chg": 1.23,
-      "tag": "领涨·舍得酒业"
+      "code": "BK1563",
+      "name": "自然景区",
+      "board_kind": "industry",
+      "pct_chg": 7.13,
+      "lead_name": "峨眉山Ａ",
+      "lead_code": "000888",
+      "tag": "领涨·峨眉山Ａ"
     },
     {
-      "name": "家具行业",
-      "pct_chg": 1.01,
-      "tag": "领涨·德尔未来"
+      "code": "BK1599",
+      "name": "其他医疗服务",
+      "board_kind": "industry",
+      "pct_chg": 7.07,
+      "lead_name": "数字人",
+      "lead_code": "920670",
+      "tag": "领涨·数字人"
     },
     {
-      "name": "陶瓷行业",
-      "pct_chg": 0.95,
-      "tag": "领涨·松发股份"
+      "code": "BK1562",
+      "name": "人工景区",
+      "board_kind": "industry",
+      "pct_chg": 6.25,
+      "lead_name": "云南旅游",
+      "lead_code": "002059",
+      "tag": "领涨·云南旅游"
     }
   ],
-  "cold_sectors": [
-    {
-      "name": "石油行业",
-      "pct_chg": -1.01,
-      "tag": "领跌"
-    },
-    {
-      "name": "公路桥梁",
-      "pct_chg": -0.65,
-      "tag": "领跌"
-    },
-    {
-      "name": "飞机制造",
-      "pct_chg": -0.55,
-      "tag": "领跌"
-    },
-    {
-      "name": "供水供气",
-      "pct_chg": -0.39,
-      "tag": "领跌"
-    },
-    {
-      "name": "煤炭行业",
-      "pct_chg": -0.39,
-      "tag": "领跌"
-    }
-  ],
+  "cold_sectors": [],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK0485",
+        "name": "旅游酒店",
+        "board_kind": "concept",
+        "pct_chg": 5.61,
+        "lead_name": "西安饮食",
+        "lead_code": "000721",
+        "tag": "领涨·西安饮食"
+      },
+      {
+        "code": "BK0692",
+        "name": "旅游概念",
+        "board_kind": "concept",
+        "pct_chg": 4.33,
+        "lead_name": "峨眉山Ａ",
+        "lead_code": "000888",
+        "tag": "领涨·峨眉山Ａ"
+      },
+      {
+        "code": "BK0892",
+        "name": "乳业",
+        "board_kind": "concept",
+        "pct_chg": 4.06,
+        "lead_name": "一鸣食品",
+        "lead_code": "605179",
+        "tag": "领涨·一鸣食品"
+      },
+      {
+        "code": "BK1185",
+        "name": "冰雪经济",
+        "board_kind": "concept",
+        "pct_chg": 3.73,
+        "lead_name": "峨眉山Ａ",
+        "lead_code": "000888",
+        "tag": "领涨·峨眉山Ａ"
+      },
+      {
+        "code": "BK1025",
+        "name": "预制菜概念",
+        "board_kind": "concept",
+        "pct_chg": 3.49,
+        "lead_name": "西安饮食",
+        "lead_code": "000721",
+        "tag": "领涨·西安饮食"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK0729",
+        "name": "船舶制造",
+        "board_kind": "concept",
+        "pct_chg": -0.29,
+        "lead_name": "中国动力",
+        "lead_code": "600482",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0994",
+        "name": "空间站概念",
+        "board_kind": "concept",
+        "pct_chg": -0.18,
+        "lead_name": "国机精工",
+        "lead_code": "002046",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1675",
+        "name": "历史新高",
+        "board_kind": "concept",
+        "pct_chg": -0.1,
+        "lead_name": "永新股份",
+        "lead_code": "002014",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0881",
+        "name": "3D玻璃",
+        "board_kind": "concept",
+        "pct_chg": 0.04,
+        "lead_name": "信濠光电",
+        "lead_code": "301051",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1139",
+        "name": "中特估",
+        "board_kind": "concept",
+        "pct_chg": 0.04,
+        "lead_name": "深南电路",
+        "lead_code": "002916",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {
-      "hit": 5,
+      "hit": 7,
       "total": 38,
-      "rate": 13.2
+      "rate": 18.4
     },
     "2to3": {
-      "hit": 1,
+      "hit": 4,
       "total": 10,
-      "rate": 10.0
+      "rate": 40.0
     },
     "3plus": {
-      "hit": 1,
+      "hit": 2,
       "total": 5,
-      "rate": 20.0
+      "rate": 40.0
     },
     "overall": {
-      "hit": 7,
+      "hit": 13,
       "total": 53,
-      "rate": 13.2
+      "rate": 24.5
     }
   },
   "prev_zt_perf": {
     "sample_count": 53,
     "coverage": 1.0,
-    "red_rate": 0.566,
-    "avg_pct_chg": 1.66,
-    "first_board_avg_pct": 1.68,
-    "multi_board_avg_pct": 1.61,
-    "big_loss_count": 3,
-    "limit_down_count": 0
+    "red_rate": 0.623,
+    "avg_pct_chg": 2.82,
+    "first_board_avg_pct": 2.89,
+    "multi_board_avg_pct": 2.65,
+    "big_loss_count": 2,
+    "limit_down_count": 1
   },
   "limit_down_breakdown": {
-    "core_retreat": 0,
+    "core_retreat": 1,
     "st_or_event": 0,
     "independent": 0
   }

@@ -17,10 +17,10 @@
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3615.79,
-      "pct_chg": -1.01,
-      "chg": -36.92,
-      "turnover_yi": 4541.37
+      "close": 3615.4,
+      "pct_chg": -1.02,
+      "chg": -37.31,
+      "turnover_yi": 4649.39
     },
     {
       "code": "399001",
@@ -28,42 +28,42 @@
       "close": 10589.14,
       "pct_chg": -1.91,
       "chg": -205.96,
-      "turnover_yi": 4999.22
+      "turnover_yi": 5102.72
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2289.09,
-      "pct_chg": -2.15,
-      "chg": -50.22,
-      "turnover_yi": 2182.36
+      "close": 2289.28,
+      "pct_chg": -2.14,
+      "chg": -50.03,
+      "turnover_yi": 2231.44
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1339.96,
-      "pct_chg": -3.4,
-      "chg": -47.18,
-      "turnover_yi": 682.95
+      "close": 1336.83,
+      "pct_chg": -3.63,
+      "chg": -50.31,
+      "turnover_yi": 701.38
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 802.35,
-      "pct_chg": -2.6,
-      "chg": -21.41,
-      "turnover_yi": 71.11
+      "close": 801.0,
+      "pct_chg": -2.76,
+      "chg": -22.76,
+      "turnover_yi": 72.11
     }
   ],
   "turnover": {
-    "total_yi": 9540.59,
-    "delta_yi": -7132.17,
+    "total_yi": 9752.11,
+    "delta_yi": -6920.65,
     "prev_yi": 16672.76
   },
   "breadth": {
-    "up": 1456,
-    "down": 3643,
-    "flat": 198,
+    "up": 1472,
+    "down": 3628,
+    "flat": 197,
     "limit_up": 38,
     "limit_down": 6,
     "broken_boards": 14,
@@ -74,17 +74,17 @@
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.421,
-      "pct_chg": -3.33,
-      "turnover_yi": 62.77,
+      "price": 1.418,
+      "pct_chg": -3.54,
+      "turnover_yi": 64.27,
       "role": "硬科技风向标 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.045,
-      "pct_chg": -1.17,
-      "turnover_yi": 23.41,
+      "price": 4.046,
+      "pct_chg": -1.15,
+      "turnover_yi": 23.84,
       "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     },
     {
@@ -92,7 +92,7 @@
       "name": "银行ETF华宝",
       "price": 0.904,
       "pct_chg": 0.33,
-      "turnover_yi": 5.11,
+      "turnover_yi": 5.19,
       "role": "银行红利权重锚 · 逆势微红，承接尚可"
     }
   ],
@@ -101,7 +101,7 @@
       "code": "BK1510",
       "name": "其他养殖",
       "board_kind": "industry",
-      "pct_chg": 8.6,
+      "pct_chg": 8.77,
       "lead_name": "天山生物",
       "lead_code": "300313",
       "tag": "领涨·天山生物"
@@ -110,7 +110,7 @@
       "code": "BK1306",
       "name": "蓄电池及其他电池",
       "board_kind": "industry",
-      "pct_chg": 4.33,
+      "pct_chg": 3.93,
       "lead_name": "野马电池",
       "lead_code": "605378",
       "tag": "领涨·野马电池"
@@ -119,7 +119,7 @@
       "code": "BK1506",
       "name": "农业综合Ⅲ",
       "board_kind": "industry",
-      "pct_chg": 3.88,
+      "pct_chg": 3.91,
       "lead_name": "大禹节水",
       "lead_code": "300021",
       "tag": "领涨·大禹节水"
@@ -128,7 +128,7 @@
       "code": "BK1257",
       "name": "农业综合Ⅱ",
       "board_kind": "industry",
-      "pct_chg": 3.88,
+      "pct_chg": 3.91,
       "lead_name": "大禹节水",
       "lead_code": "300021",
       "tag": "领涨·大禹节水"
@@ -145,53 +145,7 @@
   ],
   "cold_sectors": [],
   "concept_sectors": {
-    "hot": [
-      {
-        "code": "BK0892",
-        "name": "乳业",
-        "board_kind": "concept",
-        "pct_chg": 2.37,
-        "lead_name": "一鸣食品",
-        "lead_code": "605179",
-        "tag": "领涨·一鸣食品"
-      },
-      {
-        "code": "BK1026",
-        "name": "调味品概念",
-        "board_kind": "concept",
-        "pct_chg": 1.47,
-        "lead_name": "青岛食品",
-        "lead_code": "001219",
-        "tag": "领涨·青岛食品"
-      },
-      {
-        "code": "BK1025",
-        "name": "预制菜概念",
-        "board_kind": "concept",
-        "pct_chg": 1.45,
-        "lead_name": "西安饮食",
-        "lead_code": "000721",
-        "tag": "领涨·西安饮食"
-      },
-      {
-        "code": "BK0485",
-        "name": "旅游酒店",
-        "board_kind": "concept",
-        "pct_chg": 1.32,
-        "lead_name": "西安饮食",
-        "lead_code": "000721",
-        "tag": "领涨·西安饮食"
-      },
-      {
-        "code": "BK0965",
-        "name": "社区团购",
-        "board_kind": "concept",
-        "pct_chg": 1.27,
-        "lead_name": "西安饮食",
-        "lead_code": "000721",
-        "tag": "领涨·西安饮食"
-      }
-    ],
+    "hot": [],
     "cold": []
   },
   "promotion_tiers": {
@@ -220,10 +174,10 @@
     "sample_count": 59,
     "coverage": 1.0,
     "red_rate": 0.627,
-    "avg_pct_chg": 1.38,
-    "first_board_avg_pct": 1.3,
-    "multi_board_avg_pct": 1.67,
-    "big_loss_count": 10,
+    "avg_pct_chg": 1.43,
+    "first_board_avg_pct": 1.33,
+    "multi_board_avg_pct": 1.8,
+    "big_loss_count": 13,
     "limit_down_count": 1
   },
   "limit_down_breakdown": {

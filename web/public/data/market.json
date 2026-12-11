@@ -17,74 +17,74 @@
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3608.43,
-      "pct_chg": -1.21,
-      "chg": -44.28,
-      "turnover_yi": 3529.69
+      "close": 3615.79,
+      "pct_chg": -1.01,
+      "chg": -36.92,
+      "turnover_yi": 4541.37
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 10555.21,
-      "pct_chg": -2.22,
-      "chg": -239.89,
-      "turnover_yi": 3967.0
+      "close": 10589.14,
+      "pct_chg": -1.91,
+      "chg": -205.96,
+      "turnover_yi": 4999.22
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2271.92,
-      "pct_chg": -2.88,
-      "chg": -67.39,
-      "turnover_yi": 1697.01
+      "close": 2289.09,
+      "pct_chg": -2.15,
+      "chg": -50.22,
+      "turnover_yi": 2182.36
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1332.34,
-      "pct_chg": -3.95,
-      "chg": -54.8,
-      "turnover_yi": 500.7
+      "close": 1339.96,
+      "pct_chg": -3.4,
+      "chg": -47.18,
+      "turnover_yi": 682.95
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 801.19,
-      "pct_chg": -2.74,
-      "chg": -22.57,
-      "turnover_yi": 59.1
+      "close": 802.35,
+      "pct_chg": -2.6,
+      "chg": -21.41,
+      "turnover_yi": 71.11
     }
   ],
   "turnover": {
-    "total_yi": 7496.69,
-    "delta_yi": -9176.07,
+    "total_yi": 9540.59,
+    "delta_yi": -7132.17,
     "prev_yi": 16672.76
   },
   "breadth": {
-    "up": 1417,
-    "down": 3671,
-    "flat": 209,
-    "limit_up": 37,
-    "limit_down": 3,
-    "broken_boards": 11,
-    "seal_rate": 77.1,
+    "up": 1456,
+    "down": 3643,
+    "flat": 198,
+    "limit_up": 38,
+    "limit_down": 6,
+    "broken_boards": 14,
+    "seal_rate": 73.1,
     "promotion_rate": 18.6
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.413,
-      "pct_chg": -3.88,
-      "turnover_yi": 47.39,
+      "price": 1.421,
+      "pct_chg": -3.33,
+      "turnover_yi": 62.77,
       "role": "硬科技风向标 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.038,
-      "pct_chg": -1.34,
-      "turnover_yi": 19.93,
+      "price": 4.045,
+      "pct_chg": -1.17,
+      "turnover_yi": 23.41,
       "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     },
     {
@@ -92,66 +92,106 @@
       "name": "银行ETF华宝",
       "price": 0.904,
       "pct_chg": 0.33,
-      "turnover_yi": 3.59,
+      "turnover_yi": 5.11,
       "role": "银行红利权重锚 · 逆势微红，承接尚可"
     }
   ],
   "hot_sectors": [
     {
-      "name": "家电行业",
-      "pct_chg": 1.47,
-      "tag": "领涨·小崧股份"
-    },
-    {
-      "name": "医疗器械",
-      "pct_chg": 1.43,
-      "tag": "领涨·九安医疗"
-    },
-    {
-      "name": "农林牧渔",
-      "pct_chg": 0.89,
+      "code": "BK1510",
+      "name": "其他养殖",
+      "board_kind": "industry",
+      "pct_chg": 8.6,
+      "lead_name": "天山生物",
+      "lead_code": "300313",
       "tag": "领涨·天山生物"
     },
     {
-      "name": "造纸行业",
-      "pct_chg": 0.89,
-      "tag": "领涨·恒丰纸业"
+      "code": "BK1306",
+      "name": "蓄电池及其他电池",
+      "board_kind": "industry",
+      "pct_chg": 4.33,
+      "lead_name": "野马电池",
+      "lead_code": "605378",
+      "tag": "领涨·野马电池"
     },
     {
-      "name": "电力行业",
-      "pct_chg": 0.55,
-      "tag": "领涨·华电辽能"
+      "code": "BK1506",
+      "name": "农业综合Ⅲ",
+      "board_kind": "industry",
+      "pct_chg": 3.88,
+      "lead_name": "大禹节水",
+      "lead_code": "300021",
+      "tag": "领涨·大禹节水"
+    },
+    {
+      "code": "BK1257",
+      "name": "农业综合Ⅱ",
+      "board_kind": "industry",
+      "pct_chg": 3.88,
+      "lead_name": "大禹节水",
+      "lead_code": "300021",
+      "tag": "领涨·大禹节水"
+    },
+    {
+      "code": "BK1559",
+      "name": "餐饮",
+      "board_kind": "industry",
+      "pct_chg": 3.33,
+      "lead_name": "西安饮食",
+      "lead_code": "000721",
+      "tag": "领涨·西安饮食"
     }
   ],
-  "cold_sectors": [
-    {
-      "name": "电子器件",
-      "pct_chg": -3.89,
-      "tag": "领跌"
-    },
-    {
-      "name": "次新股",
-      "pct_chg": -3.33,
-      "tag": "领跌"
-    },
-    {
-      "name": "有色金属",
-      "pct_chg": -3.15,
-      "tag": "领跌"
-    },
-    {
-      "name": "电子信息",
-      "pct_chg": -2.63,
-      "tag": "领跌"
-    },
-    {
-      "name": "开发区",
-      "pct_chg": -2.59,
-      "tag": "领跌"
-    }
-  ],
+  "cold_sectors": [],
   "concept_sectors": {
-    "hot": [],
+    "hot": [
+      {
+        "code": "BK0892",
+        "name": "乳业",
+        "board_kind": "concept",
+        "pct_chg": 2.37,
+        "lead_name": "一鸣食品",
+        "lead_code": "605179",
+        "tag": "领涨·一鸣食品"
+      },
+      {
+        "code": "BK1026",
+        "name": "调味品概念",
+        "board_kind": "concept",
+        "pct_chg": 1.47,
+        "lead_name": "青岛食品",
+        "lead_code": "001219",
+        "tag": "领涨·青岛食品"
+      },
+      {
+        "code": "BK1025",
+        "name": "预制菜概念",
+        "board_kind": "concept",
+        "pct_chg": 1.45,
+        "lead_name": "西安饮食",
+        "lead_code": "000721",
+        "tag": "领涨·西安饮食"
+      },
+      {
+        "code": "BK0485",
+        "name": "旅游酒店",
+        "board_kind": "concept",
+        "pct_chg": 1.32,
+        "lead_name": "西安饮食",
+        "lead_code": "000721",
+        "tag": "领涨·西安饮食"
+      },
+      {
+        "code": "BK0965",
+        "name": "社区团购",
+        "board_kind": "concept",
+        "pct_chg": 1.27,
+        "lead_name": "西安饮食",
+        "lead_code": "000721",
+        "tag": "领涨·西安饮食"
+      }
+    ],
     "cold": []
   },
   "promotion_tiers": {
@@ -179,16 +219,16 @@
   "prev_zt_perf": {
     "sample_count": 59,
     "coverage": 1.0,
-    "red_rate": 0.644,
-    "avg_pct_chg": 1.53,
-    "first_board_avg_pct": 1.44,
-    "multi_board_avg_pct": 1.84,
+    "red_rate": 0.627,
+    "avg_pct_chg": 1.38,
+    "first_board_avg_pct": 1.3,
+    "multi_board_avg_pct": 1.67,
     "big_loss_count": 10,
-    "limit_down_count": 0
+    "limit_down_count": 1
   },
   "limit_down_breakdown": {
-    "core_retreat": 0,
+    "core_retreat": 1,
     "st_or_event": 0,
-    "independent": 3
+    "independent": 5
   }
 }

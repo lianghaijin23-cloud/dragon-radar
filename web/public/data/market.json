@@ -1,15 +1,15 @@
 {
   "trade_date": "2026-12-11",
-  "phase": "冰点强分歧",
-  "phase_level": "cold",
-  "position_advice": "控制风险预算，等待接力和核心承接确认",
+  "phase": "修复回暖",
+  "phase_level": "warm",
+  "position_advice": "接力与昨板溢价改善，继续验证主线和开盘承接",
   "index_axis": "弱",
-  "sentiment_axis": "分歧",
-  "quadrant": "未知",
-  "temp_state": "低温试探",
+  "sentiment_axis": "强",
+  "quadrant": "指数弱情绪强·题材抱团",
+  "temp_state": "升温",
   "risk_gate": {
-    "posture": "试探",
-    "headline": "控制风险预算，等待接力和核心承接确认",
+    "posture": "进攻",
+    "headline": "接力与昨板溢价改善，继续验证主线和开盘承接",
     "triggers": []
   },
   "weight_support_alert": null,
@@ -17,82 +17,82 @@
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3615.4,
-      "pct_chg": -1.02,
-      "chg": -37.31,
-      "turnover_yi": 4649.39
+      "close": 3629.1,
+      "pct_chg": -0.65,
+      "chg": -23.61,
+      "turnover_yi": 8518.78
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 10589.14,
-      "pct_chg": -1.91,
-      "chg": -205.96,
-      "turnover_yi": 5102.72
+      "close": 10684.36,
+      "pct_chg": -1.03,
+      "chg": -110.74,
+      "turnover_yi": 8623.35
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2289.28,
-      "pct_chg": -2.14,
-      "chg": -50.03,
-      "turnover_yi": 2231.44
+      "close": 2316.96,
+      "pct_chg": -0.96,
+      "chg": -22.35,
+      "turnover_yi": 3880.32
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1336.83,
-      "pct_chg": -3.63,
-      "chg": -50.31,
-      "turnover_yi": 701.38
+      "close": 1347.97,
+      "pct_chg": -2.82,
+      "chg": -39.17,
+      "turnover_yi": 1348.81
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 801.0,
-      "pct_chg": -2.76,
-      "chg": -22.76,
-      "turnover_yi": 72.11
+      "close": 810.76,
+      "pct_chg": -1.58,
+      "chg": -13.0,
+      "turnover_yi": 106.26
     }
   ],
   "turnover": {
-    "total_yi": 9752.11,
-    "delta_yi": -6920.65,
+    "total_yi": 17142.13,
+    "delta_yi": 469.37,
     "prev_yi": 16672.76
   },
   "breadth": {
-    "up": 1472,
-    "down": 3628,
-    "flat": 197,
-    "limit_up": 38,
+    "up": 2872,
+    "down": 2252,
+    "flat": 173,
+    "limit_up": 57,
     "limit_down": 6,
-    "broken_boards": 14,
-    "seal_rate": 73.1,
-    "promotion_rate": 18.6
+    "broken_boards": 15,
+    "seal_rate": 79.2,
+    "promotion_rate": 25.4
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.418,
-      "pct_chg": -3.54,
-      "turnover_yi": 64.27,
+      "price": 1.427,
+      "pct_chg": -2.93,
+      "turnover_yi": 102.63,
       "role": "硬科技风向标 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.046,
-      "pct_chg": -1.15,
-      "turnover_yi": 23.84,
+      "price": 4.067,
+      "pct_chg": -0.64,
+      "turnover_yi": 44.45,
       "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "512800",
       "name": "银行ETF华宝",
-      "price": 0.904,
-      "pct_chg": 0.33,
-      "turnover_yi": 5.19,
+      "price": 0.902,
+      "pct_chg": 0.11,
+      "turnover_yi": 8.15,
       "role": "银行红利权重锚 · 逆势微红，承接尚可"
     }
   ],
@@ -101,58 +101,196 @@
       "code": "BK1510",
       "name": "其他养殖",
       "board_kind": "industry",
-      "pct_chg": 8.77,
+      "pct_chg": 8.46,
       "lead_name": "天山生物",
       "lead_code": "300313",
       "tag": "领涨·天山生物"
     },
     {
+      "code": "BK1300",
+      "name": "院线",
+      "board_kind": "industry",
+      "pct_chg": 5.14,
+      "lead_name": "横店影视",
+      "lead_code": "603103",
+      "tag": "领涨·横店影视"
+    },
+    {
+      "code": "BK1562",
+      "name": "人工景区",
+      "board_kind": "industry",
+      "pct_chg": 4.76,
+      "lead_name": "曲江文旅",
+      "lead_code": "600706",
+      "tag": "领涨·曲江文旅"
+    },
+    {
+      "code": "BK1459",
+      "name": "清洁小家电",
+      "board_kind": "industry",
+      "pct_chg": 4.73,
+      "lead_name": "欧圣电气",
+      "lead_code": "301187",
+      "tag": "领涨·欧圣电气"
+    },
+    {
       "code": "BK1306",
       "name": "蓄电池及其他电池",
       "board_kind": "industry",
-      "pct_chg": 3.93,
+      "pct_chg": 4.64,
       "lead_name": "野马电池",
       "lead_code": "605378",
       "tag": "领涨·野马电池"
-    },
-    {
-      "code": "BK1506",
-      "name": "农业综合Ⅲ",
-      "board_kind": "industry",
-      "pct_chg": 3.91,
-      "lead_name": "大禹节水",
-      "lead_code": "300021",
-      "tag": "领涨·大禹节水"
-    },
-    {
-      "code": "BK1257",
-      "name": "农业综合Ⅱ",
-      "board_kind": "industry",
-      "pct_chg": 3.91,
-      "lead_name": "大禹节水",
-      "lead_code": "300021",
-      "tag": "领涨·大禹节水"
-    },
-    {
-      "code": "BK1559",
-      "name": "餐饮",
-      "board_kind": "industry",
-      "pct_chg": 3.33,
-      "lead_name": "西安饮食",
-      "lead_code": "000721",
-      "tag": "领涨·西安饮食"
     }
   ],
-  "cold_sectors": [],
+  "cold_sectors": [
+    {
+      "code": "BK1616",
+      "name": "白银",
+      "board_kind": "industry",
+      "pct_chg": -5.57,
+      "lead_name": "湖南白银",
+      "lead_code": "002716",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1329",
+      "name": "集成电路制造",
+      "board_kind": "industry",
+      "pct_chg": -4.87,
+      "lead_name": "华润微",
+      "lead_code": "688396",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK0732",
+      "name": "贵金属",
+      "board_kind": "industry",
+      "pct_chg": -4.32,
+      "lead_name": "山金国际",
+      "lead_code": "000975",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1617",
+      "name": "黄金",
+      "board_kind": "industry",
+      "pct_chg": -3.94,
+      "lead_name": "山金国际",
+      "lead_code": "000975",
+      "tag": "领跌"
+    },
+    {
+      "code": "BK1328",
+      "name": "集成电路封测",
+      "board_kind": "industry",
+      "pct_chg": -3.81,
+      "lead_name": "华岭股份",
+      "lead_code": "920139",
+      "tag": "领跌"
+    }
+  ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK0965",
+        "name": "社区团购",
+        "board_kind": "concept",
+        "pct_chg": 2.66,
+        "lead_name": "西安饮食",
+        "lead_code": "000721",
+        "tag": "领涨·西安饮食"
+      },
+      {
+        "code": "BK1079",
+        "name": "户外露营",
+        "board_kind": "concept",
+        "pct_chg": 2.58,
+        "lead_name": "开润股份",
+        "lead_code": "300577",
+        "tag": "领涨·开润股份"
+      },
+      {
+        "code": "BK0924",
+        "name": "地摊经济",
+        "board_kind": "concept",
+        "pct_chg": 2.49,
+        "lead_name": "西安饮食",
+        "lead_code": "000721",
+        "tag": "领涨·西安饮食"
+      },
+      {
+        "code": "BK1026",
+        "name": "调味品概念",
+        "board_kind": "concept",
+        "pct_chg": 2.48,
+        "lead_name": "青岛食品",
+        "lead_code": "001219",
+        "tag": "领涨·青岛食品"
+      },
+      {
+        "code": "BK1068",
+        "name": "净水概念",
+        "board_kind": "concept",
+        "pct_chg": 2.45,
+        "lead_name": "长虹美菱",
+        "lead_code": "000521",
+        "tag": "领涨·长虹美菱"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK1152",
+        "name": "高带宽内存",
+        "board_kind": "concept",
+        "pct_chg": -3.93,
+        "lead_name": "拓荆科技",
+        "lead_code": "688072",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1013",
+        "name": "华为欧拉",
+        "board_kind": "concept",
+        "pct_chg": -3.79,
+        "lead_name": "正元智慧",
+        "lead_code": "300645",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1688",
+        "name": "大基金持股",
+        "board_kind": "concept",
+        "pct_chg": -3.51,
+        "lead_name": "拓荆科技",
+        "lead_code": "688072",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1130",
+        "name": "时空大数据",
+        "board_kind": "concept",
+        "pct_chg": -2.85,
+        "lead_name": "地铁设计",
+        "lead_code": "003013",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1180",
+        "name": "华为海思",
+        "board_kind": "concept",
+        "pct_chg": -2.85,
+        "lead_name": "长虹美菱",
+        "lead_code": "000521",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {
-      "hit": 7,
+      "hit": 11,
       "total": 46,
-      "rate": 15.2
+      "rate": 23.9
     },
     "2to3": {
       "hit": 3,
@@ -165,24 +303,24 @@
       "rate": 16.7
     },
     "overall": {
-      "hit": 11,
+      "hit": 15,
       "total": 59,
-      "rate": 18.6
+      "rate": 25.4
     }
   },
   "prev_zt_perf": {
     "sample_count": 59,
     "coverage": 1.0,
-    "red_rate": 0.627,
-    "avg_pct_chg": 1.43,
-    "first_board_avg_pct": 1.33,
-    "multi_board_avg_pct": 1.8,
-    "big_loss_count": 13,
-    "limit_down_count": 1
+    "red_rate": 0.61,
+    "avg_pct_chg": 2.19,
+    "first_board_avg_pct": 2.24,
+    "multi_board_avg_pct": 2.04,
+    "big_loss_count": 9,
+    "limit_down_count": 0
   },
   "limit_down_breakdown": {
-    "core_retreat": 1,
+    "core_retreat": 0,
     "st_or_event": 0,
-    "independent": 5
+    "independent": 6
   }
 }

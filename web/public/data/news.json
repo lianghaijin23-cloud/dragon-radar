@@ -1,40 +1,40 @@
 {
-  "updated_at": "2026-12-15 00:17:41",
+  "updated_at": "2026-12-15 01:56:19",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-15 00:15",
-      "region": "international",
+      "time": "2026-12-15 01:55",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国六个月期国库券非竞争性投标金额为20.392亿美元。",
-      "summary": "美国六个月期国库券非竞争性投标金额为20.392亿美元。",
+      "title": "意大利总理梅洛尼：普京应接受持久停火并展开谈判。",
+      "summary": "意大利总理梅洛尼：普京应接受持久停火并展开谈判。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n2",
-      "time": "2026-12-15 00:15",
-      "region": "international",
+      "time": "2026-12-15 01:54",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国三个月期国库券非竞争性投标金额为20.822亿美元。",
-      "summary": "美国三个月期国库券非竞争性投标金额为20.822亿美元。",
+      "title": "意大利总理梅洛尼：意大利站在乌克兰一边。",
+      "summary": "意大利总理梅洛尼：意大利站在乌克兰一边。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-15 00:14",
+      "time": "2026-12-15 01:54",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国特使库什纳：周末谈判后，停火期限得以延长。",
-      "summary": "美国特使库什纳：周末谈判后，停火期限得以延长。",
+      "title": "特朗普媒体集团与核聚变公司的合并获批。",
+      "summary": "特朗普媒体集团与核聚变公司的合并获批。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -42,12 +42,12 @@
     },
     {
       "id": "n4",
-      "time": "2026-12-15 00:13",
+      "time": "2026-12-15 01:53",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "库什纳表示，俄罗斯已同意在12月24日至26日期间进一步停火。",
-      "summary": "库什纳表示，俄罗斯已同意在12月24日至26日期间进一步停火。",
+      "title": "亚马逊：2024年至2028年将在新加坡云基础设施领域再投资120亿新元。",
+      "summary": "亚马逊：2024年至2028年将在新加坡云基础设施领域再投资120亿新元。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -55,51 +55,51 @@
     },
     {
       "id": "n5",
-      "time": "2026-12-15 00:13",
+      "time": "2026-12-15 01:52",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "亚马逊旗下 AWS 与 EDB 签署谅解备忘录，拟在新加坡建设 100 兆瓦数据中心。",
+      "summary": "亚马逊旗下 AWS 与 EDB 签署谅解备忘录，拟在新加坡建设 100 兆瓦数据中心。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-15 01:52",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国联邦存款保险公司（FDIC）通过关于由受保存款机构发行支付稳定币的最终规则。",
-      "summary": "美国联邦存款保险公司（FDIC）通过关于由受保存款机构发行支付稳定币的最终规则。",
+      "title": "标普500指数和道琼斯指数各下跌0.6%，纳斯达克指数下跌0.5%。",
+      "summary": "标普500指数和道琼斯指数各下跌0.6%，纳斯达克指数下跌0.5%。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n6",
-      "time": "2026-12-15 00:12",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "bearish",
-      "title": "美银：将任何英镑抛售视为英国央行决议前的买入机会",
-      "summary": "美国银行的策略师表示，任何英镑的抛售都是买入机会，并指出市场担忧英国央行的加息会拖累该货币，这种担忧是错位的。该行驳斥了这样一种担忧：即对英国央行激进的加息预期——该行本周极有可能再次加息25个基点——正在增加该货币面临的风险。",
+      "id": "n7",
+      "time": "2026-12-15 01:51",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "惠誉预计，由于通胀和政府借款推高长期债券收益率，2027年抵押贷款利率将维持高位，2028年将有...",
+      "summary": "惠誉预计，由于通胀和政府借款推高长期债券收益率，2027年抵押贷款利率将维持高位，2028年将有所回落。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
       ]
     },
     {
-      "id": "n7",
-      "time": "2026-12-15 00:12",
+      "id": "n8",
+      "time": "2026-12-15 01:51",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "苹果可能在2027年停止生产配备Mini-LED屏幕的MacBook Pro机型。",
-      "summary": "苹果可能在2027年停止生产配备Mini-LED屏幕的MacBook Pro机型。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n8",
-      "time": "2026-12-15 00:11",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "Anthropic上涨，看涨预期抵消禁售担忧",
-      "summary": "受券商看涨评级提振，Anthropic（ANT）股价上涨约5%至128美元，这在一定程度上抵消了市场对股东禁售期即将届满的担忧。根据公司备案文件及数据，截至12月15日，最多将有3.03亿股（占已发行股份的2.2%）可出售。高盛和摩根士丹利是上月参与承销此次IPO的22家投行中的两家。杰富瑞（Jefferies）的分析师表示，ANT强大的AI能力、顶尖人才以",
+      "title": "LME期铜收跌270美元，报11650美元/吨。LME期铝收跌46美元，报2693美元/吨。LM...",
+      "summary": "LME期铜收跌270美元，报11650美元/吨。LME期铝收跌46美元，报2693美元/吨。LME期锌收跌68美元，报3409美元/吨。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -107,25 +107,25 @@
     },
     {
       "id": "n9",
-      "time": "2026-12-15 00:10",
-      "region": "international",
+      "time": "2026-12-15 01:50",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "瑞银首次覆盖Anthropic，给予买入评级，目标价160美元。",
-      "summary": "瑞银首次覆盖Anthropic，给予买入评级，目标价160美元。",
+      "title": "国际铜夜盘收跌2.18%，沪铜收跌2.13%，沪铝收跌0.53%，沪锌收跌1.9%，沪铅收跌1....",
+      "summary": "国际铜夜盘收跌2.18%，沪铜收跌2.13%，沪铝收跌0.53%，沪锌收跌1.9%，沪铅收跌1.29%，沪镍收跌1%，沪锡收跌1.12%。氧化铝夜盘收涨0.38%，铝合金收涨0.22%。不锈钢夜盘收跌0.33%。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n10",
-      "time": "2026-12-15 00:10",
-      "region": "international",
+      "time": "2026-12-15 01:50",
+      "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "瑞银将万事达卡的目标价从750美元上调至800美元。",
-      "summary": "瑞银将万事达卡的目标价从750美元上调至800美元。",
+      "sentiment": "neutral",
+      "title": "惠誉：预计随着抵押贷款利率下降，2028年房价涨幅将加快，尽管复苏不会是均匀的。",
+      "summary": "惠誉：预计随着抵押贷款利率下降，2028年房价涨幅将加快，尽管复苏不会是均匀的。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -133,12 +133,12 @@
     },
     {
       "id": "n11",
-      "time": "2026-12-15 00:06",
+      "time": "2026-12-15 01:50",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "惠誉评级：银行气候脆弱性信号将因长期物理风险上升。",
-      "summary": "惠誉评级：银行气候脆弱性信号将因长期物理风险上升。",
+      "title": "瑞穗裁撤主要私募股权募资部门。",
+      "summary": "瑞穗裁撤主要私募股权募资部门。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -146,12 +146,12 @@
     },
     {
       "id": "n12",
-      "time": "2026-12-15 00:06",
+      "time": "2026-12-15 01:49",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "伊朗方面称，周一霍尔木兹海峡附近海域又有一艘油轮起火。",
-      "summary": "伊朗方面称，周一霍尔木兹海峡附近海域又有一艘油轮起火。",
+      "title": "惠誉：预计法国的房价将继续下跌，未来两年内没有复苏迹象。",
+      "summary": "惠誉：预计法国的房价将继续下跌，未来两年内没有复苏迹象。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -159,12 +159,12 @@
     },
     {
       "id": "n13",
-      "time": "2026-12-15 00:05",
+      "time": "2026-12-15 01:49",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "百事可乐股价上涨 3.1%，有望结束连续七天的下跌走势。此前有报道称，董事会正在考虑更换首席执行...",
-      "summary": "百事可乐股价上涨 3.1%，有望结束连续七天的下跌走势。此前有报道称，董事会正在考虑更换首席执行官拉瓜尔塔。",
+      "title": "惠誉：澳大利亚房价在2026年大幅下跌后，应会在2027年上半年触底。",
+      "summary": "惠誉：澳大利亚房价在2026年大幅下跌后，应会在2027年上半年触底。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -172,12 +172,12 @@
     },
     {
       "id": "n14",
-      "time": "2026-12-15 00:04",
+      "time": "2026-12-15 01:48",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "河南粮食产量连续10年站稳1300亿斤台阶",
-      "summary": "12月14日，国家统计局河南调查总队公布了核定的2026年河南粮食产量——2026年河南粮食总产量1359.95亿斤、较上年增加8.97亿斤，连续10年稳定在1300亿斤以上。（新华社）",
+      "title": "惠誉：预计明年其报告涵盖的大多数市场的房价涨幅将保持低迷，但房价涨幅放缓带来的缓解作用有限。",
+      "summary": "惠誉：预计明年其报告涵盖的大多数市场的房价涨幅将保持低迷，但房价涨幅放缓带来的缓解作用有限。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -185,64 +185,64 @@
     },
     {
       "id": "n15",
-      "time": "2026-12-15 00:04",
-      "region": "international",
+      "time": "2026-12-15 01:45",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "微软表示，正在调查根本原因及可能的缓解措施。",
-      "summary": "微软表示，正在调查根本原因及可能的缓解措施。",
+      "title": "委内瑞拉代总统：委内瑞拉上周日石油产量达到130.3万桶/日，创2018年6月份以来月度均值新高...",
+      "summary": "委内瑞拉代总统：委内瑞拉上周日石油产量达到130.3万桶/日，创2018年6月份以来月度均值新高。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n16",
-      "time": "2026-12-15 00:03",
+      "time": "2026-12-15 01:45",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "菲律宾北部火灾致6死4伤",
+      "summary": "据菲律宾媒体报道，该国北部新怡诗夏省圣罗莎镇14日发生火灾，约20栋建筑被烧毁，造成6人死亡、4人受伤。 起火建筑包括民宅，6名死者是一家人，两名消防员和两名居民受伤。目前大火已被扑灭，相关调查仍在进行中。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-15 01:45",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "Octrado 交易量突破 60 亿美元。",
+      "summary": "Octrado 交易量突破 60 亿美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-15 01:44",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "微软确认，西欧Azure Front Door网络路由层出现问题，影响多项Microsoft 3...",
-      "summary": "微软确认，西欧Azure Front Door网络路由层出现问题，影响多项Microsoft 365服务。",
+      "title": "美国参议员布卢门撒尔致函包括谷歌、苹果、微软、康卡斯特和T-Mobile在内的二十多家公司，询问...",
+      "summary": "美国参议员布卢门撒尔致函包括谷歌、苹果、微软、康卡斯特和T-Mobile在内的二十多家公司，询问它们是否曾向特朗普白宫舞厅捐款以换取优待。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n17",
-      "time": "2026-12-15 00:01",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "会宁地震震区全面恢复供电",
-      "summary": "记者从国网甘肃省电力公司获悉，截至14日22时15分，经全力抢修，会宁5.8级地震震区全面恢复供电，安置点等重点区域电力供应保障全部到位。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-15 00:00",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "塔塔钢铁（Tata Steel）就尼尔查尔钢铁（Neelachal Ispat）方案获得法院批准...",
-      "summary": "塔塔钢铁（Tata Steel）就尼尔查尔钢铁（Neelachal Ispat）方案获得法院批准。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
       "id": "n19",
-      "time": "2026-12-14 23:59",
+      "time": "2026-12-15 01:40",
       "region": "international",
       "importance": "high",
-      "sentiment": "bullish",
-      "title": "Perplexity首席执行官表示，上一轮融资获得英伟达的大力支持。",
-      "summary": "Perplexity首席执行官表示，上一轮融资获得英伟达的大力支持。",
+      "sentiment": "neutral",
+      "title": "黄仁勋和英伟达代表不在二十国集团晚宴宾客名单上。",
+      "summary": "黄仁勋和英伟达代表不在二十国集团晚宴宾客名单上。",
       "source": "新浪财经",
       "sectors": [
         "半导体/AI芯片"
@@ -250,12 +250,12 @@
     },
     {
       "id": "n20",
-      "time": "2026-12-14 23:56",
+      "time": "2026-12-15 01:39",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "欧洲银行（Eurobank SA）表示，雅典泛欧交易所和塞浦路斯证券交易所已批准其新股交易，新股...",
-      "summary": "欧洲银行（Eurobank SA）表示，雅典泛欧交易所和塞浦路斯证券交易所已批准其新股交易，新股将于12月15日开始交易。",
+      "title": "Anthropic的阿莫代伊和Google的皮查伊也在二十国集团晚宴宾客名单上。",
+      "summary": "Anthropic的阿莫代伊和Google的皮查伊也在二十国集团晚宴宾客名单上。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -263,67 +263,67 @@
     },
     {
       "id": "n21",
-      "time": "2026-12-14 23:56",
-      "region": "domestic",
+      "time": "2026-12-15 01:38",
+      "region": "international",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "乔利表示，尚未就政府进一步支持Telesat作出决定。",
-      "summary": "乔利表示，尚未就政府进一步支持Telesat作出决定。",
+      "sentiment": "neutral",
+      "title": "微软表示，已确认影响多个Microsoft 365服务的问题由西欧Azure DNS网络问题引起...",
+      "summary": "微软表示，已确认影响多个Microsoft 365服务的问题由西欧Azure DNS网络问题引起，该问题现已解决。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n22",
-      "time": "2026-12-14 23:56",
-      "region": "domestic",
+      "time": "2026-12-15 01:38",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "加拿大工业部长乔利表示，加拿大需要对其卫星生态系统拥有控制权。",
-      "summary": "加拿大工业部长乔利表示，加拿大需要对其卫星生态系统拥有控制权。",
+      "title": "市场消息：SpaceX首席执行官马斯克、OpenAI首席执行官奥特曼和苹果执行董事长库克在二十国...",
+      "summary": "市场消息：SpaceX首席执行官马斯克、OpenAI首席执行官奥特曼和苹果执行董事长库克在二十国集团晚宴的宾客名单上。",
       "source": "新浪财经",
       "sectors": [
-        "商业航天"
+        "海外宏观"
       ]
     },
     {
       "id": "n23",
-      "time": "2026-12-14 23:54",
+      "time": "2026-12-15 01:33",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "圣路易斯联储行长穆萨莱姆称仍需加息数次以遏制通胀",
-      "summary": "圣路易斯联储行长阿尔贝托·穆萨莱姆表示，目前的利率水平仍在刺激经济，有必要进一步加息，以推动通胀及时回归美联储2%的目标。穆萨莱姆表示，美国经济强劲，能够承受更高的利率，经济增速达到或超过潜在增长率，失业率低于长期水平。“我认为直到明年春季，我们仍需采取更多行动，”穆萨莱姆周一接受CNBC采访时表示。“因此，我预计还会有几次加息。当然，前提是经济保持目前的强",
+      "title": "尼日利亚上游石油监管委员会（NUPRC）首席执行官：今年迄今，尼日利亚国内炼油厂已获得总计 1....",
+      "summary": "尼日利亚上游石油监管委员会（NUPRC）首席执行官：今年迄今，尼日利亚国内炼油厂已获得总计 1.69 亿桶原油，主要供应给丹格特炼油厂。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "贵金属/原油"
       ]
     },
     {
       "id": "n24",
-      "time": "2026-12-14 23:53",
-      "region": "domestic",
+      "time": "2026-12-15 01:25",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "沙特与洛克希德·马丁公司签署F-35大额合同的最后一步。",
-      "summary": "沙特与洛克希德·马丁公司签署F-35大额合同的最后一步。",
+      "title": "华尔街监管机构就微型股IPO警告经纪交易商",
+      "summary": "美国金融业监管局（FINRA）在一份报告中表示，协助外国小型公司在美国证券交易所上市的经纪交易商，必须确保实施妥善的监督，加强尽职调查，并收紧反洗钱控制措施。监管机构已针对涉嫌“拉高出货”（pump-and-dump）的股票操纵计划采取行动，并正在要求经纪交易商和簿记管理人等市场守门人，在股票变得容易受到明显操纵之前，留意相关问题。FINRA首席监管官表示，",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n25",
-      "time": "2026-12-14 23:53",
-      "region": "domestic",
+      "time": "2026-12-15 01:25",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "俄罗斯Magnit将出售一家持有其自身29.7%股份的子公司。",
-      "summary": "俄罗斯Magnit将出售一家持有其自身29.7%股份的子公司。",
+      "title": "荷兰首相耶滕对美国总统特朗普表示，乌克兰人正在为欧洲的安全而战。",
+      "summary": "荷兰首相耶滕对美国总统特朗普表示，乌克兰人正在为欧洲的安全而战。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     }
   ]

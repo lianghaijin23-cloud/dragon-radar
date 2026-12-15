@@ -1,20 +1,17 @@
 {
-  "updated_at": "2026-12-15T11:25:42+08:00",
+  "updated_at": "2026-12-15T14:42:34+08:00",
   "trade_date": "2026-12-15",
   "mode": "intraday",
   "source": "multi_source_live",
   "strategy_version": "4.0",
   "data_quality": {
-    "status": "partial",
-    "missing_modules": [
-      "index_quote_cross_check",
-      "core_quote_cross_check"
-    ],
+    "status": "ok",
+    "missing_modules": [],
     "anomalies": []
   },
   "sources_used": {
     "indices": "tencent",
-    "sectors": "em_sectors",
+    "sectors": "sina",
     "klines": "tencent",
     "intraday": "tencent",
     "news": "sina_zhibo",

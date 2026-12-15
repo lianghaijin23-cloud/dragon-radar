@@ -21,34 +21,34 @@
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3632.79,
-      "pct_chg": 0.01,
-      "chg": 0.2,
-      "turnover_yi": 5961.08
+      "close": 3627.56,
+      "pct_chg": -0.14,
+      "chg": -5.03,
+      "turnover_yi": 6495.06
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 10792.69,
-      "pct_chg": 0.41,
-      "chg": 43.81,
-      "turnover_yi": 6436.28
+      "close": 10771.87,
+      "pct_chg": 0.21,
+      "chg": 22.99,
+      "turnover_yi": 7020.39
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2333.12,
-      "pct_chg": 0.45,
-      "chg": 10.48,
-      "turnover_yi": 2838.14
+      "close": 2329.16,
+      "pct_chg": 0.28,
+      "chg": 6.52,
+      "turnover_yi": 3101.06
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1345.87,
-      "pct_chg": 0.96,
-      "chg": 12.75,
-      "turnover_yi": 760.4
+      "close": 1343.8,
+      "pct_chg": 0.8,
+      "chg": 10.68,
+      "turnover_yi": 822.76
     },
     {
       "code": "899050",
@@ -56,20 +56,20 @@
       "close": 824.55,
       "pct_chg": 0.48,
       "chg": 3.92,
-      "turnover_yi": 82.09
+      "turnover_yi": 90.95
     }
   ],
   "turnover": {
-    "total_yi": 12397.36,
-    "delta_yi": -4744.77,
+    "total_yi": 13515.45,
+    "delta_yi": -3626.68,
     "prev_yi": 17142.13
   },
   "breadth": {
-    "up": 2226,
-    "down": 2898,
-    "flat": 172,
+    "up": 2049,
+    "down": 3077,
+    "flat": 170,
     "limit_up": 40,
-    "limit_down": 32,
+    "limit_down": 31,
     "broken_boards": 28,
     "seal_rate": 58.8,
     "promotion_rate": 12.0
@@ -78,37 +78,37 @@
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.423,
-      "pct_chg": 0.85,
-      "turnover_yi": 70.15,
+      "price": 1.42,
+      "pct_chg": 0.64,
+      "turnover_yi": 74.71,
       "role": "硬科技风向标 · 逆势微红，承接尚可"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.074,
-      "pct_chg": 0.1,
-      "turnover_yi": 34.14,
-      "role": "权重大盘锚 · 逆势微红，承接尚可"
+      "price": 4.065,
+      "pct_chg": -0.12,
+      "turnover_yi": 36.45,
+      "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "512800",
       "name": "银行ETF华宝",
-      "price": 0.894,
-      "pct_chg": -0.22,
-      "turnover_yi": 6.2,
+      "price": 0.892,
+      "pct_chg": -0.45,
+      "turnover_yi": 7.1,
       "role": "银行红利权重锚 · 缩量回踩，观察均线支撑"
     }
   ],
   "hot_sectors": [
     {
       "name": "摩托车",
-      "pct_chg": 2.93,
+      "pct_chg": 2.96,
       "tag": "领涨·电科芯片"
     },
     {
       "name": "供水供气",
-      "pct_chg": 2.35,
+      "pct_chg": 2.17,
       "tag": "领涨·大连热电"
     },
     {
@@ -118,39 +118,39 @@
     },
     {
       "name": "电子器件",
-      "pct_chg": 1.86,
+      "pct_chg": 1.62,
       "tag": "领涨·台基股份"
     },
     {
       "name": "陶瓷行业",
-      "pct_chg": 1.14,
+      "pct_chg": 1.46,
       "tag": "领涨·悦心健康"
     }
   ],
   "cold_sectors": [
     {
       "name": "酒店旅游",
-      "pct_chg": -2.55,
+      "pct_chg": -2.58,
       "tag": "领跌"
     },
     {
       "name": "农林牧渔",
-      "pct_chg": -2.02,
+      "pct_chg": -1.96,
       "tag": "领跌"
     },
     {
       "name": "纺织行业",
-      "pct_chg": -1.85,
+      "pct_chg": -1.93,
       "tag": "领跌"
     },
     {
       "name": "医疗器械",
-      "pct_chg": -1.73,
+      "pct_chg": -1.81,
       "tag": "领跌"
     },
     {
       "name": "开发区",
-      "pct_chg": -1.33,
+      "pct_chg": -1.47,
       "tag": "领跌"
     }
   ],
@@ -183,16 +183,16 @@
   "prev_zt_perf": {
     "sample_count": 50,
     "coverage": 1.0,
-    "red_rate": 0.42,
-    "avg_pct_chg": -0.13,
-    "first_board_avg_pct": 0.95,
-    "multi_board_avg_pct": -2.67,
-    "big_loss_count": 10,
+    "red_rate": 0.38,
+    "avg_pct_chg": -0.08,
+    "first_board_avg_pct": 1.06,
+    "multi_board_avg_pct": -2.72,
+    "big_loss_count": 9,
     "limit_down_count": 5
   },
   "limit_down_breakdown": {
     "core_retreat": 4,
     "st_or_event": 0,
-    "independent": 28
+    "independent": 27
   }
 }

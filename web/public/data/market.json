@@ -1,9 +1,9 @@
 {
-  "trade_date": "2026-12-15",
+  "trade_date": "2026-12-16",
   "phase": "退潮期",
   "phase_level": "freeze",
   "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
-  "index_axis": "震荡",
+  "index_axis": "未知",
   "sentiment_axis": "弱",
   "quadrant": "未知",
   "temp_state": "降温退潮",
@@ -17,57 +17,16 @@
     ]
   },
   "weight_support_alert": null,
-  "indices": [
-    {
-      "code": "000001",
-      "name": "上证指数",
-      "close": 3627.56,
-      "pct_chg": -0.14,
-      "chg": -5.03,
-      "turnover_yi": 6495.06
-    },
-    {
-      "code": "399001",
-      "name": "深证成指",
-      "close": 10771.87,
-      "pct_chg": 0.21,
-      "chg": 22.99,
-      "turnover_yi": 7020.39
-    },
-    {
-      "code": "399006",
-      "name": "创业板指",
-      "close": 2329.16,
-      "pct_chg": 0.28,
-      "chg": 6.52,
-      "turnover_yi": 3101.06
-    },
-    {
-      "code": "000688",
-      "name": "科创50",
-      "close": 1343.8,
-      "pct_chg": 0.8,
-      "chg": 10.68,
-      "turnover_yi": 822.76
-    },
-    {
-      "code": "899050",
-      "name": "北证50",
-      "close": 824.55,
-      "pct_chg": 0.48,
-      "chg": 3.92,
-      "turnover_yi": 90.95
-    }
-  ],
+  "indices": [],
   "turnover": {
-    "total_yi": 13515.45,
-    "delta_yi": -3626.68,
-    "prev_yi": 17142.13
+    "total_yi": 0.0,
+    "delta_yi": -13515.45,
+    "prev_yi": 13515.45
   },
   "breadth": {
-    "up": 0,
-    "down": 0,
-    "flat": 0,
+    "up": 2049,
+    "down": 3077,
+    "flat": 170,
     "limit_up": 40,
     "limit_down": 31,
     "broken_boards": 28,
@@ -102,61 +61,193 @@
   ],
   "hot_sectors": [
     {
-      "name": "摩托车",
-      "pct_chg": 2.96,
-      "tag": "领涨·电科芯片"
+      "code": "BK1326",
+      "name": "半导体设备",
+      "board_kind": "industry",
+      "pct_chg": 3.87,
+      "lead_name": "北方华创",
+      "lead_code": "002371",
+      "tag": "领涨·北方华创"
     },
     {
-      "name": "供水供气",
-      "pct_chg": 2.17,
-      "tag": "领涨·大连热电"
-    },
-    {
-      "name": "次新股",
-      "pct_chg": 2.03,
+      "code": "BK1304",
+      "name": "锂电专用设备",
+      "board_kind": "industry",
+      "pct_chg": 3.62,
+      "lead_name": "尚水智能",
+      "lead_code": "301513",
       "tag": "领涨·尚水智能"
     },
     {
-      "name": "电子器件",
-      "pct_chg": 1.62,
-      "tag": "领涨·台基股份"
+      "code": "BK1450",
+      "name": "空调",
+      "board_kind": "industry",
+      "pct_chg": 3.53,
+      "lead_name": "春兰股份",
+      "lead_code": "600854",
+      "tag": "领涨·春兰股份"
     },
     {
-      "name": "陶瓷行业",
-      "pct_chg": 1.46,
-      "tag": "领涨·悦心健康"
+      "code": "BK1307",
+      "name": "电机Ⅲ",
+      "board_kind": "industry",
+      "pct_chg": 3.42,
+      "lead_name": "兆威机电",
+      "lead_code": "003021",
+      "tag": "领涨·兆威机电"
+    },
+    {
+      "code": "BK1030",
+      "name": "电机Ⅱ",
+      "board_kind": "industry",
+      "pct_chg": 3.42,
+      "lead_name": "兆威机电",
+      "lead_code": "003021",
+      "tag": "领涨·兆威机电"
     }
   ],
   "cold_sectors": [
     {
-      "name": "酒店旅游",
-      "pct_chg": -2.58,
+      "code": "BK1562",
+      "name": "人工景区",
+      "board_kind": "industry",
+      "pct_chg": -4.63,
+      "lead_name": "中青旅",
+      "lead_code": "600138",
       "tag": "领跌"
     },
     {
-      "name": "农林牧渔",
-      "pct_chg": -1.96,
+      "code": "BK1514",
+      "name": "水产养殖",
+      "board_kind": "industry",
+      "pct_chg": -4.54,
+      "lead_name": "好当家",
+      "lead_code": "600467",
       "tag": "领跌"
     },
     {
-      "name": "纺织行业",
-      "pct_chg": -1.93,
+      "code": "BK1321",
+      "name": "火电设备",
+      "board_kind": "industry",
+      "pct_chg": -4.17,
+      "lead_name": "西子洁能",
+      "lead_code": "002534",
       "tag": "领跌"
     },
     {
-      "name": "医疗器械",
-      "pct_chg": -1.81,
+      "code": "BK1556",
+      "name": "教育运营及其他",
+      "board_kind": "industry",
+      "pct_chg": -4.14,
+      "lead_name": "ST豆神",
+      "lead_code": "300010",
       "tag": "领跌"
     },
     {
-      "name": "开发区",
-      "pct_chg": -1.47,
+      "code": "BK1509",
+      "name": "水产饲料",
+      "board_kind": "industry",
+      "pct_chg": -4.12,
+      "lead_name": "海大集团",
+      "lead_code": "002311",
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1152",
+        "name": "高带宽内存",
+        "board_kind": "concept",
+        "pct_chg": 2.49,
+        "lead_name": "精测电子",
+        "lead_code": "300567",
+        "tag": "领涨·精测电子"
+      },
+      {
+        "code": "BK1145",
+        "name": "机器人执行器",
+        "board_kind": "concept",
+        "pct_chg": 1.98,
+        "lead_name": "巨轮智能",
+        "lead_code": "002031",
+        "tag": "领涨·巨轮智能"
+      },
+      {
+        "code": "BK0884",
+        "name": "光刻机",
+        "board_kind": "concept",
+        "pct_chg": 1.69,
+        "lead_name": "捷众科技",
+        "lead_code": "920690",
+        "tag": "领涨·捷众科技"
+      },
+      {
+        "code": "BK1675",
+        "name": "历史新高",
+        "board_kind": "concept",
+        "pct_chg": 1.67,
+        "lead_name": "福赛科技",
+        "lead_code": "301529",
+        "tag": "领涨·福赛科技"
+      },
+      {
+        "code": "BK0935",
+        "name": "中芯概念",
+        "board_kind": "concept",
+        "pct_chg": 1.66,
+        "lead_name": "快克智能",
+        "lead_code": "603203",
+        "tag": "领涨·快克智能"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK1771",
+        "name": "历史新低",
+        "board_kind": "concept",
+        "pct_chg": -7.06,
+        "lead_name": "广田集团",
+        "lead_code": "002482",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1717",
+        "name": "题材股",
+        "board_kind": "concept",
+        "pct_chg": -4.03,
+        "lead_name": "大连热电",
+        "lead_code": "600719",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1075",
+        "name": "电子身份证",
+        "board_kind": "concept",
+        "pct_chg": -3.52,
+        "lead_name": "汉威科技",
+        "lead_code": "300007",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0883",
+        "name": "数字货币",
+        "board_kind": "concept",
+        "pct_chg": -3.27,
+        "lead_name": "信息发展",
+        "lead_code": "300469",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1047",
+        "name": "数据安全",
+        "board_kind": "concept",
+        "pct_chg": -3.15,
+        "lead_name": "ST信通",
+        "lead_code": "600289",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {
@@ -182,13 +273,13 @@
   },
   "prev_zt_perf": {
     "sample_count": 50,
-    "coverage": 1.0,
-    "red_rate": 0.38,
-    "avg_pct_chg": -0.08,
-    "first_board_avg_pct": 1.06,
-    "multi_board_avg_pct": -2.72,
-    "big_loss_count": 9,
-    "limit_down_count": 5
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
+    "limit_down_count": 0
   },
   "limit_down_breakdown": {
     "core_retreat": 4,

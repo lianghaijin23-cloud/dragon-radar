@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-16 21:42:18",
+  "updated_at": "2026-12-16 22:45:56",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-16 21:42",
-      "region": "domestic",
+      "time": "2026-12-16 22:45",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "贝森特和希利讨论了欧洲债券市场发展动态。",
-      "summary": "贝森特和希利讨论了欧洲债券市场发展动态。",
+      "title": "美国12月份制造业采购经理指数初值报52.2 分析师预估54。",
+      "summary": "美国12月份制造业采购经理指数初值报52.2 分析师预估54。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n2",
-      "time": "2026-12-16 21:42",
+      "time": "2026-12-16 22:44",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "联合国秘书长也门问题特使汉斯·格伦德贝里周三在德黑兰会见了伊朗外长阿拉格齐。",
-      "summary": "联合国秘书长也门问题特使汉斯·格伦德贝里周三在德黑兰会见了伊朗外长阿拉格齐。",
+      "title": "以色列国防军表示，已提出协助提供医疗救治。",
+      "summary": "以色列国防军表示，已提出协助提供医疗救治。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -29,12 +29,12 @@
     },
     {
       "id": "n3",
-      "time": "2026-12-16 21:41",
+      "time": "2026-12-16 22:44",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "贝森特支持英国提振经济前景的努力。",
-      "summary": "贝森特支持英国提振经济前景的努力。",
+      "sentiment": "neutral",
+      "title": "欧佩克秘书长表示，伊拉克不会退出欧佩克。",
+      "summary": "欧佩克秘书长表示，伊拉克不会退出欧佩克。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -42,51 +42,51 @@
     },
     {
       "id": "n4",
-      "time": "2026-12-16 21:40",
+      "time": "2026-12-16 22:44",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "美国财长贝森特与英国财政大臣希利会面，讨论共同经济优先事项。",
-      "summary": "美国财长贝森特与英国财政大臣希利会面，讨论共同经济优先事项。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n5",
-      "time": "2026-12-16 21:39",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国11月零售销售持平 汽油价格下跌掩盖整体消费的韧性",
-      "summary": "美国11月零售销售基本持平，汽油销售额下降掩盖了假日购物季其他类别消费支出的韧性。美国商务部周三公布的数据显示，11月零售销售额环比持平，10月增幅上修至0.3%。剔除汽车经销商和加油站的销售额后，零售销售增长0.7%。",
-      "source": "新浪财经",
-      "sectors": [
-        "消费/家电"
-      ]
-    },
-    {
-      "id": "n6",
-      "time": "2026-12-16 21:39",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "据美国纽约联储数据，上个交易日（12月15日）担保隔夜融资利率（SOFR）报4.20%，之前一天...",
-      "summary": "据美国纽约联储数据，上个交易日（12月15日）担保隔夜融资利率（SOFR）报4.20%，之前一天报4.14%。",
+      "title": "美联储理事鲍曼：预计随着能源价格回落，通胀将有所缓解。",
+      "summary": "美联储理事鲍曼：预计随着能源价格回落，通胀将有所缓解。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
       ]
     },
     {
-      "id": "n7",
-      "time": "2026-12-16 21:38",
+      "id": "n5",
+      "time": "2026-12-16 22:43",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "外交部副部长华春莹再度出任外交部新闻发言人",
-      "summary": "2026年12月16日，国务院新闻办官网公布了《中央国家机关和地方2027年新闻发言人名录》。其中，相比较2026年的名单，外交部副部长华春莹再度出任外交部新闻发言人。（澎湃）",
+      "title": "以色列军方表示，对无意击中联合国设施感到遗憾。",
+      "summary": "以色列军方表示，对无意击中联合国设施感到遗憾。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-16 22:42",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "以色列军方表示，在叙利亚南部安全区开展的军事行动中，一枚炮弹误击了一处联合国设施。",
+      "summary": "以色列军方表示，在叙利亚南部安全区开展的军事行动中，一枚炮弹误击了一处联合国设施。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-16 22:42",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "欧佩克秘书长表示，阿联酋退出对欧佩克影响不大。",
+      "summary": "欧佩克秘书长表示，阿联酋退出对欧佩克影响不大。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -94,25 +94,25 @@
     },
     {
       "id": "n8",
-      "time": "2026-12-16 21:38",
+      "time": "2026-12-16 22:42",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "王晓萍赴新疆调研",
-      "summary": "12月13日至15日，人力资源社会保障部党组书记、部长王晓萍带队赴新疆调研对口支援新疆等人力资源和社会保障重点工作进展情况。调研组深入企业、产业园区、技师学院、公共服务机构等，了解产业发展吸纳就业、创业带动就业、劳务协作、技工教育和职业技能培训、基层公共服务、援疆项目推进等情况，并看望技工院校援疆教师代表和人力资源社会保障部援疆干部。（人力资源和社会保障部）",
+      "title": "途牛第三季度净收入同比增长4.6%",
+      "summary": "12月16日，途牛公司公布截至2026年9月30日止第三季度未经审计财务业绩：净收入为人民币2.114亿元，同比增长4.6%；归属于途牛公司普通股股东的净利润为人民币1080万元，上年同期为人民币1980万元。该公司对2026年第四季度净收入的预期区间为人民币1.235亿元至1.297亿元，同比增长0%至5%。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n9",
-      "time": "2026-12-16 21:38",
+      "time": "2026-12-16 22:41",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "民航局回应充电宝乘机新规：严堵安全漏洞 将预留合理过渡期",
-      "summary": "近日，民航局发布《中国民航局关于旅客携带充电宝乘机的规定（征求意见稿）》，引发公众关注。记者从民航局了解到，与现行充电宝乘机相关规定相比，《征求意见稿》最主要的变化是把乘机查验与移动电源新国标、CCC认证有效衔接起来，让旅客“带得明白、查得清楚、飞得安全”。《征求意见稿》中的施行日期尚未最终确定，具体时间以正式发布的规定为准。在正式规定发布生效前，机场安检仍",
+      "title": "以色列媒体：以色列军队“意外”向叙利亚境内的联合国哨所开火，据报有人员伤亡。",
+      "summary": "以色列媒体：以色列军队“意外”向叙利亚境内的联合国哨所开火，据报有人员伤亡。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -120,51 +120,51 @@
     },
     {
       "id": "n10",
-      "time": "2026-12-16 21:37",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "北京朝阳：将打造国际会展之都重要承载地，深化国际金融聚集区、国际主权财富基金港建设，建设全球首个数据商务区",
-      "summary": "12月16日，北京市朝阳区召开“两会”新闻发布会。围绕“高水平对外开放”主题，会上介绍，2027年，朝阳区将推动“两区”自主开放探索，支持服务贸易和数字贸易发展。提前谋划朝阳区全面推进服务业扩大开放综合示范区工作方案编制工作，争取更多开放政策支持。同时，探索和争取生物技术开放试点政策在联动发展区落地应用，紧盯金融服务开放及增值电信等最新政策落地实施，推动区内",
+      "time": "2026-12-16 22:41",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美联储鲍曼称遏制通胀仍是首要任务 警告就业市场比数据所示疲弱",
+      "summary": "美联储负责监管事务的副主席米歇尔·鲍曼表示，遏制能源价格冲击和人工智能投资热潮推动的持续通胀仍是她的首要任务，她同时警告称，美国劳动力市场的状况比低失业率所显示的疲弱。“劳动力市场较去年改善，但通胀仍然高企，而且比我预期的更加顽固，”鲍曼周三在为纽约一场活动准备的讲话稿中表示。“重要的是，不能让物价压力进一步加剧或更广泛地蔓延至整个经济。”美联储官员上周一致",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n11",
-      "time": "2026-12-16 21:36",
-      "region": "domestic",
+      "time": "2026-12-16 22:41",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Databricks的其他参投方包括加拿大养老金计划投资委员会、Capital Group、Co...",
-      "summary": "Databricks的其他参投方包括加拿大养老金计划投资委员会、Capital Group、Coatue和富达管理与研究公司。",
+      "title": "伊朗高级指挥官哈比布拉·萨亚里少将强调该国对霍尔木兹海峡的主权，并表示应对美国封锁的计划将在适当...",
+      "summary": "伊朗高级指挥官哈比布拉·萨亚里少将强调该国对霍尔木兹海峡的主权，并表示应对美国封锁的计划将在适当时候实施。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n12",
-      "time": "2026-12-16 21:36",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-16 22:40",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "Databricks：将 Unity Ontology 开源，这是一个面向所有智能体的开放、受治...",
-      "summary": "Databricks：将 Unity Ontology 开源，这是一个面向所有智能体的开放、受治理的上下文层，作为 Unity Catalog OSS 的一部分。",
+      "title": "英伟达提拔医疗业务高管，涉黄仁勋绯闻的鲍威尔正休假",
+      "summary": "知情人士透露，英伟达医疗业务副总裁金伯利・鲍威尔曝出与首席执行官黄仁勋的婚外情后正在休假，她的部分职责已交由另一名高管临时承接。英伟达医疗与生命科学全球业务开发主管罗里・凯利尔周三在领英账号宣布，升任医疗业务副总裁。知情人士称，鲍威尔目前仍在自愿休假。英伟达发言人未回应置评请求。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n13",
-      "time": "2026-12-16 21:35",
+      "time": "2026-12-16 22:39",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "Meta的Andy Stone谈数据中心：今年年底前，我们已经达到2026年的容量，并且已经在建...",
-      "summary": "Meta的Andy Stone谈数据中心：今年年底前，我们已经达到2026年的容量，并且已经在建设2027年的容量。",
+      "title": "米兰/斯特兰蒂斯上市股票在停牌后恢复交易，下跌 8.5%。",
+      "summary": "米兰/斯特兰蒂斯上市股票在停牌后恢复交易，下跌 8.5%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -172,12 +172,12 @@
     },
     {
       "id": "n14",
-      "time": "2026-12-16 21:35",
+      "time": "2026-12-16 22:39",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Databricks的其他参投方包括Andreessen Horowitz、Baillie Gi...",
-      "summary": "Databricks的其他参投方包括Andreessen Horowitz、Baillie Gifford、BDT & MSD Partners和BlackRock。",
+      "title": "欧佩克秘书长表示，预计不会出现任何石油过剩，并明确否认存在过剩可能。",
+      "summary": "欧佩克秘书长表示，预计不会出现任何石油过剩，并明确否认存在过剩可能。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -185,25 +185,25 @@
     },
     {
       "id": "n15",
-      "time": "2026-12-16 21:35",
+      "time": "2026-12-16 22:39",
       "region": "international",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "国产滑雪服订单排到明年6月",
-      "summary": "辽宁海城西柳镇是国内重要的防寒服饰与滑雪服生产基地。当地一家服饰企业在今年秋季的广交会上，拿下了20万件滑雪服出口订单，是去年同期的两倍，生产排期已经到明年6月。企业负责人介绍，他们的滑雪服采用了石墨烯棉和纳米陶瓷芯片加热技术，更加保暖，受到高寒地区海外客户的欢迎。 目前，西柳镇集聚了数千家服装企业，拥有完整的防寒服饰出口产业链，产品销往全球120多个国家和",
+      "sentiment": "neutral",
+      "title": "美国最高法院将考虑禁止大容量弹匣。",
+      "summary": "美国最高法院将考虑禁止大容量弹匣。",
       "source": "新浪财经",
       "sectors": [
-        "半导体/AI芯片"
+        "海外宏观"
       ]
     },
     {
       "id": "n16",
-      "time": "2026-12-16 21:34",
+      "time": "2026-12-16 22:38",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "XTEND与美国国防客户签订价值高达1000万美元的合同。",
-      "summary": "XTEND与美国国防客户签订价值高达1000万美元的合同。",
+      "title": "美联储理事鲍曼：就业市场缺乏活力。",
+      "summary": "美联储理事鲍曼：就业市场缺乏活力。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -211,64 +211,64 @@
     },
     {
       "id": "n17",
-      "time": "2026-12-16 21:33",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-16 22:38",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "两年期和10年期国债收益率曲线最后为正17.3个基点。",
-      "summary": "两年期和10年期国债收益率曲线最后为正17.3个基点。",
+      "title": "英伟达提拔了一名医疗健康业务高管。",
+      "summary": "英伟达提拔了一名医疗健康业务高管。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n18",
-      "time": "2026-12-16 21:33",
+      "time": "2026-12-16 22:37",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "美国两年期国债收益率最新上涨0.5个基点，至4.7%。",
-      "summary": "美国两年期国债收益率最新上涨0.5个基点，至4.7%。",
+      "title": "美联储监管副主席鲍曼表示，美联储加息正在收紧金融环境。",
+      "summary": "美联储监管副主席鲍曼表示，美联储加息正在收紧金融环境。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n19",
-      "time": "2026-12-16 21:33",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "数据公布后，美国国债收益率变化不大；10 年期美国国债收益率最新上涨 3.4 个基点，至 4.8...",
-      "summary": "数据公布后，美国国债收益率变化不大；10 年期美国国债收益率最新上涨 3.4 个基点，至 4.87%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-16 21:32",
+      "time": "2026-12-16 22:36",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "乌克兰总统泽连斯基表示，后续还将进行更多阶段的换俘。",
-      "summary": "乌克兰总统泽连斯基表示，后续还将进行更多阶段的换俘。",
+      "title": "康卡斯特公司：Xfinity Mobile在全国范围内推出移动设备免费当日送达服务。",
+      "summary": "康卡斯特公司：Xfinity Mobile在全国范围内推出移动设备免费当日送达服务。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n21",
-      "time": "2026-12-16 21:32",
+      "id": "n20",
+      "time": "2026-12-16 22:36",
       "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "Databricks年化营收突破80亿美元。",
-      "summary": "Databricks年化营收突破80亿美元。",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "俄罗斯将把粮食出口零关税政策延长至2027年第一季度。",
+      "summary": "俄罗斯将把粮食出口零关税政策延长至2027年第一季度。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n21",
+      "time": "2026-12-16 22:36",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "俄罗斯计划延长粮食出口零关税政策。",
+      "summary": "俄罗斯计划延长粮食出口零关税政策。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -276,56 +276,54 @@
     },
     {
       "id": "n22",
-      "time": "2026-12-16 21:31",
-      "region": "international",
-      "importance": "normal",
+      "time": "2026-12-16 22:35",
+      "region": "domestic",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "现货黄金日内跌2%，现报3628.72美元/盎司。",
-      "summary": "现货黄金日内跌2%，现报3628.72美元/盎司。",
+      "title": "Stellantis米兰股价下跌5.9%，因波动性暂停交易。",
+      "summary": "Stellantis米兰股价下跌5.9%，因波动性暂停交易。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
+        "A股综合"
       ]
     },
     {
       "id": "n23",
-      "time": "2026-12-16 21:31",
-      "region": "international",
+      "time": "2026-12-16 22:35",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国11月核心零售销售 6110.45亿美元，前值6112.26亿美元。\n美国11月零售销售 7...",
-      "summary": "美国11月核心零售销售 6110.45亿美元，前值6112.26亿美元。\n美国11月零售销售 7487.38亿美元，前值7482.2亿美元。\n美国11月零售销售对照小组 0.7%，预期0.40%，前值由0.60%修正为0.4%。",
+      "title": "鲍曼表示，不应利用利率来影响特定行业。",
+      "summary": "鲍曼表示，不应利用利率来影响特定行业。",
       "source": "新浪财经",
       "sectors": [
-        "消费/家电",
         "宏观/汇率"
       ]
     },
     {
       "id": "n24",
-      "time": "2026-12-16 21:30",
+      "time": "2026-12-16 22:35",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "Meta在美国为Instagram和Facebook推出青少年安全管控措施。",
-      "summary": "Meta在美国为Instagram和Facebook推出青少年安全管控措施。",
+      "title": "美联储监管副主席鲍曼表示，利率对人工智能建设的影响仍是一个未解问题。",
+      "summary": "美联储监管副主席鲍曼表示，利率对人工智能建设的影响仍是一个未解问题。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n25",
-      "time": "2026-12-16 21:30",
-      "region": "international",
+      "time": "2026-12-16 22:33",
+      "region": "domestic",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "META：2月将在Instagram和Facebook上为美国青少年推出每日两小时使用时限、夜间...",
-      "summary": "META：2月将在Instagram和Facebook上为美国青少年推出每日两小时使用时限、夜间模式及校园模式。",
+      "title": "Stellantis的部分供应商付款将延迟至2027年。",
+      "summary": "Stellantis的部分供应商付款将延迟至2027年。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     }
   ]

@@ -1,8 +1,256 @@
 {
-  "updated_at": "2026-12-17 03:55:55",
+  "updated_at": "2026-12-17 04:26:14",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-17 04:26",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "多国企业携手开发委内瑞拉重油项目",
+      "summary": "雷普索尔、信实工业和印度石油天然气公司与委内瑞拉政府签署协议，共同开发奥里诺科重油带的一个石油项目。委内瑞拉临时总统表示，奥里诺科重油带项目预计需要约70亿美元投资，并补充称该国在实施石油改革后已签署91份油气合同。委内瑞拉国家石油公司（PDVSA）首席执行官埃克托尔·奥布雷贡表示，今年委内瑞拉平均每月出口2200万桶原油。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-17 04:23",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "诺斯罗普·格鲁曼股价下跌，因洲际弹道导弹部署可能推迟。",
+      "summary": "诺斯罗普·格鲁曼股价下跌，因洲际弹道导弹部署可能推迟。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-17 04:22",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "马克龙：希望俄乌节日停火转化为持久休战",
+      "summary": "法国总统马克龙16日表示，希望俄罗斯和乌克兰即将实施的节日停火能转化为“持久的休战”。 马克龙当天在巴黎与到访的乌克兰总统泽连斯基出席“反弹道导弹联盟”会议，在会后共同会见记者时作出上述表态。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-17 04:21",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "纳斯达克100指数涨幅扩大至2%。",
+      "summary": "纳斯达克100指数涨幅扩大至2%。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-17 04:21",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国空军表示，诺斯罗普·格鲁曼公司的“哨兵”洲际弹道导弹项目成本可能升至1850亿美元。",
+      "summary": "美国空军表示，诺斯罗普·格鲁曼公司的“哨兵”洲际弹道导弹项目成本可能升至1850亿美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-17 04:21",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国“哨兵”洲际弹道导弹项目的部署可能推迟五年。",
+      "summary": "美国“哨兵”洲际弹道导弹项目的部署可能推迟五年。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-17 04:19",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "阿根廷众议院以139票赞成、113票反对通过米莱的选举改革法案。",
+      "summary": "阿根廷众议院以139票赞成、113票反对通过米莱的选举改革法案。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-17 04:19",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "贝森特称将联合万斯、鲁比奥重点布局拉美",
+      "summary": "美国财政部长斯科特·贝森特表示，包括副总统万斯、国务卿鲁比奥以及他本人在内的美方官员，将在拉美投入大量精力。他认为该地区格局正朝着有利于美国的方向重塑。贝森特在迈阿密美洲商业论坛上发言称：“我会花很多时间在当地，助力这些国家走上稳健的财政轨道。最糟糕的情况，就是一个中右翼政府上台之后治理失败。”",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-17 04:18",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "bearish",
+      "title": "贝森特称美联储政策目光滞后，相关预期打压股市",
+      "summary": "美国财政部长斯科特·贝森特表示，美联储在设定利率时没有采用前瞻性思路，市场担心加息幅度过大，是近期股市抛售的诱因之一。贝森特周三在迈阿密的一场活动上称：“我希望美联储不要过度紧缩。我们已经看到汽车、房地产这类对利率敏感的板块，开始显现一些放缓迹象，市场也已经对此做出反应。”他认为股市下挫有两方面原因：一是民主党在中期选举获胜，投资者在预判未来可能出现增税、监",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-17 04:15",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "加拿大不列颠哥伦比亚省预计2026-27财年赤字为140亿加元。",
+      "summary": "加拿大不列颠哥伦比亚省预计2026-27财年赤字为140亿加元。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-17 04:14",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "吉米·坎摩尔深夜脱口秀节目延长一年。",
+      "summary": "吉米·坎摩尔深夜脱口秀节目延长一年。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-17 04:13",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "墨西哥总统辛鲍姆回应特朗普针对其芭蕾背景的言论，表示自己同时拥有能源工程博士学位，并有二十年教学...",
+      "summary": "墨西哥总统辛鲍姆回应特朗普针对其芭蕾背景的言论，表示自己同时拥有能源工程博士学位，并有二十年教学经历。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-17 04:09",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国财长贝森特发言要点一览",
+      "summary": "美国财长贝森特发言要点一览",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-17 04:03",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "谷歌：宣布推出Gemini Live 1和Gemini Live Duplex 1。",
+      "summary": "谷歌：宣布推出Gemini Live 1和Gemini Live Duplex 1。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-17 04:00",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国财长贝森特：（拉美）最糟糕的情况是中间偏右政府执政失败。",
+      "summary": "美国财长贝森特：（拉美）最糟糕的情况是中间偏右政府执政失败。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-17 04:00",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国财长贝森特：旨在帮助拉美国家改善其财政状况轨迹。",
+      "summary": "美国财长贝森特：旨在帮助拉美国家改善其财政状况轨迹。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-17 03:59",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国财长贝森特：万斯和鲁比奥也将在拉丁美洲停留一段时间。",
+      "summary": "美国财长贝森特：万斯和鲁比奥也将在拉丁美洲停留一段时间。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-17 03:58",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国财长贝森特：我打算在拉丁美洲待很长时间。",
+      "summary": "美国财长贝森特：我打算在拉丁美洲待很长时间。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n19",
+      "time": "2026-12-17 03:56",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "康帕斯集团拿下美军八个基地的合同。",
+      "summary": "康帕斯集团拿下美军八个基地的合同。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n20",
       "time": "2026-12-17 03:54",
       "region": "international",
       "importance": "normal",
@@ -15,7 +263,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n21",
       "time": "2026-12-17 03:54",
       "region": "international",
       "importance": "normal",
@@ -28,7 +276,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n22",
       "time": "2026-12-17 03:53",
       "region": "international",
       "importance": "normal",
@@ -41,7 +289,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n23",
       "time": "2026-12-17 03:51",
       "region": "international",
       "importance": "normal",
@@ -54,7 +302,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n24",
       "time": "2026-12-17 03:47",
       "region": "domestic",
       "importance": "normal",
@@ -67,20 +315,7 @@
       ]
     },
     {
-      "id": "n6",
-      "time": "2026-12-17 03:46",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：我们必须把制药业迁回国内。",
-      "summary": "美国财长贝森特：我们必须把制药业迁回国内。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n7",
+      "id": "n25",
       "time": "2026-12-17 03:45",
       "region": "domestic",
       "importance": "normal",
@@ -90,240 +325,6 @@
       "source": "新浪财经",
       "sectors": [
         "A股综合"
-      ]
-    },
-    {
-      "id": "n8",
-      "time": "2026-12-17 03:44",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "标普500指数涨幅扩大至1%。",
-      "summary": "标普500指数涨幅扩大至1%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n9",
-      "time": "2026-12-17 03:44",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：美国实验室正在履行良好的企业公民责任。",
-      "summary": "美国财长贝森特：美国实验室正在履行良好的企业公民责任。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n10",
-      "time": "2026-12-17 03:44",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：如果发生任何情况，美国人工智能企业会向我们通报。",
-      "summary": "美国财长贝森特：如果发生任何情况，美国人工智能企业会向我们通报。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-17 03:43",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特就系统中断发表评论称，在修补漏洞过程中可能会出现故障。",
-      "summary": "美国财长贝森特就系统中断发表评论称，在修补漏洞过程中可能会出现故障。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-17 03:43",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：不担心人工智能引发的债务和金融稳定问题。",
-      "summary": "美国财长贝森特：不担心人工智能引发的债务和金融稳定问题。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-17 03:42",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特谈人工智能建设放缓：认为这甚至可能是健康的。",
-      "summary": "美国财长贝森特谈人工智能建设放缓：认为这甚至可能是健康的。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-17 03:41",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：上世纪90年代，那是科技行业的投机泡沫。",
-      "summary": "美国财长贝森特：上世纪90年代，那是科技行业的投机泡沫。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-17 03:41",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：同意人工智能发展放缓，认为这甚至可能是件好事。",
-      "summary": "美国财长贝森特：同意人工智能发展放缓，认为这甚至可能是件好事。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-17 03:40",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：美联储在拜登任期内应对通胀的表现“糟糕透顶”。",
-      "summary": "美国财长贝森特：美联储在拜登任期内应对通胀的表现“糟糕透顶”。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-17 03:40",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：人工智能建设可能会放缓。",
-      "summary": "美国财长贝森特：人工智能建设可能会放缓。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-17 03:39",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：美联储应该思考一下现在是什么在驱动我们的经济。",
-      "summary": "美国财长贝森特：美联储应该思考一下现在是什么在驱动我们的经济。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-17 03:39",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：美联储不应总是采取简单粗暴的手段。",
-      "summary": "美国财长贝森特：美联储不应总是采取简单粗暴的手段。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-17 03:37",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：美联储可能过于关注过去的数据。",
-      "summary": "美国财长贝森特：美联储可能过于关注过去的数据。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-17 03:37",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：由于美国总统特朗普拥有否决权，不担心民主党近期会加税。",
-      "summary": "美国财长贝森特：由于美国总统特朗普拥有否决权，不担心民主党近期会加税。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-17 03:36",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "以军误击联合国哨所致人死伤 以方披露初步调查结果",
-      "summary": "当地时间16日晚，以色列国防军发表声明说，以军总参谋长扎米尔当天主持召开初步调查会，宣布成立一个由准将级高级军官领导的调查委员会，对当天早些时候以军炮弹意外击中联合国部队设施并造成人员伤亡的事件展开深入调查。初步调查结果显示，隶属于以军第810旅的一支预备役炮兵连发射的一枚炮弹偏离目标，击中了该联合国部队设施。（央视新闻）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-17 03:36",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特认为，对美联储的担忧也导致了股市下跌。",
-      "summary": "美国财长贝森特认为，对美联储的担忧也导致了股市下跌。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-17 03:36",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：税法中存在一些不经济的规定，对此可以达成共识。",
-      "summary": "美国财长贝森特：税法中存在一些不经济的规定，对此可以达成共识。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-17 03:34",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财长贝森特：希望美联储不要过度紧缩。",
-      "summary": "美国财长贝森特：希望美联储不要过度紧缩。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
       ]
     }
   ]

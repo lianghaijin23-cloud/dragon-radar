@@ -1,8 +1,154 @@
 {
-  "updated_at": "2026-12-17 01:36:07",
+  "updated_at": "2026-12-17 01:52:30",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-17 01:50",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "以色列总理艾森科特首次与法国总统马克龙通话。",
+      "summary": "以色列总理艾森科特首次与法国总统马克龙通话。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-17 01:50",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "吉布提东北海域一油轮遭袭沉没 多人伤亡",
+      "summary": "当地时间12月16日，英国海上贸易行动办公室通报称，一艘油轮在吉布提东北方向约33海里处遭到袭击，船舶严重受损并最终沉没，造成多人伤亡。目前，相关部门正在调查该事件。英国海上贸易行动办公室提醒过往船舶提高警惕、谨慎航行，并及时报告任何可疑活动。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-17 01:50",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "上海原油连续主力合约日内涨5%，现报561.90元。",
+      "summary": "上海原油连续主力合约日内涨5%，现报561.90元。",
+      "source": "新浪财经",
+      "sectors": [
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-17 01:50",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "布伦特原油日内涨4%，现报86.52美元/桶。",
+      "summary": "布伦特原油日内涨4%，现报86.52美元/桶。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-17 01:47",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗称四艘油轮在霍尔木兹海峡附近海域爆炸起火",
+      "summary": "伊朗伊斯兰革命卫队海军当地时间16日表示，当天下午，四艘油轮在霍尔木兹海峡东西两侧海域发生爆炸并起火。其中两艘油轮在该海峡以东进行原油“船对船”转运作业时遭遇爆炸；另有两艘船只在海峡西侧海域发生剧烈爆炸并引发大火。伊朗伊斯兰革命卫队海军宣布，霍尔木兹海峡的海上交通管理、智能监控及管控工作已进入新阶段。船东和船长有责任确保船舶遵守相关法规与安全要求。油轮船东必",
+      "source": "新浪财经",
+      "sectors": [
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-17 01:45",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：美国国会议员们发布人工智能（AI）安全立法草案。",
+      "summary": "市场消息：美国国会议员们发布人工智能（AI）安全立法草案。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-17 01:44",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "WTI原油突破78美元/桶，日内涨3.05%。",
+      "summary": "WTI原油突破78美元/桶，日内涨3.05%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-17 01:43",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "路威酩轩：暂无证据表明诺悠翩雅的机密敏感信息遭到泄露。",
+      "summary": "路威酩轩：暂无证据表明诺悠翩雅的机密敏感信息遭到泄露。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-17 01:43",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：美国正调查G20峰会后多拉尔附近出现的未经授权无人机。",
+      "summary": "市场消息：美国正调查G20峰会后多拉尔附近出现的未经授权无人机。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-17 01:41",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "WTI原油日内涨3%，现报77.97美元/桶。",
+      "summary": "WTI原油日内涨3%，现报77.97美元/桶。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-17 01:39",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "谷歌将在Workspace套餐中纳入Gemini for Business。",
+      "summary": "谷歌将在Workspace套餐中纳入Gemini for Business。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n12",
       "time": "2026-12-17 01:33",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +161,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n13",
       "time": "2026-12-17 01:32",
       "region": "international",
       "importance": "normal",
@@ -28,7 +174,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n14",
       "time": "2026-12-17 01:31",
       "region": "international",
       "importance": "high",
@@ -41,7 +187,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n15",
       "time": "2026-12-17 01:31",
       "region": "international",
       "importance": "high",
@@ -54,7 +200,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n16",
       "time": "2026-12-17 01:30",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +213,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n17",
       "time": "2026-12-17 01:26",
       "region": "domestic",
       "importance": "normal",
@@ -80,7 +226,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n18",
       "time": "2026-12-17 01:25",
       "region": "international",
       "importance": "normal",
@@ -93,7 +239,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n19",
       "time": "2026-12-17 01:16",
       "region": "domestic",
       "importance": "normal",
@@ -106,7 +252,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n20",
       "time": "2026-12-17 01:16",
       "region": "domestic",
       "importance": "normal",
@@ -119,7 +265,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n21",
       "time": "2026-12-17 01:14",
       "region": "domestic",
       "importance": "normal",
@@ -132,7 +278,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n22",
       "time": "2026-12-17 01:13",
       "region": "domestic",
       "importance": "normal",
@@ -145,7 +291,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n23",
       "time": "2026-12-17 01:12",
       "region": "domestic",
       "importance": "normal",
@@ -158,21 +304,7 @@
       ]
     },
     {
-      "id": "n13",
-      "time": "2026-12-17 01:12",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "布伦特原油突破86美元/桶，日内涨3.40%。",
-      "summary": "布伦特原油突破86美元/桶，日内涨3.40%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n14",
+      "id": "n24",
       "time": "2026-12-17 01:11",
       "region": "domestic",
       "importance": "normal",
@@ -185,20 +317,7 @@
       ]
     },
     {
-      "id": "n15",
-      "time": "2026-12-17 01:10",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "欧盟理事会发言人表示，乌克兰总统泽连斯基将于周三晚间在布鲁塞尔向欧盟领导人发表讲话。",
-      "summary": "欧盟理事会发言人表示，乌克兰总统泽连斯基将于周三晚间在布鲁塞尔向欧盟领导人发表讲话。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
+      "id": "n25",
       "time": "2026-12-17 01:09",
       "region": "domestic",
       "importance": "normal",
@@ -208,123 +327,6 @@
       "source": "新浪财经",
       "sectors": [
         "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-17 01:08",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "欧莱雅首席执行官：我们的职责是维护阿玛尼的独立性，并支持其未来发展。",
-      "summary": "欧莱雅首席执行官：我们的职责是维护阿玛尼的独立性，并支持其未来发展。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-17 01:08",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "商品货币纽元/美元日内跌幅达1.0%，报0.531。",
-      "summary": "商品货币纽元/美元日内跌幅达1.0%，报0.531。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-17 01:07",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "乌克兰总统泽连斯基表示，俄罗斯总统普京提出的在莫斯科举行会谈的建议不可接受。",
-      "summary": "乌克兰总统泽连斯基表示，俄罗斯总统普京提出的在莫斯科举行会谈的建议不可接受。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-17 01:07",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国银行散户客户仍然不愿意抄底。",
-      "summary": "美国银行散户客户仍然不愿意抄底。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-17 01:06",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "欧莱雅首席执行官就阿玛尼交易表示，对阿玛尼给予欧莱雅的信任深感荣幸。",
-      "summary": "欧莱雅首席执行官就阿玛尼交易表示，对阿玛尼给予欧莱雅的信任深感荣幸。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-17 01:06",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Giorgio Armani基金会宣布将Giorgio Armani S.p.A.的15%股权出...",
-      "summary": "Giorgio Armani基金会宣布将Giorgio Armani S.p.A.的15%股权出售给欧莱雅、依视路陆逊梯卡及阿玛尼家族。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-17 01:04",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "委内瑞拉债权人委员会在一份声明中表示，尽早展开对话符合所有利益相关方的利益。",
-      "summary": "委内瑞拉债权人委员会在一份声明中表示，尽早展开对话符合所有利益相关方的利益。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-17 01:02",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "谷歌：在2027年1月31日之前，任何拥有个人Google或Google Workspace账户...",
-      "summary": "谷歌：在2027年1月31日之前，任何拥有个人Google或Google Workspace账户的用户均可在Google Vids中免费生成最多25个AI视频。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-17 00:58",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "市场消息：美国司法部遭人工智能驱动的网络攻击浪潮。",
-      "summary": "市场消息：美国司法部遭人工智能驱动的网络攻击浪潮。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
       ]
     }
   ]

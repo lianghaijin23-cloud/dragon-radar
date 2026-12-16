@@ -98,58 +98,52 @@
   ],
   "hot_sectors": [
     {
-      "name": "次新股",
-      "pct_chg": 2.21,
-      "tag": "领涨·臻宝科技"
+      "code": "BK1556",
+      "name": "教育运营及其他",
+      "board_kind": "industry",
+      "pct_chg": 5.86,
+      "lead_name": "ST豆神",
+      "lead_code": "300010",
+      "tag": "领涨·ST豆神"
     },
     {
-      "name": "摩托车",
-      "pct_chg": 1.92,
-      "tag": "领涨·千里科技"
+      "code": "BK1503",
+      "name": "果蔬加工",
+      "board_kind": "industry",
+      "pct_chg": 3.97,
+      "lead_name": "*ST田野",
+      "lead_code": "920023",
+      "tag": "领涨·*ST田野"
     },
     {
-      "name": "电子器件",
-      "pct_chg": 1.48,
-      "tag": "领涨·华控赛格"
+      "code": "BK1319",
+      "name": "硅料硅片",
+      "board_kind": "industry",
+      "pct_chg": 3.25,
+      "lead_name": "通威股份",
+      "lead_code": "600438",
+      "tag": "领涨·通威股份"
     },
     {
-      "name": "机械行业",
-      "pct_chg": 1.47,
-      "tag": "领涨·*ST动力"
+      "code": "BK1326",
+      "name": "半导体设备",
+      "board_kind": "industry",
+      "pct_chg": 3.05,
+      "lead_name": "至纯科技",
+      "lead_code": "603690",
+      "tag": "领涨·至纯科技"
     },
     {
-      "name": "煤炭行业",
-      "pct_chg": 1.29,
-      "tag": "领涨·晋控煤业"
+      "code": "BK1621",
+      "name": "锂",
+      "board_kind": "industry",
+      "pct_chg": 2.99,
+      "lead_name": "永杉锂业",
+      "lead_code": "603399",
+      "tag": "领涨·永杉锂业"
     }
   ],
-  "cold_sectors": [
-    {
-      "name": "酒店旅游",
-      "pct_chg": -3.16,
-      "tag": "领跌"
-    },
-    {
-      "name": "家电行业",
-      "pct_chg": -1.87,
-      "tag": "领跌"
-    },
-    {
-      "name": "纺织行业",
-      "pct_chg": -1.72,
-      "tag": "领跌"
-    },
-    {
-      "name": "商业百货",
-      "pct_chg": -1.61,
-      "tag": "领跌"
-    },
-    {
-      "name": "食品行业",
-      "pct_chg": -1.53,
-      "tag": "领跌"
-    }
-  ],
+  "cold_sectors": [],
   "concept_sectors": {
     "hot": [],
     "cold": []

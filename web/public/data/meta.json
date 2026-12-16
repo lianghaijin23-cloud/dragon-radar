@@ -1,15 +1,12 @@
 {
-  "updated_at": "2026-12-16T12:46:39+08:00",
+  "updated_at": "2026-12-16T13:14:14+08:00",
   "trade_date": "2026-12-16",
   "mode": "intraday",
   "source": "multi_source_live",
   "strategy_version": "4.0",
   "data_quality": {
-    "status": "partial",
-    "missing_modules": [
-      "index_quote_cross_check",
-      "core_quote_cross_check"
-    ],
+    "status": "ok",
+    "missing_modules": [],
     "anomalies": []
   },
   "sources_used": {

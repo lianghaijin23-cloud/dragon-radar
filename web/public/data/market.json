@@ -17,227 +17,141 @@
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3621.17,
-      "pct_chg": -0.18,
-      "chg": -6.39,
-      "turnover_yi": 3236.16
+      "close": 3632.17,
+      "pct_chg": 0.13,
+      "chg": 4.61,
+      "turnover_yi": 4225.97
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 10760.65,
-      "pct_chg": -0.1,
-      "chg": -11.22,
-      "turnover_yi": 3547.96
+      "close": 10856.52,
+      "pct_chg": 0.79,
+      "chg": 84.65,
+      "turnover_yi": 4806.26
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2335.96,
-      "pct_chg": 0.29,
-      "chg": 6.8,
-      "turnover_yi": 1576.68
+      "close": 2371.7,
+      "pct_chg": 1.83,
+      "chg": 42.54,
+      "turnover_yi": 2187.35
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1346.66,
-      "pct_chg": 0.21,
-      "chg": 2.86,
-      "turnover_yi": 441.6
+      "close": 1361.67,
+      "pct_chg": 1.33,
+      "chg": 17.87,
+      "turnover_yi": 595.99
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 826.6,
-      "pct_chg": 0.25,
-      "chg": 2.05,
-      "turnover_yi": 44.45
+      "close": 835.03,
+      "pct_chg": 1.27,
+      "chg": 10.48,
+      "turnover_yi": 60.66
     }
   ],
   "turnover": {
-    "total_yi": 6784.12,
-    "delta_yi": -6731.33,
+    "total_yi": 9032.23,
+    "delta_yi": -4483.22,
     "prev_yi": 13515.45
   },
   "breadth": {
-    "up": 1052,
-    "down": 4122,
-    "flat": 120,
-    "limit_up": 22,
-    "limit_down": 16,
-    "broken_boards": 14,
-    "seal_rate": 61.1,
+    "up": 2091,
+    "down": 3029,
+    "flat": 174,
+    "limit_up": 28,
+    "limit_down": 13,
+    "broken_boards": 17,
+    "seal_rate": 62.2,
     "promotion_rate": 15.0
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.423,
-      "pct_chg": 0.21,
-      "turnover_yi": 34.18,
-      "role": "硬科技风向标 · 逆势微红，承接尚可"
+      "price": 1.439,
+      "pct_chg": 1.34,
+      "turnover_yi": 52.62,
+      "role": "硬科技风向标 · 放量走强，风险偏好回升"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.062,
-      "pct_chg": -0.07,
-      "turnover_yi": 9.06,
-      "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
+      "price": 4.078,
+      "pct_chg": 0.32,
+      "turnover_yi": 17.64,
+      "role": "权重大盘锚 · 逆势微红，承接尚可"
     },
     {
       "code": "512800",
       "name": "银行ETF华宝",
-      "price": 0.896,
-      "pct_chg": 0.45,
-      "turnover_yi": 4.27,
+      "price": 0.892,
+      "pct_chg": 0.0,
+      "turnover_yi": 4.86,
       "role": "银行红利权重锚 · 逆势微红，承接尚可"
     }
   ],
   "hot_sectors": [
     {
-      "code": "BK1556",
-      "name": "教育运营及其他",
-      "board_kind": "industry",
-      "pct_chg": 5.86,
-      "lead_name": "ST豆神",
-      "lead_code": "300010",
-      "tag": "领涨·ST豆神"
+      "name": "次新股",
+      "pct_chg": 2.21,
+      "tag": "领涨·臻宝科技"
     },
     {
-      "code": "BK1503",
-      "name": "果蔬加工",
-      "board_kind": "industry",
-      "pct_chg": 3.61,
-      "lead_name": "*ST田野",
-      "lead_code": "920023",
-      "tag": "领涨·*ST田野"
+      "name": "摩托车",
+      "pct_chg": 1.92,
+      "tag": "领涨·千里科技"
     },
     {
-      "code": "BK1621",
-      "name": "锂",
-      "board_kind": "industry",
-      "pct_chg": 3.02,
-      "lead_name": "永杉锂业",
-      "lead_code": "603399",
-      "tag": "领涨·永杉锂业"
+      "name": "电子器件",
+      "pct_chg": 1.48,
+      "tag": "领涨·华控赛格"
     },
     {
-      "code": "BK1319",
-      "name": "硅料硅片",
-      "board_kind": "industry",
-      "pct_chg": 2.57,
-      "lead_name": "通威股份",
-      "lead_code": "600438",
-      "tag": "领涨·通威股份"
+      "name": "机械行业",
+      "pct_chg": 1.47,
+      "tag": "领涨·*ST动力"
     },
     {
-      "code": "BK1015",
-      "name": "能源金属",
-      "board_kind": "industry",
-      "pct_chg": 2.32,
-      "lead_name": "永杉锂业",
-      "lead_code": "603399",
-      "tag": "领涨·永杉锂业"
+      "name": "煤炭行业",
+      "pct_chg": 1.29,
+      "tag": "领涨·晋控煤业"
     }
   ],
   "cold_sectors": [
     {
-      "code": "BK1295",
-      "name": "其他数字媒体",
-      "board_kind": "industry",
-      "pct_chg": -9.97,
-      "lead_name": "风语筑",
-      "lead_code": "603466",
+      "name": "酒店旅游",
+      "pct_chg": -3.16,
       "tag": "领跌"
     },
     {
-      "code": "BK1559",
-      "name": "餐饮",
-      "board_kind": "industry",
-      "pct_chg": -4.78,
-      "lead_name": "ST云网",
-      "lead_code": "002306",
+      "name": "家电行业",
+      "pct_chg": -1.87,
       "tag": "领跌"
     },
     {
-      "code": "BK1551",
-      "name": "百货",
-      "board_kind": "industry",
-      "pct_chg": -4.68,
-      "lead_name": "中央商场",
-      "lead_code": "600280",
+      "name": "纺织行业",
+      "pct_chg": -1.72,
       "tag": "领跌"
     },
     {
-      "code": "BK1514",
-      "name": "水产养殖",
-      "board_kind": "industry",
-      "pct_chg": -4.59,
-      "lead_name": "国联水产",
-      "lead_code": "300094",
+      "name": "商业百货",
+      "pct_chg": -1.61,
       "tag": "领跌"
     },
     {
-      "code": "BK1321",
-      "name": "火电设备",
-      "board_kind": "industry",
-      "pct_chg": -4.35,
-      "lead_name": "海陆重工",
-      "lead_code": "002255",
+      "name": "食品行业",
+      "pct_chg": -1.53,
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [
-      {
-        "code": "BK1766",
-        "name": "智能音箱",
-        "board_kind": "concept",
-        "pct_chg": 1.82,
-        "lead_name": "国光电器",
-        "lead_code": "002045",
-        "tag": "领涨·国光电器"
-      },
-      {
-        "code": "BK1145",
-        "name": "机器人执行器",
-        "board_kind": "concept",
-        "pct_chg": 1.58,
-        "lead_name": "鸣志电器",
-        "lead_code": "603728",
-        "tag": "领涨·鸣志电器"
-      },
-      {
-        "code": "BK1173",
-        "name": "锂矿概念",
-        "board_kind": "concept",
-        "pct_chg": 1.37,
-        "lead_name": "金圆股份",
-        "lead_code": "000546",
-        "tag": "领涨·金圆股份"
-      },
-      {
-        "code": "BK1119",
-        "name": "PLC概念",
-        "board_kind": "concept",
-        "pct_chg": 1.34,
-        "lead_name": "睿能科技",
-        "lead_code": "603933",
-        "tag": "领涨·睿能科技"
-      },
-      {
-        "code": "BK0935",
-        "name": "中芯概念",
-        "board_kind": "concept",
-        "pct_chg": 0.81,
-        "lead_name": "至纯科技",
-        "lead_code": "603690",
-        "tag": "领涨·至纯科技"
-      }
-    ],
+    "hot": [],
     "cold": []
   },
   "promotion_tiers": {
@@ -265,16 +179,16 @@
   "prev_zt_perf": {
     "sample_count": 40,
     "coverage": 1.0,
-    "red_rate": 0.525,
-    "avg_pct_chg": 0.98,
-    "first_board_avg_pct": 1.11,
-    "multi_board_avg_pct": 0.23,
-    "big_loss_count": 7,
+    "red_rate": 0.6,
+    "avg_pct_chg": 1.35,
+    "first_board_avg_pct": 1.46,
+    "multi_board_avg_pct": 0.71,
+    "big_loss_count": 6,
     "limit_down_count": 1
   },
   "limit_down_breakdown": {
     "core_retreat": 1,
     "st_or_event": 0,
-    "independent": 15
+    "independent": 12
   }
 }

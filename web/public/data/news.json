@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-16 22:45:56",
+  "updated_at": "2026-12-17 00:16:36",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-16 22:45",
+      "time": "2026-12-17 00:07",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国12月份制造业采购经理指数初值报52.2 分析师预估54。",
-      "summary": "美国12月份制造业采购经理指数初值报52.2 分析师预估54。",
+      "title": "帝国品牌获奥驰亚和日烟每股38英镑收购提议",
+      "summary": "奥驰亚集团（Altria）表示，该公司已与日本烟草公司（Japan Tobacco）共同向英国烟草企业帝国品牌（Imperial Brands）提交了三份收购提议，其中最后一份提议对这家英国公司的估值为每股38英镑。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -16,38 +16,38 @@
     },
     {
       "id": "n2",
-      "time": "2026-12-16 22:44",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-17 00:06",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "以色列国防军表示，已提出协助提供医疗救治。",
-      "summary": "以色列国防军表示，已提出协助提供医疗救治。",
+      "title": "市场消息：美国启动一项旨在监测人工智能如何影响经济的举措。美国劳工部将与Anthropic、英伟...",
+      "summary": "市场消息：美国启动一项旨在监测人工智能如何影响经济的举措。美国劳工部将与Anthropic、英伟达等企业合作。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-16 22:44",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-17 00:05",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "欧佩克秘书长表示，伊拉克不会退出欧佩克。",
-      "summary": "欧佩克秘书长表示，伊拉克不会退出欧佩克。",
+      "title": "英伟达股价转跌，此前盘中一度上涨3.9%。",
+      "summary": "英伟达股价转跌，此前盘中一度上涨3.9%。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n4",
-      "time": "2026-12-16 22:44",
-      "region": "international",
+      "time": "2026-12-17 00:03",
+      "region": "domestic",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "美联储理事鲍曼：预计随着能源价格回落，通胀将有所缓解。",
-      "summary": "美联储理事鲍曼：预计随着能源价格回落，通胀将有所缓解。",
+      "title": "俄罗斯统计局：俄罗斯11月CPI同比上涨7.29%，环比上涨0.81%。",
+      "summary": "俄罗斯统计局：俄罗斯11月CPI同比上涨7.29%，环比上涨0.81%。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -55,38 +55,38 @@
     },
     {
       "id": "n5",
-      "time": "2026-12-16 22:43",
-      "region": "domestic",
+      "time": "2026-12-17 00:03",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "以色列军方表示，对无意击中联合国设施感到遗憾。",
-      "summary": "以色列军方表示，对无意击中联合国设施感到遗憾。",
+      "title": "谷歌：Gemini Titanium定价为每百万输入词元6美元，每百万输出词元30美元。",
+      "summary": "谷歌：Gemini Titanium定价为每百万输入词元6美元，每百万输出词元30美元。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-16 22:42",
-      "region": "domestic",
+      "time": "2026-12-17 00:02",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "以色列军方表示，在叙利亚南部安全区开展的军事行动中，一枚炮弹误击了一处联合国设施。",
-      "summary": "以色列军方表示，在叙利亚南部安全区开展的军事行动中，一枚炮弹误击了一处联合国设施。",
+      "title": "谷歌：推出Gemini Titanium，这是一款面向网络防御、性能处于前沿水平的网络安全模型。...",
+      "summary": "谷歌：推出Gemini Titanium，这是一款面向网络防御、性能处于前沿水平的网络安全模型。通过新的Fairwind Beacon层级，经批准的合作伙伴可使用Titanium。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n7",
-      "time": "2026-12-16 22:42",
+      "time": "2026-12-17 00:00",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "欧佩克秘书长表示，阿联酋退出对欧佩克影响不大。",
-      "summary": "欧佩克秘书长表示，阿联酋退出对欧佩克影响不大。",
+      "title": "法国国家统计与经济研究所（INSEE）预计，2026年第四季度法国经济将增长0.3%。",
+      "summary": "法国国家统计与经济研究所（INSEE）预计，2026年第四季度法国经济将增长0.3%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -94,38 +94,38 @@
     },
     {
       "id": "n8",
-      "time": "2026-12-16 22:42",
+      "time": "2026-12-17 00:00",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "途牛第三季度净收入同比增长4.6%",
-      "summary": "12月16日，途牛公司公布截至2026年9月30日止第三季度未经审计财务业绩：净收入为人民币2.114亿元，同比增长4.6%；归属于途牛公司普通股股东的净利润为人民币1080万元，上年同期为人民币1980万元。该公司对2026年第四季度净收入的预期区间为人民币1.235亿元至1.297亿元，同比增长0%至5%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n9",
-      "time": "2026-12-16 22:41",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "以色列媒体：以色列军队“意外”向叙利亚境内的联合国哨所开火，据报有人员伤亡。",
-      "summary": "以色列媒体：以色列军队“意外”向叙利亚境内的联合国哨所开火，据报有人员伤亡。",
+      "title": "法国国家统计与经济研究所（INSEE）预计，到2027年年中，法国失业率将升至8.5%。",
+      "summary": "法国国家统计与经济研究所（INSEE）预计，到2027年年中，法国失业率将升至8.5%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n10",
-      "time": "2026-12-16 22:41",
+      "id": "n9",
+      "time": "2026-12-17 00:00",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "美元指数突破106关口，日内涨0.65%。",
+      "summary": "美元指数突破106关口，日内涨0.65%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-16 23:59",
+      "region": "international",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储鲍曼称遏制通胀仍是首要任务 警告就业市场比数据所示疲弱",
-      "summary": "美联储负责监管事务的副主席米歇尔·鲍曼表示，遏制能源价格冲击和人工智能投资热潮推动的持续通胀仍是她的首要任务，她同时警告称，美国劳动力市场的状况比低失业率所显示的疲弱。“劳动力市场较去年改善，但通胀仍然高企，而且比我预期的更加顽固，”鲍曼周三在为纽约一场活动准备的讲话稿中表示。“重要的是，不能让物价压力进一步加剧或更广泛地蔓延至整个经济。”美联储官员上周一致",
+      "title": "现货白银日内跌3%，现报41.47美元/盎司。",
+      "summary": "现货白银日内跌3%，现报41.47美元/盎司。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -133,38 +133,39 @@
     },
     {
       "id": "n11",
-      "time": "2026-12-16 22:41",
+      "time": "2026-12-16 23:58",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "伊朗高级指挥官哈比布拉·萨亚里少将强调该国对霍尔木兹海峡的主权，并表示应对美国封锁的计划将在适当...",
-      "summary": "伊朗高级指挥官哈比布拉·萨亚里少将强调该国对霍尔木兹海峡的主权，并表示应对美国封锁的计划将在适当时候实施。",
+      "title": "现货黄金失守3620美元/盎司，日内跌2.26%。",
+      "summary": "现货黄金失守3620美元/盎司，日内跌2.26%。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率",
+        "贵金属/原油"
       ]
     },
     {
       "id": "n12",
-      "time": "2026-12-16 22:40",
+      "time": "2026-12-16 23:58",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "英伟达提拔医疗业务高管，涉黄仁勋绯闻的鲍威尔正休假",
-      "summary": "知情人士透露，英伟达医疗业务副总裁金伯利・鲍威尔曝出与首席执行官黄仁勋的婚外情后正在休假，她的部分职责已交由另一名高管临时承接。英伟达医疗与生命科学全球业务开发主管罗里・凯利尔周三在领英账号宣布，升任医疗业务副总裁。知情人士称，鲍威尔目前仍在自愿休假。英伟达发言人未回应置评请求。",
+      "title": "纽约期金失守3640美元/盎司，日内跌2.65%。",
+      "summary": "纽约期金失守3640美元/盎司，日内跌2.65%。",
       "source": "新浪财经",
       "sectors": [
-        "半导体/AI芯片"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n13",
-      "time": "2026-12-16 22:39",
+      "time": "2026-12-16 23:55",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "米兰/斯特兰蒂斯上市股票在停牌后恢复交易，下跌 8.5%。",
-      "summary": "米兰/斯特兰蒂斯上市股票在停牌后恢复交易，下跌 8.5%。",
+      "title": "Arm：正与合作伙伴共同推进模型硬件标准在更多设备及开发者工具中的应用，并为开源该标准做准备。",
+      "summary": "Arm：正与合作伙伴共同推进模型硬件标准在更多设备及开发者工具中的应用，并为开源该标准做准备。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -172,12 +173,12 @@
     },
     {
       "id": "n14",
-      "time": "2026-12-16 22:39",
+      "time": "2026-12-16 23:55",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "欧佩克秘书长表示，预计不会出现任何石油过剩，并明确否认存在过剩可能。",
-      "summary": "欧佩克秘书长表示，预计不会出现任何石油过剩，并明确否认存在过剩可能。",
+      "title": "英国首相伯纳姆办公室：这两项伙伴关系将推动至少九家大型国有企业在未来三年内于伦敦证券交易所上市。",
+      "summary": "英国首相伯纳姆办公室：这两项伙伴关系将推动至少九家大型国有企业在未来三年内于伦敦证券交易所上市。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -185,64 +186,64 @@
     },
     {
       "id": "n15",
-      "time": "2026-12-16 22:39",
-      "region": "international",
+      "time": "2026-12-16 23:55",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国最高法院将考虑禁止大容量弹匣。",
-      "summary": "美国最高法院将考虑禁止大容量弹匣。",
+      "title": "英国首相伯纳姆办公室：预计首家哈萨克斯坦公司将于2027年初在伦敦启动首次公开募股（IPO）。",
+      "summary": "英国首相伯纳姆办公室：预计首家哈萨克斯坦公司将于2027年初在伦敦启动首次公开募股（IPO）。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n16",
-      "time": "2026-12-16 22:38",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-16 23:54",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储理事鲍曼：就业市场缺乏活力。",
-      "summary": "美联储理事鲍曼：就业市场缺乏活力。",
+      "title": "英国首相伯纳姆办公室：与哈萨克斯坦和乌兹别克斯坦达成的协议将推动大型国有企业在伦敦证券交易所上市...",
+      "summary": "英国首相伯纳姆办公室：与哈萨克斯坦和乌兹别克斯坦达成的协议将推动大型国有企业在伦敦证券交易所上市。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n17",
-      "time": "2026-12-16 22:38",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-16 23:54",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "英伟达提拔了一名医疗健康业务高管。",
-      "summary": "英伟达提拔了一名医疗健康业务高管。",
+      "title": "英国首相伯纳姆办公室： 伦敦被选定作为哈萨克斯坦与乌兹别克斯坦标志性上市项目的上市地，两项上市规...",
+      "summary": "英国首相伯纳姆办公室： 伦敦被选定作为哈萨克斯坦与乌兹别克斯坦标志性上市项目的上市地，两项上市规模合计最高可达 650 亿英镑。",
       "source": "新浪财经",
       "sectors": [
-        "半导体/AI芯片"
+        "A股综合"
       ]
     },
     {
       "id": "n18",
-      "time": "2026-12-16 22:37",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-16 23:54",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储监管副主席鲍曼表示，美联储加息正在收紧金融环境。",
-      "summary": "美联储监管副主席鲍曼表示，美联储加息正在收紧金融环境。",
+      "title": "Arm表示，Anthropic与HHMI Janelia研究园区正将科学研究拓展至机器人、工业自...",
+      "summary": "Arm表示，Anthropic与HHMI Janelia研究园区正将科学研究拓展至机器人、工业自动化及其他物理AI应用领域。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "机器人"
       ]
     },
     {
       "id": "n19",
-      "time": "2026-12-16 22:36",
+      "time": "2026-12-16 23:52",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "康卡斯特公司：Xfinity Mobile在全国范围内推出移动设备免费当日送达服务。",
-      "summary": "康卡斯特公司：Xfinity Mobile在全国范围内推出移动设备免费当日送达服务。",
+      "title": "Arm Holdings：Arm与Anthropic携手合作，将AI智能体连接至物理世界。",
+      "summary": "Arm Holdings：Arm与Anthropic携手合作，将AI智能体连接至物理世界。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -250,38 +251,39 @@
     },
     {
       "id": "n20",
-      "time": "2026-12-16 22:36",
+      "time": "2026-12-16 23:52",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "俄罗斯将把粮食出口零关税政策延长至2027年第一季度。",
-      "summary": "俄罗斯将把粮食出口零关税政策延长至2027年第一季度。",
+      "title": "意法半导体扩大与亚马逊云科技合作 再签数十亿美元供应协议",
+      "summary": "意法半导体扩大了与亚马逊云科技(AWS)的合作关系，与这家美国科技公司签署第二份价值数十亿美元的供应协议，为人工智能数据中心提供激光器。意法半导体周三在声明中表示，协议包含认股权证，给予亚马逊旗下AWS最多购买1,360万股该公司股票的权利，相关权证将分批归属。认股权证的初始行权价约为40.80美元，归属期为七年。意法半导体微控制器业务集团总裁Remi el",
       "source": "新浪财经",
       "sectors": [
+        "半导体/AI芯片",
         "宏观/汇率"
       ]
     },
     {
       "id": "n21",
-      "time": "2026-12-16 22:36",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-16 23:48",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "俄罗斯计划延长粮食出口零关税政策。",
-      "summary": "俄罗斯计划延长粮食出口零关税政策。",
+      "title": "以色列总理艾森科特对联合国驻叙利亚办事处遭袭事件表示深切遗憾。以色列总理艾森科特下令调查联合国驻...",
+      "summary": "以色列总理艾森科特对联合国驻叙利亚办事处遭袭事件表示深切遗憾。以色列总理艾森科特下令调查联合国驻黎巴嫩临时部队（联黎部队）遇袭事件的相关情况，下令提供所有必要的医疗援助。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n22",
-      "time": "2026-12-16 22:35",
+      "time": "2026-12-16 23:47",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "Stellantis米兰股价下跌5.9%，因波动性暂停交易。",
-      "summary": "Stellantis米兰股价下跌5.9%，因波动性暂停交易。",
+      "title": "英国金融行为监管局（FCA）官员 Rathi 表示，将在2月16日前争取与尽可能多的贷款机构就汽...",
+      "summary": "英国金融行为监管局（FCA）官员 Rathi 表示，将在2月16日前争取与尽可能多的贷款机构就汽车金融赔偿的结构化时间表达成一致。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -289,41 +291,41 @@
     },
     {
       "id": "n23",
-      "time": "2026-12-16 22:35",
-      "region": "domestic",
+      "time": "2026-12-16 23:46",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "鲍曼表示，不应利用利率来影响特定行业。",
-      "summary": "鲍曼表示，不应利用利率来影响特定行业。",
+      "title": "遭美方扣押的俄罗斯记者获释回国",
+      "summary": "据俄罗斯方面16日消息，此前在美国被扣押的俄罗斯第一频道电视台记者米哈伊尔·阿金琴科已获释，正在乘机返回俄罗斯。（央视新闻）",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "海外宏观"
       ]
     },
     {
       "id": "n24",
-      "time": "2026-12-16 22:35",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-16 23:45",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储监管副主席鲍曼表示，利率对人工智能建设的影响仍是一个未解问题。",
-      "summary": "美联储监管副主席鲍曼表示，利率对人工智能建设的影响仍是一个未解问题。",
+      "title": "叙利亚外交部：谴责以色列袭击该国南部一处联合国设施。",
+      "summary": "叙利亚外交部：谴责以色列袭击该国南部一处联合国设施。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n25",
-      "time": "2026-12-16 22:33",
-      "region": "domestic",
+      "time": "2026-12-16 23:42",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "Stellantis的部分供应商付款将延迟至2027年。",
-      "summary": "Stellantis的部分供应商付款将延迟至2027年。",
+      "title": "美国商务部长卢特尼克表示，《纽约时报》准备问及 Natcast相关的问题属于不实问题。",
+      "summary": "美国商务部长卢特尼克表示，《纽约时报》准备问及 Natcast相关的问题属于不实问题。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     }
   ]

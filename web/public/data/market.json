@@ -1,9 +1,9 @@
 {
-  "trade_date": "2026-12-16",
+  "trade_date": "2026-12-17",
   "phase": "退潮期",
   "phase_level": "freeze",
   "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
-  "index_axis": "震荡",
+  "index_axis": "未知",
   "sentiment_axis": "弱",
   "quadrant": "未知",
   "temp_state": "降温退潮",
@@ -15,52 +15,11 @@
     ]
   },
   "weight_support_alert": null,
-  "indices": [
-    {
-      "code": "000001",
-      "name": "上证指数",
-      "close": 3622.14,
-      "pct_chg": -0.15,
-      "chg": -5.42,
-      "turnover_yi": 6620.28
-    },
-    {
-      "code": "399001",
-      "name": "深证成指",
-      "close": 10806.19,
-      "pct_chg": 0.32,
-      "chg": 34.32,
-      "turnover_yi": 7397.11
-    },
-    {
-      "code": "399006",
-      "name": "创业板指",
-      "close": 2359.21,
-      "pct_chg": 1.29,
-      "chg": 30.05,
-      "turnover_yi": 3433.85
-    },
-    {
-      "code": "000688",
-      "name": "科创50",
-      "close": 1343.79,
-      "pct_chg": -0.0,
-      "chg": -0.01,
-      "turnover_yi": 969.57
-    },
-    {
-      "code": "899050",
-      "name": "北证50",
-      "close": 827.72,
-      "pct_chg": 0.38,
-      "chg": 3.17,
-      "turnover_yi": 91.37
-    }
-  ],
+  "indices": [],
   "turnover": {
-    "total_yi": 14017.39,
-    "delta_yi": 501.94,
-    "prev_yi": 13515.45
+    "total_yi": 0.0,
+    "delta_yi": -14017.39,
+    "prev_yi": 14017.39
   },
   "breadth": {
     "up": 1432,
@@ -312,13 +271,13 @@
   },
   "prev_zt_perf": {
     "sample_count": 40,
-    "coverage": 1.0,
-    "red_rate": 0.45,
-    "avg_pct_chg": 0.44,
-    "first_board_avg_pct": 0.4,
-    "multi_board_avg_pct": 0.66,
-    "big_loss_count": 6,
-    "limit_down_count": 2
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
+    "limit_down_count": 0
   },
   "limit_down_breakdown": {
     "core_retreat": 2,

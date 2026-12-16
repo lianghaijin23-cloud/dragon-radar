@@ -1,53 +1,53 @@
 {
-  "updated_at": "2026-12-17 00:16:36",
+  "updated_at": "2026-12-17 01:36:07",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-17 00:07",
+      "time": "2026-12-17 01:33",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "即将卸任 古特雷斯肯定中国对多边主义和联合国的支持",
+      "summary": "当地时间12月16日，联合国秘书长古特雷斯在任期内最后一场记者会上就中国与联合国的合作表示，中国始终是支持多边主义和联合国的重要力量，也是联合国维和行动最重要的出兵国之一。中国始终致力于和平，其贡献极其重要。古特雷斯指出，中国还在不同领域积极开展国际合作。联合国尤其关注中国在可再生能源领域所作的努力，以及中国为推动世界各地从化石燃料向可再生能源快速转型所作出",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-17 01:32",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "帝国品牌获奥驰亚和日烟每股38英镑收购提议",
-      "summary": "奥驰亚集团（Altria）表示，该公司已与日本烟草公司（Japan Tobacco）共同向英国烟草企业帝国品牌（Imperial Brands）提交了三份收购提议，其中最后一份提议对这家英国公司的估值为每股38英镑。",
+      "title": "这份原则文件要求：美国数据中心开发商须向工人支付现行标准工资，并优先聘用工会劳工。先进人工智能模...",
+      "summary": "这份原则文件要求：美国数据中心开发商须向工人支付现行标准工资，并优先聘用工会劳工。先进人工智能模型在向公众发布前必须通过独立安全测试。美国政府应禁止企业使用人工智能驱动的监控定价。对人工智能系统征收代币费用可产生税收收入。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n2",
-      "time": "2026-12-17 00:06",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "市场消息：美国启动一项旨在监测人工智能如何影响经济的举措。美国劳工部将与Anthropic、英伟...",
-      "summary": "市场消息：美国启动一项旨在监测人工智能如何影响经济的举措。美国劳工部将与Anthropic、英伟达等企业合作。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
       "id": "n3",
-      "time": "2026-12-17 00:05",
+      "time": "2026-12-17 01:31",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "英伟达股价转跌，此前盘中一度上涨3.9%。",
-      "summary": "英伟达股价转跌，此前盘中一度上涨3.9%。",
+      "title": "巴西央行：截至12月11日的当月，巴西资本净流入总额为2.08亿美元。",
+      "summary": "巴西央行：截至12月11日的当月，巴西资本净流入总额为2.08亿美元。",
       "source": "新浪财经",
       "sectors": [
-        "半导体/AI芯片"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n4",
-      "time": "2026-12-17 00:03",
-      "region": "domestic",
+      "time": "2026-12-17 01:31",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "俄罗斯统计局：俄罗斯11月CPI同比上涨7.29%，环比上涨0.81%。",
-      "summary": "俄罗斯统计局：俄罗斯11月CPI同比上涨7.29%，环比上涨0.81%。",
+      "title": "巴西央行：上周巴西资本净流出15.15亿美元。",
+      "summary": "巴西央行：上周巴西资本净流出15.15亿美元。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -55,51 +55,51 @@
     },
     {
       "id": "n5",
-      "time": "2026-12-17 00:03",
-      "region": "international",
+      "time": "2026-12-17 01:30",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "谷歌：Gemini Titanium定价为每百万输入词元6美元，每百万输出词元30美元。",
-      "summary": "谷歌：Gemini Titanium定价为每百万输入词元6美元，每百万输出词元30美元。",
+      "title": "市场消息：众议院民主党领袖杰弗里斯发布“人工智能权利法案”。该文件将被转化为一项众议院决议案，并...",
+      "summary": "市场消息：众议院民主党领袖杰弗里斯发布“人工智能权利法案”。该文件将被转化为一项众议院决议案，并将于1月提交众议院全体会议审议。该决议案包含10大支柱，涵盖从人工智能安全到消费者、劳动者、学生及创作者权益保护等内容。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "消费/家电"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-17 00:02",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "谷歌：推出Gemini Titanium，这是一款面向网络防御、性能处于前沿水平的网络安全模型。...",
-      "summary": "谷歌：推出Gemini Titanium，这是一款面向网络防御、性能处于前沿水平的网络安全模型。通过新的Fairwind Beacon层级，经批准的合作伙伴可使用Titanium。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n7",
-      "time": "2026-12-17 00:00",
+      "time": "2026-12-17 01:26",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "法国国家统计与经济研究所（INSEE）预计，2026年第四季度法国经济将增长0.3%。",
-      "summary": "法国国家统计与经济研究所（INSEE）预计，2026年第四季度法国经济将增长0.3%。",
+      "title": "即将上任的参议院情报委员会主席沃纳表示，他计划调查与库什纳、威特科夫等非政府雇员相关的反情报威胁...",
+      "summary": "即将上任的参议院情报委员会主席沃纳表示，他计划调查与库什纳、威特科夫等非政府雇员相关的反情报威胁。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
+      "id": "n7",
+      "time": "2026-12-17 01:25",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "法院文件显示，谷歌将与美国联邦贸易委员会达成和解，支付10亿美元罚款，并向学校和家长提供人工智能...",
+      "summary": "法院文件显示，谷歌将与美国联邦贸易委员会达成和解，支付10亿美元罚款，并向学校和家长提供人工智能控制权限。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
       "id": "n8",
-      "time": "2026-12-17 00:00",
+      "time": "2026-12-17 01:16",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "法国国家统计与经济研究所（INSEE）预计，到2027年年中，法国失业率将升至8.5%。",
-      "summary": "法国国家统计与经济研究所（INSEE）预计，到2027年年中，法国失业率将升至8.5%。",
+      "title": "俄罗斯国防部：莫斯科时间8:00至20:00期间，值班防空部队在别尔哥罗德、布良斯克、库尔斯克和...",
+      "summary": "俄罗斯国防部：莫斯科时间8:00至20:00期间，值班防空部队在别尔哥罗德、布良斯克、库尔斯克和利佩茨克地区上空击落20架乌克兰固定翼无人机。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -107,38 +107,64 @@
     },
     {
       "id": "n9",
-      "time": "2026-12-17 00:00",
-      "region": "international",
+      "time": "2026-12-17 01:16",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "bullish",
-      "title": "美元指数突破106关口，日内涨0.65%。",
-      "summary": "美元指数突破106关口，日内涨0.65%。",
+      "title": "乌克兰总统泽连斯基支持在假期后延长停火。",
+      "summary": "乌克兰总统泽连斯基支持在假期后延长停火。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n10",
-      "time": "2026-12-16 23:59",
-      "region": "international",
+      "time": "2026-12-17 01:14",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "现货白银日内跌3%，现报41.47美元/盎司。",
-      "summary": "现货白银日内跌3%，现报41.47美元/盎司。",
+      "title": "依视路陆逊梯卡集团与阿玛尼集团将合作关系延长至2042年。",
+      "summary": "依视路陆逊梯卡集团与阿玛尼集团将合作关系延长至2042年。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n11",
-      "time": "2026-12-16 23:58",
-      "region": "international",
+      "time": "2026-12-17 01:13",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "现货黄金失守3620美元/盎司，日内跌2.26%。",
-      "summary": "现货黄金失守3620美元/盎司，日内跌2.26%。",
+      "title": "Perplexity：我们将发布开源权重研究模型Hydra 1 Flash。",
+      "summary": "Perplexity：我们将发布开源权重研究模型Hydra 1 Flash。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-17 01:12",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Anthropic在全部付费套餐中推出Claude for Outlook。",
+      "summary": "Anthropic在全部付费套餐中推出Claude for Outlook。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-17 01:12",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "布伦特原油突破86美元/桶，日内涨3.40%。",
+      "summary": "布伦特原油突破86美元/桶，日内涨3.40%。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率",
@@ -146,39 +172,13 @@
       ]
     },
     {
-      "id": "n12",
-      "time": "2026-12-16 23:58",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "纽约期金失守3640美元/盎司，日内跌2.65%。",
-      "summary": "纽约期金失守3640美元/盎司，日内跌2.65%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-16 23:55",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Arm：正与合作伙伴共同推进模型硬件标准在更多设备及开发者工具中的应用，并为开源该标准做准备。",
-      "summary": "Arm：正与合作伙伴共同推进模型硬件标准在更多设备及开发者工具中的应用，并为开源该标准做准备。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
       "id": "n14",
-      "time": "2026-12-16 23:55",
+      "time": "2026-12-17 01:11",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "英国首相伯纳姆办公室：这两项伙伴关系将推动至少九家大型国有企业在未来三年内于伦敦证券交易所上市。",
-      "summary": "英国首相伯纳姆办公室：这两项伙伴关系将推动至少九家大型国有企业在未来三年内于伦敦证券交易所上市。",
+      "title": "乌克兰总统泽连斯基表示，可以在乌克兰、俄罗斯和白俄罗斯以外的地方与俄罗斯总统普京会面。",
+      "summary": "乌克兰总统泽连斯基表示，可以在乌克兰、俄罗斯和白俄罗斯以外的地方与俄罗斯总统普京会面。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -186,25 +186,25 @@
     },
     {
       "id": "n15",
-      "time": "2026-12-16 23:55",
-      "region": "domestic",
+      "time": "2026-12-17 01:10",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "英国首相伯纳姆办公室：预计首家哈萨克斯坦公司将于2027年初在伦敦启动首次公开募股（IPO）。",
-      "summary": "英国首相伯纳姆办公室：预计首家哈萨克斯坦公司将于2027年初在伦敦启动首次公开募股（IPO）。",
+      "title": "欧盟理事会发言人表示，乌克兰总统泽连斯基将于周三晚间在布鲁塞尔向欧盟领导人发表讲话。",
+      "summary": "欧盟理事会发言人表示，乌克兰总统泽连斯基将于周三晚间在布鲁塞尔向欧盟领导人发表讲话。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n16",
-      "time": "2026-12-16 23:54",
+      "time": "2026-12-17 01:09",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "英国首相伯纳姆办公室：与哈萨克斯坦和乌兹别克斯坦达成的协议将推动大型国有企业在伦敦证券交易所上市...",
-      "summary": "英国首相伯纳姆办公室：与哈萨克斯坦和乌兹别克斯坦达成的协议将推动大型国有企业在伦敦证券交易所上市。",
+      "title": "依视路陆逊梯卡：欧莱雅将收购 10% 股份并获得董事会席位；阿玛尼继承人收购 3%，依视路陆逊梯...",
+      "summary": "依视路陆逊梯卡：欧莱雅将收购 10% 股份并获得董事会席位；阿玛尼继承人收购 3%，依视路陆逊梯卡收购 2%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -212,12 +212,12 @@
     },
     {
       "id": "n17",
-      "time": "2026-12-16 23:54",
+      "time": "2026-12-17 01:08",
       "region": "domestic",
       "importance": "normal",
-      "sentiment": "neutral",
-      "title": "英国首相伯纳姆办公室： 伦敦被选定作为哈萨克斯坦与乌兹别克斯坦标志性上市项目的上市地，两项上市规...",
-      "summary": "英国首相伯纳姆办公室： 伦敦被选定作为哈萨克斯坦与乌兹别克斯坦标志性上市项目的上市地，两项上市规模合计最高可达 650 亿英镑。",
+      "sentiment": "bullish",
+      "title": "欧莱雅首席执行官：我们的职责是维护阿玛尼的独立性，并支持其未来发展。",
+      "summary": "欧莱雅首席执行官：我们的职责是维护阿玛尼的独立性，并支持其未来发展。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -225,25 +225,25 @@
     },
     {
       "id": "n18",
-      "time": "2026-12-16 23:54",
-      "region": "domestic",
+      "time": "2026-12-17 01:08",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Arm表示，Anthropic与HHMI Janelia研究园区正将科学研究拓展至机器人、工业自...",
-      "summary": "Arm表示，Anthropic与HHMI Janelia研究园区正将科学研究拓展至机器人、工业自动化及其他物理AI应用领域。",
+      "title": "商品货币纽元/美元日内跌幅达1.0%，报0.531。",
+      "summary": "商品货币纽元/美元日内跌幅达1.0%，报0.531。",
       "source": "新浪财经",
       "sectors": [
-        "机器人"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n19",
-      "time": "2026-12-16 23:52",
+      "time": "2026-12-17 01:07",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Arm Holdings：Arm与Anthropic携手合作，将AI智能体连接至物理世界。",
-      "summary": "Arm Holdings：Arm与Anthropic携手合作，将AI智能体连接至物理世界。",
+      "title": "乌克兰总统泽连斯基表示，俄罗斯总统普京提出的在莫斯科举行会谈的建议不可接受。",
+      "summary": "乌克兰总统泽连斯基表示，俄罗斯总统普京提出的在莫斯科举行会谈的建议不可接受。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -251,26 +251,25 @@
     },
     {
       "id": "n20",
-      "time": "2026-12-16 23:52",
+      "time": "2026-12-17 01:07",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "意法半导体扩大与亚马逊云科技合作 再签数十亿美元供应协议",
-      "summary": "意法半导体扩大了与亚马逊云科技(AWS)的合作关系，与这家美国科技公司签署第二份价值数十亿美元的供应协议，为人工智能数据中心提供激光器。意法半导体周三在声明中表示，协议包含认股权证，给予亚马逊旗下AWS最多购买1,360万股该公司股票的权利，相关权证将分批归属。认股权证的初始行权价约为40.80美元，归属期为七年。意法半导体微控制器业务集团总裁Remi el",
+      "title": "美国银行散户客户仍然不愿意抄底。",
+      "summary": "美国银行散户客户仍然不愿意抄底。",
       "source": "新浪财经",
       "sectors": [
-        "半导体/AI芯片",
-        "宏观/汇率"
+        "海外宏观"
       ]
     },
     {
       "id": "n21",
-      "time": "2026-12-16 23:48",
+      "time": "2026-12-17 01:06",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "以色列总理艾森科特对联合国驻叙利亚办事处遭袭事件表示深切遗憾。以色列总理艾森科特下令调查联合国驻...",
-      "summary": "以色列总理艾森科特对联合国驻叙利亚办事处遭袭事件表示深切遗憾。以色列总理艾森科特下令调查联合国驻黎巴嫩临时部队（联黎部队）遇袭事件的相关情况，下令提供所有必要的医疗援助。",
+      "title": "欧莱雅首席执行官就阿玛尼交易表示，对阿玛尼给予欧莱雅的信任深感荣幸。",
+      "summary": "欧莱雅首席执行官就阿玛尼交易表示，对阿玛尼给予欧莱雅的信任深感荣幸。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -278,12 +277,12 @@
     },
     {
       "id": "n22",
-      "time": "2026-12-16 23:47",
+      "time": "2026-12-17 01:06",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "英国金融行为监管局（FCA）官员 Rathi 表示，将在2月16日前争取与尽可能多的贷款机构就汽...",
-      "summary": "英国金融行为监管局（FCA）官员 Rathi 表示，将在2月16日前争取与尽可能多的贷款机构就汽车金融赔偿的结构化时间表达成一致。",
+      "title": "Giorgio Armani基金会宣布将Giorgio Armani S.p.A.的15%股权出...",
+      "summary": "Giorgio Armani基金会宣布将Giorgio Armani S.p.A.的15%股权出售给欧莱雅、依视路陆逊梯卡及阿玛尼家族。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -291,38 +290,38 @@
     },
     {
       "id": "n23",
-      "time": "2026-12-16 23:46",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "遭美方扣押的俄罗斯记者获释回国",
-      "summary": "据俄罗斯方面16日消息，此前在美国被扣押的俄罗斯第一频道电视台记者米哈伊尔·阿金琴科已获释，正在乘机返回俄罗斯。（央视新闻）",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-16 23:45",
+      "time": "2026-12-17 01:04",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "叙利亚外交部：谴责以色列袭击该国南部一处联合国设施。",
-      "summary": "叙利亚外交部：谴责以色列袭击该国南部一处联合国设施。",
+      "title": "委内瑞拉债权人委员会在一份声明中表示，尽早展开对话符合所有利益相关方的利益。",
+      "summary": "委内瑞拉债权人委员会在一份声明中表示，尽早展开对话符合所有利益相关方的利益。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n25",
-      "time": "2026-12-16 23:42",
+      "id": "n24",
+      "time": "2026-12-17 01:02",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国商务部长卢特尼克表示，《纽约时报》准备问及 Natcast相关的问题属于不实问题。",
-      "summary": "美国商务部长卢特尼克表示，《纽约时报》准备问及 Natcast相关的问题属于不实问题。",
+      "title": "谷歌：在2027年1月31日之前，任何拥有个人Google或Google Workspace账户...",
+      "summary": "谷歌：在2027年1月31日之前，任何拥有个人Google或Google Workspace账户的用户均可在Google Vids中免费生成最多25个AI视频。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n25",
+      "time": "2026-12-17 00:58",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：美国司法部遭人工智能驱动的网络攻击浪潮。",
+      "summary": "市场消息：美国司法部遭人工智能驱动的网络攻击浪潮。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"

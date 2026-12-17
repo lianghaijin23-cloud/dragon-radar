@@ -1,107 +1,105 @@
 {
-  "updated_at": "2026-12-18 00:32:35",
+  "updated_at": "2026-12-18 01:21:39",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-18 00:32",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财政部拍卖三个月期国债，得标利率4.135%，投标倍数2.94。拍卖六个月期国债，得标利率4...",
-      "summary": "美国财政部拍卖三个月期国债，得标利率4.135%，投标倍数2.94。拍卖六个月期国债，得标利率4.245%，投标倍数2.81。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n2",
-      "time": "2026-12-18 00:31",
+      "time": "2026-12-18 01:19",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "日本政府今日修订安保三文件",
-      "summary": "据日本媒体此前报道，日本政府将于今天（12月18日）正式修订“安保三文件”。17日，日本政府公布新版《防卫力整备计划》全文。 该计划提出，为了强化所谓“反击能力”，也就是对敌基地攻击能力，日本计划引进一艘搭载导弹垂直发射系统的潜艇，预计2036年度开始部署。   （CCTV国际时讯）",
+      "title": "舒默：特朗普否决了《爱泼斯坦文件透明法案II》。众议院刚刚投票推翻特朗普的否决。参议院将立即采取...",
+      "summary": "舒默：特朗普否决了《爱泼斯坦文件透明法案II》。众议院刚刚投票推翻特朗普的否决。参议院将立即采取同样行动，为幸存者和美国人民带来他们应得的正义和答案。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
+      "id": "n2",
+      "time": "2026-12-18 01:18",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "迪士尼表示，《复仇者联盟》在英国创下史上最高首映日票房。",
+      "summary": "迪士尼表示，《复仇者联盟》在英国创下史上最高首映日票房。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
       "id": "n3",
-      "time": "2026-12-18 00:31",
+      "time": "2026-12-18 01:17",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "WTI原油日内涨4%，现报81.06美元/桶。",
-      "summary": "WTI原油日内涨4%，现报81.06美元/桶。",
+      "title": "新版《复仇者联盟》电影海外票房收入达1.01亿美元。",
+      "summary": "新版《复仇者联盟》电影海外票房收入达1.01亿美元。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n4",
-      "time": "2026-12-18 00:30",
-      "region": "domestic",
+      "time": "2026-12-18 01:16",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "意大利银行板块初步收涨超2%",
-      "summary": "德国DAX 30指数初步收涨1.37%，报25163.02点。法国股指初步收涨0.74%，意大利股指初步收涨2.08%、银行指数涨2.5%，英国股指初步收涨0.86%。",
+      "title": "布兰奇：目前尚不清楚美国司法部是否会主动挑战该法律，但他们有可能这么做。",
+      "summary": "布兰奇：目前尚不清楚美国司法部是否会主动挑战该法律，但他们有可能这么做。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n5",
-      "time": "2026-12-18 00:30",
+      "time": "2026-12-18 01:16",
       "region": "international",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "WTI原油突破81美元/桶，日内涨3.94%。",
-      "summary": "WTI原油突破81美元/桶，日内涨3.94%。",
+      "sentiment": "neutral",
+      "title": "美国司法部长托德·布兰奇：如果国会推翻特朗普的否决，围绕爱泼斯坦法案将引发诉讼。",
+      "summary": "美国司法部长托德·布兰奇：如果国会推翻特朗普的否决，围绕爱泼斯坦法案将引发诉讼。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
+        "海外宏观"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-18 00:29",
-      "region": "domestic",
-      "importance": "high",
+      "time": "2026-12-18 01:14",
+      "region": "international",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "阿根廷11月基本预算盈余2.025万亿阿根廷比索。",
-      "summary": "阿根廷11月基本预算盈余2.025万亿阿根廷比索。",
+      "title": "泽连斯基： 欧盟全部谈判章节正式开启。相关举措今日开始落地。乌克兰将在 2026 年启动全部谈判...",
+      "summary": "泽连斯基： 欧盟全部谈判章节正式开启。相关举措今日开始落地。乌克兰将在 2026 年启动全部谈判章节，我们迈入入欧进程的下一阶段，向着加入欧盟迈出历史性一步。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n7",
-      "time": "2026-12-18 00:29",
-      "region": "domestic",
+      "time": "2026-12-18 01:13",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "英国海事贸易行动组织：从经核实的消息来源收到多起关于阿联酋富查伊拉锚地发生事件的报告。船只报告称...",
-      "summary": "英国海事贸易行动组织：从经核实的消息来源收到多起关于阿联酋富查伊拉锚地发生事件的报告。船只报告称，不明抛射物的碎片落在其甲板上，造成轻微损坏。",
+      "title": "欧盟委员会预测，2026/27年度欧盟普通小麦期末库存为730万吨，上月预测为900万吨。",
+      "summary": "欧盟委员会预测，2026/27年度欧盟普通小麦期末库存为730万吨，上月预测为900万吨。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n8",
-      "time": "2026-12-18 00:28",
+      "time": "2026-12-18 01:13",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "惠誉评级：尽管阳光地带供应过剩，美国住宅房地产投资信托基金仍保持强劲的信用状况。",
-      "summary": "惠誉评级：尽管阳光地带供应过剩，美国住宅房地产投资信托基金仍保持强劲的信用状况。",
+      "title": "美国参议员致函 Anthropic、OpenAI等五家科技公司问询隐私保护措施",
+      "summary": "加州民主党参议员亚当·希夫和田纳西州共和党参议员玛莎·布莱克本正要求头部科技企业高管作出说明，问询在人工智能普及过程中，各家的用户隐私保护政策。二人于周三致函五家科技企业高管，包括Anthropic、OpenAI、谷歌、SpaceXSI以及Meta。信中表示，国会与行业应当更加重视多次出现的网络用户隐私保护失当问题。这封信函发出之际，科技企业因AI带来的各类",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -109,51 +107,51 @@
     },
     {
       "id": "n9",
-      "time": "2026-12-18 00:27",
+      "time": "2026-12-18 01:12",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "海德鲁出价3000万美元竞购波兰铝加工厂",
-      "summary": "挪威海德鲁公司（Hydro）周四表示，已提交2800万欧元（3000万美元）的报价，拟收购波兰瓦尔奇（Wałcz）一家铝挤压工厂的资产。",
+      "title": "欧盟委员会预测，2026/27年度欧盟玉米可用产量为468万吨，上月预测为480万吨。",
+      "summary": "欧盟委员会预测，2026/27年度欧盟玉米可用产量为468万吨，上月预测为480万吨。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "海外宏观"
       ]
     },
     {
       "id": "n10",
-      "time": "2026-12-18 00:26",
+      "time": "2026-12-18 01:07",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "ACCIONA、ACCIONA ENERGIA 股价跌幅扩大，目前均下跌 4.5%。",
-      "summary": "ACCIONA、ACCIONA ENERGIA 股价跌幅扩大，目前均下跌 4.5%。",
+      "title": "Engie与EDP Renewables的合资企业入股波兰风电项目。",
+      "summary": "Engie与EDP Renewables的合资企业入股波兰风电项目。",
+      "source": "新浪财经",
+      "sectors": [
+        "新能源/光伏"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-18 01:07",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "英国政府将于明年秋季进行支出审查",
+      "summary": "英国财政大臣约翰·希利（John Healey）表示，首相安迪·伯纳姆政府的首次支出审查将于明年秋季提交议会，从而推迟了关于如何为国防开支增加提供资金等一系列争议性决定。此次支出审查将与政府的财政战略和财政规则保持一致，并将“预防”和“国家对根本性重塑”置于公共支出决策的核心。不过，英国财政研究所（IFS）警告称，政府若要兑现包括增加国防开支在内的各项承诺，",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n11",
-      "time": "2026-12-18 00:25",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "英伟达股价涨幅超过10%。",
-      "summary": "英伟达股价涨幅超过10%。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
       "id": "n12",
-      "time": "2026-12-18 00:25",
+      "time": "2026-12-18 01:05",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国纽约州总检察长：美国电话电报公司将就两起数据泄露事件支付5900万美元和解金。公司就未能保护...",
-      "summary": "美国纽约州总检察长：美国电话电报公司将就两起数据泄露事件支付5900万美元和解金。公司就未能保护客户个人信息免遭泄露的指控达成和解。",
+      "title": "以太坊升破1500美元，日内涨10.38%。",
+      "summary": "以太坊升破1500美元，日内涨10.38%。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -161,51 +159,51 @@
     },
     {
       "id": "n13",
-      "time": "2026-12-18 00:24",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "GROK BUILD：推出安卓版 GROK BUILD。",
-      "summary": "GROK BUILD：推出安卓版 GROK BUILD。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-18 00:23",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bearish",
-      "title": "上月全球海运原油进口量创下历史新高",
-      "summary": "两家业内顶尖石油与航运分析机构的数据显示，受中东原油运量持续回升、其他主要出口地区保持高出货量推动，上月全球海运原油进口量创下历史新高。Vortexa 和 Kpler 的数据均显示，11月各国海运原油及凝析油到货量超过每日4500万桶。两家机构至少十年统计数据中，该值均为历史峰值；仅原油一项的进口量同样创出新高。进口量大增，也解释了布伦特原油期货上月大跌23",
-      "source": "新浪财经",
-      "sectors": [
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-18 00:22",
+      "time": "2026-12-18 01:04",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "PJM针对数据中心的共址规则获得美国联邦能源监管委员会批准。",
-      "summary": "PJM针对数据中心的共址规则获得美国联邦能源监管委员会批准。",
+      "title": "美国食品药品监督管理局代理局长表示，她不会将自己的疫苗观点强加给该机构。",
+      "summary": "美国食品药品监督管理局代理局长表示，她不会将自己的疫苗观点强加给该机构。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n16",
-      "time": "2026-12-18 00:20",
+      "id": "n14",
+      "time": "2026-12-18 01:04",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "议员致函Meta、SpaceX等科技公司。OpenAI、谷歌和Meta因人工智能对隐私的威胁受到...",
+      "summary": "议员致函Meta、SpaceX等科技公司。OpenAI、谷歌和Meta因人工智能对隐私的威胁受到质询。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-18 01:02",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "普京说欧洲渲染“俄罗斯威胁”旨在掩盖自身发展问题",
-      "summary": "俄罗斯总统普京17日在首都莫斯科说，欧洲渲染“俄罗斯威胁”论调旨在掩盖其自身发展问题。 普京当天在出席俄国防部部务会扩大会议时说，欧洲精英渲染“俄罗斯威胁”论调，只是为了将其自身造成的本国发展问题归咎于俄罗斯，转嫁本国民众对这些问题的不满。欧洲国家持续推行遏制俄罗斯的政策，“这是对俄采取的侵略性行动”。 普京说，北约发展军事设施以及在俄边境附近部署打击性武器",
+      "title": "Box公司股价在与Anthropic达成协议后迅速转涨。",
+      "summary": "Box公司股价在与Anthropic达成协议后迅速转涨。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-18 01:01",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Anthropic推出AI生成的生物学线索开放目录。",
+      "summary": "Anthropic推出AI生成的生物学线索开放目录。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -213,25 +211,25 @@
     },
     {
       "id": "n17",
-      "time": "2026-12-18 00:19",
-      "region": "international",
+      "time": "2026-12-18 01:01",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美众议院推翻特朗普对公开更多爱泼斯坦案文件法案的否决",
-      "summary": "当地时间17日，美国众议院以压倒性多数推翻美国总统特朗普对一项要求强制公开更多与爱泼斯坦案相关文件的法案的否决，并将其送交参议院。据悉，该法案要求美国政府公布更多与美国已故富商杰弗里·爱泼斯坦案有关的文件。如果参议院也投票推翻特朗普的否决，该法案将自动成为法律。美国总统特朗普16日否决了该法案。据白宫在社交媒体上发表的声明，特朗普称这一法案“违宪”。（央视新",
+      "title": "赛诺菲计划于2027年第一季度开始进行药品组合的商业转让。",
+      "summary": "赛诺菲计划于2027年第一季度开始进行药品组合的商业转让。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n18",
-      "time": "2026-12-18 00:18",
+      "time": "2026-12-18 01:01",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "在米兰上市的Stellantis股价上涨3.5%，此前该集团回应了市场猜测。",
-      "summary": "在米兰上市的Stellantis股价上涨3.5%，此前该集团回应了市场猜测。",
+      "title": "加拿大政府提供近 20 亿加元资金，将艾伯塔省的普惠早教和儿童托管服务延长一年。",
+      "summary": "加拿大政府提供近 20 亿加元资金，将艾伯塔省的普惠早教和儿童托管服务延长一年。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -239,38 +237,38 @@
     },
     {
       "id": "n19",
-      "time": "2026-12-18 00:17",
+      "time": "2026-12-18 01:01",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Anthropic将提供最高1亿美元的生物学研究资助。",
+      "summary": "Anthropic将提供最高1亿美元的生物学研究资助。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n20",
+      "time": "2026-12-18 01:00",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "CarMax股价涨幅扩大，最新上涨16.6%。",
-      "summary": "CarMax股价涨幅扩大，最新上涨16.6%。",
+      "title": "赛诺菲与Cheplapharm的交易估值达30亿欧元，其中包括库存。",
+      "summary": "赛诺菲与Cheplapharm的交易估值达30亿欧元，其中包括库存。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n20",
-      "time": "2026-12-18 00:17",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄罗斯国防部长安德烈·别洛乌索夫表示，到2030年，俄罗斯卫星集群规模将扩大至目前的三倍，部分增...",
-      "summary": "俄罗斯国防部长安德烈·别洛乌索夫表示，到2030年，俄罗斯卫星集群规模将扩大至目前的三倍，部分增量来自为低轨宽带通信网络部署数百颗卫星。",
-      "source": "新浪财经",
-      "sectors": [
-        "商业航天"
-      ]
-    },
-    {
       "id": "n21",
-      "time": "2026-12-18 00:16",
+      "time": "2026-12-18 01:00",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "英国反恐警察：我们没有发现任何迹象表明这些威胁是可信或真实的。",
-      "summary": "英国反恐警察：我们没有发现任何迹象表明这些威胁是可信或真实的。",
+      "title": "Box与Anthropic扩大在企业智能体内容方面的合作协议。",
+      "summary": "Box与Anthropic扩大在企业智能体内容方面的合作协议。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -278,12 +276,12 @@
     },
     {
       "id": "n22",
-      "time": "2026-12-18 00:14",
+      "time": "2026-12-18 01:00",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "Stellantis N.V.表示，有关供应商付款条件的讨论属于正常业务。",
-      "summary": "Stellantis N.V.表示，有关供应商付款条件的讨论属于正常业务。",
+      "title": "克里姆林宫称俄乌节日停火将涵盖黑海 前提是乌方不发动袭击",
+      "summary": "克里姆林宫发言人佩斯科夫表示，俄罗斯与乌克兰的节日停火安排也适用于黑海，前提是乌方不在那里发动袭击。鉴于俄罗斯国防部的声明提到沿前线停火，佩斯科夫在回答有关停火安排是否适用于黑海的问题时作出上述表态。佩斯科夫表示，如果停火协议遭到违反，俄军将立即作出回应。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -291,12 +289,12 @@
     },
     {
       "id": "n23",
-      "time": "2026-12-18 00:14",
+      "time": "2026-12-18 01:00",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "Stellantis N.V.坚决否认有关增资的传闻。",
-      "summary": "Stellantis N.V.坚决否认有关增资的传闻。",
+      "title": "赛诺菲将向Cheplapharm出售20种药品及三个生产基地。",
+      "summary": "赛诺菲将向Cheplapharm出售20种药品及三个生产基地。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -304,12 +302,12 @@
     },
     {
       "id": "n24",
-      "time": "2026-12-18 00:14",
+      "time": "2026-12-18 01:00",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "Stellantis表示，与供应商的付款谈判属于日常活动。",
-      "summary": "Stellantis表示，与供应商的付款谈判属于日常活动。",
+      "title": "夜盘期货收盘",
+      "summary": "国际铜夜盘收涨0.86%，沪铜收涨1.25%，沪铝收涨1.92%，沪锌收涨1.91%，沪铅收跌0.71%，沪镍收涨0.10%，沪锡收涨2.37%。氧化铝夜盘收跌0.38%，铝合金收涨1.98%。不锈钢夜盘收涨0.84%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -317,15 +315,15 @@
     },
     {
       "id": "n25",
-      "time": "2026-12-18 00:12",
-      "region": "international",
-      "importance": "normal",
+      "time": "2026-12-18 00:58",
+      "region": "domestic",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "巴拿马运河管理局将向巴拿马政府支付每股3.726美元的股息。",
-      "summary": "巴拿马运河管理局将向巴拿马政府支付每股3.726美元的股息。",
+      "title": "意大利将与车企斯泰兰蒂斯会谈--忧虑裁员",
+      "summary": "意大利工业部长乌尔索（Adolfo Urso）已召集斯泰兰蒂斯Stellantis NV（STLA.MI） 的代表，定于1月22日举行会议，届时将要求这家陷入困境的汽车制造商就其在意大利的计划作出说明。工会、斯泰兰蒂斯工厂所在地区的政界人士以及汽车零部件行业游说组织ANFIA也将出席此次会议。政府希望评估该公司是否履行了2024年作出的承诺，即恢复意大利的产",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "机器人"
       ]
     }
   ]

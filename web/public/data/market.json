@@ -191,8 +191,100 @@
     }
   ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1766",
+        "name": "智能音箱",
+        "board_kind": "concept",
+        "pct_chg": 4.25,
+        "lead_name": "国光电器",
+        "lead_code": "002045",
+        "tag": "领涨·国光电器"
+      },
+      {
+        "code": "BK0897",
+        "name": "IPv6",
+        "board_kind": "concept",
+        "pct_chg": 3.86,
+        "lead_name": "思特奇",
+        "lead_code": "300608",
+        "tag": "领涨·思特奇"
+      },
+      {
+        "code": "BK0885",
+        "name": "VPN",
+        "board_kind": "concept",
+        "pct_chg": 2.74,
+        "lead_name": "电科网安",
+        "lead_code": "002268",
+        "tag": "领涨·电科网安"
+      },
+      {
+        "code": "BK1047",
+        "name": "数据安全",
+        "board_kind": "concept",
+        "pct_chg": 2.69,
+        "lead_name": "电科网安",
+        "lead_code": "002268",
+        "tag": "领涨·电科网安"
+      },
+      {
+        "code": "BK1075",
+        "name": "电子身份证",
+        "board_kind": "concept",
+        "pct_chg": 2.46,
+        "lead_name": "盛邦安全",
+        "lead_code": "688651",
+        "tag": "领涨·盛邦安全"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK1771",
+        "name": "历史新低",
+        "board_kind": "concept",
+        "pct_chg": -6.85,
+        "lead_name": "三星新材",
+        "lead_code": "603578",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0943",
+        "name": "汽车拆解",
+        "board_kind": "concept",
+        "pct_chg": -1.53,
+        "lead_name": "浩通科技",
+        "lead_code": "301026",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1097",
+        "name": "TOPCon电池",
+        "board_kind": "concept",
+        "pct_chg": -1.27,
+        "lead_name": "宇邦新材",
+        "lead_code": "301266",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0872",
+        "name": "青蒿素",
+        "board_kind": "concept",
+        "pct_chg": -1.21,
+        "lead_name": "南卫股份",
+        "lead_code": "603880",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1068",
+        "name": "净水概念",
+        "board_kind": "concept",
+        "pct_chg": -1.13,
+        "lead_name": "九阳股份",
+        "lead_code": "002242",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {

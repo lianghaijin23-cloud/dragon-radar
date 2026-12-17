@@ -1,105 +1,105 @@
 {
-  "updated_at": "2026-12-17 21:47:29",
+  "updated_at": "2026-12-17 22:07:17",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-17 21:47",
-      "region": "domestic",
-      "importance": "high",
+      "time": "2026-12-17 22:07",
+      "region": "international",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "意大利议员在Stellantis股价下跌后传唤该公司管理层。",
-      "summary": "意大利议员在Stellantis股价下跌后传唤该公司管理层。",
+      "title": "特朗普预计国会将推翻对爱泼斯坦的否决。",
+      "summary": "特朗普预计国会将推翻对爱泼斯坦的否决。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n2",
-      "time": "2026-12-17 21:47",
+      "time": "2026-12-17 22:07",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储古尔斯比：利率路径取决于通胀回落进展。",
-      "summary": "美联储古尔斯比：利率路径取决于通胀回落进展。",
+      "title": "美国农业部表示，由于技术故障，每周出口销售数据延迟发布。",
+      "summary": "美国农业部表示，由于技术故障，每周出口销售数据延迟发布。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "海外宏观"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-17 21:46",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-17 22:06",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "重庆市委书记袁家军在大渡口区调研经济运行情况",
-      "summary": "12月17日下午，重庆市委书记袁家军，市委副书记、市长陈新武前往大渡口区部分企业，实地调研经济运行情况。袁家军强调，要深入学习贯彻党的二十届五中全会精神，深学笃行习近平经济思想，全面落实中央经济工作会议部署，坚持稳中求进工作总基调，牢牢把握高质量发展首要任务，着力培育壮大新质生产力，加力稳就业、稳企业、稳市场、稳预期，扎实推动经济向新向优向好发展。（重庆发布",
+      "title": "欧洲央行行长拉加德表示，管理委员会内部对不确定性有强烈感受。",
+      "summary": "欧洲央行行长拉加德表示，管理委员会内部对不确定性有强烈感受。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n4",
-      "time": "2026-12-17 21:46",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储古尔斯比：加息路径的陡峭程度将由通胀因素决定。",
-      "summary": "美联储古尔斯比：加息路径的陡峭程度将由通胀因素决定。",
+      "time": "2026-12-17 22:05",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "乌克兰总统泽连斯基表示，他会见了北约秘书长吕特。泽连斯基表示，乌方高度珍视北约提供的所有支持，以...",
+      "summary": "乌克兰总统泽连斯基表示，他会见了北约秘书长吕特。泽连斯基表示，乌方高度珍视北约提供的所有支持，以及吕特为加强乌克兰所作的个人努力。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n5",
-      "time": "2026-12-17 21:46",
+      "time": "2026-12-17 22:05",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "达涅利公司在米兰交易中股价上涨9.1%。",
+      "summary": "达涅利公司在米兰交易中股价上涨9.1%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-17 22:05",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "美联储古尔斯比表示，担心通胀驱动因素正从供给冲击转向需求过热。",
-      "summary": "美联储古尔斯比表示，担心通胀驱动因素正从供给冲击转向需求过热。",
+      "title": "欧洲央行行长拉加德新闻发布会主要内容",
+      "summary": "欧洲央行行长克里斯蒂娜·拉加德周四在新闻发布会上发言的主要内容：",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
       ]
     },
     {
-      "id": "n6",
-      "time": "2026-12-17 21:45",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "嘉信理财宣布冬季更新。",
-      "summary": "嘉信理财宣布冬季更新。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
       "id": "n7",
-      "time": "2026-12-17 21:44",
+      "time": "2026-12-17 22:03",
       "region": "domestic",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "龙蟠科技：使用1.50亿元闲置募集资金购买银行理财产品",
-      "summary": "龙蟠科技公告称，公司使用2021年度非公开发行股票闲置募集资金1.50亿元购买中国银行结构性存款，其中7350万元产品期限36天，7650万元产品期限37天，均为保本浮动收益型。本次投资在公司董事会授权的不超过4亿元闲置募集资金现金管理额度内，不会影响募投项目正常实施，不存在变相改变募集资金用途的情形。",
+      "title": "捷克央行行长米希尔表示，在接下来的会议上，董事会将评估新的数据。",
+      "summary": "捷克央行行长米希尔表示，在接下来的会议上，董事会将评估新的数据。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n8",
-      "time": "2026-12-17 21:43",
+      "time": "2026-12-17 22:03",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "比利时首相德韦弗表示，已启动政府谈判，以推动修宪。",
-      "summary": "比利时首相德韦弗表示，已启动政府谈判，以推动修宪。",
+      "title": "PTA连续主力合约日内涨3%，现报6080.00元。",
+      "summary": "PTA连续主力合约日内涨3%，现报6080.00元。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -107,25 +107,25 @@
     },
     {
       "id": "n9",
-      "time": "2026-12-17 21:43",
+      "time": "2026-12-17 22:03",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "应对美国海上封锁 伊朗谋求开辟贸易新通道",
-      "summary": "伊朗总统佩泽希齐扬16日说，为应对美国的海上封锁，伊朗正在开辟新的贸易通道。根据伊朗总统办公室声明，佩泽希齐扬当天在伊朗南部法尔斯省参加投资者会议时说，伊朗超过75%的对外贸易通过海运完成，这条线路遭封锁后，伊方正致力于开辟新的贸易通道。美国的海上封锁严重冲击伊朗原油出口。国际货币基金组织数据显示，伊朗海运原油日均出口量从伊朗战事爆发前的180万桶降至今年5",
+      "title": "欧洲央行行长拉加德表示，资产价格大幅下跌可能带来稳定风险。",
+      "summary": "欧洲央行行长拉加德表示，资产价格大幅下跌可能带来稳定风险。",
       "source": "新浪财经",
       "sectors": [
-        "贵金属/原油"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n10",
-      "time": "2026-12-17 21:43",
-      "region": "international",
-      "importance": "normal",
+      "time": "2026-12-17 22:02",
+      "region": "domestic",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "ICE阿拉比卡咖啡价格上涨近3%，至每磅2.7950美元。",
-      "summary": "ICE阿拉比卡咖啡价格上涨近3%，至每磅2.7950美元。",
+      "title": "捷克央行行长米希尔表示，今年迄今为止的加息已带来足够的紧缩效果。",
+      "summary": "捷克央行行长米希尔表示，今年迄今为止的加息已带来足够的紧缩效果。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -133,25 +133,25 @@
     },
     {
       "id": "n11",
-      "time": "2026-12-17 21:42",
+      "time": "2026-12-17 22:02",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "比利时首相德韦弗表示，必须讨论通往选举的路径。",
-      "summary": "比利时首相德韦弗表示，必须讨论通往选举的路径。",
+      "title": "Rocket Lab完成对Iridium的收购，打造出一家集卫星星座制造、发射和运营于一体的端到...",
+      "summary": "Rocket Lab完成对Iridium的收购，打造出一家集卫星星座制造、发射和运营于一体的端到端航天公司。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "商业航天"
       ]
     },
     {
       "id": "n12",
-      "time": "2026-12-17 21:42",
+      "time": "2026-12-17 22:02",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "比利时首相德韦弗表示，对组建新的多数派政府信心不足。",
-      "summary": "比利时首相德韦弗表示，对组建新的多数派政府信心不足。",
+      "title": "Palo Alto Networks将收购Clutch Security，交易条款未披露。",
+      "summary": "Palo Alto Networks将收购Clutch Security，交易条款未披露。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -159,51 +159,51 @@
     },
     {
       "id": "n13",
-      "time": "2026-12-17 21:42",
+      "time": "2026-12-17 22:02",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "超微电脑宣布推出面向AI数据中心的拍字节级全闪存存储服务器。",
+      "summary": "超微电脑宣布推出面向AI数据中心的拍字节级全闪存存储服务器。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-17 22:02",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "美联储官员古尔斯比：通胀形势不容乐观。",
-      "summary": "美联储官员古尔斯比：通胀形势不容乐观。",
+      "title": "欧洲央行行长拉加德表示，自10月会议以来，金融环境略有放松。",
+      "summary": "欧洲央行行长拉加德表示，自10月会议以来，金融环境略有放松。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
       ]
     },
     {
-      "id": "n14",
-      "time": "2026-12-17 21:41",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "比利时首相德韦弗表示，政府辞职后存在两种可能路径。",
-      "summary": "比利时首相德韦弗表示，政府辞职后存在两种可能路径。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
       "id": "n15",
-      "time": "2026-12-17 21:41",
+      "time": "2026-12-17 22:01",
       "region": "domestic",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "比利时首相德韦弗：全面整顿预算已刻不容缓。",
-      "summary": "比利时首相德韦弗：全面整顿预算已刻不容缓。",
+      "title": "捷克央行行长米希尔表示，捷克通胀将在2027年初暂时加快。",
+      "summary": "捷克央行行长米希尔表示，捷克通胀将在2027年初暂时加快。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n16",
-      "time": "2026-12-17 21:41",
+      "time": "2026-12-17 22:01",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "美联储古尔斯比表示，招聘低迷、裁员低迷的局面在人工智能投资激增之前就已出现。",
-      "summary": "美联储古尔斯比表示，招聘低迷、裁员低迷的局面在人工智能投资激增之前就已出现。",
+      "title": "欧洲央行行长拉加德表示，宏观审慎政策仍是防范金融脆弱性累积的第一道防线。",
+      "summary": "欧洲央行行长拉加德表示，宏观审慎政策仍是防范金融脆弱性累积的第一道防线。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -211,38 +211,38 @@
     },
     {
       "id": "n17",
-      "time": "2026-12-17 21:40",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-17 22:00",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储的古尔斯比：就业市场稳定并不意味着该行业在招聘低迷的情况下感觉良好。",
-      "summary": "美联储的古尔斯比：就业市场稳定并不意味着该行业在招聘低迷的情况下感觉良好。",
+      "title": "摩根士丹利基础设施合伙公司投资Colovore。",
+      "summary": "摩根士丹利基础设施合伙公司投资Colovore。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n18",
-      "time": "2026-12-17 21:40",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-17 22:00",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储古尔斯比：就业市场感觉相当稳定。",
-      "summary": "美联储古尔斯比：就业市场感觉相当稳定。",
+      "title": "Palo Alto Networks收购Clutch Security。",
+      "summary": "Palo Alto Networks收购Clutch Security。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n19",
-      "time": "2026-12-17 21:39",
+      "time": "2026-12-17 22:00",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "阿联酋航空货运公司将于12月21日起开通货运航线，以迪拜为枢纽，串联亚的斯亚贝巴和恩德培。",
-      "summary": "阿联酋航空货运公司将于12月21日起开通货运航线，以迪拜为枢纽，串联亚的斯亚贝巴和恩德培。",
+      "title": "商务部长卢特尼克的听证会开始。",
+      "summary": "商务部长卢特尼克的听证会开始。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -250,80 +250,80 @@
     },
     {
       "id": "n20",
-      "time": "2026-12-17 21:38",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-17 22:00",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "伦敦金属交易所将荷兰TTF天然气期货合约的到期限额从7000手提高至20000手，自2027年1...",
-      "summary": "伦敦金属交易所将荷兰TTF天然气期货合约的到期限额从7000手提高至20000手，自2027年1月4日交易日生效。",
+      "title": "欧洲央行行长拉加德：如果供应中断、冬季寒冷，天然气价格仍可能上涨。",
+      "summary": "欧洲央行行长拉加德：如果供应中断、冬季寒冷，天然气价格仍可能上涨。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n21",
-      "time": "2026-12-17 21:37",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-17 21:59",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "俄方：采取一切措施保护加里宁格勒",
-      "summary": "俄罗斯总统新闻秘书佩斯科夫17日表示，俄罗斯正采取一切措施保护加里宁格勒，此举是为应对地区周边敌对活动，而非制造紧张局势。佩斯科夫在当天举行的新闻发布会上说，鉴于存在涉及加里宁格勒的对抗性官方言论，俄方正采取相应措施确保加里宁格勒地区的安全。他强调，俄罗斯没有采取任何被认为是“挑动欧洲局势、让局势更紧张”的行动。俄罗斯总统普京10日在莫斯科出席“年度盘点”活",
+      "title": "美联储数据显示，12月16日美国有效联邦基金利率为4.14%，交易额为820亿美元；12月15日...",
+      "summary": "美联储数据显示，12月16日美国有效联邦基金利率为4.14%，交易额为820亿美元；12月15日利率为4.14%，交易额为870亿美元。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n22",
-      "time": "2026-12-17 21:36",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-17 21:58",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "上海严打医保诈骗违法犯罪 已刑事打击30余人 涉案5000万余元",
-      "summary": "上海警方依托“砺剑2026”专项行动，会同医保、药监等行政监管部门，发起打击医保诈骗犯罪集群战役。截至目前，已侦破医保诈骗刑事案件17起，刑事打击30余人，查缴医保“回流药”1万余盒，涉案金额5000余万元。（央视新闻）",
+      "title": "欧洲央行行长拉加德：前景高度不确定。",
+      "summary": "欧洲央行行长拉加德：前景高度不确定。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n23",
-      "time": "2026-12-17 21:33",
+      "time": "2026-12-17 21:58",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "美光科技股价盘前涨幅收窄至不足1%。SK海力士ADR在美国盘前交易中涨幅收窄。",
-      "summary": "美光科技股价盘前涨幅收窄至不足1%。SK海力士ADR在美国盘前交易中涨幅收窄。",
+      "title": "欧洲央行行长拉加德表示，总体通胀将在2027年期间明显放缓。",
+      "summary": "欧洲央行行长拉加德表示，总体通胀将在2027年期间明显放缓。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n24",
-      "time": "2026-12-17 21:33",
+      "time": "2026-12-17 21:57",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "美国气候预测中心（CPC）表示，热带太平洋地区的强厄尔尼诺事件仍在持续，并对2027年1-3月（...",
-      "summary": "美国气候预测中心（CPC）表示，热带太平洋地区的强厄尔尼诺事件仍在持续，并对2027年1-3月（JFM）产生重大影响。",
+      "title": "欧洲央行行长拉加德：工资追踪指标显示，2026年和2027年工资增长率为2.7%。",
+      "summary": "欧洲央行行长拉加德：工资追踪指标显示，2026年和2027年工资增长率为2.7%。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n25",
-      "time": "2026-12-17 21:33",
+      "time": "2026-12-17 21:56",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "微软表示，已确认服务功能全面恢复。",
-      "summary": "微软表示，已确认服务功能全面恢复。",
+      "title": "欧洲央行行长拉加德表示，第三季度工资压力仍然温和。",
+      "summary": "欧洲央行行长拉加德表示，第三季度工资压力仍然温和。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     }
   ]

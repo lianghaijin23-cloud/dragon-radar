@@ -61,9 +61,9 @@
     "prev_yi": 14017.39
   },
   "breadth": {
-    "up": 2585,
-    "down": 2479,
-    "flat": 231,
+    "up": 0,
+    "down": 0,
+    "flat": 0,
     "limit_up": 48,
     "limit_down": 8,
     "broken_boards": 27,

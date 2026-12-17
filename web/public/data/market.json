@@ -98,61 +98,193 @@
   ],
   "hot_sectors": [
     {
-      "name": "摩托车",
-      "pct_chg": 2.78,
-      "tag": "领涨·电科芯片"
+      "code": "BK1599",
+      "name": "其他医疗服务",
+      "board_kind": "industry",
+      "pct_chg": 3.89,
+      "lead_name": "诺禾致源",
+      "lead_code": "688315",
+      "tag": "领涨·诺禾致源"
     },
     {
-      "name": "医疗器械",
-      "pct_chg": 1.05,
-      "tag": "领涨·九安医疗"
+      "code": "BK1602",
+      "name": "诊断服务",
+      "board_kind": "industry",
+      "pct_chg": 3.22,
+      "lead_name": "贝瑞基因",
+      "lead_code": "000710",
+      "tag": "领涨·贝瑞基因"
     },
     {
-      "name": "电子信息",
-      "pct_chg": 0.98,
-      "tag": "领涨·绿盟科技"
+      "code": "BK1448",
+      "name": "横向通用软件",
+      "board_kind": "industry",
+      "pct_chg": 3.06,
+      "lead_name": "盛邦安全",
+      "lead_code": "688651",
+      "tag": "领涨·盛邦安全"
     },
     {
-      "name": "汽车制造",
-      "pct_chg": 0.54,
-      "tag": "领涨·北特科技"
+      "code": "BK1337",
+      "name": "品牌消费电子",
+      "board_kind": "industry",
+      "pct_chg": 2.86,
+      "lead_name": "国光电器",
+      "lead_code": "002045",
+      "tag": "领涨·国光电器"
     },
     {
-      "name": "机械行业",
-      "pct_chg": 0.49,
-      "tag": "领涨·兰石重装"
+      "code": "BK1567",
+      "name": "其他专业服务",
+      "board_kind": "industry",
+      "pct_chg": 2.81,
+      "lead_name": "中安科",
+      "lead_code": "600654",
+      "tag": "领涨·中安科"
     }
   ],
   "cold_sectors": [
     {
-      "name": "陶瓷行业",
-      "pct_chg": -3.27,
+      "code": "BK1556",
+      "name": "教育运营及其他",
+      "board_kind": "industry",
+      "pct_chg": -4.4,
+      "lead_name": "ST豆神",
+      "lead_code": "300010",
       "tag": "领跌"
     },
     {
-      "name": "家具行业",
-      "pct_chg": -2.1,
+      "code": "BK1321",
+      "name": "火电设备",
+      "board_kind": "industry",
+      "pct_chg": -4.15,
+      "lead_name": "海陆重工",
+      "lead_code": "002255",
       "tag": "领跌"
     },
     {
-      "name": "纺织机械",
-      "pct_chg": -2.0,
+      "code": "BK1473",
+      "name": "园林工程",
+      "board_kind": "industry",
+      "pct_chg": -3.69,
+      "lead_name": "杭州园林",
+      "lead_code": "300649",
       "tag": "领跌"
     },
     {
-      "name": "供水供气",
-      "pct_chg": -1.71,
+      "code": "BK1356",
+      "name": "其他饰品",
+      "board_kind": "industry",
+      "pct_chg": -3.19,
+      "lead_name": "ST新华锦",
+      "lead_code": "600735",
       "tag": "领跌"
     },
     {
-      "name": "开发区",
-      "pct_chg": -1.36,
+      "code": "BK1376",
+      "name": "核力发电",
+      "board_kind": "industry",
+      "pct_chg": -2.65,
+      "lead_name": "中国核电",
+      "lead_code": "601985",
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1766",
+        "name": "智能音箱",
+        "board_kind": "concept",
+        "pct_chg": 4.25,
+        "lead_name": "国光电器",
+        "lead_code": "002045",
+        "tag": "领涨·国光电器"
+      },
+      {
+        "code": "BK0897",
+        "name": "IPv6",
+        "board_kind": "concept",
+        "pct_chg": 3.86,
+        "lead_name": "思特奇",
+        "lead_code": "300608",
+        "tag": "领涨·思特奇"
+      },
+      {
+        "code": "BK0885",
+        "name": "VPN",
+        "board_kind": "concept",
+        "pct_chg": 2.74,
+        "lead_name": "电科网安",
+        "lead_code": "002268",
+        "tag": "领涨·电科网安"
+      },
+      {
+        "code": "BK1047",
+        "name": "数据安全",
+        "board_kind": "concept",
+        "pct_chg": 2.69,
+        "lead_name": "电科网安",
+        "lead_code": "002268",
+        "tag": "领涨·电科网安"
+      },
+      {
+        "code": "BK1075",
+        "name": "电子身份证",
+        "board_kind": "concept",
+        "pct_chg": 2.46,
+        "lead_name": "盛邦安全",
+        "lead_code": "688651",
+        "tag": "领涨·盛邦安全"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK1771",
+        "name": "历史新低",
+        "board_kind": "concept",
+        "pct_chg": -6.85,
+        "lead_name": "三星新材",
+        "lead_code": "603578",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0943",
+        "name": "汽车拆解",
+        "board_kind": "concept",
+        "pct_chg": -1.53,
+        "lead_name": "浩通科技",
+        "lead_code": "301026",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1097",
+        "name": "TOPCon电池",
+        "board_kind": "concept",
+        "pct_chg": -1.27,
+        "lead_name": "宇邦新材",
+        "lead_code": "301266",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0872",
+        "name": "青蒿素",
+        "board_kind": "concept",
+        "pct_chg": -1.21,
+        "lead_name": "南卫股份",
+        "lead_code": "603880",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1068",
+        "name": "净水概念",
+        "board_kind": "concept",
+        "pct_chg": -1.13,
+        "lead_name": "九阳股份",
+        "lead_code": "002242",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {

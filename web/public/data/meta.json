@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T22:08:12+08:00",
+  "updated_at": "2026-12-17T23:51:26+08:00",
   "trade_date": "2026-12-17",
   "mode": "post_market",
   "source": "multi_source_live",
@@ -7,6 +7,7 @@
   "data_quality": {
     "status": "partial",
     "missing_modules": [
+      "news",
       "index_quote_cross_check",
       "core_quote_cross_check"
     ],
@@ -17,10 +18,12 @@
     "sectors": "em_sectors",
     "klines": "tencent",
     "intraday": "tencent",
-    "news": "sina_zhibo",
+    "news": "cached_fallback",
     "lhb": "em_datacenter"
   },
   "warnings": [
-    "昨日成交额对比获取失败: sh_hist failed after 2 attempts: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。"
+    "昨日成交额对比获取失败: sh_hist failed after 2 attempts: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。",
+    "国内外要闻多源拉取均失败",
+    "news.json 实时拉取失败，保留上次成功数据"
   ]
 }

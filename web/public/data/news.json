@@ -1,40 +1,40 @@
 {
-  "updated_at": "2026-12-19 00:15:31",
+  "updated_at": "2026-12-19 00:57:20",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-19 00:12",
-      "region": "domestic",
+      "time": "2026-12-19 00:56",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "土耳其央行：只要不与去通胀进程冲突，2027年将继续实施增加国际储备的策略。",
-      "summary": "土耳其央行：只要不与去通胀进程冲突，2027年将继续实施增加国际储备的策略。",
+      "title": "市场消息：英伟达董事会向国会表示，黄仁勋暂无显而易见的继任人选。",
+      "summary": "市场消息：英伟达董事会向国会表示，黄仁勋暂无显而易见的继任人选。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n2",
-      "time": "2026-12-19 00:12",
-      "region": "domestic",
+      "time": "2026-12-19 00:55",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "秘鲁央行预计，2026年财政赤字将占GDP的1%，低于此前预计的1.5%。",
-      "summary": "秘鲁央行预计，2026年财政赤字将占GDP的1%，低于此前预计的1.5%。",
+      "title": "市场消息：英伟达董事会向国会表示，对没有黄仁勋的未来感到担忧。",
+      "summary": "市场消息：英伟达董事会向国会表示，对没有黄仁勋的未来感到担忧。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-19 00:12",
+      "time": "2026-12-19 00:54",
       "region": "international",
       "importance": "high",
-      "sentiment": "bullish",
-      "title": "三星电机启动英伟达Rubin GPU封装基板样品 计划明年下半年量产",
-      "summary": "三星电机12月18日表示，英伟达多名高管到访其世宗工厂，考察新厂建设工地，并为Rubin图形处理器（GPU）配套的倒装芯片球栅阵列（FC‑BGA）基板举行样品启动仪式。 本次仪式确认了英伟达针对Rubin GPU封装基板的订单，该产品目标于明年下半年量产。三星电机称，将与英伟达紧密协作，覆盖从样品验证、全面量产到大规模供货的全流程。",
+      "sentiment": "neutral",
+      "title": "市场消息：英伟达董事会向国会表示，不得不请黄仁勋回归。",
+      "summary": "市场消息：英伟达董事会向国会表示，不得不请黄仁勋回归。",
       "source": "新浪财经",
       "sectors": [
         "半导体/AI芯片"
@@ -42,12 +42,12 @@
     },
     {
       "id": "n4",
-      "time": "2026-12-19 00:11",
-      "region": "domestic",
+      "time": "2026-12-19 00:53",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "土耳其央行：截至12月17日，公开市场操作组合规模为名义5946亿里拉。2027年将维持现行汇率...",
-      "summary": "土耳其央行：截至12月17日，公开市场操作组合规模为名义5946亿里拉。2027年将维持现行汇率制度。",
+      "title": "欧洲央行管委穆兰表示，目前未看到通胀螺旋，但必须保持警惕。",
+      "summary": "欧洲央行管委穆兰表示，目前未看到通胀螺旋，但必须保持警惕。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -55,25 +55,25 @@
     },
     {
       "id": "n5",
-      "time": "2026-12-19 00:11",
-      "region": "international",
+      "time": "2026-12-19 00:48",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国联邦通信委员会表示，AT&T将支付1500万美元自愿捐款。",
-      "summary": "美国联邦通信委员会表示，AT&T将支付1500万美元自愿捐款。",
+      "title": "Verisure确认已收到CVC的非约束性收购提议。",
+      "summary": "Verisure确认已收到CVC的非约束性收购提议。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-19 00:11",
+      "time": "2026-12-19 00:40",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "美股三大股指期货均涨超1%",
-      "summary": "道琼斯指数期货涨1.45%，现报50082.260点；纳斯达克指数期货涨1.01%，现报27946.250点；标普500指数期货涨1.30%，现报7355.028点。",
+      "title": "美国财政部网站：美国发布涉伊朗通用许可，允许有序终止涉及 U M Khona and Co 的相...",
+      "summary": "美国财政部网站：美国发布涉伊朗通用许可，允许有序终止涉及 U M Khona and Co 的相关交易。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -81,25 +81,25 @@
     },
     {
       "id": "n7",
-      "time": "2026-12-19 00:10",
-      "region": "international",
+      "time": "2026-12-19 00:39",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国联邦通信委员会就AT&T客户专有网络信息泄露一事与该公司达成和解。",
-      "summary": "美国联邦通信委员会就AT&T客户专有网络信息泄露一事与该公司达成和解。",
+      "title": "北达科他州监管机构表示，由于有机氯化物污染，该州约2%至5%的石油产量（每日2万至5万桶）仍处于...",
+      "summary": "北达科他州监管机构表示，由于有机氯化物污染，该州约2%至5%的石油产量（每日2万至5万桶）仍处于停产状态。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n8",
-      "time": "2026-12-19 00:10",
+      "time": "2026-12-19 00:39",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "谷歌推出Gemini Helium人工智能模型，可降低编程成本。",
-      "summary": "谷歌推出Gemini Helium人工智能模型，可降低编程成本。",
+      "title": "美国财政部发布涉俄通用许可 131M。",
+      "summary": "美国财政部发布涉俄通用许可 131M。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -107,25 +107,25 @@
     },
     {
       "id": "n9",
-      "time": "2026-12-19 00:09",
+      "time": "2026-12-19 00:37",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "土耳其央行：公开市场操作组合内将进行名义金额865亿里拉的本金赎回。",
-      "summary": "土耳其央行：公开市场操作组合内将进行名义金额865亿里拉的本金赎回。",
+      "title": "穆迪表示，大众汽车2026年运营表现进一步恶化，反映出竞争激烈。",
+      "summary": "穆迪表示，大众汽车2026年运营表现进一步恶化，反映出竞争激烈。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n10",
-      "time": "2026-12-19 00:09",
-      "region": "domestic",
+      "time": "2026-12-19 00:37",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "秘鲁央行预计2027年底通胀率为2%。",
-      "summary": "秘鲁央行预计2027年底通胀率为2%。",
+      "title": "加拿大将对含俄罗斯原料的钢铁和铝征收25%的关税。",
+      "summary": "加拿大将对含俄罗斯原料的钢铁和铝征收25%的关税。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -133,64 +133,64 @@
     },
     {
       "id": "n11",
-      "time": "2026-12-19 00:09",
+      "time": "2026-12-19 00:36",
       "region": "domestic",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "秘鲁央行预计2026年底通胀率为6.8%。",
-      "summary": "秘鲁央行预计2026年底通胀率为6.8%。",
+      "title": "穆迪：将展望调整为负面，反映其预计大众汽车的盈利能力和自由现金流生成能力将在较长时期内保持疲弱。",
+      "summary": "穆迪：将展望调整为负面，反映其预计大众汽车的盈利能力和自由现金流生成能力将在较长时期内保持疲弱。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n12",
-      "time": "2026-12-19 00:09",
+      "time": "2026-12-19 00:35",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "穆迪评级确认大众汽车Baa1评级，并将展望调整为负面。",
+      "summary": "穆迪评级确认大众汽车Baa1评级，并将展望调整为负面。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-19 00:35",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "据报道，埃及外长和德国外长与伊朗外长阿拉格齐通电话。",
+      "summary": "据报道，埃及外长和德国外长与伊朗外长阿拉格齐通电话。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-19 00:35",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国国债势将六年内第五次跑输现金，创逾40年来最差相对表现",
-      "summary": "美国国债今年再度跑输现金，创下逾40年来最差的多年期相对表现。根据彭博和美国银行汇编的数据，美国国债（期限超过12个月的中期和长期债券）2026年基本持平，而作为现金替代指标的三个月期美国国库券涨幅超过3%。这使国债势将在六年内第五次跑输现金，是自1981年有数据以来的首次。 这一惨淡表现表明，在疫情封锁结束很久之后，疫情及其引发的通胀飙升仍在搅动华尔街。那",
+      "title": "美国总统特朗普称，农业法案获批是“强有力的两党胜利”。",
+      "summary": "美国总统特朗普称，农业法案获批是“强有力的两党胜利”。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n13",
-      "time": "2026-12-19 00:08",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "土耳其央行：年内将修订贷款增长限制及法规规定的豁免条款。",
-      "summary": "土耳其央行：年内将修订贷款增长限制及法规规定的豁免条款。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-19 00:08",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "秘鲁央行预计2027年GDP增长3.0%，与此前预估的3.0%持平。",
-      "summary": "秘鲁央行预计2027年GDP增长3.0%，与此前预估的3.0%持平。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
       "id": "n15",
-      "time": "2026-12-19 00:08",
-      "region": "domestic",
+      "time": "2026-12-19 00:34",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "秘鲁央行预计2026年GDP增长3%，低于此前预期的3.2%。",
-      "summary": "秘鲁央行预计2026年GDP增长3%，低于此前预期的3.2%。",
+      "title": "加拿大扩大关税范围，以削减俄罗斯商品的间接进口。",
+      "summary": "加拿大扩大关税范围，以削减俄罗斯商品的间接进口。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -198,12 +198,12 @@
     },
     {
       "id": "n16",
-      "time": "2026-12-19 00:08",
-      "region": "domestic",
+      "time": "2026-12-19 00:33",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "土耳其央行表示，2027年将维持优先考虑土耳其里拉计价存款以及非存款负债长期期限结构的政策框架。",
-      "summary": "土耳其央行表示，2027年将维持优先考虑土耳其里拉计价存款以及非存款负债长期期限结构的政策框架。",
+      "title": "加拿大将扩大对部分俄罗斯钢铁和铝进口产品的关税征收范围。",
+      "summary": "加拿大将扩大对部分俄罗斯钢铁和铝进口产品的关税征收范围。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -211,51 +211,51 @@
     },
     {
       "id": "n17",
-      "time": "2026-12-19 00:07",
-      "region": "international",
+      "time": "2026-12-19 00:32",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "参议院民主党人称，特朗普削减全球卫生经费危及美国。",
-      "summary": "参议院民主党人称，特朗普削减全球卫生经费危及美国。",
+      "title": "德国DAX 30指数初步收涨1.13%，报25460.31点，本周累涨约1.1%。意大利银行指数...",
+      "summary": "德国DAX 30指数初步收涨1.13%，报25460.31点，本周累涨约1.1%。意大利银行指数涨1.25%，本周累涨约1.1%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-19 00:30",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "欧洲STOXX 600指数初步收涨1.2%，报644.16点，本周累涨约0.1%，呈现出V形反转...",
+      "summary": "欧洲STOXX 600指数初步收涨1.2%，报644.16点，本周累涨约0.1%，呈现出V形反转。欧元区STOXX 50指数初步收涨1.16%，报6121.27点，本周累涨约0.1%。富时泛欧绩优300指数初步收涨1.19%，报2564.23点。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n18",
-      "time": "2026-12-19 00:06",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "土耳其央行：2027年，货币政策委员会将召开八次会议。",
-      "summary": "土耳其央行：2027年，货币政策委员会将召开八次会议。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
       "id": "n19",
-      "time": "2026-12-19 00:06",
-      "region": "domestic",
+      "time": "2026-12-19 00:28",
+      "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "土耳其央行：与政府共同设定的通胀目标维持在5%。",
-      "summary": "土耳其央行：与政府共同设定的通胀目标维持在5%。",
+      "title": "美国国务院表示，斯威士兰和津巴布韦加入美国开放天空伙伴关系。",
+      "summary": "美国国务院表示，斯威士兰和津巴布韦加入美国开放天空伙伴关系。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "海外宏观"
       ]
     },
     {
       "id": "n20",
-      "time": "2026-12-19 00:05",
+      "time": "2026-12-19 00:26",
       "region": "domestic",
       "importance": "high",
-      "sentiment": "neutral",
-      "title": "土耳其央行：将在2027年为实现物价稳定目标果断动用一切可用政策工具。",
-      "summary": "土耳其央行：将在2027年为实现物价稳定目标果断动用一切可用政策工具。",
+      "sentiment": "bullish",
+      "title": "土耳其央行：2027年将维持现行外汇制度。一周期回购拍卖仍将是主要工具。",
+      "summary": "土耳其央行：2027年将维持现行外汇制度。一周期回购拍卖仍将是主要工具。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -263,67 +263,67 @@
     },
     {
       "id": "n21",
-      "time": "2026-12-19 00:05",
-      "region": "international",
-      "importance": "normal",
+      "time": "2026-12-19 00:24",
+      "region": "domestic",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "OpenAI表示，GPT-LIVE-1.2现已成为ChatGPT、Codex和Dots的默认语音...",
-      "summary": "OpenAI表示，GPT-LIVE-1.2现已成为ChatGPT、Codex和Dots的默认语音模型，面向所有Plus、Pro、Business和Enterprise用户。",
+      "title": "土耳其央行发布2027年货币政策报告。",
+      "summary": "土耳其央行发布2027年货币政策报告。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n22",
-      "time": "2026-12-19 00:02",
-      "region": "international",
+      "time": "2026-12-19 00:23",
+      "region": "domestic",
       "importance": "normal",
-      "sentiment": "bullish",
-      "title": "OpenAI：支持实时视频的GPT-LIVE-1.2已在OpenAI API中上线。",
-      "summary": "OpenAI：支持实时视频的GPT-LIVE-1.2已在OpenAI API中上线。",
+      "sentiment": "neutral",
+      "title": "多国外长在联合声明中呼吁停止袭击民用基础设施和商船。",
+      "summary": "多国外长在联合声明中呼吁停止袭击民用基础设施和商船。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n23",
-      "time": "2026-12-19 00:02",
-      "region": "international",
+      "time": "2026-12-19 00:22",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "OpenAI：推出具备全双工视频能力的 GPT‑LIVE‑1.2。",
-      "summary": "OpenAI：推出具备全双工视频能力的 GPT‑LIVE‑1.2。",
+      "title": "德国及另外7国外长在联合声明中表示，各国外长认识到海上航道中断威胁安全与繁荣。",
+      "summary": "德国及另外7国外长在联合声明中表示，各国外长认识到海上航道中断威胁安全与繁荣。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n24",
-      "time": "2026-12-19 00:01",
-      "region": "international",
+      "time": "2026-12-19 00:22",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "有报道称，伊朗敦促调查美国在米纳布、拉默德实施的暴行与战争罪行。",
-      "summary": "有报道称，伊朗敦促调查美国在米纳布、拉默德实施的暴行与战争罪行。",
+      "title": "德国外长表示，欧洲人对黑海海上安全极为担忧。伊朗不得威胁航行自由，德方准备协助确保霍尔木兹海峡的...",
+      "summary": "德国外长表示，欧洲人对黑海海上安全极为担忧。伊朗不得威胁航行自由，德方准备协助确保霍尔木兹海峡的航行自由。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n25",
-      "time": "2026-12-19 00:00",
-      "region": "international",
-      "importance": "normal",
+      "time": "2026-12-19 00:21",
+      "region": "domestic",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "信件显示，欧洲防务行业机构表示，欧盟防务资金应纳入基于严格资格标准的“欧洲优先”政策。",
-      "summary": "信件显示，欧洲防务行业机构表示，欧盟防务资金应纳入基于严格资格标准的“欧洲优先”政策。",
+      "title": "秘鲁央行行长表示，到2027年底，通胀将回落至1%至3%的目标区间。",
+      "summary": "秘鲁央行行长表示，到2027年底，通胀将回落至1%至3%的目标区间。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     }
   ]

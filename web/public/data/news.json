@@ -1,118 +1,118 @@
 {
-  "updated_at": "2026-12-18 21:45:35",
+  "updated_at": "2026-12-18 23:48:03",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-18 21:45",
-      "region": "domestic",
+      "time": "2026-12-18 23:47",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "洲际交易所完成对MarketAxess的收购。",
-      "summary": "洲际交易所完成对MarketAxess的收购。",
+      "title": "美国参议院投票通过农业法案，将法案送交美国总统特朗普。",
+      "summary": "美国参议院投票通过农业法案，将法案送交美国总统特朗普。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n2",
-      "time": "2026-12-18 21:44",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储威廉姆斯：期待听取工作组的意见。",
-      "summary": "美联储威廉姆斯：期待听取工作组的意见。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n3",
-      "time": "2026-12-18 21:44",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储威廉姆斯表示，他在2018年获任命时，其理解是任期将为10年。",
-      "summary": "美联储威廉姆斯表示，他在2018年获任命时，其理解是任期将为10年。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n4",
-      "time": "2026-12-18 21:43",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储威廉姆斯表示，鉴于需求走强，他认为这确实意味着利率将有所上升。",
-      "summary": "美联储威廉姆斯表示，鉴于需求走强，他认为这确实意味着利率将有所上升。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n5",
-      "time": "2026-12-18 21:43",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储威廉姆斯：不认为市场在释放对经济衰退的担忧信号。",
-      "summary": "美联储威廉姆斯：不认为市场在释放对经济衰退的担忧信号。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n6",
-      "time": "2026-12-18 21:42",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储威廉姆斯：人工智能相关的不确定性正在引发市场波动。",
-      "summary": "美联储威廉姆斯：人工智能相关的不确定性正在引发市场波动。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n7",
-      "time": "2026-12-18 21:41",
+      "time": "2026-12-18 23:42",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "文件显示，酒类巨头以商业机密为由抵制印度在威士忌标签上披露苏格兰威士忌信息的规定，促使相关部门展...",
-      "summary": "文件显示，酒类巨头以商业机密为由抵制印度在威士忌标签上披露苏格兰威士忌信息的规定，促使相关部门展开审查。",
+      "title": "以色列总理称以军将在加沙保持“最强有力的部署”",
+      "summary": "以色列总理艾森科特18日在与以南部地方政府官员会面时称，以色列国防军将在“可预见的未来”继续在加沙地带保持“最强有力的部署”，这种情况“不会很快结束”。（新华社）",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n8",
-      "time": "2026-12-18 21:41",
+      "id": "n3",
+      "time": "2026-12-18 23:42",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯：对退休日期没有进一步评论。",
-      "summary": "美联储威廉姆斯：对退休日期没有进一步评论。",
+      "title": "美国财长贝森特坚持此前对卢特尼克的评论。",
+      "summary": "美国财长贝森特坚持此前对卢特尼克的评论。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-18 23:42",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：美国财长贝森特表示，他对卢特尼克昨天指责自己感到不满。",
+      "summary": "市场消息：美国财长贝森特表示，他对卢特尼克昨天指责自己感到不满。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-18 23:41",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：日本承诺向印度提供 1119.5 亿日元贷款，用于德里交通项目。",
+      "summary": "市场消息：日本承诺向印度提供 1119.5 亿日元贷款，用于德里交通项目。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-18 23:39",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：美国总统特朗普与以色列总理艾森科特还将讨论伊朗和加沙问题、以色列与沙特关系正常化。",
+      "summary": "市场消息：美国总统特朗普与以色列总理艾森科特还将讨论伊朗和加沙问题、以色列与沙特关系正常化。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-18 23:39",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：特朗普与艾森科特将讨论以色列与沙特阿拉伯的关系。",
+      "summary": "市场消息：特朗普与艾森科特将讨论以色列与沙特阿拉伯的关系。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-18 23:37",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "高盛集团副董事长、前达拉斯联邦储备银行主席罗伯特·卡普兰谈及人工智能（AI），称：我认为这仅仅是...",
+      "summary": "高盛集团副董事长、前达拉斯联邦储备银行主席罗伯特·卡普兰谈及人工智能（AI），称：我认为这仅仅是一本15章的书中的第1章或第2章。AI的应用需要数年时间才能深化和拓宽，届时我们才会更好地掌握哪些应用场景切实有效。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
       ]
     },
     {
       "id": "n9",
-      "time": "2026-12-18 21:40",
+      "time": "2026-12-18 23:35",
       "region": "domestic",
       "importance": "high",
-      "sentiment": "bearish",
-      "title": "国内航线燃油附加费有望下调",
-      "summary": "近期，不少旅客发现“机建+燃油附加费”甚至比机票本身还要贵，这一情况或将迎来改变。18日航班管家DAST发布数据称，2027年1月国内航空煤油出厂价或降至8004元/吨，较12月下降约15.1%。新加坡航煤价格也已连续7周回落。从油价走势看，1月国内航线燃油附加费有望下调，但具体收取标准还要等航司公布。",
+      "sentiment": "neutral",
+      "title": "塞尔维亚军工厂爆炸事故遇难人数上升至16人",
+      "summary": "当地时间12月18日，塞尔维亚看守政府内务部紧急情况管理部门负责人卢卡·乔希奇在紧急情况指挥部会议上通报称，塞尔维亚军工厂爆炸事故遇难人数上升至16人。（央视新闻）",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -120,38 +120,38 @@
     },
     {
       "id": "n10",
-      "time": "2026-12-18 21:40",
+      "time": "2026-12-18 23:35",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "农业法案已获得美国参议院足够票数通过，投票仍在继续。",
+      "summary": "农业法案已获得美国参议院足够票数通过，投票仍在继续。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-18 23:34",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "上海市委常委会举行会议，审议通过《上海市加快打造国际一流营商环境行动方案（2027年）》",
-      "summary": "上海市委常委会今天（12月18日）下午举行会议。上海市委书记张国清主持会议并讲话。会议审议通过《上海市加快打造国际一流营商环境行动方案（2027年）》并指出，要锚定营造市场化、法治化、国际化一流营商环境目标任务，坚持从事物发展全过程、产业发展全链条、企业发展全生命周期出发，完善政策举措、优化服务支撑，在护好“苗”、留住“根”上下更大功夫，更好回应企业痛点，减",
+      "title": "Anthropic状态页面显示，已部署修复方案，解决影响Claude服务的请求错误率升高问题，目...",
+      "summary": "Anthropic状态页面显示，已部署修复方案，解决影响Claude服务的请求错误率升高问题，目前正在监测恢复情况。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n11",
-      "time": "2026-12-18 21:40",
+      "id": "n12",
+      "time": "2026-12-18 23:34",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯预计，美国明年经济增长约2.5%。",
-      "summary": "美联储威廉姆斯预计，美国明年经济增长约2.5%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-18 21:39",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "威廉姆斯：人工智能将提高生产率和中性利率。",
-      "summary": "威廉姆斯：人工智能将提高生产率和中性利率。",
+      "title": "高盛卡普兰：AI红利兑现前，美联储必须先解决通胀",
+      "summary": "高盛集团副董事长、前达拉斯联邦储备银行主席罗伯特·卡普兰表示，美联储当前必须将抗击通胀置于优先位置，因为人工智能带来的生产率红利尚未兑现。美联储正面临一系列压力的叠加，包括石油和柴油供应冲击、AI资本支出热潮以及美国国防支出的增加。“如果我是美联储官员，而且我认为他们也是这么说的，我的职责是，‘我无法改变供应冲击，但我可以通过抑制需求来减缓失血’，我认为这就",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
@@ -159,171 +159,171 @@
     },
     {
       "id": "n13",
-      "time": "2026-12-18 21:39",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-18 23:31",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯：仍预计2027年人工智能投资将保持强劲。",
-      "summary": "美联储威廉姆斯：仍预计2027年人工智能投资将保持强劲。",
+      "title": "德国政府拟收购防务企业 KNDS 50% 股权。",
+      "summary": "德国政府拟收购防务企业 KNDS 50% 股权。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n14",
-      "time": "2026-12-18 21:39",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-18 23:29",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯：人工智能投资领域出现波动并不令人意外。",
-      "summary": "美联储威廉姆斯：人工智能投资领域出现波动并不令人意外。",
+      "title": "Anthropic状态页面显示，错误率升高事件影响Claude.ai、Claude API（ap...",
+      "summary": "Anthropic状态页面显示，错误率升高事件影响Claude.ai、Claude API（api.anthropic.com）、Claude Code和Claude Cowork。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n15",
-      "time": "2026-12-18 21:38",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-18 23:29",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯表示，人工智能投资前景存在很大不确定性，近期的大部分人工智能投资将持续。",
-      "summary": "美联储威廉姆斯表示，人工智能投资前景存在很大不确定性，近期的大部分人工智能投资将持续。",
+      "title": "Anthropic正在调查Claude Fable 5.2和Claude Mythos 5.2请...",
+      "summary": "Anthropic正在调查Claude Fable 5.2和Claude Mythos 5.2请求错误率上升的问题。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n16",
-      "time": "2026-12-18 21:37",
-      "region": "domestic",
+      "time": "2026-12-18 23:27",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "伊拉克总理扎伊迪表示，政府将推进有关人民动员委员会的法律立法，以保障战斗人员的权利。",
-      "summary": "伊拉克总理扎伊迪表示，政府将推进有关人民动员委员会的法律立法，以保障战斗人员的权利。",
+      "title": "道琼斯指数期货涨1.00%，现报49860.000点；标普500指数期货涨0.71%，现报731...",
+      "summary": "道琼斯指数期货涨1.00%，现报49860.000点；标普500指数期货涨0.71%，现报7312.590点；纳斯达克指数期货涨0.39%，现报27775.500点。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n17",
-      "time": "2026-12-18 21:37",
+      "time": "2026-12-18 23:26",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "道指涨1.00%，现报49464.910点；纳指涨0.66%，现报24581.688点；标普50...",
+      "summary": "道指涨1.00%，现报49464.910点；纳指涨0.66%，现报24581.688点；标普500指数涨0.69%，现报7246.420点。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-18 23:21",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯：货币政策需要更具限制性，以平衡经济活动。",
-      "summary": "美联储威廉姆斯：货币政策需要更具限制性，以平衡经济活动。",
+      "title": "日本央行行长植田和男难在鹰派较量中胜过美联储 日元走低",
+      "summary": "即便日本央行行长植田和男承诺将在每次货币政策会议上考虑政策调整，也未能给日元兑美元汇率带来持续提振。日元在纽约早盘交易中跌至1美元兑161.67日元，此前一度上涨0.5%。植田和男表示，他对加息节奏没有预设想法，同时指出汇率变动仍是影响通胀的关键因素。“他似乎在暗示将进一步加息，但从他发表讲话后的市场走势来看，加之市场预计下一次加息要等到明年4月，我不得不说",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
       ]
     },
     {
-      "id": "n18",
-      "time": "2026-12-18 21:36",
+      "id": "n19",
+      "time": "2026-12-18 23:18",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Wolters Kluwer以最高3000万欧元收购法律人工智能提供商Zeno。",
-      "summary": "Wolters Kluwer以最高3000万欧元收购法律人工智能提供商Zeno。",
+      "title": "古巴官方媒体称，古巴2027年经济计划预计国内生产总值增长约2%。",
+      "summary": "古巴官方媒体称，古巴2027年经济计划预计国内生产总值增长约2%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n19",
-      "time": "2026-12-18 21:36",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储威廉姆斯表示，人工智能相关投资带来了相当显著且更具持续性的需求冲击。",
-      "summary": "美联储威廉姆斯表示，人工智能相关投资带来了相当显著且更具持续性的需求冲击。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
       "id": "n20",
-      "time": "2026-12-18 21:36",
+      "time": "2026-12-18 23:17",
       "region": "international",
       "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储威廉姆斯：当前前景确实意味着利率将上升。",
-      "summary": "美联储威廉姆斯：当前前景确实意味着利率将上升。",
+      "sentiment": "bearish",
+      "title": "俄外交部批评欧盟新一轮对俄制裁措施：英方行为完全非法",
+      "summary": "俄罗斯外交部发言人扎哈罗娃18日在例行记者会上说，欧盟对俄实施的非法单边限制“不可接受”，俄方将对欧盟任何新的不友好行为作出“同等且及时”的回应。欧盟本月17日通过第22轮对俄制裁措施，进一步扩大对俄能源、金融和体育等领域的限制，并将对俄经济制裁延长至2029年。2027年英国将担任G20轮值主席国。此前英国首相伯纳姆表示，俄总统普京不会被邀请出席在英国曼彻",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "海外宏观"
       ]
     },
     {
       "id": "n21",
-      "time": "2026-12-18 21:35",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-18 23:13",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯表示，通胀的“新情况”是需求因素。",
-      "summary": "美联储威廉姆斯表示，通胀的“新情况”是需求因素。",
+      "title": "壳牌：该交易包含公司在法国共 70 处点位的出行服务网点。",
+      "summary": "壳牌：该交易包含公司在法国共 70 处点位的出行服务网点。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n22",
-      "time": "2026-12-18 21:35",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储威廉姆斯：目前通胀更多源于需求，而非供给。",
-      "summary": "美联储威廉姆斯：目前通胀更多源于需求，而非供给。",
+      "time": "2026-12-18 23:13",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "据政府知情人士和多个行业组织透露，德国计划每年向制药行业提供7亿欧元支持。这个潜在政策支持的资金...",
+      "summary": "据政府知情人士和多个行业组织透露，德国计划每年向制药行业提供7亿欧元支持。这个潜在政策支持的资金将来自政府预算。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n23",
-      "time": "2026-12-18 21:35",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-18 23:12",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯预计，能源和关税因素缓和将有助于通胀降温。",
-      "summary": "美联储威廉姆斯预计，能源和关税因素缓和将有助于通胀降温。",
+      "title": "壳牌签署协议，将其法国出行与便利业务出售给DCC Energy。",
+      "summary": "壳牌签署协议，将其法国出行与便利业务出售给DCC Energy。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n24",
-      "time": "2026-12-18 21:35",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-18 23:12",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯：美联储将使通胀率回落至2%，但目前需求正在造成更大的价格压力。",
-      "summary": "美联储威廉姆斯：美联储将使通胀率回落至2%，但目前需求正在造成更大的价格压力。",
+      "title": "英国商业、创新、科学与贸易部：采纳竞争与市场管理局（CMA）的建议，依据《1973 年公平交易法...",
+      "summary": "英国商业、创新、科学与贸易部：采纳竞争与市场管理局（CMA）的建议，依据《1973 年公平交易法》，解除对 BAE 系统公司的承诺义务。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n25",
-      "time": "2026-12-18 21:34",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-18 23:07",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美联储威廉姆斯：我们看到更多需求因素正在影响通胀 。",
-      "summary": "美联储威廉姆斯：我们看到更多需求因素正在影响通胀 。",
+      "title": "胡塞武装称打击沙特多个能源及军事目标",
+      "summary": "当地时间18日，也门胡塞武装发布声明，宣布实施五次军事行动，打击沙特境内多个能源、电力设施及军事目标。声明表示，此轮行动打击范围涉及沙特首都利雅得的炼油厂、蒸馏塔和第九电站，吉赞一座电站，以及沙特东部地区的哈维亚天然气处理厂。此外，行动还针对沙特在也门塔伊兹省和焦夫省东部地区的军事集结力量。（央视新闻）",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     }
   ]

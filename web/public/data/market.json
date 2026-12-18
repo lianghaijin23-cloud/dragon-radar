@@ -145,53 +145,7 @@
       "tag": "领涨·凯撒旅业"
     }
   ],
-  "cold_sectors": [
-    {
-      "code": "BK1598",
-      "name": "疫苗",
-      "board_kind": "industry",
-      "pct_chg": -2.95,
-      "lead_name": "康希诺",
-      "lead_code": "688185",
-      "tag": "领跌"
-    },
-    {
-      "code": "BK1408",
-      "name": "机器人",
-      "board_kind": "industry",
-      "pct_chg": -2.93,
-      "lead_name": "迈赫股份",
-      "lead_code": "301199",
-      "tag": "领跌"
-    },
-    {
-      "code": "BK1454",
-      "name": "其他黑色家电",
-      "board_kind": "industry",
-      "pct_chg": -2.88,
-      "lead_name": "极米科技",
-      "lead_code": "688696",
-      "tag": "领跌"
-    },
-    {
-      "code": "BK1246",
-      "name": "房屋建设Ⅱ",
-      "board_kind": "industry",
-      "pct_chg": -2.83,
-      "lead_name": "中国建筑",
-      "lead_code": "601668",
-      "tag": "领跌"
-    },
-    {
-      "code": "BK1470",
-      "name": "房屋建设Ⅲ",
-      "board_kind": "industry",
-      "pct_chg": -2.83,
-      "lead_name": "中国建筑",
-      "lead_code": "601668",
-      "tag": "领跌"
-    }
-  ],
+  "cold_sectors": [],
   "concept_sectors": {
     "hot": [
       {

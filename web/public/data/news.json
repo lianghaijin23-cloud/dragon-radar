@@ -1,40 +1,40 @@
 {
-  "updated_at": "2026-12-22 02:59:09",
+  "updated_at": "2026-12-22 03:49:38",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-22 02:56",
+      "time": "2026-12-22 03:46",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国交通部：基础设施资金拨款申请现已开放。",
-      "summary": "美国交通部：基础设施资金拨款申请现已开放。",
+      "title": "美国在燃油供应紧张之际推进计划，日炼油产能提升 4 万桶",
+      "summary": "受多地战事与供应扰动冲击，全球能源市场承压，特朗普政府向七家美国炼油厂拨付联邦资金，目标是把国内燃油日产量提升 4 万桶。美国能源部称，这笔合计 2600 万美元的联邦资金依据 1950 年《国防生产法》安排，将配套 1.04 亿美元民间资本，投入设备升级、重启装置等工程；资金流向阿肯色州、加州、路易斯安那州、新泽西州、得州境内，Delek US Holdi",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n2",
-      "time": "2026-12-22 02:53",
+      "time": "2026-12-22 03:45",
       "region": "international",
-      "importance": "normal",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "以色列总理艾森科特将请求特朗普继续向以色列提供军事援助。",
-      "summary": "以色列总理艾森科特将请求特朗普继续向以色列提供军事援助。",
+      "title": "特朗普再次呼吁美联储降低利率。",
+      "summary": "特朗普再次呼吁美联储降低利率。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-22 02:50",
+      "time": "2026-12-22 03:44",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国中央司令部拒绝置评伊拉克南部疑似无人机袭击事件。",
-      "summary": "美国中央司令部拒绝置评伊拉克南部疑似无人机袭击事件。",
+      "title": "美国总统特朗普：房利美和房地美将匹配员工对特朗普账户的缴款。",
+      "summary": "美国总统特朗普：房利美和房地美将匹配员工对特朗普账户的缴款。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -42,168 +42,38 @@
     },
     {
       "id": "n4",
-      "time": "2026-12-22 02:49",
-      "region": "international",
+      "time": "2026-12-22 03:43",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "希腊总理：我们是欧盟与印度之间的桥梁，我很高兴看到印度对投资希腊的兴趣日益浓厚。",
-      "summary": "希腊总理：我们是欧盟与印度之间的桥梁，我很高兴看到印度对投资希腊的兴趣日益浓厚。",
+      "title": "加州总检察长邦塔指控：DraftKings 的每日梦幻体育游戏属于非法庄家投注以及奖池售卖行为。",
+      "summary": "加州总检察长邦塔指控：DraftKings 的每日梦幻体育游戏属于非法庄家投注以及奖池售卖行为。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n5",
-      "time": "2026-12-22 02:45",
-      "region": "international",
+      "time": "2026-12-22 03:43",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "SpaceX网站显示，截至12月17日，SpaceX已向美国儿童名下的920万个特朗普账户各分配...",
-      "summary": "SpaceX网站显示，截至12月17日，SpaceX已向美国儿童名下的920万个特朗普账户各分配一股A类股票。",
+      "title": "加州总检察长邦塔表示，正寻求责令DraftKings交出非法所得、支付民事罚款并进行赔偿。",
+      "summary": "加州总检察长邦塔表示，正寻求责令DraftKings交出非法所得、支付民事罚款并进行赔偿。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-22 02:43",
+      "time": "2026-12-22 03:43",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "伊朗陆军表示，已使用一体化防空网络在霍尔木兹海峡以东击落一架美国MQ-1无人机。",
-      "summary": "伊朗陆军表示，已使用一体化防空网络在霍尔木兹海峡以东击落一架美国MQ-1无人机。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n7",
-      "time": "2026-12-22 02:39",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "黄仁勋年终内部信：对员工表示“我辜负了大家”",
-      "summary": "英伟达首席执行官黄仁勋周一在致员工的信中写道：“过去几周对你们而言无比艰难，也让我深感惭愧。”黄仁勋在年终内部信中阐明工作重点：公司在强化合规管控的同时，务必守住这家芯片厂商在人工智能领域的领先优势。英伟达将强化管控，加大技术保护力度。这家硅谷企业已经任命首席合规官，并且近期在董事会下设合规委员会。黄仁勋承诺会“成为一名更好的领导者”，同时鼓励团队为过去一年",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n8",
-      "time": "2026-12-22 02:36",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "黄仁勋表示，已吸取“惨痛教训”，并承诺将赢得信任。",
-      "summary": "黄仁勋表示，已吸取“惨痛教训”，并承诺将赢得信任。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n9",
-      "time": "2026-12-22 02:36",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "黄仁勋表示，将“全力以赴”重返首席执行官职位。",
-      "summary": "黄仁勋表示，将“全力以赴”重返首席执行官职位。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n10",
-      "time": "2026-12-22 02:35",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "黄仁勋对员工表示：“我让你们失望了”。",
-      "summary": "黄仁勋对员工表示：“我让你们失望了”。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-22 02:34",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "黄仁勋对员工表示，英伟达需加大力度保护技术。",
-      "summary": "黄仁勋对员工表示，英伟达需加大力度保护技术。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-22 02:33",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "纽约证券交易所将依据规则撤销LNOK全部错误成交交易。",
-      "summary": "纽约证券交易所将依据规则撤销LNOK全部错误成交交易。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-22 02:33",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "英伟达CEO黄仁勋周一向员工发送了年终信。",
-      "summary": "英伟达CEO黄仁勋周一向员工发送了年终信。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-22 02:31",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "纽约证券交易所：拟撤销美国东部时间12月20日21:00至今日8:00之间的交易。",
-      "summary": "纽约证券交易所：拟撤销美国东部时间12月20日21:00至今日8:00之间的交易。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-22 02:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "Hugging Face首席执行官表示，美国司法部对英伟达与Hugging Face交易的审查是...",
-      "summary": "Hugging Face首席执行官表示，美国司法部对英伟达与Hugging Face交易的审查是“错误的”。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-22 02:30",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "上期所原油期货夜盘收跌1.15%，报577.90元人民币/桶。沪金夜盘收跌0.82%，沪银收跌1...",
-      "summary": "上期所原油期货夜盘收跌1.15%，报577.90元人民币/桶。沪金夜盘收跌0.82%，沪银收跌1.93%。",
+      "title": "布伦特原油期货结算价为每桶90.61美元，上涨59美分，涨幅0.66%。",
+      "summary": "布伦特原油期货结算价为每桶90.61美元，上涨59美分，涨幅0.66%。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率",
@@ -211,65 +81,196 @@
       ]
     },
     {
-      "id": "n17",
-      "time": "2026-12-22 02:29",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Hugging Face首席执行官表示，愿意与参议员沃伦会面讨论交易。",
-      "summary": "Hugging Face首席执行官表示，愿意与参议员沃伦会面讨论交易。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-22 02:15",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "bullish",
-      "title": "9家交易对手在美联储逆回购操作中获得2.96亿美元。",
-      "summary": "9家交易对手在美联储逆回购操作中获得2.96亿美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-22 02:15",
+      "id": "n7",
+      "time": "2026-12-22 03:42",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国民主党人准备提前推动恢复奥巴马医改医保补贴。",
-      "summary": "美国民主党人准备提前推动恢复奥巴马医改医保补贴。",
+      "title": "美国总统特朗普感谢Anthropic的Tom Brown为特朗普账户捐款。",
+      "summary": "美国总统特朗普感谢Anthropic的Tom Brown为特朗普账户捐款。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n20",
-      "time": "2026-12-22 02:12",
+      "id": "n8",
+      "time": "2026-12-22 03:41",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "Anthropic：发布新版Claude“宪章”，Claude应向人类报告违法行为，希望Clau...",
-      "summary": "Anthropic：发布新版Claude“宪章”，Claude应向人类报告违法行为，希望Claude能够提供帮助且保持诚实，希望Claude以谦逊态度对待权力和自主性。",
+      "title": "加州总检察长罗布·邦塔表示，已对DraftKings提起诉讼，指控其在加州运营非法体育博彩平台。",
+      "summary": "加州总检察长罗布·邦塔表示，已对DraftKings提起诉讼，指控其在加州运营非法体育博彩平台。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n21",
-      "time": "2026-12-22 02:06",
+      "id": "n9",
+      "time": "2026-12-22 03:41",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国总统特朗普称赞埃隆·马斯克和SpaceX为特朗普账户捐款。",
+      "summary": "美国总统特朗普称赞埃隆·马斯克和SpaceX为特朗普账户捐款。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-22 03:40",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "Sterling 宣布获得 3000 万美元新一轮融资，由光速创投与 Ribbit Capita...",
+      "summary": "Sterling 宣布获得 3000 万美元新一轮融资，由光速创投与 Ribbit Capital 联合领投，DRW、Motive Partners 亦参与投资。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-22 03:38",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "土耳其总统埃尔多安：安卡拉同时寻求扩大与印度尼西亚的国防工业合作。",
-      "summary": "土耳其总统埃尔多安：安卡拉同时寻求扩大与印度尼西亚的国防工业合作。",
+      "title": "Anthropic：Claude 3D可构建并导出用于3D打印的文件。",
+      "summary": "Anthropic：Claude 3D可构建并导出用于3D打印的文件。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-22 03:37",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美国银行警告2027年CREFC大会前市场充满不确定性",
+      "summary": "美国银行表示，与往年不同，2027年可能预示着一个“广泛不确定且由宏观数据驱动的市场”，因此“不确定的氛围”很可能会弥漫在即将于1月举行的商业地产融资协会（CREFC）大会上。该行策略师Alan Todd和Nick O’Brien在其每周资产证券化报告中写道：“利率、通胀、经济增长的变化以及美联储可能采取的应对措施，很可能导致剧烈的市场波动，迫使投资者随时改",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-22 03:36",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Anthropic推出Claude 3D构建功能测试版。",
+      "summary": "Anthropic推出Claude 3D构建功能测试版。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-22 03:36",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "据 Axios 记者 ：以色列总理艾森科特的一名高级顾问称，内塔尼亚胡希望在以色列选举前以及新政...",
+      "summary": "据 Axios 记者 ：以色列总理艾森科特的一名高级顾问称，内塔尼亚胡希望在以色列选举前以及新政府宣誓就职前争取美国总统特朗普支持对伊朗发动打击，但特朗普并不支持。该顾问表示，内塔尼亚胡未能说服特朗普，特朗普不想这么做；如果他当时想这么做，事情就会发生。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-22 03:34",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Terna与三井住友银行签署1亿欧元ESG挂钩信贷额度。",
+      "summary": "Terna与三井住友银行签署1亿欧元ESG挂钩信贷额度。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-22 03:34",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗外交部表示，正在调查一起在伊朗境内造成四名巴基斯坦公民死亡的袭击事件。",
+      "summary": "伊朗外交部表示，正在调查一起在伊朗境内造成四名巴基斯坦公民死亡的袭击事件。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-22 03:31",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "WTI 1月原油期货收报81.94美元/桶。NYMEX 1月天然气期货收报美元/百万英热单位。N...",
+      "summary": "WTI 1月原油期货收报81.94美元/桶。NYMEX 1月天然气期货收报美元/百万英热单位。NYMEX 1月汽油期货收报2.4704美元/加仑，NYMEX 1月取暖油期货收报3.3242美元/加仑。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-22 03:30",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Anthropic发布Opus和Sonnet人工智能模型的新版本。",
+      "summary": "Anthropic发布Opus和Sonnet人工智能模型的新版本。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n19",
+      "time": "2026-12-22 03:30",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "乌克兰总理谢尔盖·科列茨基表示，在国际货币基金组织执行董事会会议前夕，他与该组织官员丹·卡茨举行...",
+      "summary": "乌克兰总理谢尔盖·科列茨基表示，在国际货币基金组织执行董事会会议前夕，他与该组织官员丹·卡茨举行了会谈。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n20",
+      "time": "2026-12-22 03:29",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "格陵兰岛官员：曾担心被美国绑架而制定应急预案",
+      "summary": "据丹麦媒体21日报道，格陵兰岛自治政府总理延斯-弗雷德里克·尼尔森透露，今年早些时候格陵兰岛问题引发的危机期间，自治政府曾为应对美方可能绑架他的情况制定应急预案。尼尔森和自治政府分管外交事务的官员穆特·埃格德接受丹麦广播公司采访时表示，美国总统特朗普企图接管格陵兰岛的言论，给当地民众和自治政府带来巨大压力。今年1月初，美国对委内瑞拉发动军事行动并将委时任总统",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n21",
+      "time": "2026-12-22 03:27",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "乌克兰总统泽连斯基：我与北约秘书长吕特进行了交谈。我们协调了外交工作以及与美方沟通的步骤。",
+      "summary": "乌克兰总统泽连斯基：我与北约秘书长吕特进行了交谈。我们协调了外交工作以及与美方沟通的步骤。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -277,51 +278,51 @@
     },
     {
       "id": "n22",
-      "time": "2026-12-22 02:00",
-      "region": "domestic",
+      "time": "2026-12-22 03:27",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "荷兰沿海海平面上升速度加快 超过预期",
-      "summary": "当地时间21日，荷兰三角洲研究院（Deltares）最新发布的海平面监测报告显示，自1993年以来，荷兰沿海海平面平均每年上升3.2毫米，高于2022年报告估算的2.9毫米，海平面上升速度进一步加快。（央视新闻）",
+      "title": "乌克兰总理谢尔盖·科列茨基表示，预计国际货币基金组织执行董事会将于明天批准向乌克兰提供近16亿美...",
+      "summary": "乌克兰总理谢尔盖·科列茨基表示，预计国际货币基金组织执行董事会将于明天批准向乌克兰提供近16亿美元的一笔款项。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "宏观/汇率"
       ]
     },
     {
       "id": "n23",
-      "time": "2026-12-22 01:57",
-      "region": "domestic",
+      "time": "2026-12-22 03:26",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "伊拉克一汽车遭袭致4死1伤 死者包括民兵组织领导人及伊朗公民",
-      "summary": "当地时间21日，从伊拉克武装部队总司令办公室公共关系与政府传播局局长萨阿德·马安处了解到，巴格达-巴士拉高速公路在济加尔省巴萨地区路段一辆越野车起火，车内发现4具遗体，该车司机受伤并已被送往当地医院。起火发生时，该车正从伊拉克中部卡尔巴拉省驶往南部巴士拉省。另据济加尔省议会发言人声明，该车系遭袭后起火，死者中有1名“人民动员组织”高级领导人及2名伊朗籍公民。",
+      "title": "特朗普：我们通过了“关爱美国”法案。",
+      "summary": "特朗普：我们通过了“关爱美国”法案。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n24",
-      "time": "2026-12-22 01:54",
-      "region": "domestic",
+      "time": "2026-12-22 03:25",
+      "region": "international",
       "importance": "normal",
-      "sentiment": "neutral",
-      "title": "内塔尼亚胡表示，他已于12月9日下令做好打击伊朗的准备。",
-      "summary": "内塔尼亚胡表示，他已于12月9日下令做好打击伊朗的准备。",
+      "sentiment": "bearish",
+      "title": "大摩：标普500指数强劲反弹之路已畅通无阻",
+      "summary": "摩根士丹利的迈克·威尔逊（Mike Wilson）表示，他对美股非常看涨，认为近期的暴跌为2027年的强劲反弹扫清了障碍。标普500指数在2027年将迎来强劲反弹，距离其目标价还有20%的上涨空间，并预计该指数将在2027年底收于8,700点。威尔逊的预测意味着较周五收盘价有约19%的涨幅，他建议投资者“积极增加对优质周期股的敞口，尤其是AI和半导体板块”。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n25",
-      "time": "2026-12-22 01:52",
+      "time": "2026-12-22 03:23",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "英政府人士匿名批评国王 伯纳姆表示将彻查",
-      "summary": "据英国媒体21日报道，英国首相伯纳姆表示，正在调查政府内部针对英国国王查尔斯三世的匿名批评，并将对相关责任人采取行动。伯纳姆17日就名为“英国希望”的十年发展计划发表讲话时说，本届政府将推动立法，以一个由各地区民选代表组成的参议院取代现有的主要由终身及世袭贵族组成的议会上院，根据下一次英国大选的投票结果产生参议院成员。同日，英国白金汉宫发言人对媒体表示，正在",
+      "title": "报道援引伊朗总领事消息：三名伊朗人在伊拉克南部的汽车爆炸事件中身亡，遇难者身份尚待确认。",
+      "summary": "报道援引伊朗总领事消息：三名伊朗人在伊拉克南部的汽车爆炸事件中身亡，遇难者身份尚待确认。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"

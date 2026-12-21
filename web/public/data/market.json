@@ -1,328 +1,326 @@
 {
-  "trade_date": "2026-12-18",
-  "phase": "强分歧",
-  "phase_level": "neutral",
-  "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
+  "trade_date": "2026-12-21",
+  "phase": "冰点强分歧",
+  "phase_level": "cold",
+  "position_advice": "控制风险预算，等待接力和核心承接确认",
   "index_axis": "震荡",
-  "sentiment_axis": "弱",
+  "sentiment_axis": "分歧",
   "quadrant": "未知",
-  "temp_state": "过热分歧",
+  "temp_state": "低温试探",
   "risk_gate": {
-    "posture": "守势",
-    "headline": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
-    "triggers": [
-      "高标晋级崩塌"
-    ]
+    "posture": "试探",
+    "headline": "控制风险预算，等待接力和核心承接确认",
+    "triggers": []
   },
   "weight_support_alert": null,
   "indices": [
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3619.74,
-      "pct_chg": 0.1,
-      "chg": 3.7,
-      "turnover_yi": 6204.27
+      "close": 3624.26,
+      "pct_chg": 0.12,
+      "chg": 4.52,
+      "turnover_yi": 6164.21
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 10722.55,
-      "pct_chg": -0.84,
-      "chg": -90.68,
-      "turnover_yi": 7262.16
+      "close": 10833.03,
+      "pct_chg": 1.03,
+      "chg": 110.48,
+      "turnover_yi": 7434.66
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2338.39,
-      "pct_chg": -1.19,
-      "chg": -28.08,
-      "turnover_yi": 3328.71
+      "close": 2365.32,
+      "pct_chg": 1.15,
+      "chg": 26.93,
+      "turnover_yi": 3426.7
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1343.9,
-      "pct_chg": 0.28,
-      "chg": 3.78,
-      "turnover_yi": 852.98
+      "close": 1329.98,
+      "pct_chg": -1.04,
+      "chg": -13.92,
+      "turnover_yi": 794.36
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 813.68,
-      "pct_chg": -1.88,
-      "chg": -15.58,
-      "turnover_yi": 98.99
+      "close": 829.65,
+      "pct_chg": 1.96,
+      "chg": 15.97,
+      "turnover_yi": 87.52
     }
   ],
   "turnover": {
-    "total_yi": 13466.43,
-    "delta_yi": -47.74,
-    "prev_yi": 13514.17
+    "total_yi": 13598.87,
+    "delta_yi": 132.44,
+    "prev_yi": 13466.43
   },
   "breadth": {
-    "up": 1607,
-    "down": 3459,
-    "flat": 229,
-    "limit_up": 50,
-    "limit_down": 12,
-    "broken_boards": 17,
-    "seal_rate": 74.6,
-    "promotion_rate": 20.8
+    "up": 4431,
+    "down": 766,
+    "flat": 95,
+    "limit_up": 86,
+    "limit_down": 10,
+    "broken_boards": 31,
+    "seal_rate": 73.5,
+    "promotion_rate": 18.0
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.416,
-      "pct_chg": 0.0,
-      "turnover_yi": 68.03,
-      "role": "硬科技风向标 · 逆势微红，承接尚可"
+      "price": 1.408,
+      "pct_chg": -0.56,
+      "turnover_yi": 66.78,
+      "role": "硬科技风向标 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 4.078,
-      "pct_chg": 0.22,
-      "turnover_yi": 147.15,
-      "role": "权重大盘锚 · 逆势微红，承接尚可"
+      "price": 4.065,
+      "pct_chg": -0.32,
+      "turnover_yi": 46.21,
+      "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "512800",
       "name": "银行ETF华宝",
-      "price": 0.894,
-      "pct_chg": 0.56,
-      "turnover_yi": 6.81,
-      "role": "银行红利权重锚 · 逆势微红，承接尚可"
+      "price": 0.886,
+      "pct_chg": -0.89,
+      "turnover_yi": 6.98,
+      "role": "银行红利权重锚 · 缩量回踩，观察均线支撑"
     }
   ],
   "hot_sectors": [
     {
-      "code": "BK1509",
-      "name": "水产饲料",
+      "code": "BK1448",
+      "name": "横向通用软件",
       "board_kind": "industry",
-      "pct_chg": 5.1,
-      "lead_name": "天马科技",
-      "lead_code": "603668",
-      "tag": "领涨·天马科技"
+      "pct_chg": 10.06,
+      "lead_name": "吉大正元",
+      "lead_code": "003029",
+      "tag": "领涨·吉大正元"
     },
     {
-      "code": "BK1563",
-      "name": "自然景区",
+      "code": "BK0737",
+      "name": "软件开发",
       "board_kind": "industry",
-      "pct_chg": 2.87,
-      "lead_name": "峨眉山Ａ",
-      "lead_code": "000888",
-      "tag": "领涨·峨眉山Ａ"
+      "pct_chg": 6.87,
+      "lead_name": "吉大正元",
+      "lead_code": "003029",
+      "tag": "领涨·吉大正元"
     },
     {
-      "code": "BK1546",
-      "name": "电商服务",
+      "code": "BK1296",
+      "name": "视频媒体",
       "board_kind": "industry",
-      "pct_chg": 2.12,
-      "lead_name": "新迅达",
-      "lead_code": "300518",
-      "tag": "领涨·新迅达"
+      "pct_chg": 6.68,
+      "lead_name": "芒果超媒",
+      "lead_code": "300413",
+      "tag": "领涨·芒果超媒"
     },
     {
-      "code": "BK1356",
-      "name": "其他饰品",
+      "code": "BK1299",
+      "name": "影视动漫制作",
       "board_kind": "industry",
-      "pct_chg": 1.99,
-      "lead_name": "ST新华锦",
-      "lead_code": "600735",
-      "tag": "领涨·ST新华锦"
+      "pct_chg": 6.21,
+      "lead_name": "上海电影",
+      "lead_code": "601595",
+      "tag": "领涨·上海电影"
     },
     {
-      "code": "BK1272",
-      "name": "旅游及景区",
+      "code": "BK1600",
+      "name": "医疗研发外包",
       "board_kind": "industry",
-      "pct_chg": 1.94,
-      "lead_name": "凯撒旅业",
-      "lead_code": "000796",
-      "tag": "领涨·凯撒旅业"
+      "pct_chg": 6.11,
+      "lead_name": "皓元医药",
+      "lead_code": "688131",
+      "tag": "领涨·皓元医药"
     }
   ],
   "cold_sectors": [
     {
-      "code": "BK1598",
-      "name": "疫苗",
+      "code": "BK1548",
+      "name": "综合电商",
       "board_kind": "industry",
-      "pct_chg": -2.95,
-      "lead_name": "康希诺",
-      "lead_code": "688185",
+      "pct_chg": -4.84,
+      "lead_name": "国联股份",
+      "lead_code": "603613",
       "tag": "领跌"
     },
     {
-      "code": "BK1408",
-      "name": "机器人",
+      "code": "BK1321",
+      "name": "火电设备",
       "board_kind": "industry",
-      "pct_chg": -2.93,
-      "lead_name": "迈赫股份",
-      "lead_code": "301199",
+      "pct_chg": -2.97,
+      "lead_name": "西子洁能",
+      "lead_code": "002534",
       "tag": "领跌"
     },
     {
-      "code": "BK1454",
-      "name": "其他黑色家电",
+      "code": "BK1469",
+      "name": "涂料",
       "board_kind": "industry",
-      "pct_chg": -2.88,
-      "lead_name": "极米科技",
-      "lead_code": "688696",
+      "pct_chg": -2.51,
+      "lead_name": "三棵树",
+      "lead_code": "603737",
       "tag": "领跌"
     },
     {
-      "code": "BK1246",
-      "name": "房屋建设Ⅱ",
+      "code": "BK1617",
+      "name": "黄金",
       "board_kind": "industry",
-      "pct_chg": -2.83,
-      "lead_name": "中国建筑",
-      "lead_code": "601668",
+      "pct_chg": -2.23,
+      "lead_name": "晓程科技",
+      "lead_code": "300139",
       "tag": "领跌"
     },
     {
-      "code": "BK1470",
-      "name": "房屋建设Ⅲ",
+      "code": "BK0732",
+      "name": "贵金属",
       "board_kind": "industry",
-      "pct_chg": -2.83,
-      "lead_name": "中国建筑",
-      "lead_code": "601668",
+      "pct_chg": -2.0,
+      "lead_name": "湖南白银",
+      "lead_code": "002716",
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
     "hot": [
       {
-        "code": "BK1765",
-        "name": "自由贸易港",
+        "code": "BK1047",
+        "name": "数据安全",
         "board_kind": "concept",
-        "pct_chg": 3.09,
-        "lead_name": "海汽集团",
-        "lead_code": "603069",
-        "tag": "领涨·海汽集团"
+        "pct_chg": 8.45,
+        "lead_name": "吉大正元",
+        "lead_code": "003029",
+        "tag": "领涨·吉大正元"
       },
       {
-        "code": "BK0927",
-        "name": "免税概念",
+        "code": "BK1132",
+        "name": "MLOps概念",
         "board_kind": "concept",
-        "pct_chg": 2.47,
-        "lead_name": "海南发展",
-        "lead_code": "002163",
-        "tag": "领涨·海南发展"
+        "pct_chg": 8.11,
+        "lead_name": "宇信科技",
+        "lead_code": "300674",
+        "tag": "领涨·宇信科技"
       },
       {
-        "code": "BK1193",
-        "name": "海南自贸",
+        "code": "BK0885",
+        "name": "VPN",
         "board_kind": "concept",
-        "pct_chg": 1.88,
-        "lead_name": "海汽集团",
-        "lead_code": "603069",
-        "tag": "领涨·海汽集团"
+        "pct_chg": 7.96,
+        "lead_name": "天威视讯",
+        "lead_code": "002238",
+        "tag": "领涨·天威视讯"
       },
       {
-        "code": "BK0485",
-        "name": "旅游酒店",
+        "code": "BK1075",
+        "name": "电子身份证",
         "board_kind": "concept",
-        "pct_chg": 1.7,
-        "lead_name": "凯撒旅业",
-        "lead_code": "000796",
-        "tag": "领涨·凯撒旅业"
+        "pct_chg": 7.6,
+        "lead_name": "三未信安",
+        "lead_code": "688489",
+        "tag": "领涨·三未信安"
       },
       {
-        "code": "BK1638",
-        "name": "最近多板",
+        "code": "BK1169",
+        "name": "Kimi概念",
         "board_kind": "concept",
-        "pct_chg": 1.45,
-        "lead_name": "国光电器",
-        "lead_code": "002045",
-        "tag": "领涨·国光电器"
+        "pct_chg": 7.54,
+        "lead_name": "亚信集团",
+        "lead_code": "688225",
+        "tag": "领涨·亚信集团"
       }
     ],
     "cold": [
       {
-        "code": "BK1675",
-        "name": "历史新高",
+        "code": "BK1691",
+        "name": "近期复牌",
         "board_kind": "concept",
-        "pct_chg": -5.16,
-        "lead_name": "青岛港",
-        "lead_code": "601298",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1092",
-        "name": "麒麟电池",
-        "board_kind": "concept",
-        "pct_chg": -3.26,
-        "lead_name": "银邦股份",
-        "lead_code": "300337",
+        "pct_chg": -3.35,
+        "lead_name": "华锐精密",
+        "lead_code": "688059",
         "tag": "领跌"
       },
       {
         "code": "BK1771",
         "name": "历史新低",
         "board_kind": "concept",
-        "pct_chg": -2.93,
-        "lead_name": "ST麦趣",
-        "lead_code": "002719",
+        "pct_chg": -2.27,
+        "lead_name": "*ST海利",
+        "lead_code": "603718",
         "tag": "领跌"
       },
       {
-        "code": "BK1793",
-        "name": "物理AI",
+        "code": "BK1662",
+        "name": "权重股",
         "board_kind": "concept",
-        "pct_chg": -2.92,
-        "lead_name": "华勤技术",
-        "lead_code": "603296",
+        "pct_chg": -0.65,
+        "lead_name": "药明康德",
+        "lead_code": "603259",
         "tag": "领跌"
       },
       {
-        "code": "BK1754",
-        "name": "2026三季报首亏",
+        "code": "BK0811",
+        "name": "超级品牌",
         "board_kind": "concept",
-        "pct_chg": -2.71,
-        "lead_name": "瑞星股份",
-        "lead_code": "920717",
+        "pct_chg": -0.52,
+        "lead_name": "张小泉",
+        "lead_code": "301055",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1641",
+        "name": "红利股",
+        "board_kind": "concept",
+        "pct_chg": -0.29,
+        "lead_name": "宁波华翔",
+        "lead_code": "002048",
         "tag": "领跌"
       }
     ]
   },
   "promotion_tiers": {
     "1to2": {
-      "hit": 8,
+      "hit": 3,
       "total": 40,
-      "rate": 20.0
+      "rate": 7.5
     },
     "2to3": {
-      "hit": 2,
-      "total": 6,
-      "rate": 33.3
+      "hit": 5,
+      "total": 8,
+      "rate": 62.5
     },
     "3plus": {
-      "hit": 0,
+      "hit": 1,
       "total": 2,
-      "rate": 0.0
+      "rate": 50.0
     },
     "overall": {
-      "hit": 10,
-      "total": 48,
-      "rate": 20.8
+      "hit": 9,
+      "total": 50,
+      "rate": 18.0
     }
   },
   "prev_zt_perf": {
-    "sample_count": 48,
+    "sample_count": 50,
     "coverage": 1.0,
-    "red_rate": 0.562,
-    "avg_pct_chg": 1.71,
-    "first_board_avg_pct": 1.47,
-    "multi_board_avg_pct": 2.93,
-    "big_loss_count": 7,
-    "limit_down_count": 1
+    "red_rate": 0.74,
+    "avg_pct_chg": 3.01,
+    "first_board_avg_pct": 2.07,
+    "multi_board_avg_pct": 6.78,
+    "big_loss_count": 0,
+    "limit_down_count": 0
   },
   "limit_down_breakdown": {
-    "core_retreat": 1,
+    "core_retreat": 0,
     "st_or_event": 0,
-    "independent": 11
+    "independent": 10
   }
 }

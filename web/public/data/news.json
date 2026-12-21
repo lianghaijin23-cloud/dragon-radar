@@ -1,8 +1,282 @@
 {
-  "updated_at": "2026-12-22 00:15:46",
+  "updated_at": "2026-12-22 00:47:13",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-22 00:42",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "摩根大通将向日本银行开放其区块链支付系统。",
+      "summary": "摩根大通将向日本银行开放其区块链支付系统。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-22 00:39",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "载有伊朗人的汽车在伊拉克疑遭袭",
+      "summary": "据伊拉克南部济加尔省议会安全委员会主席12月21日称，巴格达省通往南部巴士拉省高速公路上一辆汽车当天起火，造成至少2人死亡、1人受伤。车上载有1名伊拉克民兵组织领导人及2名伊朗人。起火原因尚不明确，暂未确认是否由空袭引发。（CCTV国际时讯）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-22 00:34",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "土耳其埃尔多安：如果欧洲“坚持错误”，土耳其将毫不犹豫地保护产业。",
+      "summary": "土耳其埃尔多安：如果欧洲“坚持错误”，土耳其将毫不犹豫地保护产业。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-22 00:34",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "地中海邮轮（MSC）与德国迈尔造船厂签署100亿欧元邮轮建造协议。",
+      "summary": "地中海邮轮（MSC）与德国迈尔造船厂签署100亿欧元邮轮建造协议。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-22 00:33",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "土耳其埃尔多安：将土耳其排除在“欧洲制造”规则之外将给欧洲带来更多问题，土耳其将不得不进行报复。",
+      "summary": "土耳其埃尔多安：将土耳其排除在“欧洲制造”规则之外将给欧洲带来更多问题，土耳其将不得不进行报复。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-22 00:33",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "花旗策略师六个月来首次上调科技股评级 暂时对周期股持观望态度",
+      "summary": "花旗集团策略师Scott Chronert表示，他六个月来首次将科技股评级上调至超配，因半导体股估值受到压缩。Chronert在报告中写道：“AI主题在第四季度面临诸多不确定性。”他补充道：“虽然我们不指望风险会在某一时刻完全解除，但确实预计围绕这一主题的部分不确定性将在明年第一季度有所缓解。”鉴于美联储“仍处于鹰派模式”，他通过配置医疗保健股保留一定的防御",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片",
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-22 00:32",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "国际货币基金组织：国际货币基金组织工作人员结束对利比亚的访问。",
+      "summary": "国际货币基金组织：国际货币基金组织工作人员结束对利比亚的访问。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-22 00:32",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美国财政部拍卖三个月期国债，得标利率4.345%，投标倍数2.82。拍卖六个月期国债，得标利率4...",
+      "summary": "美国财政部拍卖三个月期国债，得标利率4.345%，投标倍数2.82。拍卖六个月期国债，得标利率4.5%，投标倍数2.69。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-22 00:32",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "墨西哥总统辛鲍姆在美国施压之际警告不要在古巴采取军事行动。",
+      "summary": "墨西哥总统辛鲍姆在美国施压之际警告不要在古巴采取军事行动。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-22 00:31",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "欧洲主要股指收盘普涨",
+      "summary": "欧洲斯托克600指数上涨0.52%，欧洲斯托克指数上涨0.68%，欧元区蓝筹股上涨0.66%。法国CAC 40指数上涨0.85%，西班牙IBEX指数上涨0.69%，英国富时100指数上涨0.53%，德国DAX指数上涨1.26%。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-22 00:28",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "马斯克：如果在为子女领取SpaceX股票时遇到任何问题，请告知我，我会立刻处理。",
+      "summary": "马斯克：如果在为子女领取SpaceX股票时遇到任何问题，请告知我，我会立刻处理。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-22 00:27",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "埃及签署四项谅解备忘录，涉及挪威Scatec公司开发海水淡化项目，预计投资额达20亿美元。",
+      "summary": "埃及签署四项谅解备忘录，涉及挪威Scatec公司开发海水淡化项目，预计投资额达20亿美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-22 00:25",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "以色列总理艾森科特：在伊朗问题上，必须采取许多步骤。",
+      "summary": "以色列总理艾森科特：在伊朗问题上，必须采取许多步骤。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-22 00:25",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "以色列总理艾森科特：伊朗的潜在能力依然存在。",
+      "summary": "以色列总理艾森科特：伊朗的潜在能力依然存在。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-22 00:23",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "以色列总理艾森科特：将尽一切努力阻止伊朗获得核武器。",
+      "summary": "以色列总理艾森科特：将尽一切努力阻止伊朗获得核武器。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-22 00:21",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "西班牙财政部计划2027年净发债600亿欧元。",
+      "summary": "西班牙财政部计划2027年净发债600亿欧元。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-22 00:21",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "委内瑞拉政府宣布该国重返欧盟普惠制（GSP），这意味着自1月1日起，可可等委内瑞拉产品将享受更低...",
+      "summary": "委内瑞拉政府宣布该国重返欧盟普惠制（GSP），这意味着自1月1日起，可可等委内瑞拉产品将享受更低关税。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-22 00:21",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "以色列总理艾森科特表示，与美国总统特朗普的会晤中，伊朗将是主要议题。",
+      "summary": "以色列总理艾森科特表示，与美国总统特朗普的会晤中，伊朗将是主要议题。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n19",
+      "time": "2026-12-22 00:20",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "摩根大通：美元任何长期跌势可能还需时间才会再度显现。",
+      "summary": "摩根大通：美元任何长期跌势可能还需时间才会再度显现。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n20",
+      "time": "2026-12-22 00:20",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美股网络安全ETF创盘中历史新高。",
+      "summary": "美股网络安全ETF创盘中历史新高。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n21",
+      "time": "2026-12-22 00:16",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "墨西哥比索兑美元升值1%。",
+      "summary": "墨西哥比索兑美元升值1%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n22",
       "time": "2026-12-22 00:13",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +289,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n23",
       "time": "2026-12-22 00:13",
       "region": "domestic",
       "importance": "normal",
@@ -28,33 +302,7 @@
       ]
     },
     {
-      "id": "n3",
-      "time": "2026-12-22 00:11",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "以色列新总理访美寻求恢复沟通",
-      "summary": "以色列新任总理埃森科特将于当地时间12月22日访问美国，与美国总统特朗普举行会晤。从目前披露的议程来看，调整美以关系、恢复两国常态沟通，以及磋商伊朗和加沙问题将是他此行的重点。（CCTV国际时讯）",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n4",
-      "time": "2026-12-22 00:10",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "丰田获得欧盟批准，将共同控制燃料电池合资企业Cellcentric。",
-      "summary": "丰田获得欧盟批准，将共同控制燃料电池合资企业Cellcentric。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n5",
+      "id": "n24",
       "time": "2026-12-22 00:09",
       "region": "domestic",
       "importance": "normal",
@@ -67,33 +315,7 @@
       ]
     },
     {
-      "id": "n6",
-      "time": "2026-12-22 00:09",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "桑坦德银行德国投资银行业务负责人将离职。",
-      "summary": "桑坦德银行德国投资银行业务负责人将离职。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n7",
-      "time": "2026-12-22 00:07",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国劳工部拟出台新规，通过协会团体保险计划降低小企业医疗成本。",
-      "summary": "美国劳工部拟出台新规，通过协会团体保险计划降低小企业医疗成本。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n8",
+      "id": "n25",
       "time": "2026-12-22 00:06",
       "region": "international",
       "importance": "high",
@@ -103,228 +325,6 @@
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n9",
-      "time": "2026-12-22 00:05",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国联邦通信委员会：美国联邦通信委员会宣布与美国电话电报公司就数据泄露违规行为达成同意令。",
-      "summary": "美国联邦通信委员会：美国联邦通信委员会宣布与美国电话电报公司就数据泄露违规行为达成同意令。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n10",
-      "time": "2026-12-22 00:03",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "乌克兰能源公司称，俄罗斯的袭击导致乌克兰苏梅和捷尔诺波尔地区大规模停电。",
-      "summary": "乌克兰能源公司称，俄罗斯的袭击导致乌克兰苏梅和捷尔诺波尔地区大规模停电。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-22 00:01",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "以色列监管机构与Meta就WhatsApp人工智能代理达成协议，Instinct将能够在What...",
-      "summary": "以色列监管机构与Meta就WhatsApp人工智能代理达成协议，Instinct将能够在WhatsApp上运营。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-21 23:58",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国参议员沃伦：据估算，一座常规AI数据中心的年耗电量，相当于十万户家庭的用电总量。AI行业理应...",
-      "summary": "美国参议员沃伦：据估算，一座常规AI数据中心的年耗电量，相当于十万户家庭的用电总量。AI行业理应承担其应缴的合理费用。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-21 23:56",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄对外情报局局长：英法正准备迈向对俄战争",
-      "summary": "据俄罗斯方面21日消息，俄罗斯对外情报局局长纳雷什金说，该机构获得的信息印证了此前网传英法领导人通话记录相关内容。他认为，英法正准备迈向对俄战争。（央视新闻）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-21 23:55",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄罗斯国防部：俄武装力量在海上击中两艘干货船，这两艘船均向敖德萨港运送军用货物，俄方还击中了一艘...",
-      "summary": "俄罗斯国防部：俄武装力量在海上击中两艘干货船，这两艘船均向敖德萨港运送军用货物，俄方还击中了一艘海军拖船。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-21 23:54",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄罗斯称其在黑海击中两艘货船。",
-      "summary": "俄罗斯称其在黑海击中两艘货船。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-21 23:54",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "绿地内部称将全力挽回股价",
-      "summary": "从知情人士处了解到，绿地目前经营正常，内部肯定坚决不躺平，会全力挽回。（一财）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-21 23:52",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "bearish",
-      "title": "智利总统呼吁对英美资源集团铜矿泄漏事件实施“示范性制裁”。",
-      "summary": "智利总统呼吁对英美资源集团铜矿泄漏事件实施“示范性制裁”。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-21 23:52",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "伊朗革命卫队：一场“混合式、多层面”的行动将很快打破美国的封锁。",
-      "summary": "伊朗革命卫队：一场“混合式、多层面”的行动将很快打破美国的封锁。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-21 23:51",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Anthropic被指借安全之名削弱竞争",
-      "summary": "Anthropic限制外部研究人员使用其最先进人工智能模型的举措招致猛烈批评，被指以安全顾虑为借口削弱竞争。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-21 23:49",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "黎法官就贝鲁特港口爆炸案对前总理等人签发逮捕令",
-      "summary": "据黎巴嫩媒体21日报道，贝鲁特港口爆炸案司法调查法官塔里克·比塔尔当天对黎巴嫩前总理哈桑·迪亚卜以及包括黎巴嫩军队前总司令让·卡瓦吉在内的10名前军方和安全部门官员发出逮捕令。(新华社)",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-21 23:40",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国战略石油储备中的原油库存上周降至2.594亿桶，为有记录以来的最低水平。",
-      "summary": "美国战略石油储备中的原油库存上周降至2.594亿桶，为有记录以来的最低水平。",
-      "source": "新浪财经",
-      "sectors": [
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-21 23:38",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "英欧达成脱欧后电动汽车协议，再度推迟关税实施",
-      "summary": "英国与欧盟达成协议，第二次推迟脱欧相关电动汽车关税，为承压的地区车企纾困。英国政府周一表示，延期安排将让英欧之间符合要求的电动汽车与电池贸易享受零关税，至少持续至2028年底。原本这批关税定于明年1月生效。根据脱欧贸易协议中原先约定的原产地规则，电动汽车零部件中至少要有45%来自欧盟或英国，否则将被征收10%关税。",
-      "source": "新浪财经",
-      "sectors": [
-        "机器人",
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-21 23:35",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "Stripe旗下Bridge National Trust Bank获得美国货币监理署最终批准。",
-      "summary": "Stripe旗下Bridge National Trust Bank获得美国货币监理署最终批准。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-21 23:32",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Anthropic止步六连涨 或将创下上市以来最大单日跌幅",
-      "summary": "Anthropic股价周一大幅下挫，这家人工智能实验室在纳入纳斯达克100指数的首个交易日回落，此前该股已经连续六个交易日上涨。股价盘中最大跌幅达11%，至138.35美元，为11月24日以来最大盘中跌幅。如果跌幅维持至收盘，这将是该公司11月IPO之后表现最差的一个交易日。自上市交易以来，Anthropic股价仍累计上涨67%；此前六日累计涨幅超30%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-21 23:30",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国提议为居家父母提供育儿补贴",
-      "summary": "美国卫生与公众服务部拟出台一项规定，将育儿补贴范围扩大至居家父母。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
       ]
     }
   ]

@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-22 00:47:13",
+  "updated_at": "2026-12-22 02:59:09",
   "items": [
     {
       "id": "n1",
-      "time": "2026-12-22 00:42",
+      "time": "2026-12-22 02:56",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "摩根大通将向日本银行开放其区块链支付系统。",
-      "summary": "摩根大通将向日本银行开放其区块链支付系统。",
+      "title": "美国交通部：基础设施资金拨款申请现已开放。",
+      "summary": "美国交通部：基础设施资金拨款申请现已开放。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
@@ -16,273 +16,273 @@
     },
     {
       "id": "n2",
-      "time": "2026-12-22 00:39",
-      "region": "domestic",
+      "time": "2026-12-22 02:53",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "载有伊朗人的汽车在伊拉克疑遭袭",
-      "summary": "据伊拉克南部济加尔省议会安全委员会主席12月21日称，巴格达省通往南部巴士拉省高速公路上一辆汽车当天起火，造成至少2人死亡、1人受伤。车上载有1名伊拉克民兵组织领导人及2名伊朗人。起火原因尚不明确，暂未确认是否由空袭引发。（CCTV国际时讯）",
+      "title": "以色列总理艾森科特将请求特朗普继续向以色列提供军事援助。",
+      "summary": "以色列总理艾森科特将请求特朗普继续向以色列提供军事援助。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n3",
-      "time": "2026-12-22 00:34",
-      "region": "domestic",
+      "time": "2026-12-22 02:50",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "土耳其埃尔多安：如果欧洲“坚持错误”，土耳其将毫不犹豫地保护产业。",
-      "summary": "土耳其埃尔多安：如果欧洲“坚持错误”，土耳其将毫不犹豫地保护产业。",
+      "title": "美国中央司令部拒绝置评伊拉克南部疑似无人机袭击事件。",
+      "summary": "美国中央司令部拒绝置评伊拉克南部疑似无人机袭击事件。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n4",
-      "time": "2026-12-22 00:34",
-      "region": "domestic",
+      "time": "2026-12-22 02:49",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "地中海邮轮（MSC）与德国迈尔造船厂签署100亿欧元邮轮建造协议。",
-      "summary": "地中海邮轮（MSC）与德国迈尔造船厂签署100亿欧元邮轮建造协议。",
+      "title": "希腊总理：我们是欧盟与印度之间的桥梁，我很高兴看到印度对投资希腊的兴趣日益浓厚。",
+      "summary": "希腊总理：我们是欧盟与印度之间的桥梁，我很高兴看到印度对投资希腊的兴趣日益浓厚。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n5",
-      "time": "2026-12-22 00:33",
-      "region": "domestic",
+      "time": "2026-12-22 02:45",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "土耳其埃尔多安：将土耳其排除在“欧洲制造”规则之外将给欧洲带来更多问题，土耳其将不得不进行报复。",
-      "summary": "土耳其埃尔多安：将土耳其排除在“欧洲制造”规则之外将给欧洲带来更多问题，土耳其将不得不进行报复。",
+      "title": "SpaceX网站显示，截至12月17日，SpaceX已向美国儿童名下的920万个特朗普账户各分配...",
+      "summary": "SpaceX网站显示，截至12月17日，SpaceX已向美国儿童名下的920万个特朗普账户各分配一股A类股票。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n6",
-      "time": "2026-12-22 00:33",
+      "time": "2026-12-22 02:43",
       "region": "international",
-      "importance": "high",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "花旗策略师六个月来首次上调科技股评级 暂时对周期股持观望态度",
-      "summary": "花旗集团策略师Scott Chronert表示，他六个月来首次将科技股评级上调至超配，因半导体股估值受到压缩。Chronert在报告中写道：“AI主题在第四季度面临诸多不确定性。”他补充道：“虽然我们不指望风险会在某一时刻完全解除，但确实预计围绕这一主题的部分不确定性将在明年第一季度有所缓解。”鉴于美联储“仍处于鹰派模式”，他通过配置医疗保健股保留一定的防御",
+      "title": "伊朗陆军表示，已使用一体化防空网络在霍尔木兹海峡以东击落一架美国MQ-1无人机。",
+      "summary": "伊朗陆军表示，已使用一体化防空网络在霍尔木兹海峡以东击落一架美国MQ-1无人机。",
       "source": "新浪财经",
       "sectors": [
-        "半导体/AI芯片",
-        "宏观/汇率"
+        "海外宏观"
       ]
     },
     {
       "id": "n7",
-      "time": "2026-12-22 00:32",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-22 02:39",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "国际货币基金组织：国际货币基金组织工作人员结束对利比亚的访问。",
-      "summary": "国际货币基金组织：国际货币基金组织工作人员结束对利比亚的访问。",
+      "title": "黄仁勋年终内部信：对员工表示“我辜负了大家”",
+      "summary": "英伟达首席执行官黄仁勋周一在致员工的信中写道：“过去几周对你们而言无比艰难，也让我深感惭愧。”黄仁勋在年终内部信中阐明工作重点：公司在强化合规管控的同时，务必守住这家芯片厂商在人工智能领域的领先优势。英伟达将强化管控，加大技术保护力度。这家硅谷企业已经任命首席合规官，并且近期在董事会下设合规委员会。黄仁勋承诺会“成为一名更好的领导者”，同时鼓励团队为过去一年",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n8",
-      "time": "2026-12-22 00:32",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-22 02:36",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国财政部拍卖三个月期国债，得标利率4.345%，投标倍数2.82。拍卖六个月期国债，得标利率4...",
-      "summary": "美国财政部拍卖三个月期国债，得标利率4.345%，投标倍数2.82。拍卖六个月期国债，得标利率4.5%，投标倍数2.69。",
+      "title": "黄仁勋表示，已吸取“惨痛教训”，并承诺将赢得信任。",
+      "summary": "黄仁勋表示，已吸取“惨痛教训”，并承诺将赢得信任。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n9",
-      "time": "2026-12-22 00:32",
-      "region": "international",
+      "time": "2026-12-22 02:36",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "墨西哥总统辛鲍姆在美国施压之际警告不要在古巴采取军事行动。",
-      "summary": "墨西哥总统辛鲍姆在美国施压之际警告不要在古巴采取军事行动。",
+      "title": "黄仁勋表示，将“全力以赴”重返首席执行官职位。",
+      "summary": "黄仁勋表示，将“全力以赴”重返首席执行官职位。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n10",
-      "time": "2026-12-22 00:31",
-      "region": "international",
+      "time": "2026-12-22 02:35",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "欧洲主要股指收盘普涨",
-      "summary": "欧洲斯托克600指数上涨0.52%，欧洲斯托克指数上涨0.68%，欧元区蓝筹股上涨0.66%。法国CAC 40指数上涨0.85%，西班牙IBEX指数上涨0.69%，英国富时100指数上涨0.53%，德国DAX指数上涨1.26%。",
+      "title": "黄仁勋对员工表示：“我让你们失望了”。",
+      "summary": "黄仁勋对员工表示：“我让你们失望了”。",
       "source": "新浪财经",
       "sectors": [
-        "海外宏观"
+        "A股综合"
       ]
     },
     {
       "id": "n11",
-      "time": "2026-12-22 00:28",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-22 02:34",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "马斯克：如果在为子女领取SpaceX股票时遇到任何问题，请告知我，我会立刻处理。",
-      "summary": "马斯克：如果在为子女领取SpaceX股票时遇到任何问题，请告知我，我会立刻处理。",
+      "title": "黄仁勋对员工表示，英伟达需加大力度保护技术。",
+      "summary": "黄仁勋对员工表示，英伟达需加大力度保护技术。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n12",
-      "time": "2026-12-22 00:27",
-      "region": "international",
+      "time": "2026-12-22 02:33",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "埃及签署四项谅解备忘录，涉及挪威Scatec公司开发海水淡化项目，预计投资额达20亿美元。",
-      "summary": "埃及签署四项谅解备忘录，涉及挪威Scatec公司开发海水淡化项目，预计投资额达20亿美元。",
+      "title": "纽约证券交易所将依据规则撤销LNOK全部错误成交交易。",
+      "summary": "纽约证券交易所将依据规则撤销LNOK全部错误成交交易。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     },
     {
       "id": "n13",
-      "time": "2026-12-22 00:25",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-22 02:33",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "以色列总理艾森科特：在伊朗问题上，必须采取许多步骤。",
-      "summary": "以色列总理艾森科特：在伊朗问题上，必须采取许多步骤。",
+      "title": "英伟达CEO黄仁勋周一向员工发送了年终信。",
+      "summary": "英伟达CEO黄仁勋周一向员工发送了年终信。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n14",
-      "time": "2026-12-22 00:25",
-      "region": "domestic",
+      "time": "2026-12-22 02:31",
+      "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "以色列总理艾森科特：伊朗的潜在能力依然存在。",
-      "summary": "以色列总理艾森科特：伊朗的潜在能力依然存在。",
+      "title": "纽约证券交易所：拟撤销美国东部时间12月20日21:00至今日8:00之间的交易。",
+      "summary": "纽约证券交易所：拟撤销美国东部时间12月20日21:00至今日8:00之间的交易。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "海外宏观"
       ]
     },
     {
       "id": "n15",
-      "time": "2026-12-22 00:23",
-      "region": "domestic",
-      "importance": "normal",
+      "time": "2026-12-22 02:30",
+      "region": "international",
+      "importance": "high",
       "sentiment": "neutral",
-      "title": "以色列总理艾森科特：将尽一切努力阻止伊朗获得核武器。",
-      "summary": "以色列总理艾森科特：将尽一切努力阻止伊朗获得核武器。",
+      "title": "Hugging Face首席执行官表示，美国司法部对英伟达与Hugging Face交易的审查是...",
+      "summary": "Hugging Face首席执行官表示，美国司法部对英伟达与Hugging Face交易的审查是“错误的”。",
       "source": "新浪财经",
       "sectors": [
-        "A股综合"
+        "半导体/AI芯片"
       ]
     },
     {
       "id": "n16",
-      "time": "2026-12-22 00:21",
-      "region": "domestic",
-      "importance": "high",
+      "time": "2026-12-22 02:30",
+      "region": "international",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "西班牙财政部计划2027年净发债600亿欧元。",
-      "summary": "西班牙财政部计划2027年净发债600亿欧元。",
+      "title": "上期所原油期货夜盘收跌1.15%，报577.90元人民币/桶。沪金夜盘收跌0.82%，沪银收跌1...",
+      "summary": "上期所原油期货夜盘收跌1.15%，报577.90元人民币/桶。沪金夜盘收跌0.82%，沪银收跌1.93%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-22 02:29",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Hugging Face首席执行官表示，愿意与参议员沃伦会面讨论交易。",
+      "summary": "Hugging Face首席执行官表示，愿意与参议员沃伦会面讨论交易。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
       ]
     },
     {
-      "id": "n17",
-      "time": "2026-12-22 00:21",
+      "id": "n18",
+      "time": "2026-12-22 02:15",
       "region": "international",
       "importance": "high",
-      "sentiment": "neutral",
-      "title": "委内瑞拉政府宣布该国重返欧盟普惠制（GSP），这意味着自1月1日起，可可等委内瑞拉产品将享受更低...",
-      "summary": "委内瑞拉政府宣布该国重返欧盟普惠制（GSP），这意味着自1月1日起，可可等委内瑞拉产品将享受更低关税。",
+      "sentiment": "bullish",
+      "title": "9家交易对手在美联储逆回购操作中获得2.96亿美元。",
+      "summary": "9家交易对手在美联储逆回购操作中获得2.96亿美元。",
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-22 00:21",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "以色列总理艾森科特表示，与美国总统特朗普的会晤中，伊朗将是主要议题。",
-      "summary": "以色列总理艾森科特表示，与美国总统特朗普的会晤中，伊朗将是主要议题。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
       ]
     },
     {
       "id": "n19",
-      "time": "2026-12-22 00:20",
+      "time": "2026-12-22 02:15",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "摩根大通：美元任何长期跌势可能还需时间才会再度显现。",
-      "summary": "摩根大通：美元任何长期跌势可能还需时间才会再度显现。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-22 00:20",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美股网络安全ETF创盘中历史新高。",
-      "summary": "美股网络安全ETF创盘中历史新高。",
+      "title": "美国民主党人准备提前推动恢复奥巴马医改医保补贴。",
+      "summary": "美国民主党人准备提前推动恢复奥巴马医改医保补贴。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
       ]
     },
     {
-      "id": "n21",
-      "time": "2026-12-22 00:16",
-      "region": "international",
+      "id": "n20",
+      "time": "2026-12-22 02:12",
+      "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "墨西哥比索兑美元升值1%。",
-      "summary": "墨西哥比索兑美元升值1%。",
+      "title": "Anthropic：发布新版Claude“宪章”，Claude应向人类报告违法行为，希望Clau...",
+      "summary": "Anthropic：发布新版Claude“宪章”，Claude应向人类报告违法行为，希望Claude能够提供帮助且保持诚实，希望Claude以谦逊态度对待权力和自主性。",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n21",
+      "time": "2026-12-22 02:06",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "土耳其总统埃尔多安：安卡拉同时寻求扩大与印度尼西亚的国防工业合作。",
+      "summary": "土耳其总统埃尔多安：安卡拉同时寻求扩大与印度尼西亚的国防工业合作。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
       ]
     },
     {
       "id": "n22",
-      "time": "2026-12-22 00:13",
+      "time": "2026-12-22 02:00",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "伊朗石油部长任命法罗赫·阿里哈尼为伊朗国家石油公司代理负责人。",
-      "summary": "伊朗石油部长任命法罗赫·阿里哈尼为伊朗国家石油公司代理负责人。",
+      "title": "荷兰沿海海平面上升速度加快 超过预期",
+      "summary": "当地时间21日，荷兰三角洲研究院（Deltares）最新发布的海平面监测报告显示，自1993年以来，荷兰沿海海平面平均每年上升3.2毫米，高于2022年报告估算的2.9毫米，海平面上升速度进一步加快。（央视新闻）",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -290,12 +290,12 @@
     },
     {
       "id": "n23",
-      "time": "2026-12-22 00:13",
+      "time": "2026-12-22 01:57",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "英国已邀请俄罗斯参加二十国集团相关活动。",
-      "summary": "英国已邀请俄罗斯参加二十国集团相关活动。",
+      "title": "伊拉克一汽车遭袭致4死1伤 死者包括民兵组织领导人及伊朗公民",
+      "summary": "当地时间21日，从伊拉克武装部队总司令办公室公共关系与政府传播局局长萨阿德·马安处了解到，巴格达-巴士拉高速公路在济加尔省巴萨地区路段一辆越野车起火，车内发现4具遗体，该车司机受伤并已被送往当地医院。起火发生时，该车正从伊拉克中部卡尔巴拉省驶往南部巴士拉省。另据济加尔省议会发言人声明，该车系遭袭后起火，死者中有1名“人民动员组织”高级领导人及2名伊朗籍公民。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -303,12 +303,12 @@
     },
     {
       "id": "n24",
-      "time": "2026-12-22 00:09",
+      "time": "2026-12-22 01:54",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
-      "title": "惠誉评级表示，比利时提前大选将推迟财政整顿。",
-      "summary": "惠誉评级表示，比利时提前大选将推迟财政整顿。",
+      "title": "内塔尼亚胡表示，他已于12月9日下令做好打击伊朗的准备。",
+      "summary": "内塔尼亚胡表示，他已于12月9日下令做好打击伊朗的准备。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"
@@ -316,15 +316,15 @@
     },
     {
       "id": "n25",
-      "time": "2026-12-22 00:06",
-      "region": "international",
-      "importance": "high",
+      "time": "2026-12-22 01:52",
+      "region": "domestic",
+      "importance": "normal",
       "sentiment": "neutral",
-      "title": "美国联邦通信委员会：AT&T已同意至少投资7500万美元用于新的网络安全和数据安全增强措施，并向...",
-      "summary": "美国联邦通信委员会：AT&T已同意至少投资7500万美元用于新的网络安全和数据安全增强措施，并向美国财政部自愿捐款1500万美元。",
+      "title": "英政府人士匿名批评国王 伯纳姆表示将彻查",
+      "summary": "据英国媒体21日报道，英国首相伯纳姆表示，正在调查政府内部针对英国国王查尔斯三世的匿名批评，并将对相关责任人采取行动。伯纳姆17日就名为“英国希望”的十年发展计划发表讲话时说，本届政府将推动立法，以一个由各地区民选代表组成的参议院取代现有的主要由终身及世袭贵族组成的议会上院，根据下一次英国大选的投票结果产生参议院成员。同日，英国白金汉宫发言人对媒体表示，正在",
       "source": "新浪财经",
       "sectors": [
-        "宏观/汇率"
+        "A股综合"
       ]
     }
   ]

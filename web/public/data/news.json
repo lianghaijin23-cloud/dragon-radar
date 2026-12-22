@@ -1,8 +1,177 @@
 {
-  "updated_at": "2026-12-22 22:38:21",
+  "updated_at": "2026-12-22 22:53:35",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-22 22:52",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Datasea将其美国人工智能业务战略从微短剧拓展至与一家美国公司合作探索人工智能驱动的游戏和直...",
+      "summary": "Datasea将其美国人工智能业务战略从微短剧拓展至与一家美国公司合作探索人工智能驱动的游戏和直播电商。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-22 22:51",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "四川省省长施小琳到省民营经济发展促进中心调研，与民营企业代表座谈交流",
+      "summary": "据“四川发布”消息，12月22日，四川省委副书记、省长施小琳在省民营经济发展促进中心调研并与民营企业家座谈交流，落实中央经济工作会议和省委部署，听取企业意见建议，共商高质量发展思路。施小琳来到省民营经济发展促进中心，了解政企沟通、诉求办理、场景打造等为企服务情况。在随后的座谈交流中，盛屯集团、立昂技术、德康农牧、书亦餐饮、银犁冷链、道臣物流、川渝妹姊家政、域",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-22 22:50",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "秘鲁经济部长将推动金融和税收便利措施，以确保受厄尔尼诺现象影响的秘鲁企业获得流动性。",
+      "summary": "秘鲁经济部长将推动金融和税收便利措施，以确保受厄尔尼诺现象影响的秘鲁企业获得流动性。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-22 22:50",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "哥伦比亚10月份贸易逆差为26.15亿美元；此前预计为-25亿美元。",
+      "summary": "哥伦比亚10月份贸易逆差为26.15亿美元；此前预计为-25亿美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-22 22:50",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "哥伦比亚10月份进口额为82.78亿美元；预计为81.5亿美元。",
+      "summary": "哥伦比亚10月份进口额为82.78亿美元；预计为81.5亿美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-22 22:49",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "山鹰国际：股价连续13个交易日低于1元 或终止上市",
+      "summary": "山鹰国际公告称，公司股票2026年12月22日收盘价为0.71元/股，已连续13个交易日低于1元，若连续20个交易日收盘价均低于1元，公司股票可能被上交所终止上市交易，触及该情形后上交所将在15个交易日内作出决定，且交易类强制退市公司股票不进入退市整理期交易。此外，收购人程俊正实施部分要约收购，要约价格1.18元/股，收购期限至2027年2月1日；公司3-6",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-22 22:49",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Anthropic股价下跌5.5%。",
+      "summary": "Anthropic股价下跌5.5%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-22 22:47",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "我国将加快推进新一代通信网建设",
+      "summary": "工业和信息化部有关负责人22日在2027中国信通院深度观察报告会上说，将加快推进新一代通信网建设，提升基础网络高速连接、综合集成和广泛覆盖能力，加快卫星互联网建设，优化通信海缆布局等，夯实智能经济发展根基。(新华社)",
+      "source": "新浪财经",
+      "sectors": [
+        "商业航天"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-22 22:46",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国联邦航空管理局将于下月召开会议，减少圣地亚哥的航班数量，以解决拥堵问题",
+      "summary": "美国联邦航空管理局将于下月召开会议，减少圣地亚哥的航班数量，以解决拥堵问题",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-22 22:45",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "史蒂文·安东尼·马尼斯在12月8日向美国证券交易委员会提交的文件中披露，其持有CEL-SCI公司...",
+      "summary": "史蒂文·安东尼·马尼斯在12月8日向美国证券交易委员会提交的文件中披露，其持有CEL-SCI公司10.4%的被动股份。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-22 22:44",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国联邦贸易委员会因涉嫌在儿童安全问题上误导公众起诉Roblox及其首席执行官后，Roblox股...",
+      "summary": "美国联邦贸易委员会因涉嫌在儿童安全问题上误导公众起诉Roblox及其首席执行官后，Roblox股价下跌1.8%。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-22 22:39",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Xbox在社交平台发帖称，其服务正在逐步恢复。",
+      "summary": "Xbox在社交平台发帖称，其服务正在逐步恢复。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-22 22:39",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "秘鲁经济部长表示，厄尔尼诺现象将在2027年对国内生产总值造成1.5%的影响。",
+      "summary": "秘鲁经济部长表示，厄尔尼诺现象将在2027年对国内生产总值造成1.5%的影响。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n14",
       "time": "2026-12-22 22:37",
       "region": "domestic",
       "importance": "high",
@@ -15,7 +184,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n15",
       "time": "2026-12-22 22:36",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +197,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n16",
       "time": "2026-12-22 22:35",
       "region": "domestic",
       "importance": "normal",
@@ -41,7 +210,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n17",
       "time": "2026-12-22 22:34",
       "region": "international",
       "importance": "normal",
@@ -54,7 +223,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n18",
       "time": "2026-12-22 22:33",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +236,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n19",
       "time": "2026-12-22 22:33",
       "region": "domestic",
       "importance": "normal",
@@ -80,7 +249,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n20",
       "time": "2026-12-22 22:32",
       "region": "domestic",
       "importance": "normal",
@@ -93,20 +262,7 @@
       ]
     },
     {
-      "id": "n8",
-      "time": "2026-12-22 22:32",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "SABLE OFFSHORE恢复交易，股价一度上涨52%。",
-      "summary": "SABLE OFFSHORE恢复交易，股价一度上涨52%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n9",
+      "id": "n21",
       "time": "2026-12-22 22:32",
       "region": "international",
       "importance": "high",
@@ -119,7 +275,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n22",
       "time": "2026-12-22 22:31",
       "region": "international",
       "importance": "high",
@@ -132,7 +288,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n23",
       "time": "2026-12-22 22:31",
       "region": "international",
       "importance": "normal",
@@ -145,7 +301,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n24",
       "time": "2026-12-22 22:31",
       "region": "international",
       "importance": "normal",
@@ -158,33 +314,7 @@
       ]
     },
     {
-      "id": "n13",
-      "time": "2026-12-22 22:31",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Manhattan Five Partners与Plansee Group成立合资企业，将向美国...",
-      "summary": "Manhattan Five Partners与Plansee Group成立合资企业，将向美国战略储备供应逾2万吨氧化钨。",
-      "source": "新浪财经",
-      "sectors": [
-        "稀土永磁"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-22 22:30",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "多伦多股票指数 .GSPTSE 开盘下跌 73.25 点，或 0.21%，至 34,883.31...",
-      "summary": "多伦多股票指数 .GSPTSE 开盘下跌 73.25 点，或 0.21%，至 34,883.31 点。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
+      "id": "n25",
       "time": "2026-12-22 22:30",
       "region": "international",
       "importance": "high",
@@ -194,137 +324,6 @@
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-22 22:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美股开盘：三大股指涨跌不一",
-      "summary": "道指涨0.10%，标普500指数跌0.52%，纳指跌1.12%。Coherent Corp跌10.79%，Astera Labs Inc跌8.31%，Lumentum Holdings Inc.跌7.58%，沛齐涨6.12%，吉利德涨3.71%。“七姐妹”方面：苹果涨0.84%，Meta Platforms涨0.82%，亚马逊涨0.58%，微软涨0.11%，",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-22 22:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "费城半导体指数日内跌5%",
-      "summary": "费城半导体指数日内跌5.01%，现报9617.90点。英伟达跌4.89%，博通跌3.67%，美光跌5.45%，英特尔跌4.51%，AMD跌5.88%，高通跌3.08%，台积电跌4.31%，阿斯麦跌4.73%。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-22 22:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "费城半导体指数日内跌4%",
-      "summary": "费城半导体指数日内跌4.96%，现报9623.36点。英伟达跌4.92%，博通跌3.71%，美光跌5.32%，英特尔跌4.53%，AMD跌5.76%，高通跌3.00%，台积电跌4.19%，阿斯麦跌4.62%。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-22 22:28",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "也门胡塞武装称袭击了沙特吉赞的一处军事基地，沙特方面未予证实。",
-      "summary": "也门胡塞武装称袭击了沙特吉赞的一处军事基地，沙特方面未予证实。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-22 22:28",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "微软Xbox服务突发大规模故障，数千名用户无法登录或访问游戏",
-      "summary": "据微软(MSFT.O)官方服务状态页面显示，微软旗下Xbox服务周二发生“大规模故障”。与此同时，故障监测网站Downdetector收到数千名用户报告，反映无法登录XboxLive或正常访问游戏。微软通过社交媒体回应称，公司已注意到部分玩家在登录XboxLive时可能遇到问题。微软表示：“我们的团队正在调查这一问题，并努力尽快恢复服务正常运行。”Xbox官",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-22 22:25",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "PCB价格大涨",
-      "summary": "今年以来，AI算力需求快速增长，叠加上游电子布、覆铜板等原材料供应紧张，带动了PCB价格快速上涨。相关企业负责人告诉记者，用于家电产品的PCB价格最高时翻倍。“原来双层板PCB价格在每平方米650元左右，从6月份开始，涨到1100元。11月份下旬有所下降，但现在涨幅还有60%。”业内人士表示，订单向高端产能集中，正在重塑PCB产业链的利润分配。近两个季度，上",
-      "source": "新浪财经",
-      "sectors": [
-        "华为算力",
-        "消费/家电"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-22 22:25",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "bearish",
-      "title": "美国股指期货走低 芯片股再遭抛售",
-      "summary": "美国股指期货下跌，全球半导体股抛售，打断了圣诞节前的涨势。纽约时间8:29，纳斯达克100指数期货下跌1.5%，标普500指数期货下跌0.6%，道指期货基本持平。英伟达盘前下跌5.5%，追踪芯片板块的交易所交易基金也出现类似跌幅。在亚洲，一个以半导体股为主的指数下跌3.2%。阿斯麦控股在欧洲下跌逾3%。交易员转向防御性股票和对经济敏感的股票。亚洲公用事业股和",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-22 22:22",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "西班牙延长对银行的暴利税至2027年。",
-      "summary": "西班牙延长对银行的暴利税至2027年。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-22 22:22",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "国际货币基金组织与乍得达成工作人员级别协议。",
-      "summary": "国际货币基金组织与乍得达成工作人员级别协议。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-22 22:21",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "12月22日增减持汇总",
-      "summary": "12月22日盘后，据不完全统计，包括ST交昂、东软载波、长虹华意在内的3家A股上市公司披露拟增持情况，当日暂无A股上市公司披露拟减持情况。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
       ]
     }
   ]

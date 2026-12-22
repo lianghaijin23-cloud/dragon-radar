@@ -101,193 +101,61 @@
   ],
   "hot_sectors": [
     {
-      "code": "BK1341",
-      "name": "房产租赁经纪",
-      "board_kind": "industry",
-      "pct_chg": 6.19,
-      "lead_name": "我爱我家",
-      "lead_code": "000560",
-      "tag": "领涨·我爱我家"
+      "name": "酿酒行业",
+      "pct_chg": 1.83,
+      "tag": "领涨·皇台酒业"
     },
     {
-      "code": "BK1583",
-      "name": "零食",
-      "board_kind": "industry",
-      "pct_chg": 4.19,
-      "lead_name": "良品铺子",
-      "lead_code": "603719",
-      "tag": "领涨·良品铺子"
+      "name": "农药化肥",
+      "pct_chg": 0.6,
+      "tag": "领涨·红太阳"
     },
     {
-      "code": "BK1626",
-      "name": "稀土",
-      "board_kind": "industry",
-      "pct_chg": 2.77,
-      "lead_name": "北方稀土",
-      "lead_code": "600111",
-      "tag": "领涨·北方稀土"
+      "name": "船舶制造",
+      "pct_chg": 0.55,
+      "tag": "领涨·ST亚光"
     },
     {
-      "code": "BK1281",
-      "name": "休闲食品",
-      "board_kind": "industry",
-      "pct_chg": 2.55,
-      "lead_name": "良品铺子",
-      "lead_code": "603719",
-      "tag": "领涨·良品铺子"
+      "name": "金融行业",
+      "pct_chg": 0.48,
+      "tag": "领涨·中信银行"
     },
     {
-      "code": "BK1623",
-      "name": "钼",
-      "board_kind": "industry",
-      "pct_chg": 2.22,
-      "lead_name": "金钼股份",
-      "lead_code": "601958",
-      "tag": "领涨·金钼股份"
+      "name": "食品行业",
+      "pct_chg": 0.43,
+      "tag": "领涨·凯撒旅业"
     }
   ],
   "cold_sectors": [
     {
-      "code": "BK1592",
-      "name": "通信线缆及配套",
-      "board_kind": "industry",
-      "pct_chg": -6.2,
-      "lead_name": "文峰光电",
-      "lead_code": "920296",
+      "name": "次新股",
+      "pct_chg": -5.42,
       "tag": "领跌"
     },
     {
-      "code": "BK1591",
-      "name": "通信网络设备及器件",
-      "board_kind": "industry",
-      "pct_chg": -5.73,
-      "lead_name": "辉煌科技",
-      "lead_code": "002296",
+      "name": "电子器件",
+      "pct_chg": -3.64,
       "tag": "领跌"
     },
     {
-      "code": "BK1340",
-      "name": "印制电路板",
-      "board_kind": "industry",
-      "pct_chg": -5.73,
-      "lead_name": "嘉立创",
-      "lead_code": "001232",
+      "name": "摩托车",
+      "pct_chg": -3.53,
       "tag": "领跌"
     },
     {
-      "code": "BK1326",
-      "name": "半导体设备",
-      "board_kind": "industry",
-      "pct_chg": -5.55,
-      "lead_name": "矽电股份",
-      "lead_code": "301629",
+      "name": "电子信息",
+      "pct_chg": -3.4,
       "tag": "领跌"
     },
     {
-      "code": "BK0459",
-      "name": "元件",
-      "board_kind": "industry",
-      "pct_chg": -5.12,
-      "lead_name": "嘉立创",
-      "lead_code": "001232",
+      "name": "玻璃行业",
+      "pct_chg": -2.99,
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [
-      {
-        "code": "BK1675",
-        "name": "历史新高",
-        "board_kind": "concept",
-        "pct_chg": 1.42,
-        "lead_name": "陕西煤业",
-        "lead_code": "601225",
-        "tag": "领涨·陕西煤业"
-      },
-      {
-        "code": "BK1099",
-        "name": "轮毂电机",
-        "board_kind": "concept",
-        "pct_chg": 1.19,
-        "lead_name": "圣龙股份",
-        "lead_code": "603178",
-        "tag": "领涨·圣龙股份"
-      },
-      {
-        "code": "BK1145",
-        "name": "机器人执行器",
-        "board_kind": "concept",
-        "pct_chg": 1.18,
-        "lead_name": "英洛华",
-        "lead_code": "000795",
-        "tag": "领涨·英洛华"
-      },
-      {
-        "code": "BK0927",
-        "name": "免税概念",
-        "board_kind": "concept",
-        "pct_chg": 1.14,
-        "lead_name": "凯撒旅业",
-        "lead_code": "000796",
-        "tag": "领涨·凯撒旅业"
-      },
-      {
-        "code": "BK1026",
-        "name": "调味品概念",
-        "board_kind": "concept",
-        "pct_chg": 1.01,
-        "lead_name": "安记食品",
-        "lead_code": "603696",
-        "tag": "领涨·安记食品"
-      }
-    ],
-    "cold": [
-      {
-        "code": "BK1691",
-        "name": "近期复牌",
-        "board_kind": "concept",
-        "pct_chg": -5.44,
-        "lead_name": "华锐精密",
-        "lead_code": "688059",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1128",
-        "name": "CPO概念",
-        "board_kind": "concept",
-        "pct_chg": -5.42,
-        "lead_name": "振华科技",
-        "lead_code": "000733",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1136",
-        "name": "光通信模块",
-        "board_kind": "concept",
-        "pct_chg": -5.01,
-        "lead_name": "博众精工",
-        "lead_code": "688097",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1088",
-        "name": "F5G概念",
-        "board_kind": "concept",
-        "pct_chg": -4.84,
-        "lead_name": "上港集团",
-        "lead_code": "600018",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1660",
-        "name": "光纤概念",
-        "board_kind": "concept",
-        "pct_chg": -4.48,
-        "lead_name": "东方电热",
-        "lead_code": "300217",
-        "tag": "领跌"
-      }
-    ]
+    "hot": [],
+    "cold": []
   },
   "promotion_tiers": {
     "1to2": {

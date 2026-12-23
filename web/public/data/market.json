@@ -240,53 +240,7 @@
         "tag": "领涨·广汇能源"
       }
     ],
-    "cold": [
-      {
-        "code": "BK1771",
-        "name": "历史新低",
-        "board_kind": "concept",
-        "pct_chg": -10.49,
-        "lead_name": "邦泽创科",
-        "lead_code": "920113",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1128",
-        "name": "CPO概念",
-        "board_kind": "concept",
-        "pct_chg": -4.54,
-        "lead_name": "安孚科技",
-        "lead_code": "603031",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1136",
-        "name": "光通信模块",
-        "board_kind": "concept",
-        "pct_chg": -4.51,
-        "lead_name": "至纯科技",
-        "lead_code": "603690",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK0901",
-        "name": "3D摄像头",
-        "board_kind": "concept",
-        "pct_chg": -4.36,
-        "lead_name": "豪威集团",
-        "lead_code": "603501",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1691",
-        "name": "近期复牌",
-        "board_kind": "concept",
-        "pct_chg": -4.29,
-        "lead_name": "英 力 特",
-        "lead_code": "000635",
-        "tag": "领跌"
-      }
-    ]
+    "cold": []
   },
   "promotion_tiers": {
     "1to2": {

@@ -1,8 +1,258 @@
 {
-  "updated_at": "2026-12-23 22:21:14",
+  "updated_at": "2026-12-23 22:45:18",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-23 22:44",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "COMEX铝期货跌超3%",
+      "summary": "COMEX铝期货跌超3%，现报2655.25美元/公吨。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-23 22:41",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "沙特主导联军称拦截一架胡塞武装发射的无人机",
+      "summary": "当地时间23日中午，沙特阿拉伯主导的多国联军发言人图尔基·马利基表示，沙特防空部队拦截并摧毁了胡塞武装向利雅得地区发射的一架无人机。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-23 22:41",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "美国拟向刚果（金）铜钴矿商Chemaf提供最高2.5亿美元贷款",
+      "summary": "美国国际开发金融公司（DFC）公布的文件显示，该机构正考虑向刚果（金）铜钴矿商Chemaf提供最高约2.5亿美元的贷款，以支持其矿山恢复生产。其中约2亿美元将用于现有贷款的再融资，其余资金将用于推进Etoile矿山的开发。今年3月，美国Virtus Minerals与印度Lloyds Metals联合收购Chemaf，以3000万美元取得其股权，并承担约8亿",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-23 22:37",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "板块层面，美股半导体ETF跌超1.3%，在美股盘初领跌行业ETF，科技行业ETF、全球科技股指数...",
+      "summary": "板块层面，美股半导体ETF跌超1.3%，在美股盘初领跌行业ETF，科技行业ETF、全球科技股指数ETF、能源业ETF跌约0.5%，医疗业ETF、生物科技指数ETF、全球航空业ETF涨约0.8%。在标普500指数，科技板块跌超0.4%，能源板块跌超0.3%，可选消费板块跌超0.2%，保健板块涨约0.8%。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片",
+        "消费/家电"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-23 22:35",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bearish",
+      "title": "Hub Group股价开盘暴跌21%，创2016年以来新低。",
+      "summary": "Hub Group股价开盘暴跌21%，创2016年以来新低。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-23 22:34",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "特朗普计划签署农业法案 拟为农户兜底",
+      "summary": "美国总统特朗普计划于周三签署农业法案，该法案将允许更高乙醇含量的汽油全年销售，更新农业补贴政策，并重新授权营养救助项目，同时附带若干调整。 美国官员透露，签字仪式将于当地时间下午4点在海湖庄园举行。这是特朗普位于棕榈滩的私人俱乐部，他正在此地度假。这将是特朗普任内第二份农业法案。 这类法案一次性确定五年农业与营养相关政策，法案涵盖项目预计十年总支出近1.4万",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-23 22:32",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "施乐股价上涨4.8%，此前四个交易日累计涨幅超过127%。",
+      "summary": "施乐股价上涨4.8%，此前四个交易日累计涨幅超过127%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-23 22:31",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bearish",
+      "title": "安永辞任审计师后，Hub Group股价暴跌19%。",
+      "summary": "安永辞任审计师后，Hub Group股价暴跌19%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-23 22:31",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "USA RARE EARTH股价上涨13%；MP MATERIALS上涨8.7%。",
+      "summary": "USA RARE EARTH股价上涨13%；MP MATERIALS上涨8.7%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-23 22:30",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美股太空概念股盘初普跌",
+      "summary": "SpaceX涨2.31%，Rocket Lab跌0.65%，Planet Labs跌0.38%，AST SpaceMobile跌1.06%，Intuitive Machines跌1.18%。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-23 22:30",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美股开盘：三大股指涨跌不一",
+      "summary": "道指涨0.17%，标普500指数跌0.09%，纳指跌0.23%。Coherent Corp跌2.75%，Strategy跌2.67%，戴尔跌2.05%，Astera Labs Inc跌2.05%，Anthropic涨2.72%，SpaceX涨2.31%，雅保化工涨1.75%。“七姐妹”方面：Meta Platforms涨0.09%，苹果跌0.28%，亚马逊跌",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-23 22:30",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美股光通信股开盘普跌",
+      "summary": "Lumentum跌1.89%，康宁跌1.79%，Coherent跌2.75%，应用光电跌1.80%，Ciena跌0.69%，博通跌0.91%，迈威尔科技跌1.74%。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-23 22:30",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美股存储板块盘初普跌",
+      "summary": "美光跌1.58%，闪迪跌1.41%，SK海力士跌1.32%，西部数据涨0.16%，希捷科技跌0.30%。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-23 22:30",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美股算力云相关股票盘初普跌",
+      "summary": "甲骨文跌1.83%，CoreWeave跌1.87%，Nebius跌1.90%，IREN跌3.57%，Applied Digital跌2.56%。",
+      "source": "新浪财经",
+      "sectors": [
+        "华为算力"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-23 22:27",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "华为与青岛新力通签署合作协议",
+      "summary": "12月23日，青岛新力通工业有限责任公司（简称“青岛新力通”）与华为技术有限公司（简称“华为”）签署合作协议。双方将聚焦数智化转型、关键基础设施建设、人工智能与智能体应用、数据治理、AI能碳智控管理、人才培养、全球营销体系共建七大核心领域开展深度协同，持续推进生产制造、工业软件、自动化装备、信息系统、数据治理及智能化应用的软硬件升级改造与数字化场景落地。",
+      "source": "新浪财经",
+      "sectors": [
+        "华为算力"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-23 22:27",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "国家电网公司制定22项举措更好服务算电协同发展",
+      "summary": "近日，国家电网公司印发更好服务算电协同发展工作举措，立足电网功能定位，健全全链条算电协同工作体系，推出7方面22项举措，统筹做好新型电网、算力网协同规划建设和调度运行，畅通绿色通道服务算力用户高效接电，保障算力中心涉网安全，加强算电协同市场机制建设，更好满足高比例绿电需求，积极服务绿色算力产业发展。",
+      "source": "新浪财经",
+      "sectors": [
+        "华为算力",
+        "消费/家电"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-23 22:22",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "南非监管机构批准电力交易规则。",
+      "summary": "南非监管机构批准电力交易规则。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-23 22:22",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "bullish",
+      "title": "黄金今年恐以近17%跌幅收官",
+      "summary": "经历了惨烈的一年，黄金或将创下2013年以来最差年度表现。尽管中东冲突不断、地缘局势不稳，一向被视为避险资产的黄金，今年年内跌幅却接近17%。这也是黄金四年以来首次年度收跌，2025年金价曾大涨64%。 金价走弱主要受美元走强拖累。去年市场押注美元贬值，推高了一大批以美元计价的资产；而今年该交易逻辑反转。同时，各国央行持续加息，以应对伊朗战争引发的通胀，也压",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n19",
+      "time": "2026-12-23 22:21",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "金海通：拟发行8.50亿元可转换公司债券",
+      "summary": "金海通公告称，公司向不特定对象发行可转换公司债券已获证监会同意注册，本次发行可转债简称为“金海转债”，代码113714，募集资金总额8.50亿元，按面值发行，每张面值100元，期限6年，票面利率逐年递增，第一年0.10%至第六年1.80%，每年付息一次，到期归还未转股本金及最后一年利息。股权登记日为2026年12月25日，原股东可优先配售，配售代码75306",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n20",
       "time": "2026-12-23 22:21",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +265,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n21",
       "time": "2026-12-23 22:18",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +278,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n22",
       "time": "2026-12-23 22:18",
       "region": "domestic",
       "importance": "normal",
@@ -41,7 +291,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n23",
       "time": "2026-12-23 22:17",
       "region": "international",
       "importance": "high",
@@ -55,7 +305,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n24",
       "time": "2026-12-23 22:16",
       "region": "domestic",
       "importance": "normal",
@@ -68,46 +318,7 @@
       ]
     },
     {
-      "id": "n6",
-      "time": "2026-12-23 22:16",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "上海原油连续主力合约日内跌4%，现报574.30元。",
-      "summary": "上海原油连续主力合约日内跌4%，现报574.30元。",
-      "source": "新浪财经",
-      "sectors": [
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n7",
-      "time": "2026-12-23 22:15",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "平陆运河通航过货量突破500万吨",
-      "summary": "今年9月16日，平陆运河建成通航。记者从平陆运河集团获悉，截至12月23日21时05分，平陆运河累计通航过货量突破500万吨，旅游客船累计载客超10万人次。（央视）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n8",
-      "time": "2026-12-23 22:13",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bearish",
-      "title": "加拿大经济10月实现增长 11月料再度萎缩",
-      "summary": "加拿大经济11月料萎缩0.1%，此前10月在采矿、采石及油气开采业的带动下增长0.2%。加拿大统计局周三公布的数据显示，10月商品生产行业的增长超过了服务业萎缩造成的拖累。当月实际国内生加拿大经济11月料萎缩0.1%，此前10月在采矿、采石及油气开采业的带动下增长0.2%。加拿大统计局周三公布的数据显示，10月商品生产行业的增长超过了服务业萎缩造成的拖累。当",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n9",
+      "id": "n25",
       "time": "2026-12-23 22:12",
       "region": "international",
       "importance": "high",
@@ -118,215 +329,6 @@
       "sectors": [
         "机器人",
         "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n10",
-      "time": "2026-12-23 22:10",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "剑桥科技：拟变更H股募资用途用于800G/1.6T等光模块产品产能扩张",
-      "summary": "剑桥科技公告称，公司拟将合计17.69亿港元H股未使用募资，从原定宽带、无线产品产能及部分研发、营销用途，变更为用于800G/1.6T等光模块产品产能扩张，该事项尚需股东会审议。此外，公司拟向中国银行间市场交易商协会申请注册发行不超过20亿元中期票据，期限不超过5年，募集资金拟用于偿还有息债务、补充流动资金等，该事项亦尚需股东会审议。",
-      "source": "新浪财经",
-      "sectors": [
-        "CPO/光模块"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-23 22:09",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "芬兰空军表示，雷达图像显示，一个飞行物体越过芬兰东部边境，该物体可能是无人机或导弹。",
-      "summary": "芬兰空军表示，雷达图像显示，一个飞行物体越过芬兰东部边境，该物体可能是无人机或导弹。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-23 22:09",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "伦敦法院法官维持对Radiant World的资产冻结令，直至审判或另行命令，并驳回解除冻结令的...",
-      "summary": "伦敦法院法官维持对Radiant World的资产冻结令，直至审判或另行命令，并驳回解除冻结令的申请。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-23 22:08",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "西藏江孜县康卓水库工程大坝顺利封顶",
-      "summary": "12月23日，随着最后一方填筑料被碾压成型，西藏自治区日喀则市江孜县康卓水库工程大坝顺利封顶。作为西藏“十四五”水安全保障规划重点水利工程，这一工程设计灌溉面积4.65万亩，覆盖3个乡11个行政村。(新华社)",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-23 22:07",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "ICE数据显示，英国近月批发天然气合约价格下跌5%，至164.22便士/撒姆。",
-      "summary": "ICE数据显示，英国近月批发天然气合约价格下跌5%，至164.22便士/撒姆。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-23 22:07",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "剑桥科技：拟以1.78亿元竞拍收购浙江剑桥通信设备33.33%股权",
-      "summary": "剑桥科技公告，公司董事会审议通过关于购买股权资产的议案，同意以1.78亿元在浙江产权交易所嘉兴分中心通过公开竞拍方式，收购嘉善县中新产业发展投资有限公司所持有的浙江剑桥通信设备有限公司全部33.33%股权。同时，董事会审议通过关于2026年第一次临时股东会取消部分议案的议案，拟暂缓提请股东会审议《关于出售参股公司股权资产的议案》。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-23 22:03",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "据报道，苹果搭载OLED触控屏的新款MacBook Pro自上月发布以来销量低迷。",
-      "summary": "据报道，苹果搭载OLED触控屏的新款MacBook Pro自上月发布以来销量低迷。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-23 22:02",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Panmnesia与AMD合作，为AI数据中心开发基于CXL的内存扩展方案。",
-      "summary": "Panmnesia与AMD合作，为AI数据中心开发基于CXL的内存扩展方案。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-23 22:02",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "乌总统称俄六轮导弹袭乌，乌缺少拦截弹",
-      "summary": "乌克兰总统泽连斯基今天（12月23日）在社交平台发文称，俄军对乌克兰发动了六轮导弹袭击，共使用36枚弹道导弹、40枚巡航和空射导弹以及240多架无人机。他表示，俄军试图尽可能破坏乌克兰能源设施、基辅供水设施以及横跨第聂伯河的桥梁，基辅水电站大坝也是俄军袭击目标之一，袭击已造成死亡和数十人受伤。所有遭袭地区均已启动恢复工作。泽连斯基还表示，由于拦截弹短缺，乌方",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-23 22:02",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "12月23日增减持汇总",
-      "summary": "12月23日盘后，据不完全统计，包括酒钢宏兴、绿地控股、北辰实业、北方稀土在内的4家A股上市公司披露拟增持情况，当日暂无A股上市公司披露拟减持情况。",
-      "source": "新浪财经",
-      "sectors": [
-        "稀土永磁"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-23 22:02",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国将提名贝丝·贝克多尔担任下一任联合国粮农组织总干事。",
-      "summary": "美国将提名贝丝·贝克多尔担任下一任联合国粮农组织总干事。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-23 22:00",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "惠誉确认土耳其金融公司Katilim Bankasi A.S.评级为BB-，展望稳定。",
-      "summary": "惠誉确认土耳其金融公司Katilim Bankasi A.S.评级为BB-，展望稳定。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-23 21:59",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美联储数据显示，12月22日，美国有效联邦基金利率为4.14%，交易额为860亿美元；12月21...",
-      "summary": "美联储数据显示，12月22日，美国有效联邦基金利率为4.14%，交易额为860亿美元；12月21日，利率为4.14%，交易额为840亿美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-23 21:58",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "纽约期金失守3590美元/盎司，日内跌0.48%。",
-      "summary": "纽约期金失守3590美元/盎司，日内跌0.48%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-23 21:58",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "现货黄金失守3580美元/盎司，日内跌0.61%。",
-      "summary": "现货黄金失守3580美元/盎司，日内跌0.61%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-23 21:55",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "雷鸟CEO李宏伟发文斥“预热诉讼”，AR眼镜头部博弈尽显",
-      "summary": "12月23日晚，记者获悉，雷鸟创新创始人兼CEO李宏伟在朋友圈发文，直接指向一次尚未进入司法程序的行业专利舆论动作。李宏伟称，近期收到多位朋友提醒，有同行正在到处找人，试图给雷鸟“扣帽子”，并评论“见过预热新品的，没见过预热诉讼的。靠这种公关手段，声量再大，也做不大这个行业”。随文附出的聊天截图显示，有公关公司向媒体传递消息称，某AR眼镜企业计划在中国和美国",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
       ]
     }
   ]

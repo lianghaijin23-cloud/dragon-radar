@@ -1,11 +1,11 @@
 {
-  "trade_date": "2026-12-23",
+  "trade_date": "2026-12-24",
   "phase": "退潮期",
   "phase_level": "freeze",
   "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
-  "index_axis": "弱",
+  "index_axis": "未知",
   "sentiment_axis": "弱",
-  "quadrant": "双弱退潮",
+  "quadrant": "未知",
   "temp_state": "降温退潮",
   "risk_gate": {
     "posture": "守势",
@@ -15,52 +15,11 @@
     ]
   },
   "weight_support_alert": null,
-  "indices": [
-    {
-      "code": "000001",
-      "name": "上证指数",
-      "close": 3578.63,
-      "pct_chg": -0.68,
-      "chg": -24.43,
-      "turnover_yi": 5915.3
-    },
-    {
-      "code": "399001",
-      "name": "深证成指",
-      "close": 10437.29,
-      "pct_chg": -1.73,
-      "chg": -184.08,
-      "turnover_yi": 7194.87
-    },
-    {
-      "code": "399006",
-      "name": "创业板指",
-      "close": 2227.33,
-      "pct_chg": -2.52,
-      "chg": -57.51,
-      "turnover_yi": 3232.08
-    },
-    {
-      "code": "000688",
-      "name": "科创50",
-      "close": 1246.21,
-      "pct_chg": -2.67,
-      "chg": -34.14,
-      "turnover_yi": 790.81
-    },
-    {
-      "code": "899050",
-      "name": "北证50",
-      "close": 781.82,
-      "pct_chg": -2.84,
-      "chg": -22.85,
-      "turnover_yi": 81.19
-    }
-  ],
+  "indices": [],
   "turnover": {
-    "total_yi": 13110.17,
-    "delta_yi": -1229.96,
-    "prev_yi": 14340.13
+    "total_yi": 0.0,
+    "delta_yi": -13110.17,
+    "prev_yi": 13110.17
   },
   "breadth": {
     "up": 714,
@@ -95,7 +54,7 @@
       "price": 0.911,
       "pct_chg": 1.33,
       "turnover_yi": 11.69,
-      "role": "银行红利权重锚 · 放量走强，风险偏好回升"
+      "role": "银行红利权重锚 · 逆势微红，承接尚可"
     }
   ],
   "hot_sectors": [
@@ -312,12 +271,12 @@
   },
   "prev_zt_perf": {
     "sample_count": 31,
-    "coverage": 1.0,
-    "red_rate": 0.613,
-    "avg_pct_chg": 1.85,
-    "first_board_avg_pct": 3.01,
-    "multi_board_avg_pct": -0.25,
-    "big_loss_count": 3,
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
     "limit_down_count": 0
   },
   "limit_down_breakdown": {

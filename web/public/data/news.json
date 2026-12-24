@@ -1,8 +1,190 @@
 {
-  "updated_at": "2026-12-25 00:32:36",
+  "updated_at": "2026-12-25 01:16:18",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-25 01:06",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "科威特军方称正在应对敌方无人机袭击。",
+      "summary": "科威特军方称正在应对敌方无人机袭击。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-25 01:01",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "房地美：美国上周30年期按揭贷款/抵押贷款利率7.21%，前值7.15%。",
+      "summary": "房地美：美国上周30年期按揭贷款/抵押贷款利率7.21%，前值7.15%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-25 01:00",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "夜盘期货收盘",
+      "summary": "国际铜夜盘收跌0.02%，沪铜收涨0.49%，沪铝收跌1.42%，沪锌收涨0.75%，沪铅收涨0.36%，沪镍收跌0.02%，沪锡收涨1.04%。氧化铝夜盘收跌0.38%，铝合金收跌1.81%。不锈钢夜盘收跌0.11%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-25 00:55",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "纳斯达克中国金龙指数涨超3%，MAAS涨25.55%，亿航涨13.85%，ANL涨9.56%，迅...",
+      "summary": "纳斯达克中国金龙指数涨超3%，MAAS涨25.55%，亿航涨13.85%，ANL涨9.56%，迅雷涨7.57%，禾赛科技涨6.01%。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-25 00:52",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "长电科技：江阴厂区一厂房屋顶发生火情 未造成人员伤亡",
+      "summary": "据长电科技官微消息，长电科技发布情况说明称，12月24日18时50分许，位于江阴的长电先进封装有限公司一厂房屋顶发生火情。公司立即启动突发事件应急预案，并全力配合消防部门开展灭火救援。火情已被及时扑灭，未造成人员伤亡。事发时，该厂区正按计划开展例行停电检修及施工。经初步排查，过火范围主要位于厂房屋顶，未直接波及主要生产区域。目前，起火原因仍在调查中，公司正协",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-25 00:51",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "SpaceX网站显示，该公司计划于12月27日从范登堡太空军基地用猎鹰9号火箭发射USSF-49...",
+      "summary": "SpaceX网站显示，该公司计划于12月27日从范登堡太空军基地用猎鹰9号火箭发射USSF-494任务。",
+      "source": "新浪财经",
+      "sectors": [
+        "商业航天"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-25 00:51",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "bearish",
+      "title": "诺和诺德申请337调查“围堵”司美格鲁肽进口 32家企业被点名，20家为中国企业",
+      "summary": "诺和诺德集团旗下三家公司向美国国际贸易委员会（USITC）提交337调查申请，指控特定司美格鲁肽化合物及含该化合物的产品侵犯其美国专利US 8129343，并列明32家拟被申请人，其中中国内地及中国香港企业20家，涉及多肽原料药、CDMO、制剂及贸易分销等主体。诺和诺德首要请求签发普遍排除令，并列举被指控的规避手法。目前USITC尚未就立案或侵权作出裁定，相",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-25 00:50",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "内塔尼亚胡表示，即使没有美国的支持，他也会对伊朗发动攻击。",
+      "summary": "内塔尼亚胡表示，即使没有美国的支持，他也会对伊朗发动攻击。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-25 00:47",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国地质调查局消息：印度达兰萨拉东北偏北 17 公里处发生 5 级地震。",
+      "summary": "美国地质调查局消息：印度达兰萨拉东北偏北 17 公里处发生 5 级地震。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-25 00:40",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "内塔尼亚胡称伊朗自 10 月起谋求重启核计划，批评艾森科特错失行动时机",
+      "summary": "内塔尼亚胡谈及伊朗：自 10 月以来，我们发现局势出现变化。伊朗政权正试图重启核计划，并发展对以色列极具威胁的能力。我在情况通报会上对艾森科特说，“你还有采取行动的时间”，但他没有行动。如果现在出手，效果会大打折扣，但我仍会予以支持。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-25 00:40",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "拜耳72.5亿美元\"农达\"和解案遭美国癌症患者上诉",
+      "summary": "数十名起诉德国拜耳（Bayer）、声称其“农达”（Roundup）除草剂致癌的原告，已就美国密苏里州法官批准该公司72.5亿美元和解方案一事提起上诉，令拜耳了结逾六万起相关诉讼的最新努力再生变数。上诉方之一（约50人）挑战和解的核心条款，尤其是法官允许将全美农达索赔纳入单一集体诉讼和解的裁定，一旦挑战成功可能导致整份协议瓦解。该案背景还叠加了美国政府对农达与",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-25 00:37",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "俄罗斯经济发展部长马克西姆・列舍特尼科夫当选俄外贸银行（VTB）监事会主席。",
+      "summary": "俄罗斯经济发展部长马克西姆・列舍特尼科夫当选俄外贸银行（VTB）监事会主席。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-25 00:35",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "马斯克：Cybercab的燃油经济性可能达到每加仑等效200英里。",
+      "summary": "马斯克：Cybercab的燃油经济性可能达到每加仑等效200英里。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-25 00:33",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国国务卿鲁比奥昨日同韩国外长通话，讨论了与日本的三边合作。",
+      "summary": "美国国务卿鲁比奥昨日同韩国外长通话，讨论了与日本的三边合作。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n15",
       "time": "2026-12-25 00:24",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +197,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n16",
       "time": "2026-12-25 00:16",
       "region": "international",
       "importance": "normal",
@@ -28,7 +210,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n17",
       "time": "2026-12-25 00:14",
       "region": "domestic",
       "importance": "normal",
@@ -41,7 +223,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n18",
       "time": "2026-12-25 00:11",
       "region": "domestic",
       "importance": "normal",
@@ -54,7 +236,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n19",
       "time": "2026-12-25 00:09",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +249,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n20",
       "time": "2026-12-25 00:09",
       "region": "international",
       "importance": "normal",
@@ -80,7 +262,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n21",
       "time": "2026-12-25 00:06",
       "region": "domestic",
       "importance": "normal",
@@ -93,7 +275,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n22",
       "time": "2026-12-25 00:06",
       "region": "domestic",
       "importance": "normal",
@@ -106,7 +288,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n23",
       "time": "2026-12-25 00:06",
       "region": "domestic",
       "importance": "normal",
@@ -119,7 +301,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n24",
       "time": "2026-12-25 00:05",
       "region": "international",
       "importance": "normal",
@@ -132,195 +314,13 @@
       ]
     },
     {
-      "id": "n11",
-      "time": "2026-12-25 00:04",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "莫德纳：公司与 Recordati 宣布，mRNA-3927 用于丙酸血症的关键研究取得积极结果...",
-      "summary": "莫德纳：公司与 Recordati 宣布，mRNA-3927 用于丙酸血症的关键研究取得积极结果。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-25 00:00",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "加拿大2026/27年头七个月预算赤字109.7亿加元。",
-      "summary": "加拿大2026/27年头七个月预算赤字109.7亿加元。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-24 23:59",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄罗斯总统普京：俄罗斯的顿巴斯和新俄罗斯境内没有乌克兰领土。",
-      "summary": "俄罗斯总统普京：俄罗斯的顿巴斯和新俄罗斯境内没有乌克兰领土。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-24 23:57",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄罗斯总统普京指出，乌克兰总统任期仅为五年，且不存在延长任期的可能。",
-      "summary": "俄罗斯总统普京指出，乌克兰总统任期仅为五年，且不存在延长任期的可能。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-24 23:57",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "普京表示，俄罗斯希望与乌克兰实现持久和平。",
-      "summary": "普京表示，俄罗斯希望与乌克兰实现持久和平。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n16",
+      "id": "n25",
       "time": "2026-12-24 23:57",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
       "title": "受大风影响 FAA延长飞往纽约地区三大机场的航班停飞措施",
       "summary": "受天气状况及大风影响，美国联邦航空管理局(FAA)已将飞往纽约地区三大机场的航班暂停起飞措施延长至美东时间中午前后。FAA仍认为，拉瓜迪亚机场、纽瓦克机场和肯尼迪机场的上述停飞措施进一步延长的可能性均为“中等”。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-24 23:55",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国华盛顿州圣诞节前仍有超2万户断电",
-      "summary": "受近日恶劣天气影响，24日清晨，美国华盛顿州仍有超过2万用户的电力供应中断，部分用户的供电可能要到圣诞节后才能恢复。电力监测数据显示，截至当地时间24日6时30分，华盛顿州共有约2.1万用户断电，涉及该州39个县中的17个县。华盛顿州州长鲍勃·弗格森23日发布紧急公告说，自20日以来，强风、大雪、积冰和低温天气导致该州大量树木倒伏、电力设施受损，交通运输受到",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-24 23:53",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "周四（12月24日）欧市尾盘，罗布斯塔咖啡期货涨1.19%，连续八个交易日上涨（期间累计上涨9....",
-      "summary": "周四（12月24日）欧市尾盘，罗布斯塔咖啡期货涨1.19%，连续八个交易日上涨（期间累计上涨9.97%、涨势平稳），本周累计上涨4.03%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-24 23:51",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "市场消息：美国与巴西就大使签证问题达成协议，结束对峙。",
-      "summary": "市场消息：美国与巴西就大使签证问题达成协议，结束对峙。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-24 23:46",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美联邦航空管理局：飞往纽瓦克机场的航班暂停起飞延至美东上午11:30。",
-      "summary": "美联邦航空管理局：飞往纽瓦克机场的航班暂停起飞延至美东上午11:30。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-24 23:44",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "乌克兰提议“不间断”节日停火 俄方称未讨论该安排",
-      "summary": "乌克兰总统泽连斯基24日在社交媒体发文表示，乌方已提议乌俄达成的新一轮停火应从天主教圣诞节“不间断”延续至东正教圣诞节。泽连斯基表示，停火意义重大，将挽救许多生命。最好能在本次停火结束后不重启战争。乌克兰已准备好结束战争，俄方也必须为此做好准备。他还说，乌方正在推进落实新一轮换俘行动。他在另一条帖文中还表示，24日停火以来，前线多地局势平稳，暂未记录到俄方实",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-24 23:39",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "币安钱包就本次漏洞表示，币安钱包用户不能再对受影响合约授予新的授权。已把 Butter Netw...",
-      "summary": "币安钱包就本次漏洞表示，币安钱包用户不能再对受影响合约授予新的授权。已把 Butter Network Router V3 合约地址列入黑名单。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-24 23:37",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "币安钱包：安全团队已迅速展开调查，并核查受影响的合约是否通过任何跨链供应商接入。",
-      "summary": "币安钱包：安全团队已迅速展开调查，并核查受影响的合约是否通过任何跨链供应商接入。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-24 23:37",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "bearish",
-      "title": "俄宣布无限期禁止15名日本人和1名英国人入境",
-      "summary": "俄罗斯外交部24日宣布，为回应日本对俄制裁，俄方无限期禁止15名日本人和1名英国人入境。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-24 23:28",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国联邦航空管理局显示，拉瓜迪亚机场地面停飞持续至中午12点。",
-      "summary": "美国联邦航空管理局显示，拉瓜迪亚机场地面停飞持续至中午12点。",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"

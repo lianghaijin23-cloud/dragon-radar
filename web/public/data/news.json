@@ -1,8 +1,99 @@
 {
-  "updated_at": "2026-12-26 00:37:04",
+  "updated_at": "2026-12-26 01:14:58",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-26 01:14",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：以色列国防部长阿维格多·利伯曼周五要求该国总检察长审查是否应就前总理本雅明·内塔尼亚胡...",
+      "summary": "市场消息：以色列国防部长阿维格多·利伯曼周五要求该国总检察长审查是否应就前总理本雅明·内塔尼亚胡涉嫌滥用职权下令准备对伊朗发动袭击一事展开刑事调查。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-26 01:14",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "上海涉宅用地年内成交1344.32亿元",
+      "summary": "中指研究院监测数据显示，截至2026年12月25日，上海招拍挂涉宅用地年内共成交54宗，总成交建面263.02万平方米，成交总价1344.32亿元，多个热门地块以较高溢价率出让。2026年上海宅地出让（以下简称“土拍”）呈现“总量收缩、单价抬升、冷热两极”的格局。从成交结构来看，上海高价地块的竞争依然激烈，今年溢价率超过30%的地块有5宗，其中达到40%的有",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-26 01:11",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "马斯克：SpaceX现在仅需约20天，就能在22万块GB300上训练一个3.6万亿参数、循环层数...",
+      "summary": "马斯克：SpaceX现在仅需约20天，就能在22万块GB300上训练一个3.6万亿参数、循环层数k=2、训练数据量约130万亿token的模型。我们基于第一性原理构建的C/C++技术栈正在显现效率优势。而使用笨重的旧版JAX技术栈，其规模无法扩展到约4.5万块GPU以上，且存在许多其他问题，训练将耗时超过6个月！",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-26 01:00",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "夜盘期货收盘",
+      "summary": "国际铜夜盘收涨1.80%，沪铜收涨1.68%，沪铝收跌0.55%，沪锌收跌0.21%，沪铅收跌0.39%，沪镍收跌0.96%，沪锡收跌1.03%。氧化铝夜盘收涨0.46%，铝合金收跌0.08%。不锈钢夜盘收跌0.44%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-26 00:59",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "意大利支付巨头Nexi遭黑客入侵：银行卡详情等交易数据外泄，事态已获控制",
+      "summary": "意大利支付集团Nexi（NEXII.MI）在官方博客中披露，公司在12月10日发现的一起网络安全事件中遭遇黑客入侵，包括银行卡详细信息在内的部分支付交易数据被窃取。Nexi在这篇落款为12月21日的博客中称：“经调查，我们已成功控制住该事件，并高度确定部分与支付交易相关的数据（包括银行卡详细信息）遭到窃取。”在少数案例中，银行卡安全码（CVV）亦遭到泄露；在",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-26 00:43",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "印度梅加拉亚邦一非法煤矿据报发生爆炸，造成5人死亡",
+      "summary": "一名未具名高级警官消息，印度东北部梅加拉亚邦一座非法煤矿周四发生爆炸，造成5名矿工死亡，另有数人据信被困。PTI报道称，爆炸发生在East Jaintia Hills县Thangsko村附近的一座“鼠洞式”煤矿，这类煤矿属于作业条件危险的非法矿井。五名遇难矿工均来自邻近的Assam邦Darrang县。目前尚不清楚被困井下的矿工人数。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-26 00:42",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "bullish",
+      "title": "弘信电子与华为深化战略合作 燧弘华创发布搭载昇腾Atlas 150加速卡的AI服务器",
+      "summary": "据“弘信电子集团”官方微信消息，12月25日，弘信电子与华为签署深化战略合作协议，双方将在算力基础设施、Token工厂建设、智算产品联合创新、行业场景落地及人才共育等方面持续协同。同日，弘信电子旗下燧弘华创发布RF-61H03自主创新AI服务器，搭载昇腾Atlas 150加速卡，支持千亿参数大模型推理和多模态生成，整机满配峰值算力可达12.5 PFLOPS，",
+      "source": "新浪财经",
+      "sectors": [
+        "华为算力"
+      ]
+    },
+    {
+      "id": "n8",
       "time": "2026-12-26 00:34",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +106,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n9",
       "time": "2026-12-26 00:34",
       "region": "international",
       "importance": "high",
@@ -28,7 +119,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n10",
       "time": "2026-12-26 00:31",
       "region": "domestic",
       "importance": "high",
@@ -41,7 +132,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n11",
       "time": "2026-12-26 00:29",
       "region": "domestic",
       "importance": "normal",
@@ -54,7 +145,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n12",
       "time": "2026-12-26 00:27",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +158,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n13",
       "time": "2026-12-26 00:21",
       "region": "domestic",
       "importance": "normal",
@@ -80,7 +171,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n14",
       "time": "2026-12-26 00:20",
       "region": "domestic",
       "importance": "high",
@@ -93,7 +184,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n15",
       "time": "2026-12-26 00:11",
       "region": "international",
       "importance": "normal",
@@ -106,7 +197,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n16",
       "time": "2026-12-26 00:02",
       "region": "domestic",
       "importance": "normal",
@@ -119,7 +210,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n17",
       "time": "2026-12-25 23:57",
       "region": "domestic",
       "importance": "normal",
@@ -132,7 +223,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n18",
       "time": "2026-12-25 23:56",
       "region": "domestic",
       "importance": "normal",
@@ -145,7 +236,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n19",
       "time": "2026-12-25 23:53",
       "region": "domestic",
       "importance": "normal",
@@ -158,7 +249,7 @@
       ]
     },
     {
-      "id": "n13",
+      "id": "n20",
       "time": "2026-12-25 23:51",
       "region": "domestic",
       "importance": "normal",
@@ -171,7 +262,7 @@
       ]
     },
     {
-      "id": "n14",
+      "id": "n21",
       "time": "2026-12-25 23:48",
       "region": "international",
       "importance": "high",
@@ -184,7 +275,7 @@
       ]
     },
     {
-      "id": "n15",
+      "id": "n22",
       "time": "2026-12-25 23:44",
       "region": "domestic",
       "importance": "high",
@@ -197,7 +288,7 @@
       ]
     },
     {
-      "id": "n16",
+      "id": "n23",
       "time": "2026-12-25 23:41",
       "region": "international",
       "importance": "normal",
@@ -210,33 +301,7 @@
       ]
     },
     {
-      "id": "n17",
-      "time": "2026-12-25 23:30",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "中国同辐子公司中核高通增资引战募资约6亿元 引入三家战投",
-      "summary": "据“中国同辐”官方微信消息，12月25日，中国同辐旗下成都中核高通同位素股份有限公司通过北京产权交易所公开挂牌增资引战项目完成，募集资金约6亿元到账。本次增资释放20%股权，引入国家产业投资基金、广州高新区科技控股集团、成都建源策源交子基金3家投资人。中核高通主营医疗、工业、科研用放射源，本次增资所得款项将用于支持放射源研发生产基地建设、重点科研项目研发投入",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-25 23:29",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "北京移动：将陆续为用户关闭境外来电和短信接收功能",
-      "summary": "12月25日，北京移动发布公告称，为防控境外电信诈骗风险，自2026年12月24日起，将陆续为用户关闭境外来电和短信接收功能。为不影响使用，在关闭前北京移动会通过短信或10086客服征求意见，请及时关注提醒并按需选择。如果需要重新开通，可以短信发送“KTGJLH”、“KTGJDX”至10086分别开通境外来电和短信接收功能，还可以登录 中国移动 APP、拨打",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
+      "id": "n24",
       "time": "2026-12-25 23:24",
       "region": "international",
       "importance": "normal",
@@ -249,78 +314,13 @@
       ]
     },
     {
-      "id": "n20",
-      "time": "2026-12-25 23:21",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "巴基斯坦总理夏巴兹·谢里夫就海湾停火表示：我希望新年能带来我们等待已久的消息：海湾地区实现停火。...",
-      "summary": "巴基斯坦总理夏巴兹·谢里夫就海湾停火表示：我希望新年能带来我们等待已久的消息：海湾地区实现停火。这将是一个重大时刻，不仅对本地区，对生活在和平与安宁中的整个世界也是如此。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-25 23:17",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "福特：Soner Arici自1月1日起被任命为业务部门负责人。",
-      "summary": "福特：Soner Arici自1月1日起被任命为业务部门负责人。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-25 23:17",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "福特： 厄兹居尔·尤杰图尔克将于1月1日起卸任业务领域负责人一职。",
-      "summary": "福特： 厄兹居尔·尤杰图尔克将于1月1日起卸任业务领域负责人一职。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n23",
+      "id": "n25",
       "time": "2026-12-25 23:17",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
       "title": "8084.7亿元！东盟首超欧盟，跃升上海第一大贸易伙伴",
       "summary": "据上海海关统计，前11个月上海对东盟进出口额达8084.7亿元，同比增长38.2%，规模首次超过欧盟，东盟跃升为上海第一大贸易伙伴。亮眼数据的背后，是通关便利化与政策服务的双重发力。（上观新闻）",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-25 23:13",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "加密货币交易所Coinbase因存款处理漏洞被盗逾8,000万美元。",
-      "summary": "加密货币交易所Coinbase因存款处理漏洞被盗逾8,000万美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-25 23:06",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "韩国有望摘掉“全球最低生育率国家”帽子",
-      "summary": "韩国国家数据处23日发布的“2026年10月人口动向”资料显示，今年前10个月韩国出生人口为24.3万人，同比增加13.9%，规模创2019年以来同期最高，同比增幅为1981年有相关统计以来最高；10月单月出生人口2.4万人，创2019年以来同期最高，同比增长11%。（第一财经）",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"

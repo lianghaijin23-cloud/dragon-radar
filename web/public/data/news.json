@@ -1,8 +1,34 @@
 {
-  "updated_at": "2026-12-26 01:14:58",
+  "updated_at": "2026-12-26 01:56:04",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-26 01:47",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国联邦众议员卡纳表示，古巴对美国不构成威胁，不需要再打一场战争。",
+      "summary": "美国联邦众议员卡纳表示，古巴对美国不构成威胁，不需要再打一场战争。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-26 01:46",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "普京签署总统令征兵28.6万人",
+      "summary": "俄罗斯总统普京25日签署总统令，征召28.6万俄公民参军服役，同时安排服役期满的一些军人退役。据俄法律信息网站当天公布的这份总统令，俄联邦政府、俄联邦各主体的执行机关和征兵委员会，须在2027年全年确保完成征召28.6万名年龄18岁至30岁、且未列入预备役的俄公民参军服役；为服役期满的士兵、中士和军士长办理退役。该总统令自签署之日起生效。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
       "time": "2026-12-26 01:14",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +41,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n4",
       "time": "2026-12-26 01:14",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +54,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n5",
       "time": "2026-12-26 01:11",
       "region": "domestic",
       "importance": "high",
@@ -41,7 +67,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n6",
       "time": "2026-12-26 01:00",
       "region": "domestic",
       "importance": "normal",
@@ -54,7 +80,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n7",
       "time": "2026-12-26 00:59",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +93,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n8",
       "time": "2026-12-26 00:43",
       "region": "domestic",
       "importance": "high",
@@ -80,7 +106,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n9",
       "time": "2026-12-26 00:42",
       "region": "domestic",
       "importance": "high",
@@ -93,7 +119,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n10",
       "time": "2026-12-26 00:34",
       "region": "domestic",
       "importance": "normal",
@@ -106,7 +132,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n11",
       "time": "2026-12-26 00:34",
       "region": "international",
       "importance": "high",
@@ -119,7 +145,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n12",
       "time": "2026-12-26 00:31",
       "region": "domestic",
       "importance": "high",
@@ -132,7 +158,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n13",
       "time": "2026-12-26 00:29",
       "region": "domestic",
       "importance": "normal",
@@ -145,7 +171,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n14",
       "time": "2026-12-26 00:27",
       "region": "domestic",
       "importance": "normal",
@@ -158,7 +184,7 @@
       ]
     },
     {
-      "id": "n13",
+      "id": "n15",
       "time": "2026-12-26 00:21",
       "region": "domestic",
       "importance": "normal",
@@ -171,7 +197,7 @@
       ]
     },
     {
-      "id": "n14",
+      "id": "n16",
       "time": "2026-12-26 00:20",
       "region": "domestic",
       "importance": "high",
@@ -184,7 +210,7 @@
       ]
     },
     {
-      "id": "n15",
+      "id": "n17",
       "time": "2026-12-26 00:11",
       "region": "international",
       "importance": "normal",
@@ -197,7 +223,7 @@
       ]
     },
     {
-      "id": "n16",
+      "id": "n18",
       "time": "2026-12-26 00:02",
       "region": "domestic",
       "importance": "normal",
@@ -210,7 +236,7 @@
       ]
     },
     {
-      "id": "n17",
+      "id": "n19",
       "time": "2026-12-25 23:57",
       "region": "domestic",
       "importance": "normal",
@@ -223,7 +249,7 @@
       ]
     },
     {
-      "id": "n18",
+      "id": "n20",
       "time": "2026-12-25 23:56",
       "region": "domestic",
       "importance": "normal",
@@ -236,7 +262,7 @@
       ]
     },
     {
-      "id": "n19",
+      "id": "n21",
       "time": "2026-12-25 23:53",
       "region": "domestic",
       "importance": "normal",
@@ -249,20 +275,7 @@
       ]
     },
     {
-      "id": "n20",
-      "time": "2026-12-25 23:51",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "苏丹军方称已击退来自快速支援部队的大规模袭击",
-      "summary": "苏丹武装部队25日宣布，已击退苏丹准军事组织快速支援部队当天黎明时分对苏丹东部加达里夫州军事据点发动的大规模地面袭击。另据加达里夫州首府加达里夫市目击者和医务人员消息，该市当天遭无人机袭击，共造成4人死亡。苏丹武装部队当天发表声明说，来袭的快速支援部队自埃塞俄比亚境内出发。苏丹武装部队在战斗中打死打伤对方数十人，摧毁对方大量作战车辆和两套防空系统。目前，来袭",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n21",
+      "id": "n22",
       "time": "2026-12-25 23:48",
       "region": "international",
       "importance": "high",
@@ -275,7 +288,7 @@
       ]
     },
     {
-      "id": "n22",
+      "id": "n23",
       "time": "2026-12-25 23:44",
       "region": "domestic",
       "importance": "high",
@@ -288,7 +301,7 @@
       ]
     },
     {
-      "id": "n23",
+      "id": "n24",
       "time": "2026-12-25 23:41",
       "region": "international",
       "importance": "normal",
@@ -301,26 +314,13 @@
       ]
     },
     {
-      "id": "n24",
+      "id": "n25",
       "time": "2026-12-25 23:24",
       "region": "international",
       "importance": "normal",
       "sentiment": "neutral",
       "title": "美军售欧洲买单 欧内部对军援乌克兰存分歧",
       "summary": "美国总统特朗普24日称，美国将通过北约向乌克兰提供一批“爱国者”导弹防御系统的拦截弹，相关费用由北约欧洲盟友承担。美国总统特朗普在回答记者提问时说，“我们正把‘爱国者’拦截弹运往欧洲，交给北约。他们会承担相关费用。”他还说，乌克兰迫切需要这些导弹。乌克兰总统泽连斯基此前曾批评美国政府迟迟未向乌方提供防空装备。本周，泽连斯基与特朗普通电话后表示，乌克兰将很快获",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-25 23:17",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "8084.7亿元！东盟首超欧盟，跃升上海第一大贸易伙伴",
-      "summary": "据上海海关统计，前11个月上海对东盟进出口额达8084.7亿元，同比增长38.2%，规模首次超过欧盟，东盟跃升为上海第一大贸易伙伴。亮眼数据的背后，是通关便利化与政策服务的双重发力。（上观新闻）",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"

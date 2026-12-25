@@ -102,193 +102,61 @@
   ],
   "hot_sectors": [
     {
-      "code": "BK1626",
-      "name": "稀土",
-      "board_kind": "industry",
-      "pct_chg": 5.12,
-      "lead_name": "盛和资源",
-      "lead_code": "600392",
-      "tag": "领涨·盛和资源"
+      "name": "公路桥梁",
+      "pct_chg": 0.91,
+      "tag": "领涨·深高速"
     },
     {
-      "code": "BK1347",
-      "name": "纺织鞋类制造",
-      "board_kind": "industry",
-      "pct_chg": 3.45,
-      "lead_name": "华利集团",
-      "lead_code": "300979",
-      "tag": "领涨·华利集团"
+      "name": "金融行业",
+      "pct_chg": 0.74,
+      "tag": "领涨·中国太保"
     },
     {
-      "code": "BK1358",
-      "name": "保险Ⅲ",
-      "board_kind": "industry",
-      "pct_chg": 1.93,
-      "lead_name": "中国人保",
-      "lead_code": "601319",
-      "tag": "领涨·中国人保"
+      "name": "酿酒行业",
+      "pct_chg": 0.15,
+      "tag": "领涨·*ST尼雅"
     },
     {
-      "code": "BK0474",
-      "name": "保险Ⅱ",
-      "board_kind": "industry",
-      "pct_chg": 1.93,
-      "lead_name": "中国人保",
-      "lead_code": "601319",
-      "tag": "领涨·中国人保"
+      "name": "农药化肥",
+      "pct_chg": -0.35,
+      "tag": "领涨·川能动力"
     },
     {
-      "code": "BK1448",
-      "name": "横向通用软件",
-      "board_kind": "industry",
-      "pct_chg": 1.69,
-      "lead_name": "天融信",
-      "lead_code": "002212",
-      "tag": "领涨·天融信"
+      "name": "煤炭行业",
+      "pct_chg": -0.59,
+      "tag": "领涨·金瑞矿业"
     }
   ],
   "cold_sectors": [
     {
-      "code": "BK1296",
-      "name": "视频媒体",
-      "board_kind": "industry",
-      "pct_chg": -9.34,
-      "lead_name": "芒果超媒",
-      "lead_code": "300413",
+      "name": "次新股",
+      "pct_chg": -5.19,
       "tag": "领跌"
     },
     {
-      "code": "BK1295",
-      "name": "其他数字媒体",
-      "board_kind": "industry",
-      "pct_chg": -8.15,
-      "lead_name": "国脉文化",
-      "lead_code": "600640",
+      "name": "传媒娱乐",
+      "pct_chg": -4.05,
       "tag": "领跌"
     },
     {
-      "code": "BK1356",
-      "name": "其他饰品",
-      "board_kind": "industry",
-      "pct_chg": -8.12,
-      "lead_name": "ST新华锦",
-      "lead_code": "600735",
+      "name": "纺织机械",
+      "pct_chg": -3.87,
       "tag": "领跌"
     },
     {
-      "code": "BK1300",
-      "name": "院线",
-      "board_kind": "industry",
-      "pct_chg": -7.27,
-      "lead_name": "儒意电影",
-      "lead_code": "002739",
+      "name": "玻璃行业",
+      "pct_chg": -3.77,
       "tag": "领跌"
     },
     {
-      "code": "BK1514",
-      "name": "水产养殖",
-      "board_kind": "industry",
-      "pct_chg": -6.92,
-      "lead_name": "国联水产",
-      "lead_code": "300094",
+      "name": "印刷包装",
+      "pct_chg": -3.68,
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [
-      {
-        "code": "BK1675",
-        "name": "历史新高",
-        "board_kind": "concept",
-        "pct_chg": 1.62,
-        "lead_name": "峨眉山Ａ",
-        "lead_code": "000888",
-        "tag": "领涨·峨眉山Ａ"
-      },
-      {
-        "code": "BK0578",
-        "name": "稀土永磁",
-        "board_kind": "concept",
-        "pct_chg": 1.38,
-        "lead_name": "盛和资源",
-        "lead_code": "600392",
-        "tag": "领涨·盛和资源"
-      },
-      {
-        "code": "BK1107",
-        "name": "科创板做市商",
-        "board_kind": "concept",
-        "pct_chg": 0.69,
-        "lead_name": "国信证券",
-        "lead_code": "002736",
-        "tag": "领涨·国信证券"
-      },
-      {
-        "code": "BK0718",
-        "name": "证金持股",
-        "board_kind": "concept",
-        "pct_chg": 0.62,
-        "lead_name": "中国太保",
-        "lead_code": "601601",
-        "tag": "领涨·中国太保"
-      },
-      {
-        "code": "BK0711",
-        "name": "券商概念",
-        "board_kind": "concept",
-        "pct_chg": 0.29,
-        "lead_name": "中银证券",
-        "lead_code": "601696",
-        "tag": "领涨·中银证券"
-      }
-    ],
-    "cold": [
-      {
-        "code": "BK1766",
-        "name": "智能音箱",
-        "board_kind": "concept",
-        "pct_chg": -5.96,
-        "lead_name": "国光电器",
-        "lead_code": "002045",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1771",
-        "name": "历史新低",
-        "board_kind": "concept",
-        "pct_chg": -5.82,
-        "lead_name": "*ST康乐",
-        "lead_code": "920575",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1143",
-        "name": "空间计算",
-        "board_kind": "concept",
-        "pct_chg": -5.6,
-        "lead_name": "测绘股份",
-        "lead_code": "300826",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1151",
-        "name": "短剧互动游戏",
-        "board_kind": "concept",
-        "pct_chg": -5.54,
-        "lead_name": "南威软件",
-        "lead_code": "603636",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK0954",
-        "name": "盲盒经济",
-        "board_kind": "concept",
-        "pct_chg": -5.54,
-        "lead_name": "潮宏基",
-        "lead_code": "002345",
-        "tag": "领跌"
-      }
-    ]
+    "hot": [],
+    "cold": []
   },
   "promotion_tiers": {
     "1to2": {

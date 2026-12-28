@@ -3,8 +3,8 @@
   "summary": {
     "total": 35,
     "s_count": 3,
-    "a_count": 20,
-    "c_count": 12
+    "a_count": 23,
+    "c_count": 9
   },
   "items": [
     {
@@ -562,6 +562,284 @@
       ]
     },
     {
+      "code": "600120",
+      "name": "浙江东方",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": 10.06,
+      "close": 5.25,
+      "turnover_yi": 15.16,
+      "net_buy_wan": 16319.15,
+      "net_buy_ratio": 10.76,
+      "grade": "A",
+      "expectation_calibration": "换手分歧预期·看开盘承接",
+      "stricter_open_gate": false,
+      "grade_reasons": [
+        "主力净买入 1.63 亿元（占成交 10.8%），次日看竞价承接定去留",
+        "一线游资现身接力（作手新一）"
+      ],
+      "quant_warning": false,
+      "tags": [
+        "格局游资"
+      ],
+      "buy_seats": [
+        {
+          "name": "国新证券股份有限公司北京分公司",
+          "buy_wan": 7655.13,
+          "sell_wan": 0.0,
+          "net_wan": 7655.13,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司北京安贞门证券营业部",
+          "buy_wan": 6185.3,
+          "sell_wan": 0.0,
+          "net_wan": 6185.3,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司北京安贞门证券营业部",
+          "buy_wan": 6181.45,
+          "sell_wan": 0.0,
+          "net_wan": 6181.45,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司南京太平南路证券营业部",
+          "buy_wan": 4005.04,
+          "sell_wan": 0.0,
+          "net_wan": 4005.04,
+          "camp": "pattern",
+          "sub_camp": "pattern",
+          "alias": "作手新一",
+          "color": "#ef4444"
+        },
+        {
+          "name": "国泰海通证券股份有限公司南京太平南路证券营业部",
+          "buy_wan": 4004.4,
+          "sell_wan": 0.0,
+          "net_wan": 4004.4,
+          "camp": "pattern",
+          "sub_camp": "pattern",
+          "alias": "作手新一",
+          "color": "#ef4444"
+        }
+      ],
+      "sell_seats": [
+        {
+          "name": "中国银河证券股份有限公司广州东风中路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 2483.99,
+          "net_wan": -2483.99,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 0.0,
+          "sell_wan": 1908.01,
+          "net_wan": -1908.01,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 1698.97,
+          "net_wan": -1698.97,
+          "camp": "retail",
+          "sub_camp": "retail_lhasa",
+          "alias": "拉萨天团",
+          "color": "#64748b"
+        },
+        {
+          "name": "广发证券股份有限公司上海石泉路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 1472.91,
+          "net_wan": -1472.91,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "广发证券股份有限公司上海石泉路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 1455.92,
+          "net_wan": -1455.92,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "concepts": [
+        "多元金融"
+      ],
+      "themes": [
+        "大金融与地产化债"
+      ],
+      "l1_theme": "大金融与地产化债",
+      "l2_theme": "券商与互联网金融",
+      "chain_position": "中游",
+      "roles": [
+        "板块龙头"
+      ]
+    },
+    {
+      "code": "600868",
+      "name": "梅雁吉祥",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": 9.89,
+      "close": 2.89,
+      "turnover_yi": 9.16,
+      "net_buy_wan": 11974.13,
+      "net_buy_ratio": 13.07,
+      "grade": "A",
+      "expectation_calibration": "换手分歧预期·看开盘承接",
+      "stricter_open_gate": false,
+      "grade_reasons": [
+        "主力净买入 1.20 亿元（占成交 13.1%），次日看竞价承接定去留",
+        "一线游资现身接力（国泰海通总部）"
+      ],
+      "quant_warning": false,
+      "tags": [
+        "北向共振",
+        "格局游资",
+        "量化止盈承接"
+      ],
+      "buy_seats": [
+        {
+          "name": "国新证券股份有限公司北京分公司",
+          "buy_wan": 6657.52,
+          "sell_wan": 0.0,
+          "net_wan": 6657.52,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 4652.02,
+          "sell_wan": 0.0,
+          "net_wan": 4652.02,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "国泰海通证券股份有限公司北京安贞门证券营业部",
+          "buy_wan": 4344.28,
+          "sell_wan": 0.0,
+          "net_wan": 4344.28,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_wan": 3012.41,
+          "sell_wan": 0.0,
+          "net_wan": 3012.41,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "开源西安量化",
+          "color": "#a855f7"
+        },
+        {
+          "name": "沪股通专用",
+          "buy_wan": 2429.09,
+          "sell_wan": 0.0,
+          "net_wan": 2429.09,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        }
+      ],
+      "sell_seats": [
+        {
+          "name": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 3163.11,
+          "net_wan": -3163.11,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "开源西安量化",
+          "color": "#a855f7"
+        },
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 0.0,
+          "sell_wan": 2326.79,
+          "net_wan": -2326.79,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "国泰海通证券股份有限公司连云港巨龙南路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 1778.51,
+          "net_wan": -1778.51,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司南京金融城证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 992.39,
+          "net_wan": -992.39,
+          "camp": "pattern",
+          "sub_camp": "pattern",
+          "alias": "作手新一",
+          "color": "#ef4444"
+        },
+        {
+          "name": "中国银河证券股份有限公司台州银座北街证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 860.39,
+          "net_wan": -860.39,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "concepts": [
+        "电力"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
       "code": "002235",
       "name": "安妮股份",
       "board_type": "主板",
@@ -831,6 +1109,141 @@
       "l1_theme": "新能源与储能光伏",
       "l2_theme": "光伏储能与风电氢能",
       "chain_position": "中游",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "603370",
+      "name": "华新精科",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": -9.99,
+      "close": 28.11,
+      "turnover_yi": 15.92,
+      "net_buy_wan": 9366.01,
+      "net_buy_ratio": 5.88,
+      "grade": "A",
+      "expectation_calibration": "换手分歧预期·看开盘承接",
+      "stricter_open_gate": false,
+      "grade_reasons": [
+        "主力净买入 0.94 亿元（占成交 5.9%），次日看竞价承接定去留"
+      ],
+      "quant_warning": false,
+      "tags": [],
+      "buy_seats": [
+        {
+          "name": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_wan": 8369.63,
+          "sell_wan": 0.0,
+          "net_wan": 8369.63,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "中国国际金融股份有限公司上海分公司",
+          "buy_wan": 3599.79,
+          "sell_wan": 0.0,
+          "net_wan": 3599.79,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "中金上海量化",
+          "color": "#a855f7"
+        },
+        {
+          "name": "沪股通专用",
+          "buy_wan": 3580.62,
+          "sell_wan": 0.0,
+          "net_wan": 3580.62,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_wan": 2750.02,
+          "sell_wan": 0.0,
+          "net_wan": 2750.02,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "广发证券股份有限公司广州马场路广发证券大厦证券营业部",
+          "buy_wan": 2706.87,
+          "sell_wan": 0.0,
+          "net_wan": 2706.87,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "sell_seats": [
+        {
+          "name": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 3178.44,
+          "net_wan": -3178.44,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "沪股通专用",
+          "buy_wan": 0.0,
+          "sell_wan": 3151.29,
+          "net_wan": -3151.29,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 2107.31,
+          "net_wan": -2107.31,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "中信证券股份有限公司浙江分公司",
+          "buy_wan": 0.0,
+          "sell_wan": 1608.04,
+          "net_wan": -1608.04,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国金证券股份有限公司深圳分公司",
+          "buy_wan": 0.0,
+          "sell_wan": 1595.84,
+          "net_wan": -1595.84,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "concepts": [
+        "电机Ⅱ"
+      ],
+      "themes": [
+        "机器人与智能驾驶"
+      ],
+      "l1_theme": "机器人与智能驾驶",
+      "l2_theme": "丝杠减速器与传感器",
+      "chain_position": "上游",
       "roles": [
         "跟风"
       ]
@@ -1108,121 +1521,124 @@
       ]
     },
     {
-      "code": "002501",
-      "name": "*ST利源",
+      "code": "605006",
+      "name": "山东玻纤",
       "board_type": "主板",
       "tradable": true,
-      "pct_chg": -10.39,
-      "close": 0.69,
-      "turnover_yi": 2.69,
-      "net_buy_wan": 808.07,
-      "net_buy_ratio": 3.0,
+      "pct_chg": 10.05,
+      "close": 10.73,
+      "turnover_yi": 2.03,
+      "net_buy_wan": 4117.46,
+      "net_buy_ratio": 20.28,
       "grade": "A",
       "expectation_calibration": "换手分歧预期·看开盘承接",
       "stricter_open_gate": true,
       "grade_reasons": [
-        "主力净买入 0.08 亿元（占成交 3.0%），次日看竞价承接定去留"
+        "主力净买入 0.41 亿元（占成交 20.3%），次日看竞价承接定去留",
+        "一线游资现身接力（中信上海总部）"
       ],
       "quant_warning": false,
-      "tags": [],
+      "tags": [
+        "格局游资"
+      ],
       "buy_seats": [
         {
-          "name": "广发证券股份有限公司南京汉中路证券营业部",
-          "buy_wan": 2204.17,
-          "sell_wan": 18.1,
-          "net_wan": 2186.07,
+          "name": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_wan": 3067.17,
+          "sell_wan": 0.0,
+          "net_wan": 3067.17,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "开源西安量化",
+          "color": "#a855f7"
+        },
+        {
+          "name": "沪股通专用",
+          "buy_wan": 1349.48,
+          "sell_wan": 0.0,
+          "net_wan": 1349.48,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "爱建证券有限责任公司上海浦东新区前滩大道证券营业部",
+          "buy_wan": 797.56,
+          "sell_wan": 0.0,
+          "net_wan": 797.56,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "国泰海通证券股份有限公司辽源人民大街证券营业部",
-          "buy_wan": 493.75,
-          "sell_wan": 444.72,
-          "net_wan": 49.03,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
+          "name": "华鑫证券有限责任公司深圳益田路证券营业部",
+          "buy_wan": 701.31,
+          "sell_wan": 0.0,
+          "net_wan": 701.31,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "华鑫量化",
+          "color": "#a855f7"
         },
         {
-          "name": "东北证券股份有限公司辽源分公司",
-          "buy_wan": 332.14,
-          "sell_wan": 646.03,
-          "net_wan": -313.89,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨东环路第一证券营业部",
-          "buy_wan": 311.08,
-          "sell_wan": 104.33,
-          "net_wan": 206.75,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "华泰证券股份有限公司南京分公司",
-          "buy_wan": 269.1,
-          "sell_wan": 87.0,
-          "net_wan": 182.1,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
+          "name": "中信证券股份有限公司上海分公司",
+          "buy_wan": 555.9,
+          "sell_wan": 0.0,
+          "net_wan": 555.9,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "中信上海总部",
+          "color": "#ef4444"
         }
       ],
       "sell_seats": [
         {
-          "name": "东北证券股份有限公司辽源分公司",
-          "buy_wan": 332.14,
-          "sell_wan": 646.03,
-          "net_wan": -313.89,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "国信证券股份有限公司南京江东中路证券营业部",
-          "buy_wan": 58.22,
-          "sell_wan": 579.26,
-          "net_wan": -521.04,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "天风证券股份有限公司上海南京西路证券营业部",
+          "name": "国泰海通证券股份有限公司总部",
           "buy_wan": 0.0,
-          "sell_wan": 575.33,
-          "net_wan": -575.33,
+          "sell_wan": 1083.62,
+          "net_wan": -1083.62,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "沪股通专用",
+          "buy_wan": 0.0,
+          "sell_wan": 417.52,
+          "net_wan": -417.52,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "广发证券股份有限公司广州天河北路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 356.08,
+          "net_wan": -356.08,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "民生证券股份有限公司上海分公司",
-          "buy_wan": 39.51,
-          "sell_wan": 445.12,
-          "net_wan": -405.61,
+          "name": "中信证券股份有限公司深圳深南中路中信大厦证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 279.57,
+          "net_wan": -279.57,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "国泰海通证券股份有限公司辽源人民大街证券营业部",
-          "buy_wan": 493.75,
-          "sell_wan": 444.72,
-          "net_wan": 49.03,
+          "name": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 217.18,
+          "net_wan": -217.18,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
@@ -1230,7 +1646,7 @@
         }
       ],
       "concepts": [
-        "独立催化"
+        "玻璃玻纤"
       ],
       "themes": [
         "其他独立题材"
@@ -1243,121 +1659,205 @@
       ]
     },
     {
-      "code": "002650",
-      "name": "ST加加",
+      "code": "600135",
+      "name": "乐凯胶片",
       "board_type": "主板",
       "tradable": true,
-      "pct_chg": -4.36,
-      "close": 5.04,
-      "turnover_yi": 1.99,
-      "net_buy_wan": -238.68,
-      "net_buy_ratio": -1.2,
+      "pct_chg": 10.02,
+      "close": 7.14,
+      "turnover_yi": 0.59,
+      "net_buy_wan": 3950.41,
+      "net_buy_ratio": 66.96,
       "grade": "A",
       "expectation_calibration": "换手分歧预期·看开盘承接",
-      "stricter_open_gate": false,
+      "stricter_open_gate": true,
       "grade_reasons": [
-        "游资与资金换手博弈，等待盘中分歧转强确认"
+        "主力净买入 0.40 亿元（占成交 67.0%），次日看竞价承接定去留"
       ],
       "quant_warning": false,
       "tags": [],
       "buy_seats": [
         {
-          "name": "中信建投证券股份有限公司上海营口路证券营业部",
-          "buy_wan": 687.67,
-          "sell_wan": 336.95,
-          "net_wan": 350.72,
+          "name": "国泰海通证券股份有限公司",
+          "buy_wan": 3873.37,
+          "sell_wan": 0.0,
+          "net_wan": 3873.37,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "华泰证券股份有限公司上海静安区武定路证券营业部",
-          "buy_wan": 618.69,
-          "sell_wan": 559.96,
-          "net_wan": 58.73,
+          "name": "华福证券股份有限公司",
+          "buy_wan": 49.98,
+          "sell_wan": 0.0,
+          "net_wan": 49.98,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "万联证券股份有限公司广州寺右新马路证券营业部",
-          "buy_wan": 611.4,
-          "sell_wan": 134.77,
-          "net_wan": 476.63,
+          "name": "中国银河证券股份有限公司",
+          "buy_wan": 10.71,
+          "sell_wan": 0.0,
+          "net_wan": 10.71,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "万联证券股份有限公司广州石牌东路证券营业部",
-          "buy_wan": 575.27,
-          "sell_wan": 5.98,
-          "net_wan": 569.29,
+          "name": "国新证券股份有限公司",
+          "buy_wan": 9.35,
+          "sell_wan": 0.0,
+          "net_wan": 9.35,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
+        {
+          "name": "东方财富证券股份有限公司",
+          "buy_wan": 7.0,
+          "sell_wan": 0.0,
+          "net_wan": 7.0,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "sell_seats": [],
+      "concepts": [
+        "塑料"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "603956",
+      "name": "威派格",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": 6.71,
+      "close": 7.16,
+      "turnover_yi": 3.08,
+      "net_buy_wan": 2693.51,
+      "net_buy_ratio": 8.75,
+      "grade": "A",
+      "expectation_calibration": "换手分歧预期·看开盘承接",
+      "stricter_open_gate": false,
+      "grade_reasons": [
+        "主力净买入 0.27 亿元（占成交 8.8%），次日看竞价承接定去留"
+      ],
+      "quant_warning": false,
+      "tags": [],
+      "buy_seats": [
         {
           "name": "机构专用",
-          "buy_wan": 556.72,
-          "sell_wan": 243.92,
-          "net_wan": 312.8,
+          "buy_wan": 1999.7,
+          "sell_wan": 0.0,
+          "net_wan": 1999.7,
           "camp": "institution",
           "sub_camp": "institution",
           "alias": "机构专用",
           "color": "#f59e0b"
+        },
+        {
+          "name": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_wan": 1713.04,
+          "sell_wan": 0.0,
+          "net_wan": 1713.04,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_wan": 1632.36,
+          "sell_wan": 0.0,
+          "net_wan": 1632.36,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "金元证券股份有限公司浙江分公司",
+          "buy_wan": 1424.14,
+          "sell_wan": 0.0,
+          "net_wan": 1424.14,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "广发证券股份有限公司上海漕溪北路证券营业部",
+          "buy_wan": 1161.15,
+          "sell_wan": 0.0,
+          "net_wan": 1161.15,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
         }
       ],
       "sell_seats": [
         {
-          "name": "广发证券股份有限公司湖南分公司(对外营业部)",
-          "buy_wan": 164.34,
-          "sell_wan": 760.4,
-          "net_wan": -596.06,
+          "name": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 1355.73,
+          "net_wan": -1355.73,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "招商证券股份有限公司佛山季华五路证券营业部",
-          "buy_wan": 26.23,
-          "sell_wan": 572.3,
-          "net_wan": -546.07,
+          "name": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 1295.88,
+          "net_wan": -1295.88,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "华泰证券股份有限公司上海静安区武定路证券营业部",
-          "buy_wan": 618.69,
-          "sell_wan": 559.96,
-          "net_wan": 58.73,
+          "name": "华泰证券股份有限公司上海黄浦区黄陂南路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 927.29,
+          "net_wan": -927.29,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "中信建投证券股份有限公司福州东街证券营业部",
-          "buy_wan": 3.12,
-          "sell_wan": 527.0,
-          "net_wan": -523.88,
+          "name": "华林证券股份有限公司深圳民田路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 861.95,
+          "net_wan": -861.95,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "国都证券股份有限公司北京北三环中路证券营业部",
-          "buy_wan": 144.25,
-          "sell_wan": 485.1,
-          "net_wan": -340.85,
+          "name": "广发证券股份有限公司上海浦东新区杨高南路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 796.03,
+          "net_wan": -796.03,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
@@ -1378,131 +1878,129 @@
       ]
     },
     {
-      "code": "000078",
-      "name": "ST海王",
+      "code": "603969",
+      "name": "银龙股份",
       "board_type": "主板",
       "tradable": true,
-      "pct_chg": 0.0,
-      "close": 0.85,
-      "turnover_yi": 1.44,
-      "net_buy_wan": -321.78,
-      "net_buy_ratio": -2.23,
+      "pct_chg": 10.06,
+      "close": 5.69,
+      "turnover_yi": 2.12,
+      "net_buy_wan": 2497.07,
+      "net_buy_ratio": 11.78,
       "grade": "A",
       "expectation_calibration": "换手分歧预期·看开盘承接",
       "stricter_open_gate": false,
       "grade_reasons": [
-        "游资与资金换手博弈，等待盘中分歧转强确认"
+        "主力净买入 0.25 亿元（占成交 11.8%），次日看竞价承接定去留"
       ],
       "quant_warning": false,
-      "tags": [
-        "拉萨接盘"
-      ],
+      "tags": [],
       "buy_seats": [
         {
-          "name": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
-          "buy_wan": 242.72,
-          "sell_wan": 264.52,
-          "net_wan": -21.8,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
+          "name": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_wan": 3159.09,
+          "sell_wan": 0.0,
+          "net_wan": 3159.09,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "开源西安量化",
+          "color": "#a855f7"
         },
         {
-          "name": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
-          "buy_wan": 208.9,
-          "sell_wan": 286.14,
-          "net_wan": -77.24,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
+          "name": "沪股通专用",
+          "buy_wan": 1503.77,
+          "sell_wan": 0.0,
+          "net_wan": 1503.77,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
         },
         {
-          "name": "东方财富证券股份有限公司拉萨团结路第二证券营业部",
-          "buy_wan": 182.23,
-          "sell_wan": 235.29,
-          "net_wan": -53.06,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
+          "name": "机构专用",
+          "buy_wan": 1137.12,
+          "sell_wan": 0.0,
+          "net_wan": 1137.12,
+          "camp": "institution",
+          "sub_camp": "institution",
+          "alias": "机构专用",
+          "color": "#f59e0b"
         },
         {
-          "name": "东方财富证券股份有限公司昌都两江大道证券营业部",
-          "buy_wan": 180.33,
-          "sell_wan": 182.25,
-          "net_wan": -1.92,
+          "name": "中泰证券股份有限公司总部",
+          "buy_wan": 847.12,
+          "sell_wan": 0.0,
+          "net_wan": 847.12,
           "camp": "retail",
           "sub_camp": "other",
           "alias": "普通营业部",
           "color": "#64748b"
         },
         {
-          "name": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
-          "buy_wan": 160.42,
-          "sell_wan": 262.74,
-          "net_wan": -102.32,
+          "name": "瑞银证券有限责任公司上海花园石桥路证券营业部",
+          "buy_wan": 383.58,
+          "sell_wan": 0.0,
+          "net_wan": 383.58,
           "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
+          "sub_camp": "other",
+          "alias": "普通营业部",
           "color": "#64748b"
         }
       ],
       "sell_seats": [
         {
-          "name": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
-          "buy_wan": 208.9,
-          "sell_wan": 286.14,
-          "net_wan": -77.24,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
+          "name": "沪股通专用",
+          "buy_wan": 0.0,
+          "sell_wan": 2063.68,
+          "net_wan": -2063.68,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
         },
         {
-          "name": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
-          "buy_wan": 242.72,
-          "sell_wan": 264.52,
-          "net_wan": -21.8,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
+          "name": "机构专用",
+          "buy_wan": 0.0,
+          "sell_wan": 1132.93,
+          "net_wan": -1132.93,
+          "camp": "institution",
+          "sub_camp": "institution",
+          "alias": "机构专用",
+          "color": "#f59e0b"
         },
         {
-          "name": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
-          "buy_wan": 160.42,
-          "sell_wan": 262.74,
-          "net_wan": -102.32,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 0.0,
+          "sell_wan": 625.99,
+          "net_wan": -625.99,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
         },
         {
-          "name": "东方财富证券股份有限公司拉萨团结路第二证券营业部",
-          "buy_wan": 182.23,
-          "sell_wan": 235.29,
-          "net_wan": -53.06,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
+          "name": "机构专用",
+          "buy_wan": 0.0,
+          "sell_wan": 383.25,
+          "net_wan": -383.25,
+          "camp": "institution",
+          "sub_camp": "institution",
+          "alias": "机构专用",
+          "color": "#f59e0b"
         },
         {
-          "name": "东方财富证券股份有限公司山南香曲东路证券营业部",
-          "buy_wan": 123.32,
-          "sell_wan": 188.75,
-          "net_wan": -65.43,
+          "name": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 327.74,
+          "net_wan": -327.74,
           "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
+          "sub_camp": "other",
+          "alias": "普通营业部",
           "color": "#64748b"
         }
       ],
       "concepts": [
-        "独立催化"
+        "通用设备"
       ],
       "themes": [
         "其他独立题材"
@@ -1638,6 +2136,144 @@
       ],
       "concepts": [
         "汽车零部"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "600152",
+      "name": "维科技术",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": -0.28,
+      "close": 7.05,
+      "turnover_yi": 8.34,
+      "net_buy_wan": -3019.2,
+      "net_buy_ratio": -3.62,
+      "grade": "A",
+      "expectation_calibration": "换手分歧预期·看开盘承接",
+      "stricter_open_gate": false,
+      "grade_reasons": [
+        "游资与资金换手博弈，等待盘中分歧转强确认",
+        "一线游资现身接力（国泰海通总部）"
+      ],
+      "quant_warning": false,
+      "tags": [
+        "格局游资"
+      ],
+      "buy_seats": [
+        {
+          "name": "沪股通专用",
+          "buy_wan": 2280.13,
+          "sell_wan": 0.0,
+          "net_wan": 2280.13,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 1256.01,
+          "sell_wan": 0.0,
+          "net_wan": 1256.01,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_wan": 1044.9,
+          "sell_wan": 0.0,
+          "net_wan": 1044.9,
+          "camp": "retail",
+          "sub_camp": "retail_lhasa",
+          "alias": "拉萨天团",
+          "color": "#64748b"
+        },
+        {
+          "name": "中信证券股份有限公司深圳深南中路中信大厦证券营业部",
+          "buy_wan": 900.94,
+          "sell_wan": 0.0,
+          "net_wan": 900.94,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国信证券股份有限公司浙江互联网分公司",
+          "buy_wan": 888.86,
+          "sell_wan": 0.0,
+          "net_wan": 888.86,
+          "camp": "retail",
+          "sub_camp": "internet_channel",
+          "alias": "国信浙江互联网",
+          "color": "#64748b"
+        }
+      ],
+      "sell_seats": [
+        {
+          "name": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 3168.69,
+          "net_wan": -3168.69,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "开源西安量化",
+          "color": "#a855f7"
+        },
+        {
+          "name": "中信证券股份有限公司上海分公司",
+          "buy_wan": 0.0,
+          "sell_wan": 1831.68,
+          "net_wan": -1831.68,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "中信上海总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "中信证券股份有限公司深圳深南中路中信大厦证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 1600.08,
+          "net_wan": -1600.08,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "沪股通专用",
+          "buy_wan": 0.0,
+          "sell_wan": 1402.47,
+          "net_wan": -1402.47,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 1387.11,
+          "net_wan": -1387.11,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "concepts": [
+        "独立催化"
       ],
       "themes": [
         "其他独立题材"
@@ -1926,6 +2562,284 @@
       ]
     },
     {
+      "code": "603232",
+      "name": "格尔软件",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": 3.57,
+      "close": 25.5,
+      "turnover_yi": 20.77,
+      "net_buy_wan": -9921.02,
+      "net_buy_ratio": -4.78,
+      "grade": "A",
+      "expectation_calibration": "换手分歧预期·看开盘承接",
+      "stricter_open_gate": false,
+      "grade_reasons": [
+        "游资与资金换手博弈，等待盘中分歧转强确认",
+        "一线游资现身接力（国泰海通总部）"
+      ],
+      "quant_warning": false,
+      "tags": [
+        "格局游资",
+        "拉萨接盘"
+      ],
+      "buy_seats": [
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 4891.77,
+          "sell_wan": 0.0,
+          "net_wan": 4891.77,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_wan": 3268.45,
+          "sell_wan": 0.0,
+          "net_wan": 3268.45,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司昆明人民中路证券营业部",
+          "buy_wan": 2300.76,
+          "sell_wan": 0.0,
+          "net_wan": 2300.76,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
+          "buy_wan": 2291.02,
+          "sell_wan": 0.0,
+          "net_wan": 2291.02,
+          "camp": "retail",
+          "sub_camp": "retail_lhasa",
+          "alias": "拉萨天团",
+          "color": "#64748b"
+        },
+        {
+          "name": "东方财富证券股份有限公司山南香曲东路证券营业部",
+          "buy_wan": 2241.81,
+          "sell_wan": 0.0,
+          "net_wan": 2241.81,
+          "camp": "retail",
+          "sub_camp": "retail_lhasa",
+          "alias": "拉萨天团",
+          "color": "#64748b"
+        }
+      ],
+      "sell_seats": [
+        {
+          "name": "国新证券股份有限公司北京分公司",
+          "buy_wan": 0.0,
+          "sell_wan": 7265.55,
+          "net_wan": -7265.55,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 5867.52,
+          "net_wan": -5867.52,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "中信证券股份有限公司深圳深南中路中信大厦证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 4393.55,
+          "net_wan": -4393.55,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 0.0,
+          "sell_wan": 4135.26,
+          "net_wan": -4135.26,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "摩根大通证券(中国)有限公司上海银城中路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 3252.95,
+          "net_wan": -3252.95,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "concepts": [
+        "软件开发"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "688257",
+      "name": "新锐股份",
+      "board_type": "科创板",
+      "tradable": false,
+      "pct_chg": 15.58,
+      "close": 31.82,
+      "turnover_yi": 16.42,
+      "net_buy_wan": 14017.18,
+      "net_buy_ratio": 8.54,
+      "grade": "A",
+      "expectation_calibration": "换手分歧预期·看开盘承接",
+      "stricter_open_gate": false,
+      "grade_reasons": [
+        "主力净买入 1.40 亿元（占成交 8.5%），次日看竞价承接定去留"
+      ],
+      "quant_warning": false,
+      "tags": [
+        "科创观察",
+        "北向共振",
+        "量化止盈承接"
+      ],
+      "buy_seats": [
+        {
+          "name": "沪股通专用",
+          "buy_wan": 13657.41,
+          "sell_wan": 0.0,
+          "net_wan": 13657.41,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "中国国际金融股份有限公司上海分公司",
+          "buy_wan": 5110.06,
+          "sell_wan": 0.0,
+          "net_wan": 5110.06,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "中金上海量化",
+          "color": "#a855f7"
+        },
+        {
+          "name": "机构专用",
+          "buy_wan": 4621.75,
+          "sell_wan": 0.0,
+          "net_wan": 4621.75,
+          "camp": "institution",
+          "sub_camp": "institution",
+          "alias": "机构专用",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "长江证券股份有限公司江阴虹桥南路证券营业部",
+          "buy_wan": 4032.2,
+          "sell_wan": 0.0,
+          "net_wan": 4032.2,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "华鑫证券有限责任公司上海徐汇区瑞平路证券营业部",
+          "buy_wan": 3836.27,
+          "sell_wan": 0.0,
+          "net_wan": 3836.27,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "华鑫量化",
+          "color": "#a855f7"
+        }
+      ],
+      "sell_seats": [
+        {
+          "name": "沪股通专用",
+          "buy_wan": 0.0,
+          "sell_wan": 6890.48,
+          "net_wan": -6890.48,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "西南证券股份有限公司上海徐汇区田林东路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 3543.17,
+          "net_wan": -3543.17,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "中国国际金融股份有限公司上海分公司",
+          "buy_wan": 0.0,
+          "sell_wan": 2444.82,
+          "net_wan": -2444.82,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "中金上海量化",
+          "color": "#a855f7"
+        },
+        {
+          "name": "财通证券股份有限公司长兴明珠路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 2356.21,
+          "net_wan": -2356.21,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "民生证券股份有限公司苏州苏绣路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 2005.83,
+          "net_wan": -2005.83,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "concepts": [
+        "独立催化"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
       "code": "301513",
       "name": "尚水智能",
       "board_type": "创业板",
@@ -2052,6 +2966,145 @@
       ],
       "concepts": [
         "独立催化"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
+      "code": "688635",
+      "name": "长进光子",
+      "board_type": "科创板",
+      "tradable": false,
+      "pct_chg": 20.0,
+      "close": 157.27,
+      "turnover_yi": 4.38,
+      "net_buy_wan": 5068.81,
+      "net_buy_ratio": 11.57,
+      "grade": "A",
+      "expectation_calibration": "换手分歧预期·看开盘承接",
+      "stricter_open_gate": false,
+      "grade_reasons": [
+        "主力净买入 0.51 亿元（占成交 11.6%），次日看竞价承接定去留",
+        "一线游资现身接力（国泰海通总部）"
+      ],
+      "quant_warning": false,
+      "tags": [
+        "科创观察",
+        "格局游资"
+      ],
+      "buy_seats": [
+        {
+          "name": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_wan": 2308.72,
+          "sell_wan": 0.0,
+          "net_wan": 2308.72,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "开源西安量化",
+          "color": "#a855f7"
+        },
+        {
+          "name": "国泰海通证券股份有限公司长宁区江苏路证券营业部",
+          "buy_wan": 2208.71,
+          "sell_wan": 0.0,
+          "net_wan": 2208.71,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 2197.66,
+          "sell_wan": 0.0,
+          "net_wan": 2197.66,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_wan": 2063.34,
+          "sell_wan": 0.0,
+          "net_wan": 2063.34,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "平安证券股份有限公司浙江分公司",
+          "buy_wan": 2053.38,
+          "sell_wan": 0.0,
+          "net_wan": 2053.38,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "sell_seats": [
+        {
+          "name": "广发证券股份有限公司上海嘉定区听雪园路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 1717.75,
+          "net_wan": -1717.75,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "华泰证券股份有限公司泰州分公司",
+          "buy_wan": 0.0,
+          "sell_wan": 1345.24,
+          "net_wan": -1345.24,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司上海静安区新闸路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 927.6,
+          "net_wan": -927.6,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "粤开证券股份有限公司上海分公司",
+          "buy_wan": 0.0,
+          "sell_wan": 902.75,
+          "net_wan": -902.75,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 0.0,
+          "sell_wan": 869.65,
+          "net_wan": -869.65,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        }
+      ],
+      "concepts": [
+        "通信设备"
       ],
       "themes": [
         "其他独立题材"
@@ -2463,695 +3516,6 @@
       ],
       "concepts": [
         "专用设备"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "300368",
-      "name": "汇金股份",
-      "board_type": "创业板",
-      "tradable": false,
-      "pct_chg": -16.34,
-      "close": 5.99,
-      "turnover_yi": 2.45,
-      "net_buy_wan": 437.96,
-      "net_buy_ratio": 1.79,
-      "grade": "A",
-      "expectation_calibration": "换手分歧预期·看开盘承接",
-      "stricter_open_gate": false,
-      "grade_reasons": [
-        "主力净买入 0.04 亿元（占成交 1.8%），次日看竞价承接定去留"
-      ],
-      "quant_warning": false,
-      "tags": [
-        "科创观察"
-      ],
-      "buy_seats": [
-        {
-          "name": "深股通专用",
-          "buy_wan": 1071.84,
-          "sell_wan": 148.97,
-          "net_wan": 922.87,
-          "camp": "institution",
-          "sub_camp": "northbound",
-          "alias": "北向资金",
-          "color": "#f59e0b"
-        },
-        {
-          "name": "机构专用",
-          "buy_wan": 954.67,
-          "sell_wan": 97.98,
-          "net_wan": 856.69,
-          "camp": "institution",
-          "sub_camp": "institution",
-          "alias": "机构专用",
-          "color": "#f59e0b"
-        },
-        {
-          "name": "机构专用",
-          "buy_wan": 356.49,
-          "sell_wan": 195.48,
-          "net_wan": 161.01,
-          "camp": "institution",
-          "sub_camp": "institution",
-          "alias": "机构专用",
-          "color": "#f59e0b"
-        },
-        {
-          "name": "机构专用",
-          "buy_wan": 335.15,
-          "sell_wan": 121.66,
-          "net_wan": 213.49,
-          "camp": "institution",
-          "sub_camp": "institution",
-          "alias": "机构专用",
-          "color": "#f59e0b"
-        },
-        {
-          "name": "中国银河证券股份有限公司上海静安区安业路证券营业部",
-          "buy_wan": 203.42,
-          "sell_wan": 0.55,
-          "net_wan": 202.87,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "sell_seats": [
-        {
-          "name": "中原证券股份有限公司西平西平大道证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 1081.69,
-          "net_wan": -1081.69,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "平安证券股份有限公司深圳深南东路罗湖商务中心证券营业部",
-          "buy_wan": 139.62,
-          "sell_wan": 305.02,
-          "net_wan": -165.4,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中信证券股份有限公司北京复外大街证券营业部",
-          "buy_wan": 9.71,
-          "sell_wan": 274.36,
-          "net_wan": -264.65,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中信证券股份有限公司绍兴群贤路证券营业部",
-          "buy_wan": 3.28,
-          "sell_wan": 271.56,
-          "net_wan": -268.28,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
-          "buy_wan": 129.64,
-          "sell_wan": 268.59,
-          "net_wan": -138.95,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        }
-      ],
-      "concepts": [
-        "独立催化"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "200488",
-      "name": "ST晨鸣B",
-      "board_type": "其他",
-      "tradable": false,
-      "pct_chg": 9.38,
-      "close": 0.35,
-      "turnover_yi": 0.01,
-      "net_buy_wan": 9.88,
-      "net_buy_ratio": 9.88,
-      "grade": "A",
-      "expectation_calibration": "换手分歧预期·看开盘承接",
-      "stricter_open_gate": true,
-      "grade_reasons": [
-        "主力净买入 0.00 亿元（占成交 9.9%），次日看竞价承接定去留"
-      ],
-      "quant_warning": false,
-      "tags": [
-        "科创观察"
-      ],
-      "buy_seats": [
-        {
-          "name": "国信证券股份有限公司上海分公司",
-          "buy_wan": 14.27,
-          "sell_wan": 0.0,
-          "net_wan": 14.27,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "招商证券股份有限公司深圳深南中路证券营业部",
-          "buy_wan": 2.99,
-          "sell_wan": 0.0,
-          "net_wan": 2.99,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "方正证券股份有限公司宁波中山西路证券营业部",
-          "buy_wan": 2.96,
-          "sell_wan": 0.0,
-          "net_wan": 2.96,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "爱建证券有限责任公司宁波槐树路证券营业部",
-          "buy_wan": 2.18,
-          "sell_wan": 0.0,
-          "net_wan": 2.18,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "国信证券股份有限公司佛山分公司",
-          "buy_wan": 0.6,
-          "sell_wan": 0.0,
-          "net_wan": 0.6,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "sell_seats": [
-        {
-          "name": "国信证券股份有限公司深圳泰然九路证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 4.33,
-          "net_wan": -4.33,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "光大证券股份有限公司东莞南城鸿福路证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 3.59,
-          "net_wan": -3.59,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "国泰海通证券股份有限公司贵阳富水北路证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 2.12,
-          "net_wan": -2.12,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中国中金财富证券有限公司江门迎宾大道证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 1.59,
-          "net_wan": -1.59,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "国泰海通证券股份有限公司深圳人民南路证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 1.5,
-          "net_wan": -1.5,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "concepts": [
-        "独立催化"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "118027",
-      "name": "宏图转债",
-      "board_type": "其他",
-      "tradable": false,
-      "pct_chg": 20.0,
-      "close": 40.88,
-      "turnover_yi": 17.57,
-      "net_buy_wan": 4.72,
-      "net_buy_ratio": 0.0,
-      "grade": "A",
-      "expectation_calibration": "换手分歧预期·看开盘承接",
-      "stricter_open_gate": false,
-      "grade_reasons": [
-        "主力净买入 0.00 亿元（占成交 0.0%），次日看竞价承接定去留",
-        "一线游资现身接力（中信上海总部）"
-      ],
-      "quant_warning": false,
-      "tags": [
-        "科创观察",
-        "格局游资",
-        "量化止盈承接"
-      ],
-      "buy_seats": [
-        {
-          "name": "东方证券股份有限公司上海浦东新区银城中路证券营业部",
-          "buy_wan": 10576.91,
-          "sell_wan": 0.0,
-          "net_wan": 10576.91,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "华鑫证券有限责任公司上海陆家嘴证券营业部",
-          "buy_wan": 6919.78,
-          "sell_wan": 0.0,
-          "net_wan": 6919.78,
-          "camp": "quant",
-          "sub_camp": "quant",
-          "alias": "华鑫量化",
-          "color": "#a855f7"
-        },
-        {
-          "name": "中泰证券股份有限公司浙江分公司",
-          "buy_wan": 6881.47,
-          "sell_wan": 0.0,
-          "net_wan": 6881.47,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "国泰海通证券股份有限公司上海虹口区大连路证券营业部",
-          "buy_wan": 6246.99,
-          "sell_wan": 0.0,
-          "net_wan": 6246.99,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中信证券股份有限公司上海分公司",
-          "buy_wan": 3463.46,
-          "sell_wan": 0.0,
-          "net_wan": 3463.46,
-          "camp": "pattern",
-          "sub_camp": "super_channel",
-          "alias": "中信上海总部",
-          "color": "#ef4444"
-        }
-      ],
-      "sell_seats": [
-        {
-          "name": "东方证券股份有限公司上海浦东新区银城中路证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 10583.35,
-          "net_wan": -10583.35,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "华鑫证券有限责任公司上海陆家嘴证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 6908.48,
-          "net_wan": -6908.48,
-          "camp": "quant",
-          "sub_camp": "quant",
-          "alias": "华鑫量化",
-          "color": "#a855f7"
-        },
-        {
-          "name": "中泰证券股份有限公司浙江分公司",
-          "buy_wan": 0.0,
-          "sell_wan": 6897.72,
-          "net_wan": -6897.72,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "国泰海通证券股份有限公司上海虹口区大连路证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 6243.36,
-          "net_wan": -6243.36,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中信证券股份有限公司上海分公司",
-          "buy_wan": 0.0,
-          "sell_wan": 3450.97,
-          "net_wan": -3450.97,
-          "camp": "pattern",
-          "sub_camp": "super_channel",
-          "alias": "中信上海总部",
-          "color": "#ef4444"
-        }
-      ],
-      "concepts": [
-        "独立催化"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "300044",
-      "name": "*ST赛为",
-      "board_type": "创业板",
-      "tradable": false,
-      "pct_chg": 21.05,
-      "close": 0.46,
-      "turnover_yi": 0.8,
-      "net_buy_wan": -41.41,
-      "net_buy_ratio": -0.52,
-      "grade": "A",
-      "expectation_calibration": "换手分歧预期·看开盘承接",
-      "stricter_open_gate": false,
-      "grade_reasons": [
-        "游资与资金换手博弈，等待盘中分歧转强确认"
-      ],
-      "quant_warning": false,
-      "tags": [
-        "科创观察",
-        "拉萨接盘"
-      ],
-      "buy_seats": [
-        {
-          "name": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
-          "buy_wan": 170.16,
-          "sell_wan": 219.25,
-          "net_wan": -49.09,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
-          "buy_wan": 168.64,
-          "sell_wan": 118.27,
-          "net_wan": 50.37,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨团结路第二证券营业部",
-          "buy_wan": 158.68,
-          "sell_wan": 162.43,
-          "net_wan": -3.75,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨东环路第一证券营业部",
-          "buy_wan": 130.48,
-          "sell_wan": 150.07,
-          "net_wan": -19.59,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
-          "buy_wan": 123.56,
-          "sell_wan": 142.9,
-          "net_wan": -19.34,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        }
-      ],
-      "sell_seats": [
-        {
-          "name": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
-          "buy_wan": 170.16,
-          "sell_wan": 219.25,
-          "net_wan": -49.09,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨团结路第二证券营业部",
-          "buy_wan": 158.68,
-          "sell_wan": 162.43,
-          "net_wan": -3.75,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨东环路第一证券营业部",
-          "buy_wan": 130.48,
-          "sell_wan": 150.07,
-          "net_wan": -19.59,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨团结路第一证券营业部",
-          "buy_wan": 123.56,
-          "sell_wan": 142.9,
-          "net_wan": -19.34,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
-          "buy_wan": 168.64,
-          "sell_wan": 118.27,
-          "net_wan": 50.37,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        }
-      ],
-      "concepts": [
-        "独立催化"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "300340",
-      "name": "科恒股份",
-      "board_type": "创业板",
-      "tradable": false,
-      "pct_chg": 7.67,
-      "close": 8.84,
-      "turnover_yi": 8.47,
-      "net_buy_wan": -1024.29,
-      "net_buy_ratio": -1.21,
-      "grade": "A",
-      "expectation_calibration": "换手分歧预期·看开盘承接",
-      "stricter_open_gate": false,
-      "grade_reasons": [
-        "游资与资金换手博弈，等待盘中分歧转强确认"
-      ],
-      "quant_warning": false,
-      "tags": [
-        "科创观察"
-      ],
-      "buy_seats": [
-        {
-          "name": "机构专用",
-          "buy_wan": 2197.7,
-          "sell_wan": 1812.16,
-          "net_wan": 385.54,
-          "camp": "institution",
-          "sub_camp": "institution",
-          "alias": "机构专用",
-          "color": "#f59e0b"
-        },
-        {
-          "name": "华鑫证券有限责任公司上海徐汇区瑞平路证券营业部",
-          "buy_wan": 2013.85,
-          "sell_wan": 2134.66,
-          "net_wan": -120.81,
-          "camp": "quant",
-          "sub_camp": "quant",
-          "alias": "华鑫量化",
-          "color": "#a855f7"
-        },
-        {
-          "name": "机构专用",
-          "buy_wan": 1871.09,
-          "sell_wan": 1275.11,
-          "net_wan": 595.98,
-          "camp": "institution",
-          "sub_camp": "institution",
-          "alias": "机构专用",
-          "color": "#f59e0b"
-        },
-        {
-          "name": "机构专用",
-          "buy_wan": 1378.16,
-          "sell_wan": 1248.02,
-          "net_wan": 130.14,
-          "camp": "institution",
-          "sub_camp": "institution",
-          "alias": "机构专用",
-          "color": "#f59e0b"
-        },
-        {
-          "name": "平安证券股份有限公司浙江分公司",
-          "buy_wan": 1209.91,
-          "sell_wan": 1265.01,
-          "net_wan": -55.1,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "sell_seats": [
-        {
-          "name": "华鑫证券有限责任公司上海徐汇区瑞平路证券营业部",
-          "buy_wan": 2013.85,
-          "sell_wan": 2134.66,
-          "net_wan": -120.81,
-          "camp": "quant",
-          "sub_camp": "quant",
-          "alias": "华鑫量化",
-          "color": "#a855f7"
-        },
-        {
-          "name": "机构专用",
-          "buy_wan": 2197.7,
-          "sell_wan": 1812.16,
-          "net_wan": 385.54,
-          "camp": "institution",
-          "sub_camp": "institution",
-          "alias": "机构专用",
-          "color": "#f59e0b"
-        },
-        {
-          "name": "国泰海通证券股份有限公司深圳深南大道京基一百证券营业部",
-          "buy_wan": 53.84,
-          "sell_wan": 1559.4,
-          "net_wan": -1505.56,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "机构专用",
-          "buy_wan": 860.75,
-          "sell_wan": 1315.23,
-          "net_wan": -454.48,
-          "camp": "institution",
-          "sub_camp": "institution",
-          "alias": "机构专用",
-          "color": "#f59e0b"
-        },
-        {
-          "name": "机构专用",
-          "buy_wan": 1871.09,
-          "sell_wan": 1275.11,
-          "net_wan": 595.98,
-          "camp": "institution",
-          "sub_camp": "institution",
-          "alias": "机构专用",
-          "color": "#f59e0b"
-        }
-      ],
-      "concepts": [
-        "独立催化"
       ],
       "themes": [
         "其他独立题材"
@@ -3576,6 +3940,146 @@
       ]
     },
     {
+      "code": "603906",
+      "name": "龙蟠科技",
+      "board_type": "主板",
+      "tradable": true,
+      "pct_chg": 6.91,
+      "close": 15.94,
+      "turnover_yi": 23.71,
+      "net_buy_wan": 5784.77,
+      "net_buy_ratio": 2.44,
+      "grade": "C",
+      "expectation_calibration": "防核按钮/派发·降预期",
+      "stricter_open_gate": true,
+      "grade_reasons": [
+        "机构集体净卖出 0.56 亿元（借拉升/高位大甩卖）"
+      ],
+      "quant_warning": false,
+      "tags": [
+        "机构砸盘",
+        "北向共振",
+        "格局游资",
+        "量化止盈承接"
+      ],
+      "buy_seats": [
+        {
+          "name": "沪股通专用",
+          "buy_wan": 12677.81,
+          "sell_wan": 0.0,
+          "net_wan": 12677.81,
+          "camp": "institution",
+          "sub_camp": "northbound",
+          "alias": "北向资金",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "中信证券股份有限公司上海分公司",
+          "buy_wan": 5464.23,
+          "sell_wan": 0.0,
+          "net_wan": 5464.23,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "中信上海总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "华泰证券股份有限公司总部",
+          "buy_wan": 4317.39,
+          "sell_wan": 0.0,
+          "net_wan": 4317.39,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "华泰量化",
+          "color": "#a855f7"
+        },
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 3767.16,
+          "sell_wan": 0.0,
+          "net_wan": 3767.16,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "高盛(中国)证券有限责任公司上海浦东新区世纪大道证券营业部",
+          "buy_wan": 3588.7,
+          "sell_wan": 0.0,
+          "net_wan": 3588.7,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        }
+      ],
+      "sell_seats": [
+        {
+          "name": "国泰海通证券股份有限公司沈阳黄河南大街证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 7312.73,
+          "net_wan": -7312.73,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "机构专用",
+          "buy_wan": 0.0,
+          "sell_wan": 5557.04,
+          "net_wan": -5557.04,
+          "camp": "institution",
+          "sub_camp": "institution",
+          "alias": "机构专用",
+          "color": "#f59e0b"
+        },
+        {
+          "name": "国泰海通证券股份有限公司总部",
+          "buy_wan": 0.0,
+          "sell_wan": 4122.3,
+          "net_wan": -4122.3,
+          "camp": "pattern",
+          "sub_camp": "super_channel",
+          "alias": "国泰海通总部",
+          "color": "#ef4444"
+        },
+        {
+          "name": "国泰海通证券股份有限公司长宁区江苏路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 3637.16,
+          "net_wan": -3637.16,
+          "camp": "retail",
+          "sub_camp": "other",
+          "alias": "普通营业部",
+          "color": "#64748b"
+        },
+        {
+          "name": "开源证券股份有限公司西安太华路证券营业部",
+          "buy_wan": 0.0,
+          "sell_wan": 3401.31,
+          "net_wan": -3401.31,
+          "camp": "quant",
+          "sub_camp": "quant",
+          "alias": "开源西安量化",
+          "color": "#a855f7"
+        }
+      ],
+      "concepts": [
+        "电池"
+      ],
+      "themes": [
+        "其他独立题材"
+      ],
+      "l1_theme": "其他独立题材",
+      "l2_theme": "独立催化",
+      "chain_position": "应用",
+      "roles": [
+        "跟风"
+      ]
+    },
+    {
       "code": "002821",
       "name": "凯莱英",
       "board_type": "主板",
@@ -3709,413 +4213,6 @@
       "l1_theme": "大消费与医药健康",
       "l2_theme": "创新药CXO与医疗",
       "chain_position": "中游",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "000721",
-      "name": "西安饮食",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -9.01,
-      "close": 7.88,
-      "turnover_yi": 39.3,
-      "net_buy_wan": 565.27,
-      "net_buy_ratio": 0.14,
-      "grade": "C",
-      "expectation_calibration": "防核按钮/派发·降预期",
-      "stricter_open_gate": true,
-      "grade_reasons": [
-        "买榜由拉萨散户或互联网抄底通道接管，卖榜为主力机构派发"
-      ],
-      "quant_warning": false,
-      "tags": [
-        "拉萨接盘"
-      ],
-      "buy_seats": [
-        {
-          "name": "国信证券股份有限公司浙江互联网分公司",
-          "buy_wan": 7492.25,
-          "sell_wan": 6879.13,
-          "net_wan": 613.12,
-          "camp": "retail",
-          "sub_camp": "internet_channel",
-          "alias": "国信浙江互联网",
-          "color": "#64748b"
-        },
-        {
-          "name": "平安证券股份有限公司深圳香蜜湖证券营业部",
-          "buy_wan": 4631.74,
-          "sell_wan": 4479.72,
-          "net_wan": 152.02,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
-          "buy_wan": 4199.4,
-          "sell_wan": 4027.49,
-          "net_wan": 171.91,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
-          "buy_wan": 3904.85,
-          "sell_wan": 3211.86,
-          "net_wan": 692.99,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司昌都两江大道证券营业部",
-          "buy_wan": 3900.2,
-          "sell_wan": 3921.51,
-          "net_wan": -21.31,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "sell_seats": [
-        {
-          "name": "国信证券股份有限公司浙江互联网分公司",
-          "buy_wan": 7492.25,
-          "sell_wan": 6879.13,
-          "net_wan": 613.12,
-          "camp": "retail",
-          "sub_camp": "internet_channel",
-          "alias": "国信浙江互联网",
-          "color": "#64748b"
-        },
-        {
-          "name": "平安证券股份有限公司深圳香蜜湖证券营业部",
-          "buy_wan": 4631.74,
-          "sell_wan": 4479.72,
-          "net_wan": 152.02,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中信建投证券股份有限公司上海杨浦区霍山路证券营业部",
-          "buy_wan": 3064.62,
-          "sell_wan": 4108.08,
-          "net_wan": -1043.46,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨金融城南环路证券营业部",
-          "buy_wan": 4199.4,
-          "sell_wan": 4027.49,
-          "net_wan": 171.91,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司昌都两江大道证券营业部",
-          "buy_wan": 3900.2,
-          "sell_wan": 3921.51,
-          "net_wan": -21.31,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "concepts": [
-        "独立催化"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "容量中军"
-      ]
-    },
-    {
-      "code": "002306",
-      "name": "ST云网",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -9.76,
-      "close": 0.74,
-      "turnover_yi": 0.56,
-      "net_buy_wan": -424.89,
-      "net_buy_ratio": -7.59,
-      "grade": "C",
-      "expectation_calibration": "防核按钮/派发·降预期",
-      "stricter_open_gate": true,
-      "grade_reasons": [
-        "跌停板且龙虎榜整体净卖出，承接乏力"
-      ],
-      "quant_warning": false,
-      "tags": [],
-      "buy_seats": [
-        {
-          "name": "国新证券股份有限公司乌鲁木齐人民路证券营业部",
-          "buy_wan": 130.33,
-          "sell_wan": 0.05,
-          "net_wan": 130.28,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司山南香曲东路证券营业部",
-          "buy_wan": 106.17,
-          "sell_wan": 33.35,
-          "net_wan": 72.82,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司昌都两江大道证券营业部",
-          "buy_wan": 97.98,
-          "sell_wan": 41.23,
-          "net_wan": 56.75,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "第一创业证券股份有限公司青岛分公司",
-          "buy_wan": 89.29,
-          "sell_wan": 133.46,
-          "net_wan": -44.17,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中国中金财富证券有限公司杭州江河汇证券营业部",
-          "buy_wan": 86.5,
-          "sell_wan": 43.0,
-          "net_wan": 43.5,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "sell_seats": [
-        {
-          "name": "中国中金财富证券有限公司深圳宝安中心路证券营业部",
-          "buy_wan": 0.1,
-          "sell_wan": 458.07,
-          "net_wan": -457.97,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "东方财富证券股份有限公司拉萨东环路第二证券营业部",
-          "buy_wan": 66.76,
-          "sell_wan": 175.06,
-          "net_wan": -108.3,
-          "camp": "retail",
-          "sub_camp": "retail_lhasa",
-          "alias": "拉萨天团",
-          "color": "#64748b"
-        },
-        {
-          "name": "第一创业证券股份有限公司青岛分公司",
-          "buy_wan": 89.29,
-          "sell_wan": 133.46,
-          "net_wan": -44.17,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "长江证券股份有限公司成都光华村街证券营业部",
-          "buy_wan": 28.52,
-          "sell_wan": 117.13,
-          "net_wan": -88.61,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "长江证券股份有限公司北京百万庄大街证券营业部",
-          "buy_wan": 82.9,
-          "sell_wan": 112.09,
-          "net_wan": -29.19,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "concepts": [
-        "独立催化"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
-      ]
-    },
-    {
-      "code": "002221",
-      "name": "东华能源",
-      "board_type": "主板",
-      "tradable": true,
-      "pct_chg": -9.97,
-      "close": 2.71,
-      "turnover_yi": 0.55,
-      "net_buy_wan": -2000.94,
-      "net_buy_ratio": -36.38,
-      "grade": "C",
-      "expectation_calibration": "防核按钮/派发·降预期",
-      "stricter_open_gate": true,
-      "grade_reasons": [
-        "跌停板且龙虎榜整体净卖出，承接乏力"
-      ],
-      "quant_warning": false,
-      "tags": [],
-      "buy_seats": [
-        {
-          "name": "中国银河证券股份有限公司宁波宁穿路证券营业部",
-          "buy_wan": 524.73,
-          "sell_wan": 0.0,
-          "net_wan": 524.73,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "浙商证券股份有限公司宁波分公司",
-          "buy_wan": 389.76,
-          "sell_wan": 0.0,
-          "net_wan": 389.76,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "华泰证券股份有限公司上海分公司",
-          "buy_wan": 90.6,
-          "sell_wan": 0.0,
-          "net_wan": 90.6,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "东吴证券股份有限公司昆山花桥镇商银路证券营业部",
-          "buy_wan": 75.48,
-          "sell_wan": 0.0,
-          "net_wan": 75.48,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "申万宏源证券有限公司南京华侨路证券营业部",
-          "buy_wan": 66.5,
-          "sell_wan": 0.0,
-          "net_wan": 66.5,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "sell_seats": [
-        {
-          "name": "中信证券股份有限公司苏州分公司",
-          "buy_wan": 12.75,
-          "sell_wan": 1055.74,
-          "net_wan": -1042.99,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中信证券股份有限公司上海分公司",
-          "buy_wan": 26.6,
-          "sell_wan": 873.0,
-          "net_wan": -846.4,
-          "camp": "pattern",
-          "sub_camp": "super_channel",
-          "alias": "中信上海总部",
-          "color": "#ef4444"
-        },
-        {
-          "name": "中信证券股份有限公司南京双龙大道证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 557.86,
-          "net_wan": -557.86,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "华泰证券股份有限公司苏州总官堂路证券营业部",
-          "buy_wan": 4.01,
-          "sell_wan": 434.2,
-          "net_wan": -430.19,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中信建投证券股份有限公司南京龙园西路证券营业部",
-          "buy_wan": 0.41,
-          "sell_wan": 271.0,
-          "net_wan": -270.59,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "concepts": [
-        "炼化及贸"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
       "roles": [
         "跟风"
       ]
@@ -4669,143 +4766,6 @@
       "chain_position": "下游",
       "roles": [
         "容量中军"
-      ]
-    },
-    {
-      "code": "200029",
-      "name": "深深房B",
-      "board_type": "其他",
-      "tradable": false,
-      "pct_chg": -10.06,
-      "close": 2.95,
-      "turnover_yi": 0.01,
-      "net_buy_wan": -1.7,
-      "net_buy_ratio": -1.7,
-      "grade": "C",
-      "expectation_calibration": "防核按钮/派发·降预期",
-      "stricter_open_gate": true,
-      "grade_reasons": [
-        "跌停板且龙虎榜整体净卖出，承接乏力"
-      ],
-      "quant_warning": false,
-      "tags": [
-        "科创观察"
-      ],
-      "buy_seats": [
-        {
-          "name": "华泰证券股份有限公司深圳深南大道证券营业部",
-          "buy_wan": 9.08,
-          "sell_wan": 0.0,
-          "net_wan": 9.08,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "国泰海通证券股份有限公司东莞体育路证券营业部",
-          "buy_wan": 6.79,
-          "sell_wan": 0.19,
-          "net_wan": 6.6,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "华泰证券股份有限公司宿迁沭阳永康路证券营业部",
-          "buy_wan": 6.02,
-          "sell_wan": 0.0,
-          "net_wan": 6.02,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "华西证券股份有限公司成都天府新区正东中街证券营业部",
-          "buy_wan": 4.51,
-          "sell_wan": 0.0,
-          "net_wan": 4.51,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中国银河证券股份有限公司深圳深南大道证券营业部",
-          "buy_wan": 3.91,
-          "sell_wan": 0.0,
-          "net_wan": 3.91,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "sell_seats": [
-        {
-          "name": "中信证券华南股份有限公司广州天河北路证券营业部",
-          "buy_wan": 3.28,
-          "sell_wan": 13.42,
-          "net_wan": -10.14,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "广发证券股份有限公司深圳后海证券营业部",
-          "buy_wan": 0.03,
-          "sell_wan": 6.59,
-          "net_wan": -6.56,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "中国中金财富证券有限公司广州天河路证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 6.39,
-          "net_wan": -6.39,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "平安证券股份有限公司深圳蛇口招商路招商大厦证券营业部",
-          "buy_wan": 0.0,
-          "sell_wan": 6.35,
-          "net_wan": -6.35,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        },
-        {
-          "name": "国信证券股份有限公司深圳泰然九路证券营业部",
-          "buy_wan": 2.51,
-          "sell_wan": 4.89,
-          "net_wan": -2.38,
-          "camp": "retail",
-          "sub_camp": "other",
-          "alias": "普通营业部",
-          "color": "#64748b"
-        }
-      ],
-      "concepts": [
-        "独立催化"
-      ],
-      "themes": [
-        "其他独立题材"
-      ],
-      "l1_theme": "其他独立题材",
-      "l2_theme": "独立催化",
-      "chain_position": "应用",
-      "roles": [
-        "跟风"
       ]
     }
   ]

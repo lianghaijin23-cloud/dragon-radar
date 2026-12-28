@@ -1,8 +1,138 @@
 {
-  "updated_at": "2026-12-29 01:16:25",
+  "updated_at": "2026-12-29 01:38:17",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-29 01:37",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴总统：与一个攻击自己国家的国家保持外交关系是“不可容忍的”。",
+      "summary": "古巴总统：与一个攻击自己国家的国家保持外交关系是“不可容忍的”。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-29 01:36",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴总统：没有任何力量能够阻止古巴捍卫其主权。",
+      "summary": "古巴总统：没有任何力量能够阻止古巴捍卫其主权。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-29 01:36",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴副外长表示，美国政客在犯下无端军事侵略这一公然国际罪行后，竟能在镜头前就所谓古巴即将构成的威...",
+      "summary": "古巴副外长表示，美国政客在犯下无端军事侵略这一公然国际罪行后，竟能在镜头前就所谓古巴即将构成的威胁、所谓存在进攻性武器以及所谓保护美国人的需要撒谎而不受追究，这令人瞩目。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-29 01:34",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "参议院少数党领袖舒默：将迫使美国国务卿鲁比奥、美国国防部长赫格塞思等人公开作证。",
+      "summary": "参议院少数党领袖舒默：将迫使美国国务卿鲁比奥、美国国防部长赫格塞思等人公开作证。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-29 01:33",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "参议院少数党领袖舒默：民主党将立即提交战争权力决议案。",
+      "summary": "参议院少数党领袖舒默：民主党将立即提交战争权力决议案。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-29 01:33",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "参议院少数党领袖舒默：要求立即向所有参议员通报古巴相关情况。",
+      "summary": "参议院少数党领袖舒默：要求立即向所有参议员通报古巴相关情况。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-29 01:29",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "李强出席澜沧江－湄公河合作第五次领导人会议",
+      "summary": "12月28日，国务院总理李强在广西桂林出席澜沧江－湄公河合作第五次领导人会议。李强和泰国总理阿努廷共同主持会议，柬埔寨首相洪玛奈、老挝总理沙伦赛、缅甸总统敏昂莱、越南总理黎明兴出席。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-29 01:27",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "以军宣布设立“机器人”军种",
+      "summary": "当地时间28日，以色列国防军将负责跨境作战的原纵深司令部改组为“机器人、自主与纵深”军种，简称“机器人”军种。这是继陆军、空军和海军之后，以军设立的第四个军种，同样由少将担任司令。设立第四军种的计划由以军总参谋长扎米尔于今年9月首次宣布，原纵深司令部司令丹·戈德富斯少将出任新军种司令。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "机器人"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-29 01:20",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "李强主持中柬泰三方领导人会晤",
+      "summary": "12月28日，国务院总理李强和柬埔寨首相洪玛奈、泰国总理阿努廷在广西桂林共同出席中柬泰三方领导人会晤。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-29 01:19",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗外长与阿曼外交大臣通电话，讨论地区局势发展。",
+      "summary": "伊朗外长与阿曼外交大臣通电话，讨论地区局势发展。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
       "time": "2026-12-29 01:13",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +145,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n12",
       "time": "2026-12-29 01:13",
       "region": "international",
       "importance": "normal",
@@ -28,7 +158,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n13",
       "time": "2026-12-29 01:09",
       "region": "international",
       "importance": "normal",
@@ -41,7 +171,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n14",
       "time": "2026-12-29 01:02",
       "region": "international",
       "importance": "normal",
@@ -54,7 +184,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n15",
       "time": "2026-12-29 01:00",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +197,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n16",
       "time": "2026-12-29 00:55",
       "region": "domestic",
       "importance": "normal",
@@ -80,7 +210,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n17",
       "time": "2026-12-29 00:55",
       "region": "international",
       "importance": "normal",
@@ -93,7 +223,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n18",
       "time": "2026-12-29 00:53",
       "region": "international",
       "importance": "normal",
@@ -106,7 +236,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n19",
       "time": "2026-12-29 00:50",
       "region": "international",
       "importance": "normal",
@@ -119,7 +249,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n20",
       "time": "2026-12-29 00:49",
       "region": "domestic",
       "importance": "normal",
@@ -132,7 +262,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n21",
       "time": "2026-12-29 00:49",
       "region": "domestic",
       "importance": "normal",
@@ -145,20 +275,7 @@
       ]
     },
     {
-      "id": "n12",
-      "time": "2026-12-29 00:48",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "英国海事贸易行动办公室收到一份延迟报告，称阿曼库姆扎尔以东9海里处发生一起事件。",
-      "summary": "英国海事贸易行动办公室收到一份延迟报告，称阿曼库姆扎尔以东9海里处发生一起事件。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n13",
+      "id": "n22",
       "time": "2026-12-29 00:47",
       "region": "international",
       "importance": "normal",
@@ -171,20 +288,7 @@
       ]
     },
     {
-      "id": "n14",
-      "time": "2026-12-29 00:42",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "胡塞武装称，过去24小时内，沙特战机对首都萨那以及塔伊兹、拉希季、马里卜、达马尔、萨达、焦夫、达...",
-      "summary": "胡塞武装称，过去24小时内，沙特战机对首都萨那以及塔伊兹、拉希季、马里卜、达马尔、萨达、焦夫、达利和奥姆兰等省的民用目标实施了204次空袭和导弹打击。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
+      "id": "n23",
       "time": "2026-12-29 00:42",
       "region": "international",
       "importance": "normal",
@@ -197,20 +301,7 @@
       ]
     },
     {
-      "id": "n16",
-      "time": "2026-12-29 00:41",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄罗斯总统普京表示，他已请芬兰总统斯图布告知波兰方面，俄罗斯无人机不可能飞入波兰，因为其目标位于...",
-      "summary": "俄罗斯总统普京表示，他已请芬兰总统斯图布告知波兰方面，俄罗斯无人机不可能飞入波兰，因为其目标位于135公里外。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
+      "id": "n24",
       "time": "2026-12-29 00:40",
       "region": "international",
       "importance": "normal",
@@ -223,7 +314,7 @@
       ]
     },
     {
-      "id": "n18",
+      "id": "n25",
       "time": "2026-12-29 00:38",
       "region": "international",
       "importance": "high",
@@ -233,97 +324,6 @@
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-29 00:36",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "特朗普：将签署另一项针对袭击案件的禁止接触令法案。",
-      "summary": "特朗普：将签署另一项针对袭击案件的禁止接触令法案。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-29 00:36",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "鲁比奥将被美国会传唤作证",
-      "summary": "美国民主党参议员、国会参议院外交委员会候任主席库恩斯当地时间12月28日接受采访时称，美国国务卿鲁比奥于当天凌晨向他“发短信通报对古巴动武计划”，两人随后于上午通话——鲁比奥称，行动的安排“旨在减少伤亡”，“目前没有强行控制古巴国家元首或高层领导人的计划”。库恩斯表示，民主党明年1月接管国会参众两院多数席位后，该委员会将要求鲁比奥就此次行动作证。（CCTV国",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-29 00:35",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "欧盟外交与安全政策高级代表卡拉斯表示，无论如何都必须避免古巴局势进一步升级。",
-      "summary": "欧盟外交与安全政策高级代表卡拉斯表示，无论如何都必须避免古巴局势进一步升级。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-29 00:35",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "欧盟外交与安全政策高级代表卡拉斯：对古巴使用武力，其在国际法和《联合国宪章》下的法律依据存在严重...",
-      "summary": "欧盟外交与安全政策高级代表卡拉斯：对古巴使用武力，其在国际法和《联合国宪章》下的法律依据存在严重疑问。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-29 00:32",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财政部拍卖六个月期国债，得标利率4.510%，投标倍数3.02。",
-      "summary": "美国财政部拍卖六个月期国债，得标利率4.510%，投标倍数3.02。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-29 00:32",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财政部拍卖两年期国债，得标利率4.864%，投标倍数2.47。",
-      "summary": "美国财政部拍卖两年期国债，得标利率4.864%，投标倍数2.47。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-29 00:31",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "德国DAX 30指数初步收涨0.60%，报26460.06点。法国股指初步收涨0.18%，意大利...",
-      "summary": "德国DAX 30指数初步收涨0.60%，报26460.06点。法国股指初步收涨0.18%，意大利股指初步收涨0.38%、银行指数涨0.25%，英国股指初步收涨0.28%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
       ]
     }
   ]

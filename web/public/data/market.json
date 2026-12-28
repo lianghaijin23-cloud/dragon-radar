@@ -1,9 +1,9 @@
 {
-  "trade_date": "2026-12-28",
+  "trade_date": "2026-12-29",
   "phase": "退潮期",
   "phase_level": "freeze",
   "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
-  "index_axis": "震荡",
+  "index_axis": "未知",
   "sentiment_axis": "弱",
   "quadrant": "未知",
   "temp_state": "降温退潮",
@@ -17,57 +17,16 @@
     ]
   },
   "weight_support_alert": null,
-  "indices": [
-    {
-      "code": "000001",
-      "name": "上证指数",
-      "close": 3553.67,
-      "pct_chg": -0.11,
-      "chg": -4.07,
-      "turnover_yi": 5205.28
-    },
-    {
-      "code": "399001",
-      "name": "深证成指",
-      "close": 10274.88,
-      "pct_chg": -0.34,
-      "chg": -35.17,
-      "turnover_yi": 6140.83
-    },
-    {
-      "code": "399006",
-      "name": "创业板指",
-      "close": 2194.4,
-      "pct_chg": 0.23,
-      "chg": 5.07,
-      "turnover_yi": 2758.16
-    },
-    {
-      "code": "000688",
-      "name": "科创50",
-      "close": 1212.07,
-      "pct_chg": -1.83,
-      "chg": -22.55,
-      "turnover_yi": 611.25
-    },
-    {
-      "code": "899050",
-      "name": "北证50",
-      "close": 769.24,
-      "pct_chg": 0.09,
-      "chg": 0.73,
-      "turnover_yi": 66.25
-    }
-  ],
+  "indices": [],
   "turnover": {
-    "total_yi": 11346.11,
-    "delta_yi": -918.86,
-    "prev_yi": 12264.97
+    "total_yi": 0.0,
+    "delta_yi": -11346.11,
+    "prev_yi": 11346.11
   },
   "breadth": {
-    "up": 0,
-    "down": 0,
-    "flat": 0,
+    "up": 1924,
+    "down": 3185,
+    "flat": 183,
     "limit_up": 44,
     "limit_down": 46,
     "broken_boards": 16,
@@ -102,61 +61,193 @@
   ],
   "hot_sectors": [
     {
-      "name": "飞机制造",
-      "pct_chg": 1.56,
-      "tag": "领涨·航发科技"
+      "code": "BK1592",
+      "name": "通信线缆及配套",
+      "board_kind": "industry",
+      "pct_chg": 5.13,
+      "lead_name": "通鼎互联",
+      "lead_code": "002491",
+      "tag": "领涨·通鼎互联"
     },
     {
-      "name": "船舶制造",
-      "pct_chg": 1.53,
-      "tag": "领涨·中国船舶"
+      "code": "BK1518",
+      "name": "种子",
+      "board_kind": "industry",
+      "pct_chg": 3.08,
+      "lead_name": "万向德农",
+      "lead_code": "600371",
+      "tag": "领涨·万向德农"
     },
     {
-      "name": "次新股",
-      "pct_chg": 1.37,
-      "tag": "领涨·长进光子"
+      "code": "BK1462",
+      "name": "玻纤制造",
+      "board_kind": "industry",
+      "pct_chg": 3.04,
+      "lead_name": "山东玻纤",
+      "lead_code": "605006",
+      "tag": "领涨·山东玻纤"
     },
     {
-      "name": "物资外贸",
-      "pct_chg": 1.24,
-      "tag": "领涨·浙江东方"
+      "code": "BK1401",
+      "name": "纺织服装设备",
+      "board_kind": "industry",
+      "pct_chg": 2.58,
+      "lead_name": "泰坦股份",
+      "lead_code": "003036",
+      "tag": "领涨·泰坦股份"
     },
     {
-      "name": "钢铁行业",
-      "pct_chg": 1.17,
-      "tag": "领涨·大金重工"
+      "code": "BK1395",
+      "name": "机床工具",
+      "board_kind": "industry",
+      "pct_chg": 2.56,
+      "lead_name": "日发精机",
+      "lead_code": "002520",
+      "tag": "领涨·日发精机"
     }
   ],
   "cold_sectors": [
     {
-      "name": "开发区",
-      "pct_chg": -1.45,
+      "code": "BK1559",
+      "name": "餐饮",
+      "board_kind": "industry",
+      "pct_chg": -7.56,
+      "lead_name": "全 聚 德",
+      "lead_code": "002186",
       "tag": "领跌"
     },
     {
-      "name": "仪器仪表",
-      "pct_chg": -1.4,
+      "code": "BK1416",
+      "name": "粘胶",
+      "board_kind": "industry",
+      "pct_chg": -5.11,
+      "lead_name": "吉林化纤",
+      "lead_code": "000420",
       "tag": "领跌"
     },
     {
-      "name": "汽车制造",
-      "pct_chg": -1.33,
+      "code": "BK1356",
+      "name": "其他饰品",
+      "board_kind": "industry",
+      "pct_chg": -4.29,
+      "lead_name": "ST瑞贝卡",
+      "lead_code": "600439",
       "tag": "领跌"
     },
     {
-      "name": "商业百货",
-      "pct_chg": -1.2,
+      "code": "BK1434",
+      "name": "钾肥",
+      "board_kind": "industry",
+      "pct_chg": -4.26,
+      "lead_name": "盐湖股份",
+      "lead_code": "000792",
       "tag": "领跌"
     },
     {
-      "name": "家电行业",
-      "pct_chg": -1.12,
+      "code": "BK1616",
+      "name": "白银",
+      "board_kind": "industry",
+      "pct_chg": -4.12,
+      "lead_name": "湖南白银",
+      "lead_code": "002716",
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1660",
+        "name": "光纤概念",
+        "board_kind": "concept",
+        "pct_chg": 1.93,
+        "lead_name": "法尔胜",
+        "lead_code": "000890",
+        "tag": "领涨·法尔胜"
+      },
+      {
+        "code": "BK1682",
+        "name": "2026一季报扭亏",
+        "board_kind": "concept",
+        "pct_chg": 1.7,
+        "lead_name": "石大胜华",
+        "lead_code": "603026",
+        "tag": "领涨·石大胜华"
+      },
+      {
+        "code": "BK0480",
+        "name": "航天航空",
+        "board_kind": "concept",
+        "pct_chg": 1.5,
+        "lead_name": "日发精机",
+        "lead_code": "002520",
+        "tag": "领涨·日发精机"
+      },
+      {
+        "code": "BK0907",
+        "name": "转基因",
+        "board_kind": "concept",
+        "pct_chg": 1.47,
+        "lead_name": "万向德农",
+        "lead_code": "600371",
+        "tag": "领涨·万向德农"
+      },
+      {
+        "code": "BK1088",
+        "name": "F5G概念",
+        "board_kind": "concept",
+        "pct_chg": 1.29,
+        "lead_name": "长芯博创",
+        "lead_code": "300548",
+        "tag": "领涨·长芯博创"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK1182",
+        "name": "智谱AI概念",
+        "board_kind": "concept",
+        "pct_chg": -2.19,
+        "lead_name": "海天瑞声",
+        "lead_code": "688787",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0954",
+        "name": "盲盒经济",
+        "board_kind": "concept",
+        "pct_chg": -2.06,
+        "lead_name": "新北洋",
+        "lead_code": "002376",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1716",
+        "name": "反转股",
+        "board_kind": "concept",
+        "pct_chg": -2.03,
+        "lead_name": "科恒股份",
+        "lead_code": "300340",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1717",
+        "name": "题材股",
+        "board_kind": "concept",
+        "pct_chg": -1.98,
+        "lead_name": "浙江东方",
+        "lead_code": "600120",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1784",
+        "name": "中韩自贸区",
+        "board_kind": "concept",
+        "pct_chg": -1.95,
+        "lead_name": "江丰电子",
+        "lead_code": "300666",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {
@@ -182,13 +273,13 @@
   },
   "prev_zt_perf": {
     "sample_count": 24,
-    "coverage": 1.0,
-    "red_rate": 0.667,
-    "avg_pct_chg": 1.89,
-    "first_board_avg_pct": 3.98,
-    "multi_board_avg_pct": -3.18,
-    "big_loss_count": 4,
-    "limit_down_count": 3
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
+    "limit_down_count": 0
   },
   "limit_down_breakdown": {
     "core_retreat": 3,

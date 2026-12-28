@@ -1,11 +1,11 @@
 {
-  "trade_date": "2026-12-25",
+  "trade_date": "2026-12-28",
   "phase": "退潮期",
   "phase_level": "freeze",
   "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
-  "index_axis": "弱",
+  "index_axis": "震荡",
   "sentiment_axis": "弱",
-  "quadrant": "双弱退潮",
+  "quadrant": "未知",
   "temp_state": "降温退潮",
   "risk_gate": {
     "posture": "守势",
@@ -13,7 +13,7 @@
     "triggers": [
       "系统退潮",
       "核按钮蔓延",
-      "昨涨停集体大面"
+      "高标晋级崩塌"
     ]
   },
   "weight_support_alert": null,
@@ -21,136 +21,136 @@
     {
       "code": "000001",
       "name": "上证指数",
-      "close": 3557.74,
-      "pct_chg": -0.72,
-      "chg": -25.98,
-      "turnover_yi": 5563.86
+      "close": 3553.67,
+      "pct_chg": -0.11,
+      "chg": -4.07,
+      "turnover_yi": 5205.28
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "close": 10310.05,
-      "pct_chg": -1.6,
-      "chg": -168.01,
-      "turnover_yi": 6701.11
+      "close": 10274.88,
+      "pct_chg": -0.34,
+      "chg": -35.17,
+      "turnover_yi": 6140.83
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "close": 2189.33,
-      "pct_chg": -2.18,
-      "chg": -48.71,
-      "turnover_yi": 3046.65
+      "close": 2194.4,
+      "pct_chg": 0.23,
+      "chg": 5.07,
+      "turnover_yi": 2758.16
     },
     {
       "code": "000688",
       "name": "科创50",
-      "close": 1234.62,
-      "pct_chg": -2.25,
-      "chg": -28.44,
-      "turnover_yi": 726.65
+      "close": 1212.07,
+      "pct_chg": -1.83,
+      "chg": -22.55,
+      "turnover_yi": 611.25
     },
     {
       "code": "899050",
       "name": "北证50",
-      "close": 768.51,
-      "pct_chg": -3.47,
-      "chg": -27.64,
-      "turnover_yi": 86.23
+      "close": 769.24,
+      "pct_chg": 0.09,
+      "chg": 0.73,
+      "turnover_yi": 66.25
     }
   ],
   "turnover": {
-    "total_yi": 12264.97,
-    "delta_yi": 282.27,
-    "prev_yi": 11982.7
+    "total_yi": 11346.11,
+    "delta_yi": -918.86,
+    "prev_yi": 12264.97
   },
   "breadth": {
-    "up": 725,
-    "down": 4508,
-    "flat": 61,
-    "limit_up": 24,
-    "limit_down": 66,
-    "broken_boards": 15,
-    "seal_rate": 61.5,
-    "promotion_rate": 11.3
+    "up": 1924,
+    "down": 3185,
+    "flat": 183,
+    "limit_up": 44,
+    "limit_down": 46,
+    "broken_boards": 16,
+    "seal_rate": 73.3,
+    "promotion_rate": 25.0
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.309,
-      "pct_chg": -2.02,
-      "turnover_yi": 81.61,
+      "price": 1.282,
+      "pct_chg": -2.06,
+      "turnover_yi": 61.65,
       "role": "硬科技风向标 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 3.978,
-      "pct_chg": -0.7,
-      "turnover_yi": 37.44,
+      "price": 3.971,
+      "pct_chg": -0.18,
+      "turnover_yi": 28.5,
       "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
     },
     {
       "code": "512800",
       "name": "银行ETF华宝",
-      "price": 0.915,
-      "pct_chg": 0.77,
-      "turnover_yi": 7.7,
+      "price": 0.917,
+      "pct_chg": 0.22,
+      "turnover_yi": 8.04,
       "role": "银行红利权重锚 · 逆势微红，承接尚可"
     }
   ],
   "hot_sectors": [
     {
-      "name": "公路桥梁",
-      "pct_chg": 0.91,
-      "tag": "领涨·深高速"
+      "name": "飞机制造",
+      "pct_chg": 1.56,
+      "tag": "领涨·航发科技"
     },
     {
-      "name": "金融行业",
-      "pct_chg": 0.74,
-      "tag": "领涨·中国太保"
+      "name": "船舶制造",
+      "pct_chg": 1.53,
+      "tag": "领涨·中国船舶"
     },
     {
-      "name": "酿酒行业",
-      "pct_chg": 0.15,
-      "tag": "领涨·*ST尼雅"
+      "name": "次新股",
+      "pct_chg": 1.37,
+      "tag": "领涨·长进光子"
     },
     {
-      "name": "农药化肥",
-      "pct_chg": -0.35,
-      "tag": "领涨·川能动力"
+      "name": "物资外贸",
+      "pct_chg": 1.24,
+      "tag": "领涨·浙江东方"
     },
     {
-      "name": "煤炭行业",
-      "pct_chg": -0.59,
-      "tag": "领涨·金瑞矿业"
+      "name": "钢铁行业",
+      "pct_chg": 1.17,
+      "tag": "领涨·大金重工"
     }
   ],
   "cold_sectors": [
     {
-      "name": "次新股",
-      "pct_chg": -5.19,
+      "name": "开发区",
+      "pct_chg": -1.45,
       "tag": "领跌"
     },
     {
-      "name": "传媒娱乐",
-      "pct_chg": -4.05,
+      "name": "仪器仪表",
+      "pct_chg": -1.4,
       "tag": "领跌"
     },
     {
-      "name": "纺织机械",
-      "pct_chg": -3.87,
+      "name": "汽车制造",
+      "pct_chg": -1.33,
       "tag": "领跌"
     },
     {
-      "name": "玻璃行业",
-      "pct_chg": -3.77,
+      "name": "商业百货",
+      "pct_chg": -1.2,
       "tag": "领跌"
     },
     {
-      "name": "印刷包装",
-      "pct_chg": -3.68,
+      "name": "家电行业",
+      "pct_chg": -1.12,
       "tag": "领跌"
     }
   ],
@@ -160,39 +160,39 @@
   },
   "promotion_tiers": {
     "1to2": {
-      "hit": 4,
-      "total": 54,
-      "rate": 7.4
+      "hit": 5,
+      "total": 17,
+      "rate": 29.4
     },
     "2to3": {
-      "hit": 2,
-      "total": 7,
-      "rate": 28.6
+      "hit": 1,
+      "total": 4,
+      "rate": 25.0
     },
     "3plus": {
-      "hit": 1,
-      "total": 1,
-      "rate": 100.0
+      "hit": 0,
+      "total": 3,
+      "rate": 0.0
     },
     "overall": {
-      "hit": 7,
-      "total": 62,
-      "rate": 11.3
+      "hit": 6,
+      "total": 24,
+      "rate": 25.0
     }
   },
   "prev_zt_perf": {
-    "sample_count": 62,
+    "sample_count": 24,
     "coverage": 1.0,
-    "red_rate": 0.339,
-    "avg_pct_chg": -1.43,
-    "first_board_avg_pct": -2.23,
-    "multi_board_avg_pct": 3.96,
-    "big_loss_count": 21,
-    "limit_down_count": 6
+    "red_rate": 0.667,
+    "avg_pct_chg": 1.89,
+    "first_board_avg_pct": 3.98,
+    "multi_board_avg_pct": -3.18,
+    "big_loss_count": 4,
+    "limit_down_count": 3
   },
   "limit_down_breakdown": {
-    "core_retreat": 4,
+    "core_retreat": 3,
     "st_or_event": 0,
-    "independent": 62
+    "independent": 43
   }
 }

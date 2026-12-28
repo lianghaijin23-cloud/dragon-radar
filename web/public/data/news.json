@@ -1,8 +1,230 @@
 {
-  "updated_at": "2026-12-29 04:03:06",
+  "updated_at": "2026-12-29 04:49:01",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-29 04:46",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "bearish",
+      "title": "黄金走势受关注，表现疲软",
+      "summary": "美国对古巴发动打击后美元走强，金价下跌。现货黄金一度下跌1.6%，至每盎司3581美元，连续第三周扩大跌幅。今年以来，黄金累计下跌约17%，势将创下2013年以来最差年度表现。能源价格上涨以及市场预期央行将进一步加息，继续对金价构成压力。利率上升降低了黄金的吸引力。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-29 04:43",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "加拿大政府：鉴于古巴近期发生军事打击且可能发生进一步打击，建议避免所有前往古巴的旅行。如已在古巴...",
+      "summary": "加拿大政府：鉴于古巴近期发生军事打击且可能发生进一步打击，建议避免所有前往古巴的旅行。如已在古巴，请继续就地避险。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-29 04:38",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "费城半导体指数上涨0.5%，升至盘中高点。",
+      "summary": "费城半导体指数上涨0.5%，升至盘中高点。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-29 04:31",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "舒默威胁就特朗普对古巴发动打击采取国会行动",
+      "summary": "美国参议院民主党领袖舒默表示，特朗普政府在向国会领导人进行的一小时简报中，未能指出古巴构成的任何直接或迫在眉睫的威胁。舒默指责官员们在未与国会协商、也未解释行动目标的情况下发动军事打击。他要求国务卿鲁比奥和国防部长赫格塞思宣誓作证。舒默警告称，国会打算行使战争权力、拨款权和传唤权，追究政府的责任。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-29 04:30",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "巴拿马航空（Copa Airlines）临时暂停往返古巴的航班。",
+      "summary": "巴拿马航空（Copa Airlines）临时暂停往返古巴的航班。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-29 04:28",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "叙利亚过渡政府外长：以色列两年来侵犯叙超5000次",
+      "summary": "叙利亚过渡政府外长希巴尼28日在与到访埃及外长阿卜杜勒阿提的联合新闻发布会上说，自2024年12月以来，以色列对叙实施超5000次侵犯行动。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-29 04:26",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴国家主席迪亚斯-卡内尔身着军装出席抗议美国对古巴军事袭击的活动。",
+      "summary": "古巴国家主席迪亚斯-卡内尔身着军装出席抗议美国对古巴军事袭击的活动。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-29 04:23",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴领导人说今日古巴明日他国",
+      "summary": "古巴国家主席迪亚斯-卡内尔当地时间12月28日发表电视讲话表示，美国政府企图“消灭”古巴，古巴政府将坚决捍卫国家。迪亚斯-卡内尔呼吁国际社会“谴责（美方）这一懦弱行径”，并行动起来，共同抵制“正在全球蔓延的法西斯主义威胁”。他说，“今天（遭袭的）是古巴，明天就可能是世界上其他任何国家。” 迪亚斯-卡内尔还重申古巴革命以来一以贯之的立场，即愿在平等和尊重古巴主",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-29 04:21",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "乌克兰总理：我们的目标只有一个，即乌克兰加入欧盟。",
+      "summary": "乌克兰总理：我们的目标只有一个，即乌克兰加入欧盟。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-29 04:19",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "联合国安理会将于周二就古巴问题举行会议。",
+      "summary": "联合国安理会将于周二就古巴问题举行会议。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-29 04:18",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "英国国家电网公司：纽约州新提议的费率将在当前费率冻结于2028年3月31日到期后生效。",
+      "summary": "英国国家电网公司：纽约州新提议的费率将在当前费率冻结于2028年3月31日到期后生效。",
+      "source": "新浪财经",
+      "sectors": [
+        "消费/家电"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-29 04:18",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "英国国家电网公司：向纽约州公共服务委员会提交费率提案，寻求将电价上调 5.1%，天然气价格上调 ...",
+      "summary": "英国国家电网公司：向纽约州公共服务委员会提交费率提案，寻求将电价上调 5.1%，天然气价格上调 7.8%。",
+      "source": "新浪财经",
+      "sectors": [
+        "消费/家电"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-29 04:17",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "英国国家电网公司已向纽约州公共服务委员会提交费率提案，涵盖其在全州各服务区域。",
+      "summary": "英国国家电网公司已向纽约州公共服务委员会提交费率提案，涵盖其在全州各服务区域。",
+      "source": "新浪财经",
+      "sectors": [
+        "消费/家电"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-29 04:15",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国参议院情报委员会主席沃纳：国家情报总监克莱顿和中央情报局局长拉特克利夫同意下周向情报委员会作...",
+      "summary": "美国参议院情报委员会主席沃纳：国家情报总监克莱顿和中央情报局局长拉特克利夫同意下周向情报委员会作证。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-29 04:13",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场资讯：61个新创建的Polymarket账户在周一哈瓦那港军事设施遇袭前押注美国打击古巴。预...",
+      "summary": "市场资讯：61个新创建的Polymarket账户在周一哈瓦那港军事设施遇袭前押注美国打击古巴。预期总赔付额为14.3万美元。截至美东时间凌晨3点，已有13个账户套现。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-29 04:08",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴国家主席迪亚斯-卡内尔呼吁联合国履行维护和平的职责。",
+      "summary": "古巴国家主席迪亚斯-卡内尔呼吁联合国履行维护和平的职责。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-29 04:07",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "迪亚斯-卡内尔称古巴对美国不构成威胁，但已做好自卫准备",
+      "summary": "古巴国家主席迪亚斯-卡内尔表示，古巴并不对美国构成威胁，但本国武装部队已准备好应对美国的军事侵略。迪亚斯-卡内尔身着军装，在哈瓦那反帝国主义广场发表讲话。他否认古巴正与美国谈判，驳斥了古巴制造武器用于袭击美国的说法，并表示古巴不是美国民众的敌人。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n18",
       "time": "2026-12-29 04:03",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +237,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n19",
       "time": "2026-12-29 04:02",
       "region": "international",
       "importance": "normal",
@@ -28,7 +250,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n20",
       "time": "2026-12-29 03:59",
       "region": "domestic",
       "importance": "normal",
@@ -41,7 +263,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n21",
       "time": "2026-12-29 03:56",
       "region": "international",
       "importance": "normal",
@@ -54,7 +276,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n22",
       "time": "2026-12-29 03:56",
       "region": "international",
       "importance": "normal",
@@ -67,7 +289,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n23",
       "time": "2026-12-29 03:54",
       "region": "international",
       "importance": "normal",
@@ -80,7 +302,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n24",
       "time": "2026-12-29 03:53",
       "region": "domestic",
       "importance": "normal",
@@ -93,34 +315,7 @@
       ]
     },
     {
-      "id": "n8",
-      "time": "2026-12-29 03:53",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "布伦特原油期货结算价报每桶90.15美元，下跌65美分，跌幅0.72%。",
-      "summary": "布伦特原油期货结算价报每桶90.15美元，下跌65美分，跌幅0.72%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n9",
-      "time": "2026-12-29 03:52",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "古巴国家主席迪亚斯-卡内尔否认古巴制造武器攻击美国的说法。",
-      "summary": "古巴国家主席迪亚斯-卡内尔否认古巴制造武器攻击美国的说法。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n10",
+      "id": "n25",
       "time": "2026-12-29 03:51",
       "region": "domestic",
       "importance": "normal",
@@ -130,202 +325,6 @@
       "source": "新浪财经",
       "sectors": [
         "A股综合"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-29 03:51",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "古巴国家主席迪亚斯-卡内尔表示，古巴从未对美国构成威胁。",
-      "summary": "古巴国家主席迪亚斯-卡内尔表示，古巴从未对美国构成威胁。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-29 03:46",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国在发动打击（古巴）前将一艘散货船驱离古巴。",
-      "summary": "美国在发动打击（古巴）前将一艘散货船驱离古巴。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-29 03:46",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Polymarket上在美国打击古巴前已下注",
-      "summary": "据一家分析公司的报告，在周一凌晨美国对古巴发动军事打击之前，Polymarket离岸预测市场平台上数十个新创建的账户进行了看似时机精准且利润丰厚的押注。如果该报告得到证实，这些潜在可疑交易的曝光将加剧近期一连串预测市场用户似乎押注军事机密的事件，引发批评人士对该行业可能损害国家安全的担忧。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-29 03:45",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "巴西民众抗议美国对古巴军事行动",
-      "summary": "当日，圣保罗民众举行集会，抗议美国对古巴发动军事打击。巴西外交部28日“以最严厉的措辞”谴责美国对古巴实施军事打击，表达对古巴人民的声援，并再次呼吁按照联合国大会相关决议要求，立即解除对古巴的经济、贸易和金融封锁。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-29 03:44",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "OpenAI总裁Greg Brockman：我编程快20年了，但从来没真正做过iOS应用。今天刚...",
-      "summary": "OpenAI总裁Greg Brockman：我编程快20年了，但从来没真正做过iOS应用。今天刚用手机做了第一个。现在做应用从未如此轻松。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-29 03:33",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "墨西哥总统辛鲍姆：墨西哥支持联合国安理会就古巴问题召开会议。",
-      "summary": "墨西哥总统辛鲍姆：墨西哥支持联合国安理会就古巴问题召开会议。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-29 03:33",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "加勒比岛国圣卢西亚将撤离本国公民及外交人员离开古巴。",
-      "summary": "加勒比岛国圣卢西亚将撤离本国公民及外交人员离开古巴。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-29 03:32",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "墨西哥总统辛鲍姆：已同联合国秘书长古特雷斯、古巴主席迪亚斯-卡内尔通话。",
-      "summary": "墨西哥总统辛鲍姆：已同联合国秘书长古特雷斯、古巴主席迪亚斯-卡内尔通话。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-29 03:32",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国众议院民主党领袖杰弗里斯：下周将推进战争权力决议（投票）。",
-      "summary": "美国众议院民主党领袖杰弗里斯：下周将推进战争权力决议（投票）。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-29 03:31",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国原油期货结算价为每桶79.89美元，下跌1.04美元，跌幅1.29%。",
-      "summary": "美国原油期货结算价为每桶79.89美元，下跌1.04美元，跌幅1.29%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-29 03:31",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国众议院民主党领袖杰弗里斯：没有证据表明古巴构成迫在眉睫的威胁。",
-      "summary": "美国众议院民主党领袖杰弗里斯：没有证据表明古巴构成迫在眉睫的威胁。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-29 03:30",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国众议院民主党领袖杰弗里斯表示，美国众议院民主党人将立即推进一项战争权力决议，以制止一切军事敌...",
-      "summary": "美国众议院民主党领袖杰弗里斯表示，美国众议院民主党人将立即推进一项战争权力决议，以制止一切军事敌对行动的发生。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-29 03:23",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美多名前官员认为古巴并非美国安全威胁",
-      "summary": "在美国28日宣称古巴可能“直接威胁”美国并对古巴进行军事打击后，美多名前官员表示古巴并非美国的安全威胁。曾担任美国驻古巴使馆临时代办的杰弗里·德劳伦蒂斯对媒体表示，古巴经济形势严峻，电力非常紧张，难以对美国构成威胁。他说，美国对古军事行动“像是一种胁迫外交”，“先发动打击，再看看古巴人会作何反应”。曾任美国国家安全委员会西半球事务高级主任的里卡多·苏尼加对媒",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-29 03:20",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "伊拉克巴格达东部油田计划到2030年将产量提升至每日20万桶",
-      "summary": "伊拉克中部石油公司表示，计划在2030年前将巴格达东部油田原油产量提升至每日20万桶。该油田当前产量为每日9万桶。未来数年，油井数量将从170口增加至654口。",
-      "source": "新浪财经",
-      "sectors": [
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-29 03:18",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "日本防卫大臣对自卫队员死亡事件“深刻反省”",
-      "summary": "日本防卫大臣小泉进次郎当地时间28日晚在社交媒体发布面向防卫省全体工作人员和自卫队全体队员的年末讲话，就近期陆上自卫队员在参加所谓“私人训练”后死亡一事表示：“我本人是否应该更加主动地获取信息，对此我深刻反省”。（央视新闻）",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
       ]
     }
   ]

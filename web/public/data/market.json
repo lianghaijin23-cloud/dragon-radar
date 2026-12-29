@@ -1,9 +1,9 @@
 {
-  "trade_date": "2026-12-29",
+  "trade_date": "2026-12-30",
   "phase": "强分歧",
   "phase_level": "neutral",
   "position_advice": "收缩风险预算，验证开盘承接",
-  "index_axis": "震荡",
+  "index_axis": "未知",
   "sentiment_axis": "分歧",
   "quadrant": "未知",
   "temp_state": "过热分歧",
@@ -13,57 +13,16 @@
     "triggers": []
   },
   "weight_support_alert": null,
-  "indices": [
-    {
-      "code": "000001",
-      "name": "上证指数",
-      "close": 3562.5,
-      "pct_chg": 0.25,
-      "chg": 8.83,
-      "turnover_yi": 5281.68
-    },
-    {
-      "code": "399001",
-      "name": "深证成指",
-      "close": 10317.81,
-      "pct_chg": 0.42,
-      "chg": 42.93,
-      "turnover_yi": 6363.92
-    },
-    {
-      "code": "399006",
-      "name": "创业板指",
-      "close": 2199.48,
-      "pct_chg": 0.23,
-      "chg": 5.08,
-      "turnover_yi": 2825.84
-    },
-    {
-      "code": "000688",
-      "name": "科创50",
-      "close": 1216.62,
-      "pct_chg": 0.38,
-      "chg": 4.55,
-      "turnover_yi": 651.04
-    },
-    {
-      "code": "899050",
-      "name": "北证50",
-      "close": 770.11,
-      "pct_chg": 0.11,
-      "chg": 0.87,
-      "turnover_yi": 71.54
-    }
-  ],
+  "indices": [],
   "turnover": {
-    "total_yi": 11645.6,
-    "delta_yi": 299.49,
-    "prev_yi": 11346.11
+    "total_yi": 0.0,
+    "delta_yi": -11645.6,
+    "prev_yi": 11645.6
   },
   "breadth": {
-    "up": 0,
-    "down": 0,
-    "flat": 0,
+    "up": 3345,
+    "down": 1796,
+    "flat": 152,
     "limit_up": 60,
     "limit_down": 15,
     "broken_boards": 15,
@@ -98,95 +57,55 @@
   ],
   "hot_sectors": [
     {
-      "code": "BK1559",
-      "name": "餐饮",
-      "board_kind": "industry",
-      "pct_chg": 7.55,
-      "lead_name": "西安饮食",
-      "lead_code": "000721",
-      "tag": "领涨·西安饮食"
+      "name": "电子信息",
+      "pct_chg": 2.36,
+      "tag": "领涨·飞天诚信"
     },
     {
-      "code": "BK1448",
-      "name": "横向通用软件",
-      "board_kind": "industry",
-      "pct_chg": 6.21,
-      "lead_name": "启明星辰",
-      "lead_code": "002439",
-      "tag": "领涨·启明星辰"
+      "name": "酒店旅游",
+      "pct_chg": 2.2,
+      "tag": "领涨·曲江文旅"
     },
     {
-      "code": "BK1271",
-      "name": "酒店餐饮",
-      "board_kind": "industry",
-      "pct_chg": 4.11,
-      "lead_name": "西安饮食",
-      "lead_code": "000721",
-      "tag": "领涨·西安饮食"
+      "name": "塑料制品",
+      "pct_chg": 2.08,
+      "tag": "领涨·同大股份"
     },
     {
-      "code": "BK0737",
-      "name": "软件开发",
-      "board_kind": "industry",
-      "pct_chg": 4.1,
-      "lead_name": "启明星辰",
-      "lead_code": "002439",
-      "tag": "领涨·启明星辰"
+      "name": "汽车制造",
+      "pct_chg": 1.67,
+      "tag": "领涨·精锻科技"
     },
     {
-      "code": "BK1446",
-      "name": "其他计算机设备",
-      "board_kind": "industry",
-      "pct_chg": 3.68,
-      "lead_name": "中新赛克",
-      "lead_code": "002912",
-      "tag": "领涨·中新赛克"
+      "name": "机械行业",
+      "pct_chg": 1.32,
+      "tag": "领涨·兰石重装"
     }
   ],
   "cold_sectors": [
     {
-      "code": "BK1416",
-      "name": "粘胶",
-      "board_kind": "industry",
-      "pct_chg": -6.34,
-      "lead_name": "吉林化纤",
-      "lead_code": "000420",
+      "name": "家具行业",
+      "pct_chg": -0.93,
       "tag": "领跌"
     },
     {
-      "code": "BK1500",
-      "name": "医美耗材",
-      "board_kind": "industry",
-      "pct_chg": -3.48,
-      "lead_name": "华熙生物",
-      "lead_code": "688363",
+      "name": "水泥行业",
+      "pct_chg": -0.93,
       "tag": "领跌"
     },
     {
-      "code": "BK1434",
-      "name": "钾肥",
-      "board_kind": "industry",
-      "pct_chg": -3.38,
-      "lead_name": "藏格矿业",
-      "lead_code": "000408",
+      "name": "煤炭行业",
+      "pct_chg": -0.68,
       "tag": "领跌"
     },
     {
-      "code": "BK1306",
-      "name": "蓄电池及其他电池",
-      "board_kind": "industry",
-      "pct_chg": -3.37,
-      "lead_name": "万里股份",
-      "lead_code": "600847",
+      "name": "电力行业",
+      "pct_chg": -0.49,
       "tag": "领跌"
     },
     {
-      "code": "BK1302",
-      "name": "电池化学品",
-      "board_kind": "industry",
-      "pct_chg": -3.05,
-      "lead_name": "壹石通",
-      "lead_code": "688733",
+      "name": "陶瓷行业",
+      "pct_chg": -0.47,
       "tag": "领跌"
     }
   ],
@@ -218,12 +137,12 @@
   },
   "prev_zt_perf": {
     "sample_count": 44,
-    "coverage": 1.0,
-    "red_rate": 0.636,
-    "avg_pct_chg": 2.7,
-    "first_board_avg_pct": 2.88,
-    "multi_board_avg_pct": 1.53,
-    "big_loss_count": 1,
+    "coverage": 0.0,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
     "limit_down_count": 0
   },
   "limit_down_breakdown": {

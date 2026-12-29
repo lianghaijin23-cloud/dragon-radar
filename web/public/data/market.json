@@ -1,157 +1,286 @@
 {
   "trade_date": "2026-12-29",
-  "phase": "退潮期",
-  "phase_level": "freeze",
-  "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
-  "index_axis": "未知",
-  "sentiment_axis": "弱",
+  "phase": "强分歧",
+  "phase_level": "neutral",
+  "position_advice": "收缩风险预算，验证开盘承接",
+  "index_axis": "震荡",
+  "sentiment_axis": "分歧",
   "quadrant": "未知",
-  "temp_state": "降温退潮",
+  "temp_state": "过热分歧",
   "risk_gate": {
-    "posture": "守势",
-    "headline": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
-    "triggers": [
-      "系统退潮",
-      "核按钮蔓延",
-      "高标晋级崩塌"
-    ]
+    "posture": "减仓防分歧",
+    "headline": "收缩风险预算，验证开盘承接",
+    "triggers": []
   },
   "weight_support_alert": null,
-  "indices": [],
+  "indices": [
+    {
+      "code": "000001",
+      "name": "上证指数",
+      "close": 3562.5,
+      "pct_chg": 0.25,
+      "chg": 8.83,
+      "turnover_yi": 5281.68
+    },
+    {
+      "code": "399001",
+      "name": "深证成指",
+      "close": 10317.81,
+      "pct_chg": 0.42,
+      "chg": 42.93,
+      "turnover_yi": 6363.92
+    },
+    {
+      "code": "399006",
+      "name": "创业板指",
+      "close": 2199.48,
+      "pct_chg": 0.23,
+      "chg": 5.08,
+      "turnover_yi": 2825.84
+    },
+    {
+      "code": "000688",
+      "name": "科创50",
+      "close": 1216.62,
+      "pct_chg": 0.38,
+      "chg": 4.55,
+      "turnover_yi": 651.04
+    },
+    {
+      "code": "899050",
+      "name": "北证50",
+      "close": 770.11,
+      "pct_chg": 0.11,
+      "chg": 0.87,
+      "turnover_yi": 71.54
+    }
+  ],
   "turnover": {
-    "total_yi": 0.0,
-    "delta_yi": -11346.11,
+    "total_yi": 11645.6,
+    "delta_yi": 299.49,
     "prev_yi": 11346.11
   },
   "breadth": {
-    "up": 1924,
-    "down": 3185,
-    "flat": 183,
-    "limit_up": 44,
-    "limit_down": 46,
-    "broken_boards": 16,
-    "seal_rate": 73.3,
-    "promotion_rate": 25.0
+    "up": 3345,
+    "down": 1796,
+    "flat": 152,
+    "limit_up": 60,
+    "limit_down": 15,
+    "broken_boards": 15,
+    "seal_rate": 80.0,
+    "promotion_rate": 15.9
   },
   "etf_radar": [
     {
       "code": "588000",
       "name": "科创50ETF华夏",
-      "price": 1.282,
-      "pct_chg": -2.06,
-      "turnover_yi": 61.65,
-      "role": "硬科技风向标 · 缩量回踩，观察均线支撑"
+      "price": 1.289,
+      "pct_chg": 0.55,
+      "turnover_yi": 64.31,
+      "role": "硬科技风向标 · 逆势微红，承接尚可"
     },
     {
       "code": "510300",
       "name": "沪深300ETF华泰柏瑞",
-      "price": 3.971,
-      "pct_chg": -0.18,
-      "turnover_yi": 28.5,
-      "role": "权重大盘锚 · 缩量回踩，观察均线支撑"
+      "price": 3.988,
+      "pct_chg": 0.43,
+      "turnover_yi": 41.07,
+      "role": "权重大盘锚 · 逆势微红，承接尚可"
     },
     {
       "code": "512800",
       "name": "银行ETF华宝",
-      "price": 0.917,
-      "pct_chg": 0.22,
-      "turnover_yi": 8.04,
+      "price": 0.924,
+      "pct_chg": 0.76,
+      "turnover_yi": 14.44,
       "role": "银行红利权重锚 · 逆势微红，承接尚可"
     }
   ],
   "hot_sectors": [
     {
-      "name": "飞机制造",
-      "pct_chg": 1.56,
-      "tag": "领涨·航发科技"
+      "name": "电子信息",
+      "pct_chg": 2.36,
+      "tag": "领涨·飞天诚信"
     },
     {
-      "name": "船舶制造",
-      "pct_chg": 1.53,
-      "tag": "领涨·中国船舶"
+      "name": "酒店旅游",
+      "pct_chg": 2.2,
+      "tag": "领涨·曲江文旅"
     },
     {
-      "name": "次新股",
-      "pct_chg": 1.37,
-      "tag": "领涨·长进光子"
+      "name": "塑料制品",
+      "pct_chg": 2.08,
+      "tag": "领涨·同大股份"
     },
     {
-      "name": "物资外贸",
-      "pct_chg": 1.24,
-      "tag": "领涨·浙江东方"
+      "name": "汽车制造",
+      "pct_chg": 1.67,
+      "tag": "领涨·精锻科技"
     },
     {
-      "name": "钢铁行业",
-      "pct_chg": 1.17,
-      "tag": "领涨·大金重工"
+      "name": "机械行业",
+      "pct_chg": 1.32,
+      "tag": "领涨·兰石重装"
     }
   ],
   "cold_sectors": [
     {
-      "name": "开发区",
-      "pct_chg": -1.45,
+      "name": "家具行业",
+      "pct_chg": -0.93,
       "tag": "领跌"
     },
     {
-      "name": "仪器仪表",
-      "pct_chg": -1.4,
+      "name": "水泥行业",
+      "pct_chg": -0.93,
       "tag": "领跌"
     },
     {
-      "name": "汽车制造",
-      "pct_chg": -1.33,
+      "name": "煤炭行业",
+      "pct_chg": -0.68,
       "tag": "领跌"
     },
     {
-      "name": "商业百货",
-      "pct_chg": -1.2,
+      "name": "电力行业",
+      "pct_chg": -0.49,
       "tag": "领跌"
     },
     {
-      "name": "家电行业",
-      "pct_chg": -1.12,
+      "name": "陶瓷行业",
+      "pct_chg": -0.47,
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK1047",
+        "name": "数据安全",
+        "board_kind": "concept",
+        "pct_chg": 5.99,
+        "lead_name": "中新赛克",
+        "lead_code": "002912",
+        "tag": "领涨·中新赛克"
+      },
+      {
+        "code": "BK1075",
+        "name": "电子身份证",
+        "board_kind": "concept",
+        "pct_chg": 5.59,
+        "lead_name": "启明星辰",
+        "lead_code": "002439",
+        "tag": "领涨·启明星辰"
+      },
+      {
+        "code": "BK0655",
+        "name": "网络安全",
+        "board_kind": "concept",
+        "pct_chg": 5.54,
+        "lead_name": "中新赛克",
+        "lead_code": "002912",
+        "tag": "领涨·中新赛克"
+      },
+      {
+        "code": "BK1129",
+        "name": "数字水印",
+        "board_kind": "concept",
+        "pct_chg": 5.28,
+        "lead_name": "天融信",
+        "lead_code": "002212",
+        "tag": "领涨·天融信"
+      },
+      {
+        "code": "BK0885",
+        "name": "VPN",
+        "board_kind": "concept",
+        "pct_chg": 5.09,
+        "lead_name": "启明星辰",
+        "lead_code": "002439",
+        "tag": "领涨·启明星辰"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK1767",
+        "name": "农村电商",
+        "board_kind": "concept",
+        "pct_chg": -1.72,
+        "lead_name": "合百集团",
+        "lead_code": "000417",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0979",
+        "name": "低碳冶金",
+        "board_kind": "concept",
+        "pct_chg": -1.54,
+        "lead_name": "中钢国际",
+        "lead_code": "000928",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0868",
+        "name": "GDR",
+        "board_kind": "concept",
+        "pct_chg": -1.5,
+        "lead_name": "中国太保",
+        "lead_code": "601601",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK0951",
+        "name": "刀片电池",
+        "board_kind": "concept",
+        "pct_chg": -1.5,
+        "lead_name": "中航光电",
+        "lead_code": "002179",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1148",
+        "name": "BC电池",
+        "board_kind": "concept",
+        "pct_chg": -1.5,
+        "lead_name": "时创能源",
+        "lead_code": "688429",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {
-      "hit": 5,
-      "total": 17,
-      "rate": 29.4
+      "hit": 6,
+      "total": 38,
+      "rate": 15.8
     },
     "2to3": {
-      "hit": 1,
-      "total": 4,
-      "rate": 25.0
-    },
-    "3plus": {
       "hit": 0,
-      "total": 3,
+      "total": 5,
       "rate": 0.0
     },
+    "3plus": {
+      "hit": 1,
+      "total": 1,
+      "rate": 100.0
+    },
     "overall": {
-      "hit": 6,
-      "total": 24,
-      "rate": 25.0
+      "hit": 7,
+      "total": 44,
+      "rate": 15.9
     }
   },
   "prev_zt_perf": {
-    "sample_count": 24,
-    "coverage": 0.0,
-    "red_rate": null,
-    "avg_pct_chg": null,
-    "first_board_avg_pct": null,
-    "multi_board_avg_pct": null,
-    "big_loss_count": 0,
+    "sample_count": 44,
+    "coverage": 1.0,
+    "red_rate": 0.636,
+    "avg_pct_chg": 2.7,
+    "first_board_avg_pct": 2.88,
+    "multi_board_avg_pct": 1.53,
+    "big_loss_count": 1,
     "limit_down_count": 0
   },
   "limit_down_breakdown": {
-    "core_retreat": 3,
+    "core_retreat": 0,
     "st_or_event": 0,
-    "independent": 43
+    "independent": 15
   }
 }

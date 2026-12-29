@@ -1,8 +1,230 @@
 {
-  "updated_at": "2026-12-29 23:28:51",
+  "updated_at": "2026-12-29 23:44:02",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-29 23:43",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "俄罗斯常驻联合国代表：古巴既未研发也未获取用于攻击美国的进攻性武器。",
+      "summary": "俄罗斯常驻联合国代表：古巴既未研发也未获取用于攻击美国的进攻性武器。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-29 23:43",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "俄罗斯常驻联合国代表：（美国打击古巴）此事没有任何理由，也绝不可能有任何正当理由。",
+      "summary": "俄罗斯常驻联合国代表：（美国打击古巴）此事没有任何理由，也绝不可能有任何正当理由。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-29 23:42",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国参议员们要求特朗普在1月4日前答复有关古巴的一系列问题。",
+      "summary": "美国参议员们要求特朗普在1月4日前答复有关古巴的一系列问题。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-29 23:41",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国民主党参议员致函美国总统特朗普，要求就古巴问题作出回应。",
+      "summary": "美国民主党参议员致函美国总统特朗普，要求就古巴问题作出回应。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-29 23:39",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "俄罗斯常驻联合国代表：俄方谴责美国对古巴发动的完全无端袭击，此举毫无正当性。",
+      "summary": "俄罗斯常驻联合国代表：俄方谴责美国对古巴发动的完全无端袭击，此举毫无正当性。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-29 23:38",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "联合国秘书长古特雷斯：美国与古巴有着漫长而复杂的历史，留下了深刻的分歧和长期未解的积怨。但这些分...",
+      "summary": "联合国秘书长古特雷斯：美国与古巴有着漫长而复杂的历史，留下了深刻的分歧和长期未解的积怨。但这些分歧无法通过军事行动解决。当前的紧迫任务是防止局势进一步恶化，更广泛的任务则是创造能够和平解决分歧的条件。敦促美古两国政府充分利用外交渠道，保持直接沟通，并采取切实措施缓和紧张局势。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-29 23:37",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "联合国俄罗斯代表：我们最担心的情况已得到证实。",
+      "summary": "联合国俄罗斯代表：我们最担心的情况已得到证实。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-29 23:37",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "联合国俄罗斯常驻代表在安理会发言。",
+      "summary": "联合国俄罗斯常驻代表在安理会发言。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-29 23:37",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "莫德纳在新冠疫苗专利案中免于支付13亿美元赔偿。",
+      "summary": "莫德纳在新冠疫苗专利案中免于支付13亿美元赔偿。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-29 23:37",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国众议院能源和商务委员会候任主席：希望人工智能企业首席执行官协助国会制定人工智能监管规则。",
+      "summary": "美国众议院能源和商务委员会候任主席：希望人工智能企业首席执行官协助国会制定人工智能监管规则。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-29 23:36",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国众议院能源和商务委员会候任主席：委员会将于2月9日举行听证会，邀请头部前沿人工智能企业首席执...",
+      "summary": "美国众议院能源和商务委员会候任主席：委员会将于2月9日举行听证会，邀请头部前沿人工智能企业首席执行官出席。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-29 23:34",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国众议员帕洛内：Anthropic首席执行官阿莫代伊、Google首席执行官皮查伊和扎克伯格将...",
+      "summary": "美国众议员帕洛内：Anthropic首席执行官阿莫代伊、Google首席执行官皮查伊和扎克伯格将于2月9日作证，马斯克和奥特曼也将于2月9日作证。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-29 23:33",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "意大利总理梅洛尼：随着参议院最终批准，预算法已完成议会立法程序。",
+      "summary": "意大利总理梅洛尼：随着参议院最终批准，预算法已完成议会立法程序。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-29 23:31",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国12月达拉斯联储服务业商业活动指数为-3.5。",
+      "summary": "美国12月达拉斯联储服务业商业活动指数为-3.5。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-29 23:31",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "白宫：古巴的进攻性无人机能力部署在距美国海岸仅90英里处，对美国国家安全构成严重威胁。美国总统特...",
+      "summary": "白宫：古巴的进攻性无人机能力部署在距美国海岸仅90英里处，对美国国家安全构成严重威胁。美国总统特朗普不会允许敌对外国势力威胁美国民众的生命或安全。如果你此前不知道这一点，现在你知道了。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-29 23:30",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "摩尔线程推出新一代GPU和智算集群方案",
+      "summary": "12月29日，摩尔线程MUSA开发者大会·2026（MDC 2026）在北京举行。摩尔线程正式宣布全国产化“庐山”工程，并推出新一代旗舰GPU MTT S6000、超节点MTT C256、夸娥（KUAE）十万卡级智算集群方案、推理GPU MTT T1000、全功能显卡MTT S180等十余款新品及解决方案。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "华为算力",
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-29 23:30",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "SpaceX提交Lunarlink月球通信网络申请，拟发射605颗卫星搭建月球通信网络",
+      "summary": "一份新提交的文件显示，SpaceX已向美国联邦通信委员会（FCC）申请许可，发射并运营一套名为Lunarlink的全新月球通信网络，共计605颗卫星。其中288颗卫星将环绕月球运行，为月球表面提供通信服务。其余317颗用于保障星舰以及其他地月往返航天器上人员的通信。绝大部分通信流量将通过激光链路接入星链网络传输。这批卫星同时可提供月球影像、导航与定位服务。S",
+      "source": "新浪财经",
+      "sectors": [
+        "商业航天"
+      ]
+    },
+    {
+      "id": "n18",
       "time": "2026-12-29 23:28",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +237,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n19",
       "time": "2026-12-29 23:27",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +250,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n20",
       "time": "2026-12-29 23:26",
       "region": "domestic",
       "importance": "normal",
@@ -41,7 +263,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n21",
       "time": "2026-12-29 23:26",
       "region": "domestic",
       "importance": "normal",
@@ -54,7 +276,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n22",
       "time": "2026-12-29 23:26",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +289,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n23",
       "time": "2026-12-29 23:26",
       "region": "international",
       "importance": "high",
@@ -80,60 +302,7 @@
       ]
     },
     {
-      "id": "n7",
-      "time": "2026-12-29 23:24",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "联合国秘书长古特雷斯敦促美国在空袭古巴后停止进一步的军事行动。",
-      "summary": "联合国秘书长古特雷斯敦促美国在空袭古巴后停止进一步的军事行动。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n8",
-      "time": "2026-12-29 23:23",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "古特雷斯谴责美国对古巴实施军事打击",
-      "summary": "当地时间12月29日，联合国安理会就古巴局势举行会议。联合国秘书长古特雷斯在会上表示，他已对美国针对古巴实施的军事打击予以谴责，指出此举违反国际法。他敦促美古两国政府保持直接接触，采取具体措施缓和紧张局势。古特雷斯强调，古巴人民正面临严重的经济和人道主义困难，不应再承受军事对抗扩大的后果。必须确保古巴民众能够获得食品、药品、能源和其他基本服务，并尽一切努力避",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n9",
-      "time": "2026-12-29 23:21",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "现货黄金失守3570美元/盎司，日内跌0.77%。",
-      "summary": "现货黄金失守3570美元/盎司，日内跌0.77%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率",
-        "贵金属/原油"
-      ]
-    },
-    {
-      "id": "n10",
-      "time": "2026-12-29 23:21",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "纽约期金失守3580美元/盎司，日内跌0.65%。",
-      "summary": "纽约期金失守3580美元/盎司，日内跌0.65%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n11",
+      "id": "n24",
       "time": "2026-12-29 23:19",
       "region": "domestic",
       "importance": "normal",
@@ -146,182 +315,13 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n25",
       "time": "2026-12-29 23:19",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
       "title": "加密货币恐惧与贪婪指数为12/100，显示市场处于极度恐惧状态。",
       "summary": "加密货币恐惧与贪婪指数为12/100，显示市场处于极度恐惧状态。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-29 23:19",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "乌克兰总统泽连斯基：美国国内有时有一种说法，认为拜登政府站在乌克兰一边，任由冲突持续、没有出面制...",
-      "summary": "乌克兰总统泽连斯基：美国国内有时有一种说法，认为拜登政府站在乌克兰一边，任由冲突持续、没有出面制止。确实如此，但当时的支持力度还远远不够。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-29 23:16",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "SpaceX涨幅扩大至1.1%。",
-      "summary": "SpaceX涨幅扩大至1.1%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-29 23:16",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "伊朗边防部队在格什姆岛发现一架美国无人机。",
-      "summary": "伊朗边防部队在格什姆岛发现一架美国无人机。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-29 23:15",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "澳大利亚民众举行集会声援古巴",
-      "summary": "12月29日，澳大利亚民众在堪培拉、悉尼和墨尔本举行集会，声援古巴。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-29 23:15",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "纳斯达克中国金龙指数跌超3%，MAAS跌36.03%，哔哩哔哩跌3.82%，京东跌2.24%，大...",
-      "summary": "纳斯达克中国金龙指数跌超3%，MAAS跌36.03%，哔哩哔哩跌3.82%，京东跌2.24%，大全新能源跌1.94%，搜狐跌1.87%。",
-      "source": "新浪财经",
-      "sectors": [
-        "新能源/光伏"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-29 23:14",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "乌克兰总统泽连斯基：一旦美国决定站在我们这一边，冲突就会结束。我知道当我这样说时，也许远隔千里之...",
-      "summary": "乌克兰总统泽连斯基：一旦美国决定站在我们这一边，冲突就会结束。我知道当我这样说时，也许远隔千里之外的并非所有人都高兴，但我清楚他们必须站在我们这边。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-29 23:13",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "印度成功试射“皮纳卡”远程火箭。",
-      "summary": "印度成功试射“皮纳卡”远程火箭。",
-      "source": "新浪财经",
-      "sectors": [
-        "商业航天"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-29 23:13",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "联合国秘书长古特雷斯：敦促美国和古巴政府充分利用外交渠道。",
-      "summary": "联合国秘书长古特雷斯：敦促美国和古巴政府充分利用外交渠道。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-29 23:13",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "联合国秘书长古特雷斯：敦促古巴与美国开展对话。",
-      "summary": "联合国秘书长古特雷斯：敦促古巴与美国开展对话。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-29 23:13",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "标普500指数和纳斯达克100指数跌至盘中低点。",
-      "summary": "标普500指数和纳斯达克100指数跌至盘中低点。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-29 23:12",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "联合国秘书长古特雷斯：所有相关方必须停止进一步军事行动，保持克制。",
-      "summary": "联合国秘书长古特雷斯：所有相关方必须停止进一步军事行动，保持克制。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-29 23:12",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "联合国秘书长古特雷斯：法律的力量必须战胜强力的法则。",
-      "summary": "联合国秘书长古特雷斯：法律的力量必须战胜强力的法则。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-29 23:11",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "SpaceX股价转涨，上涨0.5%。",
-      "summary": "SpaceX股价转涨，上涨0.5%。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"

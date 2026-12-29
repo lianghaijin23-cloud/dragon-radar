@@ -1,8 +1,205 @@
 {
-  "updated_at": "2026-12-30 01:17:39",
+  "updated_at": "2026-12-30 01:58:01",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-30 01:55",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "巴拿马建议本国公民避免前往古巴。",
+      "summary": "巴拿马建议本国公民避免前往古巴。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-30 01:43",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗军方：一小时前，一艘失控油轮在霍尔木兹海峡东部海域与一枚水雷相撞后起火。",
+      "summary": "伊朗军方：一小时前，一艘失控油轮在霍尔木兹海峡东部海域与一枚水雷相撞后起火。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-30 01:43",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美债期权市场大量买入看涨押注，押注10年期美债上涨",
+      "summary": "本周国债市场，市场大量买入下月到期期权，押注10年期国债期货走高，其中周二一笔交易规模约940万美元。周二，市场以12个价位买入近5万份2027年2月到期、行权价107的看涨期权；周一该行权价对应的未平仓合约已升至近17万份，成为10年期国债期货期权中第四热门合约。该107行权价对应的情景为：在1月22日期权到期前，收益率下行约20个基点。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-30 01:40",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "NASA：宇航员成功更换国际空间站冷却泵。",
+      "summary": "NASA：宇航员成功更换国际空间站冷却泵。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-30 01:40",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "现货黄金失守3550美元/盎司，日内跌1.25%。",
+      "summary": "现货黄金失守3550美元/盎司，日内跌1.25%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-30 01:39",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国纽约州总检察长詹姆斯指控现代和起亚明知风险仍宣传其汽车为“顶级安全之选”，违反消费者保护法。",
+      "summary": "美国纽约州总检察长詹姆斯指控现代和起亚明知风险仍宣传其汽车为“顶级安全之选”，违反消费者保护法。",
+      "source": "新浪财经",
+      "sectors": [
+        "消费/家电"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-30 01:37",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国纽约州总检察长詹姆斯指控现代和起亚未进行必要的召回。",
+      "summary": "美国纽约州总检察长詹姆斯指控现代和起亚未进行必要的召回。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-30 01:33",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "纽约期银日内跌1%，现报41.48美元/盎司。",
+      "summary": "纽约期银日内跌1%，现报41.48美元/盎司。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-30 01:24",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "联合国秘书长古特雷斯：必须继续将古巴人民置于关注中心。他们正遭受严重的经济和人道主义困难。不应让...",
+      "summary": "联合国秘书长古特雷斯：必须继续将古巴人民置于关注中心。他们正遭受严重的经济和人道主义困难。不应让他们现在承受军事对抗升级的后果。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-30 01:23",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "胡塞武装称，过去24小时内，沙特对民用设施发动了238次空袭和导弹袭击。上述袭击已造成数十人伤亡...",
+      "summary": "胡塞武装称，过去24小时内，沙特对民用设施发动了238次空袭和导弹袭击。上述袭击已造成数十人伤亡，其中包括妇女和儿童。自冲突升级以来，沙特-美国联军累计发动的空袭和导弹袭击已达10,072次；自2015年侵略开始以来，这一总数为284,374次。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-30 01:21",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "巴西国家石油公司表示，梅罗油田的产量已超过每日80万桶。",
+      "summary": "巴西国家石油公司表示，梅罗油田的产量已超过每日80万桶。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-30 01:21",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国驻联合国代表：我们不会容忍在我们海岸附近存在进攻性军事能力。",
+      "summary": "美国驻联合国代表：我们不会容忍在我们海岸附近存在进攻性军事能力。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-30 01:20",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国驻联合国代表：古巴数十年来一直在美国街头、学校和大学校园中制造分裂。",
+      "summary": "美国驻联合国代表：古巴数十年来一直在美国街头、学校和大学校园中制造分裂。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-30 01:18",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "WTI原油日内跌1%，现报79.09美元/桶。",
+      "summary": "WTI原油日内跌1%，现报79.09美元/桶。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-30 01:17",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国驻联合国代表：我们一再看到无人机技术在全球范围内扩散。该技术只有一个目的，且已被安理会谴责。...",
+      "summary": "美国驻联合国代表：我们一再看到无人机技术在全球范围内扩散。该技术只有一个目的，且已被安理会谴责。凭借正确的技术与错误的意图，胡塞武装在一个关键咽喉要道挟持了商业贸易。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n16",
       "time": "2026-12-30 01:17",
       "region": "international",
       "importance": "normal",
@@ -15,7 +212,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n17",
       "time": "2026-12-30 01:15",
       "region": "international",
       "importance": "normal",
@@ -28,20 +225,7 @@
       ]
     },
     {
-      "id": "n3",
-      "time": "2026-12-30 01:14",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国驻联合国代表：在古巴海岸附近开发包括水下、水面和空中单向自杀式攻击无人机在内的武器库毫无理由...",
-      "summary": "美国驻联合国代表：在古巴海岸附近开发包括水下、水面和空中单向自杀式攻击无人机在内的武器库毫无理由。拥有这种进攻性能力的目的是什么？是为了攻击牙买加、多米尼加共和国还是巴哈马？",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n4",
+      "id": "n18",
       "time": "2026-12-30 01:09",
       "region": "domestic",
       "importance": "normal",
@@ -54,7 +238,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n19",
       "time": "2026-12-30 01:09",
       "region": "domestic",
       "importance": "normal",
@@ -67,46 +251,7 @@
       ]
     },
     {
-      "id": "n6",
-      "time": "2026-12-30 01:09",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "莫德纳股价上涨7%，此前该公司在与Arbutus的专利和解中避免了13亿美元的赔偿。",
-      "summary": "莫德纳股价上涨7%，此前该公司在与Arbutus的专利和解中避免了13亿美元的赔偿。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n7",
-      "time": "2026-12-30 01:08",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国司法部表示，一名与马杜罗政权有关联的委内瑞拉商人被国土安全部特遣队逮捕，罪名是涉嫌参与委内瑞...",
-      "summary": "美国司法部表示，一名与马杜罗政权有关联的委内瑞拉商人被国土安全部特遣队逮捕，罪名是涉嫌参与委内瑞拉食品合同和石油相关的洗钱活动。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n8",
-      "time": "2026-12-30 01:07",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国参议院民主党领袖舒默：汉密尔顿参议员加入参议院情报委员会。",
-      "summary": "美国参议院民主党领袖舒默：汉密尔顿参议员加入参议院情报委员会。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n9",
+      "id": "n20",
       "time": "2026-12-30 01:05",
       "region": "domestic",
       "importance": "normal",
@@ -119,7 +264,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n21",
       "time": "2026-12-30 01:01",
       "region": "international",
       "importance": "high",
@@ -132,7 +277,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n22",
       "time": "2026-12-30 01:01",
       "region": "international",
       "importance": "high",
@@ -145,20 +290,7 @@
       ]
     },
     {
-      "id": "n12",
-      "time": "2026-12-30 01:01",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国食品药品监督管理局（FDA）表示，多家厂区反复出现不合规问题，说明Medline在药品生产方...",
-      "summary": "美国食品药品监督管理局（FDA）表示，多家厂区反复出现不合规问题，说明Medline在药品生产方面的管理监督和管控存在缺陷。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n13",
+      "id": "n23",
       "time": "2026-12-30 01:00",
       "region": "domestic",
       "importance": "normal",
@@ -171,7 +303,7 @@
       ]
     },
     {
-      "id": "n14",
+      "id": "n24",
       "time": "2026-12-30 01:00",
       "region": "domestic",
       "importance": "normal",
@@ -184,143 +316,13 @@
       ]
     },
     {
-      "id": "n15",
+      "id": "n25",
       "time": "2026-12-30 01:00",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
       "title": "夜盘期货收盘",
       "summary": "国际铜夜盘收跌0.46%，沪铜收跌0.53%，沪铝收跌0.31%，沪锌收涨0.71%，沪铅收涨0.81%，沪镍收跌0.95%，沪锡收跌0.74%。氧化铝夜盘收涨1.61%，铝合金收涨0.20%。不锈钢夜盘收涨0.45%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-30 00:59",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国各大银行的诉求落空，无法将美国货币监理署（OCC）人员排除在上诉委员会之外。",
-      "summary": "美国各大银行的诉求落空，无法将美国货币监理署（OCC）人员排除在上诉委员会之外。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-30 00:54",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "俄罗斯驻联合国代表：古巴正在发生的一切，将是对那些高喊人权口号、极力标榜自身承诺者的考验。如今，...",
-      "summary": "俄罗斯驻联合国代表：古巴正在发生的一切，将是对那些高喊人权口号、极力标榜自身承诺者的考验。如今，他们有机会以实际行动支持古巴人民，兑现其口头声明。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-30 00:52",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄罗斯驻联合国代表：华盛顿继续将拉丁美洲视为其“后院”，对主权国家强加新殖民主义指令，并推行“以...",
-      "summary": "俄罗斯驻联合国代表：华盛顿继续将拉丁美洲视为其“后院”，对主权国家强加新殖民主义指令，并推行“以实力求和平”的理念。这种政策旨在破坏该地区稳定与安全，而该区域早在2014年即被宣布为和平区。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-30 00:49",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "联合国秘书长古特雷斯：对快速支援部队对苏丹加达雷夫州境内地点发动跨境地面攻势及无人机袭击的报道深...",
-      "summary": "联合国秘书长古特雷斯：对快速支援部队对苏丹加达雷夫州境内地点发动跨境地面攻势及无人机袭击的报道深感担忧，关注冲突对边境两侧社区造成的影响。呼吁立即停止敌对行动，敦促各方遵守国际法规定的义务。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-30 00:38",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "埃塞俄比亚外长：苏丹军方五年来一直与提格雷人民解放阵线密切合作，埃塞握有证明苏丹军方资助该组织的...",
-      "summary": "埃塞俄比亚外长：苏丹军方五年来一直与提格雷人民解放阵线密切合作，埃塞握有证明苏丹军方资助该组织的证据。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-30 00:38",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "埃塞俄比亚外交部长：苏丹军队正试图将其国内部冲突转化为与我国的对抗。",
-      "summary": "埃塞俄比亚外交部长：苏丹军队正试图将其国内部冲突转化为与我国的对抗。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-30 00:34",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "欧洲主要股指收盘普涨",
-      "summary": "欧洲STOXX 600指数上涨0.1%，欧洲斯托克指数上涨0.15%，欧元区蓝筹股上涨0.17%。英国富时100指数上涨0.07%，德国DAX指数上涨0.22%，法国CAC 40指数下跌0.01%，西班牙IBEX指数上涨0.05%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-30 00:33",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "哥伦比亚常驻联合国代表：我们是古巴政权的受害者。",
-      "summary": "哥伦比亚常驻联合国代表：我们是古巴政权的受害者。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-30 00:32",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财政部拍卖六周期国债，得标利率4.24%，投标倍数2.84。",
-      "summary": "美国财政部拍卖六周期国债，得标利率4.24%，投标倍数2.84。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-30 00:31",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "联合国哥伦比亚代表：我们绝不能忘记民族自决原则。",
-      "summary": "联合国哥伦比亚代表：我们绝不能忘记民族自决原则。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"

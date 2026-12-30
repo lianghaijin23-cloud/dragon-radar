@@ -1,22 +1,20 @@
 {
   "trade_date": "2026-12-30",
-  "phase": "退潮期",
-  "phase_level": "freeze",
-  "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
+  "phase": "未知",
+  "phase_level": "neutral",
+  "position_advice": "关键情绪池缺失，保留观察",
   "index_axis": "强",
-  "sentiment_axis": "弱",
-  "quadrant": "指数涨情绪弱·权重托举",
-  "temp_state": "降温退潮",
+  "sentiment_axis": "未知",
+  "quadrant": "未知",
+  "temp_state": "未知",
   "risk_gate": {
-    "posture": "守势",
-    "headline": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
+    "posture": "未知",
+    "headline": "关键情绪池缺失，保留观察",
     "triggers": [
-      "系统退潮",
-      "核按钮蔓延",
-      "昨涨停集体大面"
+      "关键情绪池缺失"
     ]
   },
-  "weight_support_alert": "沪深300及银行/红利相对走强，留意短线题材抽血风险",
+  "weight_support_alert": null,
   "indices": [
     {
       "code": "000001",
@@ -69,10 +67,10 @@
     "down": 3876,
     "flat": 84,
     "limit_up": 41,
-    "limit_down": 47,
+    "limit_down": null,
     "broken_boards": 18,
-    "seal_rate": 69.5,
-    "promotion_rate": 13.3
+    "seal_rate": null,
+    "promotion_rate": null
   },
   "etf_radar": [
     {
@@ -100,47 +98,95 @@
       "role": "银行红利权重锚 · 放量走强，风险偏好回升"
     }
   ],
-  "hot_sectors": [],
-  "cold_sectors": [],
+  "hot_sectors": [
+    {
+      "name": "陶瓷行业",
+      "pct_chg": 3.95,
+      "tag": "领涨·恒力重工"
+    },
+    {
+      "name": "船舶制造",
+      "pct_chg": 2.19,
+      "tag": "领涨·中国船舶"
+    },
+    {
+      "name": "酿酒行业",
+      "pct_chg": 1.95,
+      "tag": "领涨·兰州黄河"
+    },
+    {
+      "name": "供水供气",
+      "pct_chg": 1.23,
+      "tag": "领涨·*ST国中"
+    },
+    {
+      "name": "煤炭行业",
+      "pct_chg": 1.19,
+      "tag": "领涨·晋控煤业"
+    }
+  ],
+  "cold_sectors": [
+    {
+      "name": "纺织机械",
+      "pct_chg": -3.05,
+      "tag": "领跌"
+    },
+    {
+      "name": "次新股",
+      "pct_chg": -2.74,
+      "tag": "领跌"
+    },
+    {
+      "name": "机械行业",
+      "pct_chg": -2.19,
+      "tag": "领跌"
+    },
+    {
+      "name": "仪器仪表",
+      "pct_chg": -2.16,
+      "tag": "领跌"
+    },
+    {
+      "name": "农林牧渔",
+      "pct_chg": -2.02,
+      "tag": "领跌"
+    }
+  ],
   "concept_sectors": {
     "hot": [],
     "cold": []
   },
   "promotion_tiers": {
     "1to2": {
-      "hit": 7,
-      "total": 53,
-      "rate": 13.2
+      "hit": 0,
+      "total": 0,
+      "rate": null
     },
     "2to3": {
-      "hit": 1,
-      "total": 6,
-      "rate": 16.7
+      "hit": 0,
+      "total": 0,
+      "rate": null
     },
     "3plus": {
       "hit": 0,
-      "total": 1,
-      "rate": 0.0
+      "total": 0,
+      "rate": null
     },
     "overall": {
-      "hit": 8,
-      "total": 60,
-      "rate": 13.3
+      "hit": 0,
+      "total": 0,
+      "rate": null
     }
   },
   "prev_zt_perf": {
-    "sample_count": 60,
-    "coverage": 1.0,
-    "red_rate": 0.333,
-    "avg_pct_chg": -1.25,
-    "first_board_avg_pct": -1.23,
-    "multi_board_avg_pct": -1.38,
-    "big_loss_count": 17,
-    "limit_down_count": 5
+    "sample_count": 0,
+    "coverage": null,
+    "red_rate": null,
+    "avg_pct_chg": null,
+    "first_board_avg_pct": null,
+    "multi_board_avg_pct": null,
+    "big_loss_count": 0,
+    "limit_down_count": 0
   },
-  "limit_down_breakdown": {
-    "core_retreat": 5,
-    "st_or_event": 0,
-    "independent": 42
-  }
+  "limit_down_breakdown": null
 }

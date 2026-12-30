@@ -102,61 +102,193 @@
   ],
   "hot_sectors": [
     {
-      "name": "陶瓷行业",
-      "pct_chg": 3.95,
-      "tag": "领涨·恒力重工"
+      "code": "BK1623",
+      "name": "钼",
+      "board_kind": "industry",
+      "pct_chg": 8.32,
+      "lead_name": "盛龙股份",
+      "lead_code": "001257",
+      "tag": "领涨·盛龙股份"
     },
     {
-      "name": "船舶制造",
-      "pct_chg": 2.19,
-      "tag": "领涨·中国船舶"
+      "code": "BK1625",
+      "name": "钨",
+      "board_kind": "industry",
+      "pct_chg": 5.94,
+      "lead_name": "章源钨业",
+      "lead_code": "002378",
+      "tag": "领涨·章源钨业"
     },
     {
-      "name": "酿酒行业",
-      "pct_chg": 1.95,
-      "tag": "领涨·兰州黄河"
+      "code": "BK1412",
+      "name": "氨纶",
+      "board_kind": "industry",
+      "pct_chg": 4.57,
+      "lead_name": "华峰化学",
+      "lead_code": "002064",
+      "tag": "领涨·华峰化学"
     },
     {
-      "name": "供水供气",
-      "pct_chg": 1.23,
-      "tag": "领涨·*ST国中"
+      "code": "BK1369",
+      "name": "长材",
+      "board_kind": "industry",
+      "pct_chg": 4.46,
+      "lead_name": "中南股份",
+      "lead_code": "000717",
+      "tag": "领涨·中南股份"
     },
     {
-      "name": "煤炭行业",
-      "pct_chg": 1.19,
-      "tag": "领涨·晋控煤业"
+      "code": "BK1302",
+      "name": "电池化学品",
+      "board_kind": "industry",
+      "pct_chg": 3.25,
+      "lead_name": "龙蟠科技",
+      "lead_code": "603906",
+      "tag": "领涨·龙蟠科技"
     }
   ],
   "cold_sectors": [
     {
-      "name": "纺织机械",
-      "pct_chg": -3.05,
+      "code": "BK1510",
+      "name": "其他养殖",
+      "board_kind": "industry",
+      "pct_chg": -6.63,
+      "lead_name": "*ST福成",
+      "lead_code": "600965",
       "tag": "领跌"
     },
     {
-      "name": "次新股",
-      "pct_chg": -2.74,
+      "code": "BK1341",
+      "name": "房产租赁经纪",
+      "board_kind": "industry",
+      "pct_chg": -5.85,
+      "lead_name": "世联行",
+      "lead_code": "002285",
       "tag": "领跌"
     },
     {
-      "name": "机械行业",
-      "pct_chg": -2.19,
+      "code": "BK1395",
+      "name": "机床工具",
+      "board_kind": "industry",
+      "pct_chg": -5.78,
+      "lead_name": "华辰装备",
+      "lead_code": "300809",
       "tag": "领跌"
     },
     {
-      "name": "仪器仪表",
-      "pct_chg": -2.16,
+      "code": "BK1514",
+      "name": "水产养殖",
+      "board_kind": "industry",
+      "pct_chg": -5.68,
+      "lead_name": "国联水产",
+      "lead_code": "300094",
       "tag": "领跌"
     },
     {
-      "name": "农林牧渔",
-      "pct_chg": -2.02,
+      "code": "BK1360",
+      "name": "金融信息服务",
+      "board_kind": "industry",
+      "pct_chg": -5.63,
+      "lead_name": "拉卡拉",
+      "lead_code": "300773",
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [],
-    "cold": []
+    "hot": [
+      {
+        "code": "BK0505",
+        "name": "中字头",
+        "board_kind": "concept",
+        "pct_chg": 2.09,
+        "lead_name": "中铝国际",
+        "lead_code": "601068",
+        "tag": "领涨·中铝国际"
+      },
+      {
+        "code": "BK1666",
+        "name": "大盘价值",
+        "board_kind": "concept",
+        "pct_chg": 2.0,
+        "lead_name": "天赐材料",
+        "lead_code": "002709",
+        "tag": "领涨·天赐材料"
+      },
+      {
+        "code": "BK1139",
+        "name": "中特估",
+        "board_kind": "concept",
+        "pct_chg": 1.78,
+        "lead_name": "电科数字",
+        "lead_code": "600850",
+        "tag": "领涨·电科数字"
+      },
+      {
+        "code": "BK0718",
+        "name": "证金持股",
+        "board_kind": "concept",
+        "pct_chg": 1.54,
+        "lead_name": "中煤能源",
+        "lead_code": "601898",
+        "tag": "领涨·中煤能源"
+      },
+      {
+        "code": "BK1757",
+        "name": "2026三季报扭亏",
+        "board_kind": "concept",
+        "pct_chg": 1.49,
+        "lead_name": "海科新源",
+        "lead_code": "301292",
+        "tag": "领涨·海科新源"
+      }
+    ],
+    "cold": [
+      {
+        "code": "BK0881",
+        "name": "3D玻璃",
+        "board_kind": "concept",
+        "pct_chg": -5.1,
+        "lead_name": "长信科技",
+        "lead_code": "300088",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1145",
+        "name": "机器人执行器",
+        "board_kind": "concept",
+        "pct_chg": -4.45,
+        "lead_name": "夏厦精密",
+        "lead_code": "001306",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1100",
+        "name": "减速器",
+        "board_kind": "concept",
+        "pct_chg": -4.41,
+        "lead_name": "夏厦精密",
+        "lead_code": "001306",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1693",
+        "name": "近期摘帽",
+        "board_kind": "concept",
+        "pct_chg": -4.18,
+        "lead_name": "中船应急",
+        "lead_code": "300527",
+        "tag": "领跌"
+      },
+      {
+        "code": "BK1004",
+        "name": "工业母机",
+        "board_kind": "concept",
+        "pct_chg": -3.89,
+        "lead_name": "金太阳",
+        "lead_code": "300606",
+        "tag": "领跌"
+      }
+    ]
   },
   "promotion_tiers": {
     "1to2": {

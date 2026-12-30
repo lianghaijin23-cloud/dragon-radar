@@ -1,8 +1,138 @@
 {
-  "updated_at": "2026-12-30 22:45:46",
+  "updated_at": "2026-12-30 22:59:24",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-30 22:58",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "以军空袭黎巴嫩北部城市的黎波里",
+      "summary": "当地时间12月30日，以色列国防军发表声明证实，以军不久前对黎巴嫩北部的黎波里附近地区实施空袭。以军声称，空袭目标是一批来自叙利亚、拟交付黎巴嫩真主党的武器，并称这批武器当时正通过一辆民用车辆转运。另据黎巴嫩方面消息，一辆悬挂叙利亚牌照的客车当天在贝达维公路通往黎巴嫩北部的黎波里港方向的路段遭到无人机袭击。袭击发生时，现场传出两声爆炸声，客车随后起火。（央视",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-30 22:58",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "中金公司：美尚生态虚假陈述案一审判决 承继东兴证券相关责任",
+      "summary": "中金公司公告称，因公司吸收合并东兴证券，自2026年10月26日起承继东兴证券全部权利义务。2026年12月30日，东兴证券收到深圳中院就美尚生态证券虚假陈述责任纠纷案的一审判决：东兴证券对美尚生态债务在13.70亿元范围内承担1%连带责任，对应金额1369.72万元；与其他被告共同支付律师费25万元，按责任比例在6.89万元范围内连带负担案件受理费。本次为",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-30 22:57",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "bearish",
+      "title": "年内82家券商收345张罚单 合计罚没1.89亿元！",
+      "summary": "据公开监管文书及企业预警通数据，截至12月29日，证券公司及其从业人员年内共收到各类监管文书345张，覆盖82家券商，罚没金额合计1.89亿元，其中过半罚单同时处罚机构与个人，天风证券一家被罚18张、罚没1.20亿元，占全行业罚没总额的六成以上。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-30 22:57",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "宇树科技：12月31日宇树科技 · 西南首店正式登陆成都。",
+      "summary": "宇树科技：12月31日宇树科技 · 西南首店正式登陆成都。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-30 22:56",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "四常一致反对美国对古巴动武",
+      "summary": "联合国安理会12月29日就古巴局势举行紧急会议。在会议上，四个常任理事国罕见地一致反对美国此次军事行动。（CCTV国际时讯）",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-30 22:54",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "乌克兰预计今年粮食产量达6400万吨，创俄乌冲突爆发以来新高",
+      "summary": "乌克兰农业政策和食品部长塔拉斯·维索茨基12月30日表示，预计2026年乌克兰谷物及豆类作物总产量将达到6400万吨，高于去年的6100万吨。其中，小麦产量为2600万吨，大麦产量为600万吨，玉米产量预计为3000万吨。此外，油料作物产量预计达2000万至2050万吨，谷物及油料作物合计产量接近8500万吨。维索茨基指出，由于农产品出口受阻，国内库存不断积",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-30 22:49",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "全球能源解决方案提供商Grace Energy与LehmanSoft Japan将探索面向物流客...",
+      "summary": "全球能源解决方案提供商Grace Energy与LehmanSoft Japan将探索面向物流客户的可再生能源虚拟电厂方案，合作方包括Grace和Crown Worldwide Group。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-30 22:49",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "意大利隐私监管机构表示，11月至12月已收到超过2500份数据泄露报告。",
+      "summary": "意大利隐私监管机构表示，11月至12月已收到超过2500份数据泄露报告。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-30 22:47",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "沙特空袭也门南部致12人死亡",
+      "summary": "也门胡塞武装控制的萨巴通讯社30日报道称，沙特阿拉伯当天对也门南部达利省发动空袭，造成12人死亡。报道称，一辆汽车在达利省的拜特沙尔吉谷地被击中，造成12人死亡，其中多数为妇女和儿童。2014年，胡塞武装夺取也门首都萨那，也门政府被迫迁至南部城市亚丁。2015年，沙特主导的多国联军介入也门冲突，支持也门政府打击胡塞武装。近期，沙特与胡塞武装互袭力度增强。（新",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-30 22:46",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "扎波罗热核电站第30次失去外部电力供应",
+      "summary": "国际原子能机构当地时间12月30日表示，据该机构驻扎波罗热核电站工作组报告，核电站外部电力供应当天上午中断约3小时。这是该核电站第30次失去外部电力供应。外部供电中断后，处于待命状态的4台应急柴油发电机均按预期启动。国际原子能机构总干事格罗西表示，在军用无人机持续活动和冬季严寒天气的背景下，此次事件再次凸显了电网的脆弱性。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
       "time": "2026-12-30 22:45",
       "region": "international",
       "importance": "normal",
@@ -15,7 +145,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n12",
       "time": "2026-12-30 22:44",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +158,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n13",
       "time": "2026-12-30 22:44",
       "region": "domestic",
       "importance": "normal",
@@ -41,7 +171,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n14",
       "time": "2026-12-30 22:44",
       "region": "international",
       "importance": "normal",
@@ -54,7 +184,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n15",
       "time": "2026-12-30 22:42",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +197,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n16",
       "time": "2026-12-30 22:41",
       "region": "domestic",
       "importance": "normal",
@@ -80,7 +210,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n17",
       "time": "2026-12-30 22:40",
       "region": "domestic",
       "importance": "normal",
@@ -93,7 +223,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n18",
       "time": "2026-12-30 22:40",
       "region": "domestic",
       "importance": "normal",
@@ -106,7 +236,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n19",
       "time": "2026-12-30 22:40",
       "region": "domestic",
       "importance": "normal",
@@ -120,7 +250,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n20",
       "time": "2026-12-30 22:40",
       "region": "domestic",
       "importance": "normal",
@@ -133,7 +263,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n21",
       "time": "2026-12-30 22:39",
       "region": "domestic",
       "importance": "normal",
@@ -146,7 +276,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n22",
       "time": "2026-12-30 22:39",
       "region": "international",
       "importance": "normal",
@@ -160,33 +290,7 @@
       ]
     },
     {
-      "id": "n13",
-      "time": "2026-12-30 22:37",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "俄罗斯国防部：几乎已完全控制顿巴斯。",
-      "summary": "俄罗斯国防部：几乎已完全控制顿巴斯。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-30 22:35",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "新加坡金管局和网络安全局表示，马来亚银行网络事件是由身份验证漏洞所致。",
-      "summary": "新加坡金管局和网络安全局表示，马来亚银行网络事件是由身份验证漏洞所致。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
+      "id": "n23",
       "time": "2026-12-30 22:34",
       "region": "international",
       "importance": "normal",
@@ -199,33 +303,7 @@
       ]
     },
     {
-      "id": "n16",
-      "time": "2026-12-30 22:33",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "招商证券： 市场开始逐渐交易本轮TMT抱团达到阶段性底部区间，但筹码和产业端存在的问题不容忽视",
-      "summary": "招商证券发布研报指出。当下，市场开始逐渐交易本轮TMT抱团达到阶段性底部区间，但筹码和产业端存在的问题不容忽视。估值：满足底部区间条件。当下估值较顶部回落近半，总体回归正常区间，在估值层面已初步具备阶段性筑底及反弹的条件。资金和筹码：公募基金筹码情况有待验证，杠杆出清明显。当前杠杆资金已一定程度出清，TMT融资余额已经回落至2025年9月水平；主动偏股公募基",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-30 22:32",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "2027年人社部门将落细落实就业优先政策",
-      "summary": "从12月29日至30日召开的全国人力资源和社会保障工作会议上获悉，2027年，人社部门将落细落实就业优先政策，积极构建“大就业”工作格局，建立就业影响评估机制，持续实施稳岗扩容提质行动，加力支持高校毕业生等重点群体就业，推动就业公共服务提质增效，加强对人工智能就业影响的监测评估和有效应对，千方百计促进高质量充分就业。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
+      "id": "n24",
       "time": "2026-12-30 22:31",
       "region": "international",
       "importance": "high",
@@ -238,7 +316,7 @@
       ]
     },
     {
-      "id": "n19",
+      "id": "n25",
       "time": "2026-12-30 22:31",
       "region": "international",
       "importance": "normal",
@@ -248,84 +326,6 @@
       "source": "新浪财经",
       "sectors": [
         "海外宏观"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-30 22:31",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "NRG Energy股价开盘上涨3.2%，此前该公司宣布将根据一项为期15年的人工智能超大规模客...",
-      "summary": "NRG Energy股价开盘上涨3.2%，此前该公司宣布将根据一项为期15年的人工智能超大规模客户协议，在得克萨斯州建设一座价值32亿美元的工厂。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-30 22:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美股开盘：三大股指涨跌不一",
-      "summary": "道指跌0.03%，标普500指数涨0.08%，纳指涨0.19%。雅培涨4.09%，Strategy涨3.93%，阿克迈涨3.87%，Okta涨3.34%，Texas Pacific Land Trust Sub Sha跌1.43%，Ulta美容产品跌1.05%，环汇有限公司跌0.98%。“七姐妹”方面：特斯拉涨0.98%，英伟达涨0.15%，亚马逊平，微软跌",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-30 22:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美股太空概念股盘初普跌",
-      "summary": "SpaceX涨0.14%，Rocket Lab跌0.02%，Planet Labs跌0.34%，AST SpaceMobile跌1.78%，Intuitive Machines跌1.02%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-30 22:30",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美股生物科技板块盘初普涨",
-      "summary": "礼来涨0.03%，强生跌0.03%，Moderna涨1.10%，诺和诺德跌0.12%，艾伯维涨%，默沙东涨0.30%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-30 22:30",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美股存储板块盘初普涨",
-      "summary": "美光涨1.00%，闪迪涨2.92%，SK海力士涨1.79%，西部数据涨1.02%，希捷科技涨0.93%。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-30 22:30",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美股算力云相关股票盘初普涨",
-      "summary": "甲骨文涨0.81%，CoreWeave涨0.67%，Nebius涨0.95%，IREN涨2.05%，Applied Digital跌0.51%。",
-      "source": "新浪财经",
-      "sectors": [
-        "华为算力"
       ]
     }
   ]

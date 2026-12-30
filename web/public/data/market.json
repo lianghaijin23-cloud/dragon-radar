@@ -1,20 +1,22 @@
 {
   "trade_date": "2026-12-30",
-  "phase": "未知",
-  "phase_level": "neutral",
-  "position_advice": "关键情绪池缺失，保留观察",
+  "phase": "退潮期",
+  "phase_level": "freeze",
+  "position_advice": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
   "index_axis": "强",
-  "sentiment_axis": "未知",
-  "quadrant": "未知",
-  "temp_state": "未知",
+  "sentiment_axis": "弱",
+  "quadrant": "指数涨情绪弱·权重托举",
+  "temp_state": "降温退潮",
   "risk_gate": {
-    "posture": "未知",
-    "headline": "关键情绪池缺失，保留观察",
+    "posture": "守势",
+    "headline": "暂停新增，等待核心止跌、亏钱收敛与板块修复",
     "triggers": [
-      "关键情绪池缺失"
+      "系统退潮",
+      "核按钮蔓延",
+      "昨涨停集体大面"
     ]
   },
-  "weight_support_alert": null,
+  "weight_support_alert": "沪深300及银行/红利相对走强，留意短线题材抽血风险",
   "indices": [
     {
       "code": "000001",
@@ -67,10 +69,10 @@
     "down": 3876,
     "flat": 84,
     "limit_up": 41,
-    "limit_down": null,
+    "limit_down": 47,
     "broken_boards": 18,
-    "seal_rate": null,
-    "promotion_rate": null
+    "seal_rate": 69.5,
+    "promotion_rate": 13.3
   },
   "etf_radar": [
     {
@@ -158,35 +160,39 @@
   },
   "promotion_tiers": {
     "1to2": {
-      "hit": 0,
-      "total": 0,
-      "rate": null
+      "hit": 7,
+      "total": 53,
+      "rate": 13.2
     },
     "2to3": {
-      "hit": 0,
-      "total": 0,
-      "rate": null
+      "hit": 1,
+      "total": 6,
+      "rate": 16.7
     },
     "3plus": {
       "hit": 0,
-      "total": 0,
-      "rate": null
+      "total": 1,
+      "rate": 0.0
     },
     "overall": {
-      "hit": 0,
-      "total": 0,
-      "rate": null
+      "hit": 8,
+      "total": 60,
+      "rate": 13.3
     }
   },
   "prev_zt_perf": {
-    "sample_count": 0,
-    "coverage": null,
-    "red_rate": null,
-    "avg_pct_chg": null,
-    "first_board_avg_pct": null,
-    "multi_board_avg_pct": null,
-    "big_loss_count": 0,
-    "limit_down_count": 0
+    "sample_count": 60,
+    "coverage": 1.0,
+    "red_rate": 0.333,
+    "avg_pct_chg": -1.25,
+    "first_board_avg_pct": -1.23,
+    "multi_board_avg_pct": -1.38,
+    "big_loss_count": 17,
+    "limit_down_count": 5
   },
-  "limit_down_breakdown": null
+  "limit_down_breakdown": {
+    "core_retreat": 5,
+    "st_or_event": 0,
+    "independent": 42
+  }
 }

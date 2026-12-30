@@ -1,8 +1,138 @@
 {
-  "updated_at": "2026-12-31 01:01:37",
+  "updated_at": "2026-12-31 01:41:37",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-31 01:34",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "马斯克：《纽约时报》堪称地球上最糟糕的垃圾报纸，其可信度应为负。",
+      "summary": "马斯克：《纽约时报》堪称地球上最糟糕的垃圾报纸，其可信度应为负。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-31 01:31",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "巴西财政部：11月联邦公共债务总额为9.67万亿雷亚尔。",
+      "summary": "巴西财政部：11月联邦公共债务总额为9.67万亿雷亚尔。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-31 01:31",
+      "region": "domestic",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "巴西财政部表示，11月联邦公共债务环比增长1.82%。",
+      "summary": "巴西财政部表示，11月联邦公共债务环比增长1.82%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-31 01:31",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "巴西央行：上周巴西资金净流出总额为21.79亿美元。本月截至12月24日，巴西资金净流出总额为4...",
+      "summary": "巴西央行：上周巴西资金净流出总额为21.79亿美元。本月截至12月24日，巴西资金净流出总额为48.14亿美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-31 01:23",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "巴哈马航空恢复飞往哈瓦那的客运航班。",
+      "summary": "巴哈马航空恢复飞往哈瓦那的客运航班。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-31 01:18",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "AI数据中心开始“自带电力” NRG斥资32亿美元在得州建天然气电厂",
+      "summary": "随着AI数据中心用电需求激增，美国能源企业正加大天然气发电投资。美国能源巨头NRG Energy当地时间周三宣布，将斥资32亿美元，在得克萨斯州建设一座大型天然气发电厂，为一家全球云计算及AI巨头提供电力，双方签署了一份为期15年的供电协议。据悉，该项目将建设一座装机容量为1.2吉瓦(GW)的天然气发电厂，为客户提供约1吉瓦的电力，剩余200兆瓦则可接入得州",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-31 01:10",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴常驻联合国代表否认古方与美国存在任何谈判",
+      "summary": "当地时间12月30日，古巴常驻联合国代表索韦龙·古斯曼明确否认与美国存在任何谈判。索韦龙·古斯曼还表示，古巴不会在压力下谈判。有分析认为，索韦龙·古斯曼的表态直接回应了美国总统特朗普关于美国务卿鲁比奥“正在与古巴官员对话”的说法。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-31 01:03",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：美国情报评估认为，古巴政权仍然根深蒂固。",
+      "summary": "市场消息：美国情报评估认为，古巴政权仍然根深蒂固。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-31 01:02",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "美元指数突破107关口，日内涨0.19%。",
+      "summary": "美元指数突破107关口，日内涨0.19%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-31 01:01",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "白银连续主力合约日内跌3%，现报9603.00元。",
+      "summary": "白银连续主力合约日内跌3%，现报9603.00元。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
       "time": "2026-12-31 01:00",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +145,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n12",
       "time": "2026-12-31 01:00",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +158,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n13",
       "time": "2026-12-31 01:00",
       "region": "international",
       "importance": "normal",
@@ -41,7 +171,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n14",
       "time": "2026-12-31 01:00",
       "region": "international",
       "importance": "normal",
@@ -55,7 +185,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n15",
       "time": "2026-12-31 01:00",
       "region": "international",
       "importance": "normal",
@@ -68,7 +198,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n16",
       "time": "2026-12-31 00:59",
       "region": "domestic",
       "importance": "normal",
@@ -81,7 +211,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n17",
       "time": "2026-12-31 00:56",
       "region": "domestic",
       "importance": "high",
@@ -94,7 +224,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n18",
       "time": "2026-12-31 00:54",
       "region": "domestic",
       "importance": "normal",
@@ -107,7 +237,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n19",
       "time": "2026-12-31 00:52",
       "region": "international",
       "importance": "normal",
@@ -120,7 +250,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n20",
       "time": "2026-12-31 00:51",
       "region": "international",
       "importance": "normal",
@@ -133,7 +263,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n21",
       "time": "2026-12-31 00:51",
       "region": "international",
       "importance": "normal",
@@ -146,7 +276,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n22",
       "time": "2026-12-31 00:50",
       "region": "international",
       "importance": "normal",
@@ -159,46 +289,7 @@
       ]
     },
     {
-      "id": "n13",
-      "time": "2026-12-31 00:49",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "古巴常驻联合国代表：古巴重申，美国发动袭击毫无正当理由。",
-      "summary": "古巴常驻联合国代表：古巴重申，美国发动袭击毫无正当理由。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-31 00:48",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "古巴常驻联合国代表：古巴不会在压力下与美国谈判。",
-      "summary": "古巴常驻联合国代表：古巴不会在压力下与美国谈判。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-31 00:48",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "古巴常驻联合国代表表示，古巴与美国之间没有进行任何谈判。",
-      "summary": "古巴常驻联合国代表表示，古巴与美国之间没有进行任何谈判。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
+      "id": "n23",
       "time": "2026-12-31 00:42",
       "region": "domestic",
       "importance": "normal",
@@ -211,7 +302,7 @@
       ]
     },
     {
-      "id": "n17",
+      "id": "n24",
       "time": "2026-12-31 00:41",
       "region": "domestic",
       "importance": "high",
@@ -224,104 +315,13 @@
       ]
     },
     {
-      "id": "n18",
+      "id": "n25",
       "time": "2026-12-31 00:41",
       "region": "domestic",
       "importance": "normal",
       "sentiment": "neutral",
       "title": "黑莓在美上市股票创2021年6月以来新高，最新上涨11.7%。",
       "summary": "黑莓在美上市股票创2021年6月以来新高，最新上涨11.7%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-31 00:38",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "Christian Dior：合并与转换将于12月31日生效，公司更名为Agache。",
-      "summary": "Christian Dior：合并与转换将于12月31日生效，公司更名为Agache。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-31 00:36",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "Christian Dior股东批准公司改制为有限责任合伙公司。",
-      "summary": "Christian Dior股东批准公司改制为有限责任合伙公司。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-31 00:34",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "克里斯汀・迪奥召开股东大会，会议议题为简化阿尔诺家族集团的公司架构。",
-      "summary": "克里斯汀・迪奥召开股东大会，会议议题为简化阿尔诺家族集团的公司架构。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-31 00:32",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国财政部拍卖四个月期国债，得标利率4.43%，投标倍数3.15。",
-      "summary": "美国财政部拍卖四个月期国债，得标利率4.43%，投标倍数3.15。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-31 00:30",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "法国股指初步收涨0.1%，意大利股指初步收涨0.19%、银行指数涨0.4%，英国股指初步收涨0....",
-      "summary": "法国股指初步收涨0.1%，意大利股指初步收涨0.19%、银行指数涨0.4%，英国股指初步收涨0.08%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-31 00:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "欧洲STOXX 600指数初步收涨0.15%，报663.00点。欧元区STOXX 50指数初步收...",
-      "summary": "欧洲STOXX 600指数初步收涨0.15%，报663.00点。欧元区STOXX 50指数初步收涨0.2%，报6309.28点。富时泛欧绩优300指数初步收涨0.17%，报2640.31点。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-31 00:26",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "古巴国家主席：任何侵略行为都不会分裂我们。",
-      "summary": "古巴国家主席：任何侵略行为都不会分裂我们。",
       "source": "新浪财经",
       "sectors": [
         "A股综合"

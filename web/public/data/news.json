@@ -1,8 +1,270 @@
 {
-  "updated_at": "2026-12-31 22:55:07",
+  "updated_at": "2026-12-31 23:11:33",
   "items": [
     {
       "id": "n1",
+      "time": "2026-12-31 23:09",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "白宫国家经济委员会主任哈塞特表示，特朗普相信美联储主席沃什能够管好美联储。",
+      "summary": "白宫国家经济委员会主任哈塞特表示，特朗普相信美联储主席沃什能够管好美联储。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2026-12-31 23:09",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bullish",
+      "title": "布伦特原油突破90美元/桶，日内涨6.74%。",
+      "summary": "布伦特原油突破90美元/桶，日内涨6.74%。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率",
+        "贵金属/原油"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2026-12-31 23:08",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "bearish",
+      "title": "日本首相高市早苗：我们将继续结合增长战略，实施无缝化的措施以应对物价上涨问题，以确保实际到手工资...",
+      "summary": "日本首相高市早苗：我们将继续结合增长战略，实施无缝化的措施以应对物价上涨问题，以确保实际到手工资的增长速度能够跑赢物价上涨的速度。自2027财年起，我们将对食品和饮料消费税进行下调。我们最高的优先事项必须是积极主动的外交。我们将主动出击，积极开展外交工作。",
+      "source": "新浪财经",
+      "sectors": [
+        "消费/家电"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2026-12-31 23:07",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "bearish",
+      "title": "三家商业航天企业同日恢复科创板IPO审核 齐指2029年盈利",
+      "summary": "2026年12月31日，上交所官网显示，蓝箭航天、中科宇航、微纳星空三家商业航天企业同日更新财务资料，审核状态由“中止”恢复为“已问询”。记者注意到，三家公司均将财务数据更新至2026年6月末，上半年全部处于亏损状态，但在招股书中一致将盈利时间锚定在2029年：蓝箭航天预计最早2029年实现合并报表盈利，中科宇航与微纳星空则在乐观和中性假设下同样指向2029",
+      "source": "新浪财经",
+      "sectors": [
+        "商业航天"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2026-12-31 23:05",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "Evercore ISI分析师Sarah Bianchi点评特朗普铜关税：鉴于我们此前已经看到市...",
+      "summary": "Evercore ISI分析师Sarah Bianchi点评特朗普铜关税：鉴于我们此前已经看到市场为预期中的关税进行了大量囤货，因此政府在关税生效前给出如此短暂的通知期也就不足为奇了。美国最初暂缓征收关税，是为了观察国内精炼产能是否能够替代进口。尽管几乎没有证据表明这种国内产能有所改善，但政府仍在推进这一措施。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2026-12-31 23:05",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "纽约期金日内涨2%，现报3604.70美元/盎司。",
+      "summary": "纽约期金日内涨2%，现报3604.70美元/盎司。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2026-12-31 23:04",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "OPC Energy：CPV赢得约11年期合同，涉及2.1吉瓦Shay电厂。",
+      "summary": "OPC Energy：CPV赢得约11年期合同，涉及2.1吉瓦Shay电厂。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2026-12-31 23:03",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "国家知识产权局印发《知识产权代理业务互联网营销行为规范指引》",
+      "summary": "《指引》共六章二十四条，围绕资质要求、行为规范、监测处置、审核管理等方面，对知识产权代理业务互联网营销行为规范作出全面规定。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2026-12-31 23:03",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "OPC Energy的美国子公司与一家超大规模云服务商签署容量协议。",
+      "summary": "OPC Energy的美国子公司与一家超大规模云服务商签署容量协议。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2026-12-31 23:02",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "山鹰国际：收到上交所终止上市事先告知书，股票连续20个交易日收盘价低于1元",
+      "summary": "山鹰国际公告，公司于2026年12月31日收到上海证券交易所上市公司管理一部下发的《关于山鹰国际控股股份公司的终止上市事先告知书》。截至2026年12月31日，公司股票已连续20个交易日的每日股票收盘价均低于1元，根据《上海证券交易所股票上市规则（2026年4月修订）》第9.2.1条等规定，公司股票已经触及终止上市情形。上交所将根据《股票上市规则》第9.1.",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2026-12-31 23:02",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "小鹏汇天回应裁员传闻：网传“大规模裁员”说法不属实",
+      "summary": "针对网传裁员消息，小鹏汇天方面回应称，目前公司基于研发和适航进程进行跨平台、跨产品线的内部资源优化配置，并优先在公司内部进行人才流动，网传“大规模裁员”说法不属实，公司研发、适航等核心业务持续投入，主线持续推进。此前，有报道称，小鹏汇天正在进行一轮人员大调整，计划于2027年6月前分三批次裁员60%左右，涉及研发岗位。（每经网）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2026-12-31 23:02",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美国财政部拍卖四周期国债，得标利率4.18%，投标倍数2.99。拍卖八周期国债，得标利率4.29...",
+      "summary": "美国财政部拍卖四周期国债，得标利率4.18%，投标倍数2.99。拍卖八周期国债，得标利率4.29%，投标倍数2.73。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2026-12-31 23:01",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：古巴首都哈瓦那的革命广场及哈瓦那西郊出现武装军用车辆。",
+      "summary": "市场消息：古巴首都哈瓦那的革命广场及哈瓦那西郊出现武装军用车辆。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2026-12-31 23:01",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "国际原子能机构：扎波罗热核电站附近遭袭 已致1死多伤",
+      "summary": "当地时间12月31日，国际原子能机构在发布的有关乌克兰局势的最新通报中表示，该机构获悉，30日发生在扎波罗热核电站附近的一起无人机袭击造成1名核电站员工死亡，另有数人受伤。国际原子能机构总干事格罗西再次呼吁俄乌双方确保军事活动不会危及核安全与核安保。他警告称，无论核设施是否成为蓄意攻击目标，核设施附近的军事活动都会增加因误判或失误引发核事故的风险。通报还称，",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n15",
+      "time": "2026-12-31 23:00",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美国牵头财团拟收购卢克石油100亿美元海外资产，交易不向俄政府支付现金",
+      "summary": "12月31日，美国政府发布情况说明称，由美国控股公司埃尔德里奇（Eldridge）牵头的财团已同意收购俄罗斯卢克石油公司旗下奥地利子公司卢克石油国际有限公司持有的俄罗斯境外资产，交易估值约100亿美元，涉及26个国家。美国国际开发金融公司（DFC）将参与其中，获得无需纳税人预先出资的股权，并参与公司治理。根据交易安排，财团将通过从美国和英国基金及美国存托银行",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n16",
+      "time": "2026-12-31 22:59",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "哥伦比亚11月城市失业率为8.2%；预估为8.2%。",
+      "summary": "哥伦比亚11月城市失业率为8.2%；预估为8.2%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n17",
+      "time": "2026-12-31 22:59",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "哥伦比亚11月全国失业率为8.2%。",
+      "summary": "哥伦比亚11月全国失业率为8.2%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n18",
+      "time": "2026-12-31 22:57",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "ICICI银行称数字访问中断系技术故障所致。",
+      "summary": "ICICI银行称数字访问中断系技术故障所致。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n19",
+      "time": "2026-12-31 22:56",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "美国“七巨头”股票恐现罕见年跌",
+      "summary": "美国“七大巨头”预计将在2026年整体下跌——这将是自2012年它们开始一同交易以来，除2022年外仅有的一次根据伦敦证券交易所集团截至上一交易日收盘的数据，谷歌母公司Alphabet、亚马逊、苹果、Meta、微软、英伟达和特斯拉今年市值总计料蒸发逾1,370亿美元。芯片巨头英伟达表现最为落后，今年迄今已下跌逾25%。苹果领跑，年初至今涨幅超过25%。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片",
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n20",
+      "time": "2026-12-31 22:55",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "土耳其航空预计，收购欧洲航空股权的交易将于2027年完成。",
+      "summary": "土耳其航空预计，收购欧洲航空股权的交易将于2027年完成。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n21",
       "time": "2026-12-31 22:54",
       "region": "international",
       "importance": "high",
@@ -15,33 +277,7 @@
       ]
     },
     {
-      "id": "n2",
-      "time": "2026-12-31 22:54",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "巴基斯坦国家银行：截至2026年12月24日，巴基斯坦外汇流动性储备总额为278亿美元。",
-      "summary": "巴基斯坦国家银行：截至2026年12月24日，巴基斯坦外汇流动性储备总额为278亿美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n3",
-      "time": "2026-12-31 22:54",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "截至2026年12月24日，巴基斯坦各银行持有的外汇储备净额为50.8亿美元。",
-      "summary": "截至2026年12月24日，巴基斯坦各银行持有的外汇储备净额为50.8亿美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n4",
+      "id": "n22",
       "time": "2026-12-31 22:52",
       "region": "domestic",
       "importance": "normal",
@@ -54,20 +290,7 @@
       ]
     },
     {
-      "id": "n5",
-      "time": "2026-12-31 22:52",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "山鹰国际：股票严重异常波动 或被终止上市",
-      "summary": "山鹰国际公告称，公司股票2026年11月27日至12月31日连续25个交易日收盘价格跌幅偏离值累计超70%，属严重异常波动。2026年12月31日公司股价0.34元/股，已连续20个交易日收盘价低于1元，触及终止上市条件，可能被上交所终止上市。经自查及问询控股股东、实控人，不存在应披露未披露的重大事项。收购人程俊发起的部分要约收购期限为2026年12月4日至",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n6",
+      "id": "n23",
       "time": "2026-12-31 22:51",
       "region": "domestic",
       "importance": "high",
@@ -80,33 +303,7 @@
       ]
     },
     {
-      "id": "n7",
-      "time": "2026-12-31 22:49",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "古巴外交部副部长：似乎存在一种误解，认为古巴要求与美国政府讨论美国的政治制度、宪法和治理方式，却...",
-      "summary": "古巴外交部副部长：似乎存在一种误解，认为古巴要求与美国政府讨论美国的政治制度、宪法和治理方式，却拒绝讨论古巴的。事实并非如此。两国的国内事务都不应列入双边讨论。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n8",
-      "time": "2026-12-31 22:48",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "2026年主动权益收益榜出炉，杨宗昌旗下易方达供给改革96.93%登顶",
-      "summary": "截至12月31日，杨宗昌管理的易方达供给改革以96.93%的年度收益位居2026年主动权益基金收益榜首位，同由其管理的易方达产业机遇以93.26%的收益位列第二。嘉实科技创新排名第三，2026年回报为62.81%，与冠军收益相差34.12个百分点。汇安趋势动力、华商改革创新、东方人工智能主题、诺安创新驱动、易方达积极成长、华商领先企业、财通资管消费精选年度收",
-      "source": "新浪财经",
-      "sectors": [
-        "消费/家电"
-      ]
-    },
-    {
-      "id": "n9",
+      "id": "n24",
       "time": "2026-12-31 22:47",
       "region": "international",
       "importance": "high",
@@ -119,7 +316,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n25",
       "time": "2026-12-31 22:47",
       "region": "international",
       "importance": "high",
@@ -129,201 +326,6 @@
       "source": "新浪财经",
       "sectors": [
         "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n11",
-      "time": "2026-12-31 22:45",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美股矿业及金属股走高",
-      "summary": "美股矿业及金属股走高，Freeport-McMoRan上涨12.7%，南方铜业上涨7.3%，泰克资源上涨5.5%，必和必拓上涨3.3%，力拓上涨2.9%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2026-12-31 22:45",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国非竞争性投标认购八周期国库券1295.8百万美元。",
-      "summary": "美国非竞争性投标认购八周期国库券1295.8百万美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2026-12-31 22:45",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "盖蒂图片社重组计划获法院批准",
-      "summary": "12月31日，美国视觉内容服务商盖蒂图片社（Getty Images）发布公告称，特拉华州美国破产法院已批准其预先打包的重组计划，为公司于2027年1月初退出《破产法》第11章程序铺平道路。根据获批计划，盖蒂家族（Getty Family）与科赫股权发展公司（Koch Equity Development）将提供最高5.33亿美元的新股权投资，用于大幅削减盖",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2026-12-31 22:45",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国国际开发金融公司发布关于美国主导的俄罗斯能源资产交易的情况说明书。",
-      "summary": "美国国际开发金融公司发布关于美国主导的俄罗斯能源资产交易的情况说明书。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2026-12-31 22:44",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "土耳其将于3月从国内市场借款4207亿里拉。",
-      "summary": "土耳其将于3月从国内市场借款4207亿里拉。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2026-12-31 22:39",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "北交所12月31日受理11家企业IPO",
-      "summary": "12月31日，11家企业公开发行并上市申请获北交所受理，包括天华机器、海融医药、赢胜节能、天圣华、赛诺威盛、正恒动力、燎原装备、八达光电、斯比特、华尔科技、阳东电瓷，覆盖医药、高端装备、新能源、电子元器件等多个细分赛道。",
-      "source": "新浪财经",
-      "sectors": [
-        "新能源/光伏"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2026-12-31 22:39",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "标普1500航空指数下跌近4%。",
-      "summary": "标普1500航空指数下跌近4%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2026-12-31 22:38",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "Anthropic股价下跌超3%，报148.55美元/股，总市值报1.99万亿美元。",
-      "summary": "Anthropic股价下跌超3%，报148.55美元/股，总市值报1.99万亿美元。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2026-12-31 22:37",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "深交所：瑞发科半导体（天津）股份有限公司创业板IPO状态变更为已受理。",
-      "summary": "深交所：瑞发科半导体（天津）股份有限公司创业板IPO状态变更为已受理。",
-      "source": "新浪财经",
-      "sectors": [
-        "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2026-12-31 22:36",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "深交所：浙江西子航空工业集团股份有限公司创业板IPO状态变更为已受理。",
-      "summary": "深交所：浙江西子航空工业集团股份有限公司创业板IPO状态变更为已受理。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2026-12-31 22:32",
-      "region": "domestic",
-      "importance": "high",
-      "sentiment": "bearish",
-      "title": "因违规开立支付账户等，宝付支付被罚没2602万元",
-      "summary": "宝付支付领超2600万元罚单。2026年12月31日，中国人民银行上海市分行公布的行政处罚信息公示表（上海银罚字〔2026〕 34号、35号）显示，宝付支付（上海）有限公司因违规开立支付账户、未按规定开展特约商户监测，被警告、通报批评，没收违法所得人民币5936822.97元，并处罚款人民币20083517.10元，合计罚没人民币26020340.07元。央",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2026-12-31 22:31",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "自由港股价开盘大涨12%，南方铜业上涨6.3%。",
-      "summary": "自由港股价开盘大涨12%，南方铜业上涨6.3%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2026-12-31 22:31",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Global X铜矿商ETF开盘上涨8.5%。",
-      "summary": "Global X铜矿商ETF开盘上涨8.5%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2026-12-31 22:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美股加密货币概念股盘初普涨",
-      "summary": "Strategy涨6.89%，Coinbase Global涨5.02%，罗宾汉涨2.33%，Circle Internet Group涨5.53%，BMNR涨6.77%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-31 22:30",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美股太空概念股盘初涨跌不一",
-      "summary": "SpaceX涨0.78%，Rocket Lab涨0.01%，Planet Labs跌0.43%，AST SpaceMobile涨0.04%，Intuitive Machines跌0.65%。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
       ]
     }
   ]

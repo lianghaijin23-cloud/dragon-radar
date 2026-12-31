@@ -1,8 +1,190 @@
 {
-  "updated_at": "2027-01-01 01:14:25",
+  "updated_at": "2027-01-01 01:53:58",
   "items": [
     {
       "id": "n1",
+      "time": "2027-01-01 01:53",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伦敦金属交易所三个月期镍收涨146美元，报每吨14718美元。伦敦金属交易所三个月期锡收涨118...",
+      "summary": "伦敦金属交易所三个月期镍收涨146美元，报每吨14718美元。伦敦金属交易所三个月期锡收涨1181美元，报每吨39705美元。伦敦金属交易所三个月期锌收涨64美元，报每吨3663美元。伦敦金属交易所三个月期钴收盘持平，报每吨49,585美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2027-01-01 01:52",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伦敦金属交易所三个月期铝收跌10美元，报每吨2496美元。伦敦金属交易所三个月期铜收涨476美元...",
+      "summary": "伦敦金属交易所三个月期铝收跌10美元，报每吨2496美元。伦敦金属交易所三个月期铜收涨476美元，报每吨12482美元。伦敦金属交易所三个月期铅收盘上涨8美元，报每吨1882美元。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2027-01-01 01:47",
+      "region": "international",
+      "importance": "high",
+      "sentiment": "neutral",
+      "title": "市场消息：白宫解雇美国国务院政治任命官员，因其陪同批评伊朗战争的前特朗普政府官员出席活动。",
+      "summary": "市场消息：白宫解雇美国国务院政治任命官员，因其陪同批评伊朗战争的前特朗普政府官员出席活动。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2027-01-01 01:38",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "黑客入侵Datadog系统，获取合作方数据",
+      "summary": "据一份安全通知，这家企业软件公司周三发给一家合作网络企业的文件显示，本周早些时候，有未授权人员侵入Datadog系统并获取敏感信息。这家合作企业属于Datadog生态，负责转售或对接Datadog产品。通知告知对方，入侵者利用存储在Datadog系统内的应用密钥，获取了该合作方的机构资料与配置、姓名和邮箱等用户信息，以及应用程序接口密钥。通知称，Datado",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2027-01-01 01:36",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "企业软件公司Datadog系统遭黑客入侵，合作伙伴组织信息及API密钥遭窃取。",
+      "summary": "企业软件公司Datadog系统遭黑客入侵，合作伙伴组织信息及API密钥遭窃取。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2027-01-01 01:36",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "乌克兰总统泽连斯基解除苏哈切夫的国家调查局局长职务。",
+      "summary": "乌克兰总统泽连斯基解除苏哈切夫的国家调查局局长职务。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n7",
+      "time": "2027-01-01 01:34",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Datadog股价快速下跌，跌幅一度达3.6%。",
+      "summary": "Datadog股价快速下跌，跌幅一度达3.6%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n8",
+      "time": "2027-01-01 01:34",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "美光科技股价陷入连跌第九日之中",
+      "summary": "美光科技股价下跌超2%，恐将连续第九个交易日收跌，若果真如此，那将创2015年11月以来最长连跌纪录。该公司股价2026年上半年飙升逾325%，于6月25日按1213.56美元的历史收盘高点，但下半年回吐大部分涨幅，较峰值下跌约42%。尽管近期走弱，截至12月30日收盘，该股年内仍上涨约145%，为标普500指数中表现第七佳的成分股。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n9",
+      "time": "2027-01-01 01:26",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "独立电影制片公司A24收购洛杉矶Los Feliz 3影院。",
+      "summary": "独立电影制片公司A24收购洛杉矶Los Feliz 3影院。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n10",
+      "time": "2027-01-01 01:20",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "彭博美元现货指数升至2025年3月以来最高水平。",
+      "summary": "彭博美元现货指数升至2025年3月以来最高水平。",
+      "source": "新浪财经",
+      "sectors": [
+        "宏观/汇率"
+      ]
+    },
+    {
+      "id": "n11",
+      "time": "2027-01-01 01:19",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "特朗普政府阻止美国明尼苏达州起诉石油巨头的努力失败",
+      "summary": "美国司法部（DOJ）试图阻止明尼苏达州针对埃克森美孚等石油巨头提起的气候欺骗诉讼的努力宣告失败。明尼苏达州联邦地区法院法官尼尔森（Susan Richard Nelson）裁定，司法部未能证明存在“实际或迫在眉睫”的损害，且其关于该州诉讼可能导致化石燃料行业破产的理论过于“投机”。尼尔森法官批准了明尼苏达州驳回起诉的动议，允许该州诉讼继续进行。明尼苏达州总检",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n12",
+      "time": "2027-01-01 01:16",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "费城半导体指数日内跌2%",
+      "summary": "费城半导体指数日内跌2.00%，现报9301.36点。",
+      "source": "新浪财经",
+      "sectors": [
+        "半导体/AI芯片"
+      ]
+    },
+    {
+      "id": "n13",
+      "time": "2027-01-01 01:15",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗革命卫队：从今天早晨开始至今，四艘涉嫌在霍尔木兹海峡进行船对船石油转运和走私的油轮发生了爆炸...",
+      "summary": "伊朗革命卫队：从今天早晨开始至今，四艘涉嫌在霍尔木兹海峡进行船对船石油转运和走私的油轮发生了爆炸和火灾。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n14",
+      "time": "2027-01-01 01:14",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "Kiniksa Pharmaceuticals跌幅扩大至8.6%。",
+      "summary": "Kiniksa Pharmaceuticals跌幅扩大至8.6%。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n15",
       "time": "2027-01-01 01:12",
       "region": "international",
       "importance": "normal",
@@ -15,7 +197,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n16",
       "time": "2027-01-01 01:11",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +210,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n17",
       "time": "2027-01-01 01:07",
       "region": "domestic",
       "importance": "normal",
@@ -41,7 +223,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n18",
       "time": "2027-01-01 01:06",
       "region": "domestic",
       "importance": "normal",
@@ -54,7 +236,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n19",
       "time": "2027-01-01 01:03",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +249,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n20",
       "time": "2027-01-01 01:00",
       "region": "international",
       "importance": "normal",
@@ -80,20 +262,7 @@
       ]
     },
     {
-      "id": "n7",
-      "time": "2027-01-01 00:52",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "Anthropic股价下跌7.4%，触及当日最低点。",
-      "summary": "Anthropic股价下跌7.4%，触及当日最低点。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n8",
+      "id": "n21",
       "time": "2027-01-01 00:51",
       "region": "international",
       "importance": "normal",
@@ -106,7 +275,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n22",
       "time": "2027-01-01 00:50",
       "region": "domestic",
       "importance": "high",
@@ -119,7 +288,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n23",
       "time": "2027-01-01 00:50",
       "region": "international",
       "importance": "normal",
@@ -132,46 +301,7 @@
       ]
     },
     {
-      "id": "n11",
-      "time": "2027-01-01 00:45",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "特斯拉股价在抹去1%的跌幅后转为上涨。",
-      "summary": "特斯拉股价在抹去1%的跌幅后转为上涨。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n12",
-      "time": "2027-01-01 00:41",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "欧股主要指数多数收涨",
-      "summary": "欧股主要指数多数收涨，英国富时100指数涨0.05%，法国CAC40指数跌0.32%，德国DAX30指数涨0.35%，富时意大利MIB指数涨0.19%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n13",
-      "time": "2027-01-01 00:40",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "古巴军警在哈瓦那部署武装军用车辆 加强新年安保",
-      "summary": "当地时间12月31日，古巴军警部门在首都哈瓦那革命广场以及该市西部多个街区部署武装军用车辆。据执勤警察介绍，部署从30日晚开始，以加强新年期间的防卫安保力量。（央视新闻）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n14",
+      "id": "n24",
       "time": "2027-01-01 00:37",
       "region": "international",
       "importance": "normal",
@@ -184,143 +314,13 @@
       ]
     },
     {
-      "id": "n15",
+      "id": "n25",
       "time": "2027-01-01 00:33",
       "region": "international",
       "importance": "high",
       "sentiment": "neutral",
       "title": "欧洲STOXX 600指数初步收跌0.05%，报662.68点。欧元区STOXX 50指数收跌0...",
       "summary": "欧洲STOXX 600指数初步收跌0.05%，报662.68点。欧元区STOXX 50指数收跌0.17%，报6300.81点。富时泛欧绩优300指数初步收跌0.02%，报2639.30点。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n16",
-      "time": "2027-01-01 00:32",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "以色列总理办公室：以色列总理埃森科特分别与荷兰、立陶宛总理通话，商讨深化双边及能源合作。",
-      "summary": "以色列总理办公室：以色列总理埃森科特分别与荷兰、立陶宛总理通话，商讨深化双边及能源合作。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n17",
-      "time": "2027-01-01 00:31",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "牙买加第三季度GDP环比增长0.3%。",
-      "summary": "牙买加第三季度GDP环比增长0.3%。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n18",
-      "time": "2027-01-01 00:21",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "英国电信（BT）将允许用户从英国电话亭免费拨打电话。",
-      "summary": "英国电信（BT）将允许用户从英国电话亭免费拨打电话。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2027-01-01 00:20",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "2026年贺岁档电影票房超19亿元",
-      "summary": "网络平台数据显示，截至12月31日，2026年贺岁档电影票房超19亿元。贺岁档集结多部中外影片，其中10余部影片31日上映，不少观众选择在观影中迎来新的一年。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2027-01-01 00:13",
-      "region": "international",
-      "importance": "high",
-      "sentiment": "neutral",
-      "title": "美国联邦通信委员会授权Starcloud运营8.8万个轨道数据中心。",
-      "summary": "美国联邦通信委员会授权Starcloud运营8.8万个轨道数据中心。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n21",
-      "time": "2027-01-01 00:13",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美股三大指数均跌超1%",
-      "summary": "道指跌1.01%，现报49459.129点；纳指跌1.34%，现报24398.537点；标普500指数跌1.11%，现报7250.130点。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n22",
-      "time": "2027-01-01 00:12",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "美国联邦通信委员会批准第二批太空数据中心。",
-      "summary": "美国联邦通信委员会批准第二批太空数据中心。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n23",
-      "time": "2027-01-01 00:05",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "标普500指数跌1.01%，现报7257.510点；道指跌0.95%，现报49489.691点；...",
-      "summary": "标普500指数跌1.01%，现报7257.510点；道指跌0.95%，现报49489.691点；纳指跌1.24%，现报24422.847点。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2027-01-01 00:01",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "bullish",
-      "title": "美元指数突破107关口，日内涨0.24%。",
-      "summary": "美元指数突破107关口，日内涨0.24%。",
-      "source": "新浪财经",
-      "sectors": [
-        "宏观/汇率"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2026-12-31 23:59",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "机构：冬季需求激增，美国LNG出口12月有望打破月度纪录",
-      "summary": "金融数据公司周四公布的初步数据显示，随着欧洲和亚洲冬季需求走强，且出口设施满负荷运转，美国液化天然气（LNG）出口量有望在12月打破月度纪录，可能达到1260万吨。预计的出货量将超过11月创下的1206万吨的前纪录，标志着这一超低温燃料的全球最大供应国连续第二个月创下出口纪录。12月的数据较11月增长约4.5%，最终出口量将在最后一批货物周四离开美国终端后确",
       "source": "新浪财经",
       "sectors": [
         "海外宏观"

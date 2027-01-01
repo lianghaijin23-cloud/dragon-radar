@@ -1,8 +1,73 @@
 {
-  "updated_at": "2027-01-02 02:11:30",
+  "updated_at": "2027-01-02 03:01:12",
   "items": [
     {
       "id": "n1",
+      "time": "2027-01-02 02:51",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴军方官员：遭美军空袭企业所产装备仅用于防御",
+      "summary": "古巴军方官员1月1日说，遭美军轰炸的格拉玛军工企业生产的军用装备仅用于防御性目的。古巴军方官员、格拉玛军工企业总经理拉萨罗·埃尔南德斯·戈麦斯当天在位于古巴首都哈瓦那的企业受袭现场说，据统计，在2026年12月28日凌晨美军对古巴发动的军事打击中，有16枚炸弹落在该企业厂区内，造成两座厂房完全被毁，另有两座严重受损。（新华社）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2027-01-02 02:48",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：美国司法部计划对亲古巴活动人士展开刑事调查。",
+      "summary": "市场消息：美国司法部计划对亲古巴活动人士展开刑事调查。",
+      "source": "新浪财经",
+      "sectors": [
+        "海外宏观"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2027-01-02 02:39",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "英国海事贸易行动办公室：据报道，所有船员均安全，船只未受损。",
+      "summary": "英国海事贸易行动办公室：据报道，所有船员均安全，船只未受损。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2027-01-02 02:39",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "英国海事贸易行动办公室：一枚不明抛射物落在距一艘油轮很近的海域。",
+      "summary": "英国海事贸易行动办公室：一枚不明抛射物落在距一艘油轮很近的海域。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2027-01-02 02:38",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "英国海上贸易行动办公室收到报告称，阿曼苏哈尔以北10海里处发生一起事件。",
+      "summary": "英国海上贸易行动办公室收到报告称，阿曼苏哈尔以北10海里处发生一起事件。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
       "time": "2027-01-02 02:05",
       "region": "domestic",
       "importance": "normal",
@@ -15,7 +80,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n7",
       "time": "2027-01-02 02:01",
       "region": "domestic",
       "importance": "normal",
@@ -28,7 +93,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n8",
       "time": "2027-01-02 01:48",
       "region": "domestic",
       "importance": "high",
@@ -41,7 +106,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n9",
       "time": "2027-01-02 01:40",
       "region": "international",
       "importance": "normal",
@@ -54,7 +119,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n10",
       "time": "2027-01-02 01:35",
       "region": "international",
       "importance": "normal",
@@ -67,7 +132,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n11",
       "time": "2027-01-02 01:30",
       "region": "domestic",
       "importance": "normal",
@@ -80,7 +145,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n12",
       "time": "2027-01-02 01:30",
       "region": "international",
       "importance": "normal",
@@ -93,7 +158,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n13",
       "time": "2027-01-02 01:28",
       "region": "domestic",
       "importance": "normal",
@@ -106,7 +171,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n14",
       "time": "2027-01-02 01:24",
       "region": "domestic",
       "importance": "normal",
@@ -119,7 +184,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n15",
       "time": "2027-01-02 01:05",
       "region": "domestic",
       "importance": "normal",
@@ -132,7 +197,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n16",
       "time": "2027-01-02 00:49",
       "region": "domestic",
       "importance": "normal",
@@ -145,7 +210,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n17",
       "time": "2027-01-02 00:32",
       "region": "domestic",
       "importance": "normal",
@@ -158,7 +223,7 @@
       ]
     },
     {
-      "id": "n13",
+      "id": "n18",
       "time": "2027-01-02 00:03",
       "region": "domestic",
       "importance": "normal",
@@ -171,7 +236,7 @@
       ]
     },
     {
-      "id": "n14",
+      "id": "n19",
       "time": "2027-01-01 23:45",
       "region": "international",
       "importance": "normal",
@@ -184,7 +249,7 @@
       ]
     },
     {
-      "id": "n15",
+      "id": "n20",
       "time": "2027-01-01 23:30",
       "region": "international",
       "importance": "normal",
@@ -197,7 +262,7 @@
       ]
     },
     {
-      "id": "n16",
+      "id": "n21",
       "time": "2027-01-01 23:27",
       "region": "international",
       "importance": "normal",
@@ -210,7 +275,7 @@
       ]
     },
     {
-      "id": "n17",
+      "id": "n22",
       "time": "2027-01-01 23:26",
       "region": "international",
       "importance": "normal",
@@ -223,46 +288,7 @@
       ]
     },
     {
-      "id": "n18",
-      "time": "2027-01-01 23:13",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "印度国家银行：税款核定总额 24 亿卢比，另计利息与罚金。",
-      "summary": "印度国家银行：税款核定总额 24 亿卢比，另计利息与罚金。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
-      "time": "2027-01-01 23:12",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "印度国家银行表示，已在不同邦收到五项商品及服务税征税要求。",
-      "summary": "印度国家银行表示，已在不同邦收到五项商品及服务税征税要求。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n20",
-      "time": "2027-01-01 23:01",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "国际原子能机构总干事格罗西：解决伊朗核问题唯一持久、长期的方案是达成谅解并恢复对伊朗核设施的核查...",
-      "summary": "国际原子能机构总干事格罗西：解决伊朗核问题唯一持久、长期的方案是达成谅解并恢复对伊朗核设施的核查。各方都希望避免局势进一步升级，并推动伊朗核问题得到解决。我们已做好充分准备，推动核查人员逐步重返伊朗核设施。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n21",
+      "id": "n23",
       "time": "2027-01-01 22:59",
       "region": "domestic",
       "importance": "high",
@@ -275,20 +301,7 @@
       ]
     },
     {
-      "id": "n22",
-      "time": "2027-01-01 22:57",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "新型绝缘子在云南送电广西直流输电工程中投入使用",
-      "summary": "2027年1月1日，一种新型的绝缘子在云南金沙江中游电站送电广西直流输电工程中挂网带电运行。记者从南方电网超高压公司大理局获悉，这种全新的绝缘子是±500kV环氧树脂硬质复合绝缘子，由南方电网联合清华四川能源互联网研究院等产学研单位协同攻关完成，达到国际领先水平。（新华社）",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n23",
+      "id": "n24",
       "time": "2027-01-01 22:46",
       "region": "international",
       "importance": "normal",
@@ -301,7 +314,7 @@
       ]
     },
     {
-      "id": "n24",
+      "id": "n25",
       "time": "2027-01-01 22:38",
       "region": "international",
       "importance": "high",
@@ -311,19 +324,6 @@
       "source": "新浪财经",
       "sectors": [
         "半导体/AI芯片"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2027-01-01 22:27",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "至少5架美军空中加油机正从美国飞往欧洲",
-      "summary": "据开源航迹追踪信息，2架KC-135R及3架KC-46A空中加油机正陆续从美国起飞前往欧洲。其中，至少2架KC-46A预计飞抵葡萄牙亚速尔群岛拉日什空军基地，2架KC-135R似乎正飞往希腊克里特岛哈尼亚，暂未确认这些加油机是否将进一步部署至美国中央司令部辖区。",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
       ]
     }
   ]

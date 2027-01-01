@@ -1,8 +1,86 @@
 {
-  "updated_at": "2027-01-01 23:43:16",
+  "updated_at": "2027-01-02 01:26:03",
   "items": [
     {
       "id": "n1",
+      "time": "2027-01-02 01:24",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "古巴军方表示，无人机纯属防御用途。",
+      "summary": "古巴军方表示，无人机纯属防御用途。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n2",
+      "time": "2027-01-02 01:05",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "联黎部队在任务期限结束后开始分阶段撤离",
+      "summary": "当地时间1月1日，联合国驻黎巴嫩临时部队（联黎部队）宣布，在2026年12月31日任务期限届满后，已开始安全有序地撤离，预计撤离进程将于2027年底完成。联黎部队在一份声明中表示，撤离将分阶段进行，人员、设备和设施将按照联合国程序撤出或转移。（央视新闻）",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n3",
+      "time": "2027-01-02 00:49",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "伊朗媒体报道：初步报告显示，一架直升机在亚兹德省梅赫里兹偏远山区失踪。",
+      "summary": "伊朗媒体报道：初步报告显示，一架直升机在亚兹德省梅赫里兹偏远山区失踪。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n4",
+      "time": "2027-01-02 00:32",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "马斯克：机器人AI真正难题在于海量视觉信息的实时处理",
+      "summary": "马斯克回应图灵奖得主、Meta前首席AI科学家杨立昆有关Optimus机器人AI架构的讨论时表示，大型模型难以在足够低的功耗和延迟下实现机器人实时控制。真正的技术难题在于对海量视频信息进行语义压缩，并每隔约50毫秒处理一次，以生成足够复杂的指令，协调人形机器人的各项动作。杨立昆此前质疑以大语言模型为核心的机器人技术路线，认为世界模型、JEPA及规划技术更适合",
+      "source": "新浪财经",
+      "sectors": [
+        "机器人"
+      ]
+    },
+    {
+      "id": "n5",
+      "time": "2027-01-02 00:03",
+      "region": "domestic",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "市场消息：众议院民主党领袖杰弗里斯呼吁暂停开发先进人工智能模型。",
+      "summary": "市场消息：众议院民主党领袖杰弗里斯呼吁暂停开发先进人工智能模型。",
+      "source": "新浪财经",
+      "sectors": [
+        "A股综合"
+      ]
+    },
+    {
+      "id": "n6",
+      "time": "2027-01-01 23:45",
+      "region": "international",
+      "importance": "normal",
+      "sentiment": "neutral",
+      "title": "特朗普女婿库什纳表示，这是25年多来首次整整一个日历年没有一枚火箭弹从加沙射入以色列。这是历经多...",
+      "summary": "特朗普女婿库什纳表示，这是25年多来首次整整一个日历年没有一枚火箭弹从加沙射入以色列。这是历经多年苦难后一个令人鼓舞的里程碑。2027年仍有许多工作要做，以使这一进展得以持久，并建设一个以色列和巴勒斯坦儿童能够在没有恐惧的环境中成长、有机会充分发挥自身潜力的未来。",
+      "source": "新浪财经",
+      "sectors": [
+        "商业航天"
+      ]
+    },
+    {
+      "id": "n7",
       "time": "2027-01-01 23:30",
       "region": "international",
       "importance": "normal",
@@ -15,7 +93,7 @@
       ]
     },
     {
-      "id": "n2",
+      "id": "n8",
       "time": "2027-01-01 23:27",
       "region": "international",
       "importance": "normal",
@@ -28,7 +106,7 @@
       ]
     },
     {
-      "id": "n3",
+      "id": "n9",
       "time": "2027-01-01 23:26",
       "region": "international",
       "importance": "normal",
@@ -41,7 +119,7 @@
       ]
     },
     {
-      "id": "n4",
+      "id": "n10",
       "time": "2027-01-01 23:13",
       "region": "domestic",
       "importance": "normal",
@@ -54,7 +132,7 @@
       ]
     },
     {
-      "id": "n5",
+      "id": "n11",
       "time": "2027-01-01 23:12",
       "region": "domestic",
       "importance": "normal",
@@ -67,7 +145,7 @@
       ]
     },
     {
-      "id": "n6",
+      "id": "n12",
       "time": "2027-01-01 23:01",
       "region": "domestic",
       "importance": "normal",
@@ -80,7 +158,7 @@
       ]
     },
     {
-      "id": "n7",
+      "id": "n13",
       "time": "2027-01-01 22:59",
       "region": "domestic",
       "importance": "high",
@@ -93,7 +171,7 @@
       ]
     },
     {
-      "id": "n8",
+      "id": "n14",
       "time": "2027-01-01 22:57",
       "region": "domestic",
       "importance": "normal",
@@ -106,7 +184,7 @@
       ]
     },
     {
-      "id": "n9",
+      "id": "n15",
       "time": "2027-01-01 22:52",
       "region": "domestic",
       "importance": "normal",
@@ -119,7 +197,7 @@
       ]
     },
     {
-      "id": "n10",
+      "id": "n16",
       "time": "2027-01-01 22:46",
       "region": "international",
       "importance": "normal",
@@ -132,7 +210,7 @@
       ]
     },
     {
-      "id": "n11",
+      "id": "n17",
       "time": "2027-01-01 22:38",
       "region": "international",
       "importance": "high",
@@ -145,7 +223,7 @@
       ]
     },
     {
-      "id": "n12",
+      "id": "n18",
       "time": "2027-01-01 22:36",
       "region": "domestic",
       "importance": "normal",
@@ -158,46 +236,7 @@
       ]
     },
     {
-      "id": "n13",
-      "time": "2027-01-01 22:30",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "阿根廷外交部：南方共同市场与新加坡的自由贸易协定对阿根廷生效。",
-      "summary": "阿根廷外交部：南方共同市场与新加坡的自由贸易协定对阿根廷生效。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n14",
-      "time": "2027-01-01 22:28",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "米其林表示，保护性措施可能导致某些环境和应用出现中断，进而可能影响公司的服务。",
-      "summary": "米其林表示，保护性措施可能导致某些环境和应用出现中断，进而可能影响公司的服务。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n15",
-      "time": "2027-01-01 22:28",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "米其林：集团已调动团队隔离受影响系统并实施必要的防护措施。",
-      "summary": "米其林：集团已调动团队隔离受影响系统并实施必要的防护措施。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n16",
+      "id": "n19",
       "time": "2027-01-01 22:27",
       "region": "international",
       "importance": "normal",
@@ -210,7 +249,7 @@
       ]
     },
     {
-      "id": "n17",
+      "id": "n20",
       "time": "2027-01-01 22:17",
       "region": "international",
       "importance": "normal",
@@ -223,20 +262,7 @@
       ]
     },
     {
-      "id": "n18",
-      "time": "2027-01-01 22:16",
-      "region": "domestic",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "米其林表示，已采取保护性措施，这些措施可能导致业务中断。",
-      "summary": "米其林表示，已采取保护性措施，这些措施可能导致业务中断。",
-      "source": "新浪财经",
-      "sectors": [
-        "A股综合"
-      ]
-    },
-    {
-      "id": "n19",
+      "id": "n21",
       "time": "2027-01-01 22:15",
       "region": "domestic",
       "importance": "high",
@@ -249,7 +275,7 @@
       ]
     },
     {
-      "id": "n20",
+      "id": "n22",
       "time": "2027-01-01 22:10",
       "region": "international",
       "importance": "high",
@@ -262,7 +288,7 @@
       ]
     },
     {
-      "id": "n21",
+      "id": "n23",
       "time": "2027-01-01 22:06",
       "region": "international",
       "importance": "normal",
@@ -275,7 +301,7 @@
       ]
     },
     {
-      "id": "n22",
+      "id": "n24",
       "time": "2027-01-01 22:01",
       "region": "international",
       "importance": "normal",
@@ -288,7 +314,7 @@
       ]
     },
     {
-      "id": "n23",
+      "id": "n25",
       "time": "2027-01-01 21:58",
       "region": "domestic",
       "importance": "high",
@@ -298,33 +324,6 @@
       "source": "新浪财经",
       "sectors": [
         "A股综合"
-      ]
-    },
-    {
-      "id": "n24",
-      "time": "2027-01-01 21:57",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "特朗普回应是否向古巴派地面部队",
-      "summary": "据美国有线电视新闻网（CNN）记者今天（1月1日）在社交媒体平台发文称，美国总统特朗普在当地时间2026年12月31日的海湖庄园晚宴期间谈及古巴问题时表示“所有选项都摆在桌面上”。据这名记者称，她当时问特朗普“是否认为可以在不派遣地面部队的情况下实现其所谓‘自由古巴’的目标”。特朗普对此回应称：“所有选项都摆在桌面上。” （CCTV国际时讯）",
-      "source": "新浪财经",
-      "sectors": [
-        "海外宏观"
-      ]
-    },
-    {
-      "id": "n25",
-      "time": "2027-01-01 21:55",
-      "region": "international",
-      "importance": "normal",
-      "sentiment": "neutral",
-      "title": "新年首日小克重投资金条受追捧",
-      "summary": "2027年第一天，中国证券报·中证金牛座记者对北京地区黄金消费市场进行实地调研。调研发现，当前金条价格相比2026年高点回落幅度较大，但手续费并未发生变化，小克重的金条手续费超过2%。即便如此，消费者购买小克重的投资金条热情不减，一些柜台标准的5g、10g金条缺货，有货的则是溢价较高的工艺金条和金豆等产品。“投资金条目前报价773元/克，手续费18元/克。2",
-      "source": "新浪财经",
-      "sectors": [
-        "消费/家电",
-        "贵金属/原油"
       ]
     }
   ]

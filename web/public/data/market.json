@@ -29,221 +29,64 @@
     "seal_rate": 81.1,
     "promotion_rate": 17.1
   },
-  "etf_radar": [
-    {
-      "code": "588000",
-      "name": "科创50ETF华夏",
-      "price": 1.311,
-      "pct_chg": 1.63,
-      "turnover_yi": 68.33,
-      "role": "硬科技风向标 · 逆势微红，承接尚可"
-    },
-    {
-      "code": "510300",
-      "name": "沪深300ETF华泰柏瑞",
-      "price": 4.067,
-      "pct_chg": 0.87,
-      "turnover_yi": 206.29,
-      "role": "权重大盘锚 · 逆势微红，承接尚可"
-    },
-    {
-      "code": "512800",
-      "name": "银行ETF华宝",
-      "price": 0.924,
-      "pct_chg": -1.7,
-      "turnover_yi": 13.32,
-      "role": "银行红利权重锚 · 缩量回踩，观察均线支撑"
-    }
-  ],
+  "etf_radar": [],
   "hot_sectors": [
     {
-      "code": "BK1448",
-      "name": "横向通用软件",
-      "board_kind": "industry",
-      "pct_chg": 11.54,
-      "lead_name": "海量数据",
-      "lead_code": "603138",
-      "tag": "领涨·海量数据"
+      "name": "电子信息",
+      "pct_chg": 4.12,
+      "tag": "领涨·网宿科技"
     },
     {
-      "code": "BK0737",
-      "name": "软件开发",
-      "board_kind": "industry",
-      "pct_chg": 7.67,
-      "lead_name": "京北方",
-      "lead_code": "002987",
-      "tag": "领涨·京北方"
+      "name": "汽车制造",
+      "pct_chg": 2.87,
+      "tag": "领涨·宁波华翔"
     },
     {
-      "code": "BK1615",
-      "name": "铜",
-      "board_kind": "industry",
-      "pct_chg": 6.82,
-      "lead_name": "金诚信",
-      "lead_code": "603979",
-      "tag": "领涨·金诚信"
+      "name": "有色金属",
+      "pct_chg": 2.83,
+      "tag": "领涨·西部矿业"
     },
     {
-      "code": "BK1296",
-      "name": "视频媒体",
-      "board_kind": "industry",
-      "pct_chg": 6.17,
-      "lead_name": "芒果超媒",
-      "lead_code": "300413",
-      "tag": "领涨·芒果超媒"
+      "name": "仪器仪表",
+      "pct_chg": 2.81,
+      "tag": "领涨·东华测试"
     },
     {
-      "code": "BK1207",
-      "name": "计算机",
-      "board_kind": "industry",
-      "pct_chg": 6.1,
-      "lead_name": "中新赛克",
-      "lead_code": "002912",
-      "tag": "领涨·中新赛克"
+      "name": "飞机制造",
+      "pct_chg": 2.79,
+      "tag": "领涨·航天动力"
     }
   ],
   "cold_sectors": [
     {
-      "code": "BK1321",
-      "name": "火电设备",
-      "board_kind": "industry",
-      "pct_chg": -2.33,
-      "lead_name": "西子洁能",
-      "lead_code": "002534",
+      "name": "公路桥梁",
+      "pct_chg": -0.43,
       "tag": "领跌"
     },
     {
-      "code": "BK1369",
-      "name": "长材",
-      "board_kind": "industry",
-      "pct_chg": -2.28,
-      "lead_name": "三钢闽光",
-      "lead_code": "002110",
+      "name": "家电行业",
+      "pct_chg": -0.37,
       "tag": "领跌"
     },
     {
-      "code": "BK1611",
-      "name": "国有大型银行Ⅲ",
-      "board_kind": "industry",
-      "pct_chg": -1.81,
-      "lead_name": "邮储银行",
-      "lead_code": "601658",
+      "name": "造纸行业",
+      "pct_chg": -0.32,
       "tag": "领跌"
     },
     {
-      "code": "BK1556",
-      "name": "教育运营及其他",
-      "board_kind": "industry",
-      "pct_chg": -1.75,
-      "lead_name": "ST豆神",
-      "lead_code": "300010",
+      "name": "供水供气",
+      "pct_chg": -0.25,
       "tag": "领跌"
     },
     {
-      "code": "BK1509",
-      "name": "水产饲料",
-      "board_kind": "industry",
-      "pct_chg": -1.49,
-      "lead_name": "天马科技",
-      "lead_code": "603668",
+      "name": "金融行业",
+      "pct_chg": -0.17,
       "tag": "领跌"
     }
   ],
   "concept_sectors": {
-    "hot": [
-      {
-        "code": "BK0885",
-        "name": "VPN",
-        "board_kind": "concept",
-        "pct_chg": 9.38,
-        "lead_name": "天融信",
-        "lead_code": "002212",
-        "tag": "领涨·天融信"
-      },
-      {
-        "code": "BK1047",
-        "name": "数据安全",
-        "board_kind": "concept",
-        "pct_chg": 8.99,
-        "lead_name": "中新赛克",
-        "lead_code": "002912",
-        "tag": "领涨·中新赛克"
-      },
-      {
-        "code": "BK1075",
-        "name": "电子身份证",
-        "board_kind": "concept",
-        "pct_chg": 8.46,
-        "lead_name": "京北方",
-        "lead_code": "002987",
-        "tag": "领涨·京北方"
-      },
-      {
-        "code": "BK1132",
-        "name": "MLOps概念",
-        "board_kind": "concept",
-        "pct_chg": 8.27,
-        "lead_name": "星环科技-U",
-        "lead_code": "688031",
-        "tag": "领涨·星环科技-U"
-      },
-      {
-        "code": "BK0655",
-        "name": "网络安全",
-        "board_kind": "concept",
-        "pct_chg": 7.72,
-        "lead_name": "中新赛克",
-        "lead_code": "002912",
-        "tag": "领涨·中新赛克"
-      }
-    ],
-    "cold": [
-      {
-        "code": "BK1691",
-        "name": "近期复牌",
-        "board_kind": "concept",
-        "pct_chg": -1.11,
-        "lead_name": "蓝帆医疗",
-        "lead_code": "002382",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK0699",
-        "name": "全息技术",
-        "board_kind": "concept",
-        "pct_chg": -0.45,
-        "lead_name": "大恒科技",
-        "lead_code": "600288",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1641",
-        "name": "红利股",
-        "board_kind": "concept",
-        "pct_chg": -0.3,
-        "lead_name": "宁波华翔",
-        "lead_code": "002048",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK0967",
-        "name": "水产概念",
-        "board_kind": "concept",
-        "pct_chg": -0.19,
-        "lead_name": "神农种业",
-        "lead_code": "300189",
-        "tag": "领跌"
-      },
-      {
-        "code": "BK1765",
-        "name": "自由贸易港",
-        "board_kind": "concept",
-        "pct_chg": -0.16,
-        "lead_name": "上海临港",
-        "lead_code": "600848",
-        "tag": "领跌"
-      }
-    ]
+    "hot": [],
+    "cold": []
   },
   "promotion_tiers": {
     "1to2": {
